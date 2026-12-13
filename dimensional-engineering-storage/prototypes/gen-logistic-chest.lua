@@ -1,14 +1,14 @@
 -------------------------------------------------------------------------------
--- 5Dim's Storage - Logistic Chests Generation
--- Uses the centralized cost system from 5dim_core
--- Only loads if 5dim_logistic is installed
+-- Dimensional Engineering Storage - Logistic Chests Generation
+-- Uses the centralized cost system from dimensional-engineering-core
+-- Only loads if dimensional-engineering-logistics is installed
 -------------------------------------------------------------------------------
 
-require("__5dim_core__.lib.storage.generation-logistic-chest")
+require("__dimensional-engineering-core__.lib.storage.generation-logistic-chest")
 
-local CostConfig = require("__5dim_core__.lib.costs.config")
-local CostCalculator = require("__5dim_core__.lib.costs.calculator")
-local RecipeTemplates = require("__5dim_core__.lib.recipe-templates")
+local CostConfig = require("__dimensional-engineering-core__.lib.costs.config")
+local CostCalculator = require("__dimensional-engineering-core__.lib.costs.calculator")
+local RecipeTemplates = require("__dimensional-engineering-core__.lib.recipe-templates")
 
 -------------------------------------------------------------------------------
 -- BASE CONFIGURATION
@@ -108,31 +108,31 @@ local logisticChestTypes = {
         name = "passive-provider",
         template = "passiveProviderChest",
         techPrerequisiteBase = "logistic-robotics",
-        techPrefix = "5d-logistic-chest-passive-provider"
+        techPrefix = "dimensional-engineering-logistic-chest-passive-provider"
     },
     {
         name = "active-provider",
         template = "activeProviderChest",
         techPrerequisiteBase = "logistic-system",
-        techPrefix = "5d-logistic-chest-active-provider"
+        techPrefix = "dimensional-engineering-logistic-chest-active-provider"
     },
     {
         name = "storage",
         template = "storageChest",
         techPrerequisiteBase = "logistic-robotics",
-        techPrefix = "5d-logistic-chest-storage"
+        techPrefix = "dimensional-engineering-logistic-chest-storage"
     },
     {
         name = "buffer",
         template = "bufferChest",
         techPrerequisiteBase = "logistic-system",
-        techPrefix = "5d-logistic-chest-buffer"
+        techPrefix = "dimensional-engineering-logistic-chest-buffer"
     },
     {
         name = "requester",
         template = "requesterChest",
         techPrerequisiteBase = "logistic-system",
-        techPrefix = "5d-logistic-chest-requester"
+        techPrefix = "dimensional-engineering-logistic-chest-requester"
     }
 }
 
@@ -239,7 +239,7 @@ for _, chestTypeConfig in ipairs(logisticChestTypes) do
         -- Determine next upgrade
         local nextUpgrade = nil
         if tier < 10 then
-            nextUpgrade = "5d-" .. chestTypeConfig.name .. "-chest-" .. string.format("%02d", tier + 1)
+            nextUpgrade = "dimensional-engineering-" .. chestTypeConfig.name .. "-chest-" .. string.format("%02d", tier + 1)
         end
         
         -- Build tech configuration (tier 1 is vanilla)

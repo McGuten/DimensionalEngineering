@@ -1,31 +1,31 @@
 -------------------------------------------------------------------------------
--- 5Dim's Storage - Storage Tank Multi Generation
--- Uses the centralized cost system from 5dim_core
+-- Dimensional Engineering Storage - Storage Tank Generation
+-- Uses the centralized cost system from dimensional-engineering-core
 -------------------------------------------------------------------------------
 
-require("__5dim_core__.lib.storage.generation-storage-tank-multi")
+require("__dimensional-engineering-core__.lib.storage.generation-storage-tank")
 
-local CostConfig = require("__5dim_core__.lib.costs.config")
-local CostCalculator = require("__5dim_core__.lib.costs.calculator")
-local RecipeTemplates = require("__5dim_core__.lib.recipe-templates")
+local CostConfig = require("__dimensional-engineering-core__.lib.costs.config")
+local CostCalculator = require("__dimensional-engineering-core__.lib.costs.calculator")
+local RecipeTemplates = require("__dimensional-engineering-core__.lib.recipe-templates")
 
 -------------------------------------------------------------------------------
 -- BASE CONFIGURATION
 -------------------------------------------------------------------------------
 
 local baseTankCapacity = 25000
-local baseTechCount = 150
+local baseTechCount = 200
 
-local storageTankMultiSpaceAgeMaterials = {
-    [5] = { name = "calcite", amount = 16, category = "metallurgy" },
-    [6] = { type = "fluid", name = "molten-copper", amount = 180, category = "metallurgy" },
-    [7] = { name = "tungsten-plate", amount = 12, category = "metallurgy" },
-    [8] = { name = "holmium-plate", amount = 10, category = "electromagnetics" },
-    [9] = { name = "superconductor", amount = 6, category = "electromagnetics" },
-    [10] = { name = "lithium-plate", amount = 8, category = "cryogenics" }
+local storageTankSpaceAgeMaterials = {
+    [5] = { name = "calcite", amount = 12, category = "metallurgy" },
+    [6] = { type = "fluid", name = "molten-iron", amount = 160, category = "metallurgy" },
+    [7] = { name = "tungsten-plate", amount = 10, category = "metallurgy" },
+    [8] = { type = "fluid", name = "electrolyte", amount = 120, category = "electromagnetics" },
+    [9] = { name = "supercapacitor", amount = 6, category = "electromagnetics" },
+    [10] = { type = "fluid", name = "fluoroketone-cold", amount = 120, category = "cryogenics" }
 }
 
-local storageTankMultiSpaceAgeSciencePacks = {
+local storageTankSpaceAgeSciencePacks = {
     [5] = { "space-science-pack", "metallurgic-science-pack" },
     [6] = { "space-science-pack", "metallurgic-science-pack" },
     [7] = { "space-science-pack", "metallurgic-science-pack" },
@@ -34,25 +34,25 @@ local storageTankMultiSpaceAgeSciencePacks = {
     [10] = { "space-science-pack", "cryogenic-science-pack" }
 }
 
-local storageTankMultiSpaceAgeDeltaPrerequisites = {
+local storageTankSpaceAgeDeltaPrerequisites = {
     [5] = "foundry",
     [6] = "foundry",
     [7] = "tungsten-steel",
     [8] = "electromagnetic-plant",
     [9] = "electromagnetic-plant",
-    [10] = "lithium-processing"
+    [10] = "cryogenic-plant"
 }
 
-local storageTankMultiDeltaPrerequisites = {
+local storageTankDeltaPrerequisites = {
     [2] = "steel-processing",
     [3] = "fluid-handling",
     [4] = "concrete",
-    [5] = "battery",
-    [6] = "electric-engine",
-    [7] = "processing-unit",
-    [8] = "low-density-structure",
-    [9] = "productivity-module-2",
-    [10] = "speed-module-3"
+    [5] = "concrete",
+    [6] = "battery",
+    [7] = "electric-engine",
+    [8] = "processing-unit",
+    [9] = "low-density-structure",
+    [10] = "speed-module-2"
 }
 
 local function copyPrerequisites(values)
@@ -79,12 +79,12 @@ local function addPrerequisiteIfMissing(prerequisites, prerequisite)
     table.insert(prerequisites, prerequisite)
 end
 
-local function getStorageTankMultiDeltaPrerequisite(tier)
-    if CostConfig.shouldUseSpaceAgeMaterials() and storageTankMultiSpaceAgeDeltaPrerequisites[tier] then
-        return storageTankMultiSpaceAgeDeltaPrerequisites[tier]
+local function getStorageTankDeltaPrerequisite(tier)
+    if CostConfig.shouldUseSpaceAgeMaterials() and storageTankSpaceAgeDeltaPrerequisites[tier] then
+        return storageTankSpaceAgeDeltaPrerequisites[tier]
     end
 
-    return storageTankMultiDeltaPrerequisites[tier]
+    return storageTankDeltaPrerequisites[tier]
 end
 
 -------------------------------------------------------------------------------
@@ -92,16 +92,16 @@ end
 -------------------------------------------------------------------------------
 
 local tierConfig = {
-    [1]  = { order = "aa" },
-    [2]  = { order = "ba" },
-    [3]  = { order = "ca" },
-    [4]  = { order = "da" },
-    [5]  = { order = "ea" },
-    [6]  = { order = "fa" },
-    [7]  = { order = "ga" },
-    [8]  = { order = "ha" },
-    [9]  = { order = "ia" },
-    [10] = { order = "ja" }
+    [1]  = { order = "a", isVanilla = true },
+    [2]  = { order = "b" },
+    [3]  = { order = "c" },
+    [4]  = { order = "d" },
+    [5]  = { order = "e" },
+    [6]  = { order = "f" },
+    [7]  = { order = "g" },
+    [8]  = { order = "h" },
+    [9]  = { order = "i" },
+    [10] = { order = "j" }
 }
 
 -------------------------------------------------------------------------------
@@ -109,21 +109,13 @@ local tierConfig = {
 -------------------------------------------------------------------------------
 
 local techConfig = {
-    [1] = {
-        basePacks = {
-            { "automation-science-pack", 1 },
-            { "logistic-science-pack", 1 },
-            { "chemical-science-pack", 1 }
-        },
-        prerequisites = { "fluid-handling" }
-    },
     [2] = {
         basePacks = {
             { "automation-science-pack", 1 },
             { "logistic-science-pack", 1 },
             { "chemical-science-pack", 1 }
         },
-        prerequisites = { "5d-fluid-handling-2", "5d-storage-tank-multi-1" }
+        prerequisites = { "fluid-handling" }
     },
     [3] = {
         basePacks = {
@@ -132,7 +124,7 @@ local techConfig = {
             { "chemical-science-pack", 1 },
             { "production-science-pack", 1 }
         },
-        prerequisites = { "5d-fluid-handling-3", "production-science-pack", "5d-storage-tank-multi-2" }
+        prerequisites = { "dimensional-engineering-fluid-handling-2", "production-science-pack" }
     },
     [4] = {
         basePacks = {
@@ -141,7 +133,7 @@ local techConfig = {
             { "chemical-science-pack", 1 },
             { "production-science-pack", 1 }
         },
-        prerequisites = { "5d-fluid-handling-4", "5d-storage-tank-multi-3" }
+        prerequisites = { "dimensional-engineering-fluid-handling-3" }
     },
     [5] = {
         basePacks = {
@@ -150,7 +142,7 @@ local techConfig = {
             { "chemical-science-pack", 1 },
             { "production-science-pack", 1 }
         },
-        prerequisites = { "5d-fluid-handling-5", "5d-storage-tank-multi-4" }
+        prerequisites = { "dimensional-engineering-fluid-handling-4" }
     },
     [6] = {
         basePacks = {
@@ -159,7 +151,7 @@ local techConfig = {
             { "chemical-science-pack", 1 },
             { "production-science-pack", 1 }
         },
-        prerequisites = { "5d-fluid-handling-6", "5d-storage-tank-multi-5" }
+        prerequisites = { "dimensional-engineering-fluid-handling-5" }
     },
     [7] = {
         basePacks = {
@@ -168,7 +160,7 @@ local techConfig = {
             { "chemical-science-pack", 1 },
             { "production-science-pack", 1 }
         },
-        prerequisites = { "5d-fluid-handling-7", "5d-storage-tank-multi-6" }
+        prerequisites = { "dimensional-engineering-fluid-handling-6" }
     },
     [8] = {
         basePacks = {
@@ -178,7 +170,7 @@ local techConfig = {
             { "production-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "5d-fluid-handling-8", "utility-science-pack", "5d-storage-tank-multi-7" }
+        prerequisites = { "dimensional-engineering-fluid-handling-7", "utility-science-pack" }
     },
     [9] = {
         basePacks = {
@@ -188,7 +180,7 @@ local techConfig = {
             { "production-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "5d-fluid-handling-9", "5d-storage-tank-multi-8" }
+        prerequisites = { "dimensional-engineering-fluid-handling-8" }
     },
     [10] = {
         basePacks = {
@@ -198,7 +190,7 @@ local techConfig = {
             { "production-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "5d-fluid-handling-10", "5d-storage-tank-multi-9" }
+        prerequisites = { "dimensional-engineering-fluid-handling-9" }
     }
 }
 
@@ -214,49 +206,49 @@ for tier = 1, 10 do
     local capacity = baseTankCapacity * tier
     
     -- Get ingredients from template and process them
-    local baseIngredients = RecipeTemplates.storageTankMulti[tier]
+    local baseIngredients = RecipeTemplates.storageTank[tier]
     local ingredients = CostCalculator.processIngredients(baseIngredients, tier, {
         isBulkItem = false,
         skipTierScaling = true,
-        spaceAgeMaterialOverrides = storageTankMultiSpaceAgeMaterials,
+        spaceAgeMaterialOverrides = storageTankSpaceAgeMaterials,
         replaceSpaceAgeDelta = true
     })
     
     -- Determine next upgrade
     local nextUpgrade = nil
     if tier < 10 then
-        nextUpgrade = "5d-storage-tank-multi-" .. string.format("%02d", tier + 1)
+        nextUpgrade = "dimensional-engineering-storage-tank-" .. string.format("%02d", tier + 1)
     end
     
-    -- Build tech configuration (all tiers need tech for multi tanks)
+    -- Build tech configuration (tier 1 is vanilla)
     local tech = nil
-    if techConfig[tier] then
+    if tier > 1 and techConfig[tier] then
         local tc = techConfig[tier]
         local prerequisites = copyPrerequisites(tc.prerequisites)
 
-        addPrerequisiteIfMissing(prerequisites, getStorageTankMultiDeltaPrerequisite(tier))
+        addPrerequisiteIfMissing(prerequisites, getStorageTankDeltaPrerequisite(tier))
 
         tech = {
             number = tier,
-            count = baseTechCount * tier,
+            count = baseTechCount * (tier - 1),
             packs = CostCalculator.getTechPacks(tc.basePacks, tier, {
-                spaceAgePackOverrides = storageTankMultiSpaceAgeSciencePacks,
+                spaceAgePackOverrides = storageTankSpaceAgeSciencePacks,
                 forceSpaceAgePackOverrides = CostConfig.shouldUseSpaceAgeMaterials()
             }),
             prerequisites = prerequisites
         }
     end
     
-    -- Generate the storage tank multi
-    genStorageTankMultis {
+    -- Generate the storage tank
+    genStorageTanks {
         number = tierNum,
-        subgroup = "liquid-store-multi",
+        subgroup = "liquid-store",
         capacity = capacity,
-        new = true,
+        new = not config.isVanilla,
         order = config.order,
         ingredients = ingredients,
         nextUpdate = nextUpgrade,
         tech = tech,
-        recipeCategory = CostCalculator.getSpaceAgeRecipeCategory(tier, storageTankMultiSpaceAgeMaterials)
+        recipeCategory = CostCalculator.getSpaceAgeRecipeCategory(tier, storageTankSpaceAgeMaterials)
     }
 end

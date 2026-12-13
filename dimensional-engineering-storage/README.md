@@ -1,15 +1,15 @@
-# 5Dim's Mod - Storage
+# Dimensional Engineering Mod - Storage
 
 Store more items and fluids without constant rebuilds.
 
-5Dim Storage adds larger tanks, chests and related storage options so big bases can buffer more materials with less layout churn.
+Dimensional Engineering Storage adds larger tanks, chests and related storage options so big bases can buffer more materials with less layout churn.
 
 ## What This Mod Adds
 
 - 10 tiers of storage tanks.
 - 10 tiers of multi-connection storage tanks.
 - 10 tiers of steel chests.
-- 10 tiers of logistic chests when used with 5dim_logistic.
+- 10 tiers of logistic chests when used with dimensional-engineering-logistics.
 - More scalable buffering for item and fluid systems.
 
 ## Good Fit If You Want
@@ -20,12 +20,12 @@ Store more items and fluids without constant rebuilds.
 
 ## Requirements
 
-- Requires 5dim_core.
-- Logistic chest tiers become available when 5dim_logistic is installed.
+- Requires dimensional-engineering-core.
+- Logistic chest tiers become available when dimensional-engineering-logistics is installed.
 
 ## Notes
 
 - A strong companion module for Logistic, Transport and Trains.
 - The multi-connection tanks are especially useful in compact fluid layouts.
 
-Part of the 5Dim mod collection for Factorio.
+Part of the Dimensional Engineering mod collection for Factorio.
