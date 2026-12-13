@@ -13045,6 +13045,14 @@
   [
    "5d-yield",
    "dimensional-engineering-yield"
+  ],
+  [
+   "folk-fill-ammo-stack-size",
+   "dimensional-engineering-autofill-ammo-stack-size"
+  ],
+  [
+   "folk-fill-fuel-stack-size",
+   "dimensional-engineering-autofill-fuel-stack-size"
   ]
  ],
  "quality": [
