@@ -1,9 +1,9 @@
-# **5Dim's Mod**
+# **Dimensional Engineering Mod**
 ![logo](logo.png)
 
 ## **Global Links**
 
-- [Patreon](https://www.patreon.com/5Dim)
+- [Patreon](https://www.patreon.com/Dimensional Engineering)
 - [Download from ModPortal](https://mods.factorio.com/mods/McGuten)
 - [Issues](https://github.com/McGuten/Factorio5DimMods/issues)
 - [Discord community](https://discord.gg/CTEMFd9)
@@ -13,12 +13,12 @@
 
 This mod is a **total conversion** with **many modules**, and we recommend using the full set in your game.
 
-If you want the whole suite in one step, install **5dim_modpack**. It depends on every 5Dim module and therefore also requires **Bob's Inserters**, **Space Age** and **Quality**.
+If you want the whole suite in one step, install **dimensional-engineering-modpack**. It depends on every Dimensional Engineering module and therefore also requires **Bob's Inserters**, **Space Age** and **Quality**.
 
 ## Mod list
 ### Core module
   - **Core**.
-    - Core library and settings for 5Dim's Mod.
+    - Core library and settings for Dimensional Engineering Mod.
     - You can install the modules in an existing save without problems.
     - **REQUIRED for any other module**
 
@@ -58,19 +58,19 @@ If you want the whole suite in one step, install **5dim_modpack**. It depends on
 
 ### Utility modules
   - **Modpack**.
-    - Metapackage that installs the complete 5Dim suite in one step **(Requires Bob's Inserters, Space Age and Quality)**.
+    - Metapackage that installs the complete Dimensional Engineering suite in one step **(Requires Bob's Inserters, Space Age and Quality)**.
   - **Automated Fuel and Ammo**.
     - Automatically fills vehicles and buildings when you place them.
   - **Development Tools**.
     - Debug and inspection helpers for balancing, validation and enemy generation work.
   - **Locales**.
-    - Adds translations for 5Dim's Mod.
+    - Adds translations for Dimensional Engineering Mod.
   - **Compatibility**.
-    - Adds compatibility between 5Dim's Mod and other mods.
+    - Adds compatibility between Dimensional Engineering Mod and other mods.
 
 ## Translations
 1. If you want to translate the mod into another language, use the following template or contribute through [Crowdin translation](https://crowdin.com/project/5dims-mod)
-2. [5Dim's Locale > locale > en.example](5dim_locale/locale/en.example)
+2. [Dimensional Engineering Locale > locale > en.example](dimensional-engineering-locale/locale/en.example)
 3. Use this template to translate the mod and submit it in a [Pull Request](https://github.com/McGuten/Factorio5DimMods/pulls)
 
 ## Errors
@@ -109,7 +109,7 @@ Useful starting points:
 
 ## Validation
 
-The local validation runner lives in [scripts/validate-factorio-profiles.py](scripts/validate-factorio-profiles.py). It executes reusable smoke-test profiles for the 5Dim suite without mutating the tracked mod list or config files.
+The local validation runner lives in [scripts/validate-factorio-profiles.py](scripts/validate-factorio-profiles.py). It executes reusable smoke-test profiles for the Dimensional Engineering suite without mutating the tracked mod list or config files.
 
 Command examples and profile details are documented in [docs/comandos.md](docs/comandos.md) and [docs/validation-smoke-tests.md](docs/validation-smoke-tests.md).
 

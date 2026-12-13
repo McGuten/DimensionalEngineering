@@ -5,7 +5,7 @@
 /factorioDev.code-workspace
 /mod-list.json
 /mod-settings.dat
-5dim_ztemplate
+dimensional-engineering-ztemplate
 *.DS_Store
 .vscode
 # Ajustes locales de Claude Code: contienen rutas absolutas de la maquina y no
@@ -29,7 +29,7 @@ to-do.txt
 !/scripts/*.sh
 .portal-key
 *.md
-!5dim_*/README.md
+!dimensional-engineering-*/README.md
 # La documentacion de diseno es fuente de verdad del repo (ver CLAUDE.md), asi
 # que se versiona pese a la regla *.md de arriba.
 !CLAUDE.md
