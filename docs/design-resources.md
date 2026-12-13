@@ -1,22 +1,22 @@
 # Catalogo De Recursos Para Rediseño De Tiers
 
-Documento de trabajo para el rediseño de costes y progresion tiered de 5Dim.
+Documento de trabajo para el rediseño de costes y progresion tiered de Dimensional Engineering.
 
 Objetivo:
 - Tener una base comun de recursos candidatos para recetas y gating.
 - Separar claramente vanilla y Space Age.
 - Separar items y liquidos.
 - Etiquetar cada recurso por categoria funcional y por banda de complejidad.
-- Fijar una regla acumulativa comun para las matrices: cada tier 5Dim parte de la receta acumulada anterior y suma un unico delta no redundante.
+- Fijar una regla acumulativa comun para las matrices: cada tier Dimensional Engineering parte de la receta acumulada anterior y suma un unico delta no redundante.
 
 Reglas base del rediseño:
 - Los tiers vanilla se respetan intactos.
-- Este catalogo se usa solo para tiers propios de 5Dim.
+- Este catalogo se usa solo para tiers propios de Dimensional Engineering.
 - No todos los modulos deben consumir el mismo recurso en el mismo tier.
 - La afinidad tematica del modulo manda mas que la rareza pura del recurso.
 - Los liquidos no deben meterse por defecto en todas las recetas; se reservan para familias donde tenga sentido de proceso.
-- En familias con base vanilla, el coste del primer tier 5Dim arranca desde la receta vanilla completa del item base y anade un delta propio del tier.
-- En familias 100% 5Dim, el T1 define la receta base y cada tier posterior anade un delta nuevo.
+- En familias con base vanilla, el coste del primer tier Dimensional Engineering arranca desde la receta vanilla completa del item base y anade un delta propio del tier.
+- En familias 100% Dimensional Engineering, el T1 define la receta base y cada tier posterior anade un delta nuevo.
 - El delta de un tier debe ser un recurso nuevo para esa familia; no puede repetir el item base, el item del tier anterior ni materias primas ya encapsuladas por esos items.
 - La ruta Space Age sustituye el delta vanilla del tier por su delta planetario equivalente; no se suma encima del delta vanilla salvo que la familia lo documente expresamente.
 - Las matrices deben mostrar las dos cosas: el delta que entra en cada tier y la receta acumulada resultante.
@@ -24,7 +24,7 @@ Reglas base del rediseño:
 - Si una familia reutiliza una misma linea de recursos de control o optimizacion, la presion visible no debe caer al subir de banda. No vale pasar de varios modulos medios a una sola unidad tardia sin una justificacion funcional documentada.
 - Los modulos se tratan como recursos de ajuste fino, no como descuento de recipe cost. En maquinaria industrial generalista no deberian ser el unico delta visible de un tier alto salvo excepcion muy clara.
 - En Space Age, el delta planetario del tier sustituye por completo al delta vanilla directo en la receta visible. Puede quedar el item del tier previo, pero no deben convivir ambos deltas directos del mismo escalon.
-- En familias backbone de produccion, proceso o infraestructura generalista, activar Space Age debe aumentar de verdad el peso planetario desde fases medias del arbol 5Dim. No basta con dejar casi toda la receta en vanilla y anadir un cierre simbolico en T8-T10.
+- En familias backbone de produccion, proceso o infraestructura generalista, activar Space Age debe aumentar de verdad el peso planetario desde fases medias del arbol Dimensional Engineering. No basta con dejar casi toda la receta en vanilla y anadir un cierre simbolico en T8-T10.
 - En familias industriales generalistas, Aquilo debe concentrarse preferentemente en un unico tier final visible; dos tiers finales ya son una concesion excepcional y mas de eso cuenta como senal de sobreextension.
 - Como heuristica, las maquinas industriales generalistas suelen abrir mejor la rama SA temprana por Vulcanus, pasar por Fulgora para control fino y reservar Aquilo para el cierre final o casi final solo cuando la afinidad del modulo lo sostenga de verdad.
 
@@ -264,7 +264,7 @@ Estos fluidos no son solo "espaciales" por uso: en vanilla Space Age sus recetas
 - fluoroketone-hot
 - fusion-plasma
 
-### Recursos Seguros Para Introduccion Temprana O Media En Tiers 5Dim
+### Recursos Seguros Para Introduccion Temprana O Media En Tiers Dimensional Engineering
 
 - steel-plate
 - concrete

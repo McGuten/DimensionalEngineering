@@ -1,6 +1,6 @@
 # Guia General De Diseno Y Lectura Del Repo
 
-Documento general para leer el rediseño tiered de 5Dim sin tener que entrar
+Documento general para leer el rediseño tiered de Dimensional Engineering sin tener que entrar
 directamente en todas las matrices por modulo.
 
 Objetivo:
@@ -28,9 +28,9 @@ Usar esta prioridad:
    una implementacion equivalente.
 
 Referencias principales:
-- 5dim_core/lib/costs/templates/space-age.lua
-- 5dim_core/lib/costs/
-- 5dim_*/prototypes/
+- dimensional-engineering-core/lib/costs/templates/space-age.lua
+- dimensional-engineering-core/lib/costs/
+- dimensional-engineering-*/prototypes/
 - [design-modules.md](design-modules.md)
 - [design-resources.md](design-resources.md)
 - [design-planets.md](design-planets.md)
@@ -41,13 +41,13 @@ Referencias principales:
 
 Cuando tengas que revisar una familia o preparar un cambio:
 
-1. Identifica el modulo responsable en 5dim_*.
-2. Decide si la familia es una extension vanilla, una familia 100% 5Dim o una
+1. Identifica el modulo responsable en dimensional-engineering-*.
+2. Decide si la familia es una extension vanilla, una familia 100% Dimensional Engineering o una
    familia upgrade de otra base.
 3. Usa [design-modules.md](design-modules.md) para ver bloques,
   excepciones, bandas y categorias del modulo antes de bajar a tablas o codigo.
 4. Mira despues los prototipos del modulo y, si hay materiales SA o reglas de
-  acumulacion, los templates de coste de 5dim_core.
+  acumulacion, los templates de coste de dimensional-engineering-core.
 5. Usa [design-planets.md](design-planets.md) para confirmar la
    lectura planetaria general.
 6. Usa [design-planets-detailed.md](design-planets-detailed.md) si la
@@ -60,7 +60,7 @@ Cuando tengas que revisar una familia o preparar un cambio:
 ## Reglas Base Del Rediseño Tiered
 
 - Los tiers vanilla se respetan intactos.
-- Los tiers propios de 5Dim son acumulativos.
+- Los tiers propios de Dimensional Engineering son acumulativos.
 - Cada tier nuevo debe anadir un delta directo visible y no redundante.
 - El delta de un tier no debe repetir el item base, el item previo ni un coste
   ya encapsulado por ellos salvo excepcion funcional clara.
@@ -89,7 +89,7 @@ Cuando tengas que revisar una familia o preparar un cambio:
 - Activar Space Age debe sentirse de verdad en la receta, no solo en un remate
   simbolico al final.
 - En familias backbone o industriales generalistas, la presion SA visible debe
-  entrar ya en bandas medias del arbol 5Dim.
+  entrar ya en bandas medias del arbol Dimensional Engineering.
 - Aquilo debe concentrarse preferentemente en un unico tier final visible.
   Dos tiers finales ya cuentan como excepcion; una cola mas larga necesita una
   razon fuerte del propio modulo.
@@ -153,7 +153,7 @@ Mapa de referencia:
   criogenia u orbita, la categoria y el gating deben hacerlo visible.
 - No conviene esconder una familia planetaria dentro de crafting generico si el
   tier se apoya de verdad en un proceso especializado.
-- En 5dim_space_age, planeta, categoria y restriccion de superficie se leen
+- En dimensional-engineering-space-age, planeta, categoria y restriccion de superficie se leen
   como parte del mismo bloque de identidad.
 
 ## Excepciones Canonicas
@@ -207,7 +207,7 @@ Si solo necesitas una respuesta rapida:
 - Que planeta deberia entrar y por que: [design-planets.md](design-planets.md)
 - En que tiers concretos entra una superficie: [design-planets-detailed.md](design-planets-detailed.md)
 - Como se encadena una familia upgrade: [design-upgrades.md](design-upgrades.md)
-- Que hace hoy el repo de verdad: 5dim_core/lib/costs/ y 5dim_*/prototypes/
+- Que hace hoy el repo de verdad: dimensional-engineering-core/lib/costs/ y dimensional-engineering-*/prototypes/
 
 ## Estado De Las Matrices Por Modulo
 

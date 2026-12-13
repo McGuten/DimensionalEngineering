@@ -12,7 +12,7 @@ ciclo: no hay paso de copia ni de empaquetado.
 | | Windows (`<workspace>`) | WSL (`~/factorio`) |
 | --- | --- | --- |
 | Que es | Instalacion del juego con `doc-html/`, `config/` y saves | Solo el juego, autocontenido |
-| Repo | No hay: no es un repositorio | El unico clon, con los `5dim_*` colgando de la raiz |
+| Repo | No hay: no es un repositorio | El unico clon, con los `dimensional-engineering-*` colgando de la raiz |
 | Mods | Copias que hace `run-factorio-windows.sh` en `<workspace>\mods` | Symlinks a las carpetas del repo |
 | Render | GPU real (Direct3D) | Por software (`llvmpipe`), va a tirones |
 | Para que | `doc-html/`, y **jugar o revisar arte en movimiento** | Editar, validar, publicar y comprobaciones rapidas |
@@ -25,7 +25,7 @@ terminal ni del editor.
 El repo solo vive en WSL. En Windows no hay clon ni se edita nada: lo que hay en
 `<workspace>\mods` es una copia que se sobrescribe en cada sincronizacion.
 **Ningun script depende de PowerShell**: validacion (`validate-factorio-profiles.py`,
-`validate-locales.py`) y publicacion (`publish-5dim-mods.py`) son Python
+`validate-locales.py`) y publicacion (`publish-mods.py`) son Python
 multiplataforma y localizan Factorio solos, asi que el ciclo completo se puede
 hacer desde WSL.
 
@@ -44,7 +44,7 @@ cuelga del propio directorio y nada toca el repo:
 ├── data/                     # base, space-age, quality, elevated-rails
 ├── config/config.ini         # se genera en el primer arranque
 ├── mods/
-│   ├── 5dim_core -> <repo>/5dim_core   (un symlink por mod)
+│   ├── dimensional-engineering-core -> <repo>/dimensional-engineering-core   (un symlink por mod)
 │   ├── mod-list.json                   (semilla del repo)
 │   ├── mod-settings.dat                (semilla del repo)
 │   └── *.zip                           (mods externos bajados desde el juego)
@@ -64,7 +64,7 @@ los tocan nunca, porque solo crean y borran symlinks.
 Si en algun momento interesa tener zips externos fuera del juego (por ejemplo una
 version concreta que no esta en el portal), se pueden dejar en
 `~/factorio-mods-externos/` (`EXTERNAL_MODS_DIR` o `--external-mods`) y
-`link-5dim-mods.sh` los enlaza solo. Ahora mismo esa carpeta esta vacia.
+`link-mods.sh` los enlaza solo. Ahora mismo esa carpeta esta vacia.
 
 ## Comandos
 
@@ -89,7 +89,7 @@ anterior se renombra a `.old.<fecha>` en vez de borrarse).
 ### Refrescar los enlaces de mods
 
 ```bash
-./scripts/link-5dim-mods.sh
+./scripts/link-mods.sh
 ```
 
 Solo hace falta cuando se **anade, renombra o elimina** un mod (o se deja un zip
@@ -153,7 +153,7 @@ Dos cosas que hace y conviene saber:
   imprescindible: los cambios de arte eliminan ficheros, y una copia sin borrado
   dejaria PNG viejos y el mod seguiria pesando lo que no debe.
 
-Tambien desactiva en `mod-list.json` `5dim_compatibility`, que solo actua sobre
+Tambien desactiva en `mod-list.json` `dimensional-engineering-compatibility`, que solo actua sobre
 mods de terceros: es el mismo que queda fuera del enlazado de WSL y de las suites
 de validacion.
 
@@ -188,7 +188,7 @@ Detalle completo en [validation-smoke-tests.md](validation-smoke-tests.md).
      de WSL.
 4. Al cerrar, revisar el `factorio-current.log` de la instalacion que se haya
    usado si algo no cargo.
-5. Si se ha creado un mod nuevo: `./scripts/link-5dim-mods.sh` (solo afecta a
+5. Si se ha creado un mod nuevo: `./scripts/link-mods.sh` (solo afecta a
    WSL; el lanzador de Windows sincroniza los mods nuevos solo).
 
 ## Troubleshooting
@@ -208,12 +208,12 @@ Detalle completo en [validation-smoke-tests.md](validation-smoke-tests.md).
   `~/factorio/player-data.json`. Volver a copiarlo del workspace de Windows
   (`--player-data <ruta>`) o
   iniciar sesion una vez en el juego.
-- **`5dim_modpack` se desactiva solo**: le falta su dependencia dura
+- **`dimensional-engineering-modpack` se desactiva solo**: le falta su dependencia dura
   `bobinserters`. Se descarga desde el gestor de mods del juego.
-- **Enlaces rotos tras mover el repo**: reejecutar `./scripts/link-5dim-mods.sh`,
+- **Enlaces rotos tras mover el repo**: reejecutar `./scripts/link-mods.sh`,
   que los detecta y los rehace.
 - **Reinstalar desde cero**: borrar `~/factorio` y volver a ejecutar el setup con
   `--archive` apuntando a un tarball descargado de <https://factorio.com/download>.
-- **`module-5dim_modpack` sale siempre `Omitido`**: es correcto. Su dependencia
+- **`module-dimensional-engineering-modpack` sale siempre `Omitido`**: es correcto. Su dependencia
   dura `bobinserters` es un zip descargado desde el juego, y el runner solo
   cuenta los mods que estan en el repo.

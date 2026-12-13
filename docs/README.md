@@ -1,6 +1,6 @@
 # Indice De Documentacion
 
-Punto de entrada corto para la documentacion activa de 5Dim.
+Punto de entrada corto para la documentacion activa de Dimensional Engineering.
 
 ## Empieza Aqui
 

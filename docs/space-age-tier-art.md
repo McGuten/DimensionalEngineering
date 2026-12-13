@@ -1,6 +1,6 @@
 # Arte Por Tier De Space Age: Capa Base Vanilla + Overlay
 
-Como se cablea el arte por tier de `5dim_space_age` sin pasarse del limite del
+Como se cablea el arte por tier de `dimensional-engineering-space-age` sin pasarse del limite del
 Mod Portal. Documenta la decision y la investigacion que la respalda, para no
 repetir callejones sin salida ya explorados.
 
@@ -8,12 +8,12 @@ Fechas del trabajo: grupo A el 2026-08-04, grupo B el 2026-08-05.
 
 ## El problema
 
-`5dim_space_age` no se podia publicar: pesaba **953 MiB** y el portal corta en
+`dimensional-engineering-space-age` no se podia publicar: pesaba **953 MiB** y el portal corta en
 **262 MB por archivo**. Era el unico de los 22 mods de la familia sin publicar.
 
 La causa era `graphics/entity/`: **994 MB en 414 PNG** de arte recoloreado por
 tier que **no estaba cableado a ningun prototipo**. Los generadores de
-[../5dim_core/lib/space-age/](../5dim_core/lib/space-age/) clonaban la entidad
+[../dimensional-engineering-core/lib/space-age/](../dimensional-engineering-core/lib/space-age/) clonaban la entidad
 vanilla y solo cambiaban el icono, asi que ese arte viajaba en el zip sin que el
 juego lo usara nunca. Es decir: se pagaba todo el peso y no se veia nada.
 
@@ -21,7 +21,7 @@ juego lo usara nunca. Es decir: se pagaba todo el peso y no se veia nada.
 
 Medido pixel a pixel contra `data/space-age/`:
 
-- El arte de 5Dim **es el arte vanilla con una region concreta recoloreada**.
+- El arte de Dimensional Engineering **es el arte vanilla con una region concreta recoloreada**.
   Mismas dimensiones de fotograma, misma alineacion (shift 0,0), mismo bounding
   box, alpha identico salvo un 0.16-1.5% de pixeles con desviacion media 0.04-0.53.
 - Entre los 10 tiers solo cambia el **1-32% de los pixeles** segun la entidad.
@@ -57,10 +57,10 @@ Piezas:
 | archivo | que hace |
 | --- | --- |
 | [../scripts/extract-tier-overlays.py](../scripts/extract-tier-overlays.py) | genera los overlays y el manifiesto desde los PNG originales |
-| [../5dim_core/lib/space-age/tier-art.lua](../5dim_core/lib/space-age/tier-art.lua) | inserta la capa de overlay en el prototipo |
-| [../5dim_core/lib/graphics-tree.lua](../5dim_core/lib/graphics-tree.lua) | recorrido generico del arbol de graphics, compartido |
-| [../5dim_core/lib/tier-tint.lua](../5dim_core/lib/tier-tint.lua) | **reserva**: tinte sobre arte vanilla para entidades sin overlay |
-| `5dim_space_age/graphics/tier-overlay/manifest.lua` | generado; mapea capa vanilla -> overlays |
+| [../dimensional-engineering-core/lib/space-age/tier-art.lua](../dimensional-engineering-core/lib/space-age/tier-art.lua) | inserta la capa de overlay en el prototipo |
+| [../dimensional-engineering-core/lib/graphics-tree.lua](../dimensional-engineering-core/lib/graphics-tree.lua) | recorrido generico del arbol de graphics, compartido |
+| [../dimensional-engineering-core/lib/tier-tint.lua](../dimensional-engineering-core/lib/tier-tint.lua) | **reserva**: tinte sobre arte vanilla para entidades sin overlay |
+| `dimensional-engineering-space-age/graphics/tier-overlay/manifest.lua` | generado; mapea capa vanilla -> overlays |
 
 ## Alternativas descartadas, con sus medidas
 
@@ -123,7 +123,7 @@ mod `__recycler__`, no en `__space-age__`, y los sheets `flipped-*` cuelgan de
 
 **El rocket-silo no estaba hecho sobre la variante `-frozen`**, como parecia por
 coincidir en dimensiones (608x596). El `-frozen` es una capa de escarcha dispersa:
-solo comparte el 21.8% de silueta con el arte de 5Dim. El sheet bueno es el de
+solo comparte el 21.8% de silueta con el arte de Dimensional Engineering. El sheet bueno es el de
 `base`, mismo render rehecho un poco mas grande — la caja del cuerpo paso de
 592x597 a 603x606. Es grupo B corriente.
 
@@ -132,7 +132,7 @@ solo comparte el 21.8% de silueta con el arte de 5Dim. El sheet bueno es el de
 `agricultural-tower` (40 MB) y `asteroid-collector` (34 MB) tuvieron un **cambio
 estructural**: sus fotogramas animados (8x8 y 4x4) pasaron a un base vanilla
 estatico mas una capa `*-anim.png` aparte. No hay donde mapear la region, y se
-comprobo que los fotogramas de 5Dim no son identicos entre si (1/64 y 1/16
+comprobo que los fotogramas de Dimensional Engineering no son identicos entre si (1/64 y 1/16
 coinciden con el fotograma 0), asi que tampoco se pueden colapsar a uno.
 
 La salida es `applyTierTint`: 0 MB y 0 VRAM. No hace falta nada especial, basta
@@ -143,14 +143,14 @@ Si algun dia se quiere arte propio, la unica via realista es rehacer la seleccio
 a mano sobre el sprite nuevo. Deducir la region por color se descarto con dos
 metodos distintos (IoU 2-34% y 1-55%).
 
-## Region dibujada a mano, sin arte 5Dim del que sacarla (2026-08-05)
+## Region dibujada a mano, sin arte Dimensional Engineering del que sacarla (2026-08-05)
 
 El tinte de reserva **no vale como acabado**. Sobre una maquina de oxido y laton
 tapa el edificio entero y se lee como un bloque de color, no como una maquina:
 lo reporto un jugador con la refineria en amarillo.
 
-`5dim_automation` tenia el mismo problema y ninguna fuente de la que levantar la
-region: su arte 5Dim es de 1.1 y dibuja **otro edificio** distinto al actual (la
+`dimensional-engineering-automation` tenia el mismo problema y ninguna fuente de la que levantar la
+region: su arte Dimensional Engineering es de 1.1 y dibuja **otro edificio** distinto al actual (la
 chemical plant es la excepcion, ver abajo). La salida es dibujar la region a
 mano sobre el sprite vanilla, con
 [../scripts/make-region-overlays.py](../scripts/make-region-overlays.py):
@@ -178,11 +178,11 @@ su arte) y del 4 al 10 copian la 3, asi que cada sprite genera solo los tiers qu
 sirve: generar los diez dejaria ficheros que nadie carga.
 
 `tier-art.lua` ya no lee un solo manifiesto: recorre `manifestModules` y funde los
-que encuentre, asi que cada modulo lleva el suyo dentro (`5dim_space_age` y
-`5dim_automation`).
+que encuentre, asi que cada modulo lleva el suyo dentro (`dimensional-engineering-space-age` y
+`dimensional-engineering-automation`).
 
 **La chemical plant no entra aqui**: Wube conservo su arte en 2.0, asi que la hoja
-de 5Dim si es un recoloreado del edificio actual y se cablea entera como
+de Dimensional Engineering si es un recoloreado del edificio actual y se cablea entera como
 animacion 4-way, con la sombra vanilla. Lo que estaba roto era que solo se
 cambiaba el `filename` de la capa base, con lo que el juego leia una esquina de la
 hoja y dibujaba encima las capas animadas vanilla.
@@ -198,7 +198,7 @@ Todo esto era arte huerfano y se borro, salvo la ultima entrada:
 - `big-mining-drill-{N,E,S,W}-top.png`: sin sufijo de tier, no forman familia.
 - `fusion-reactor-equipment` (632 KB): **se queda**. Ya esta cableado como arte
   completo desde
-  [../5dim_core/lib/equipment/generation-fusion-reactor-equipment.lua](../5dim_core/lib/equipment/generation-fusion-reactor-equipment.lua).
+  [../dimensional-engineering-core/lib/equipment/generation-fusion-reactor-equipment.lua](../dimensional-engineering-core/lib/equipment/generation-fusion-reactor-equipment.lua).
 
 ## Detalles de implementacion que costaron encontrarse
 
@@ -249,7 +249,7 @@ el arbol de trabajo** pero si en git. Hay que restaurarlos primero:
 
 ```bash
 # 1. recuperar los originales de la entidad que toque
-git checkout -- 5dim_space_age/graphics/entity/<entidad>
+git checkout -- dimensional-engineering-space-age/graphics/entity/<entidad>
 
 # 2. regenerar (el script se autoverifica: compone vanilla+overlay y lo compara)
 ./scripts/extract-tier-overlays.py --verify
@@ -274,8 +274,8 @@ repo cuelga de `<workspace>/mods`, o `~/factorio`. Si pasas `--factorio-dir` o
 ./scripts/validate-factorio-profiles.py --test-set smoke
 ```
 
-El perfil aislado `module-5dim_space_age` falla por `5d-electric-mining-drill-02`,
-que es de `5dim_mining`: es un problema de dependencias del perfil, ajeno a esto.
+El perfil aislado `module-dimensional-engineering-space-age` falla por `dimensional-engineering-electric-mining-drill-02`,
+que es de `dimensional-engineering-mining`: es un problema de dependencias del perfil, ajeno a esto.
 
 Que las suites pasen **no prueba que los overlays se esten cargando**: si el
 `require` del manifiesto fallara, `tier-art.lua` caeria al tinte de reserva y
@@ -289,7 +289,7 @@ Como el perfil aislado no arranca, el volcado sale de la suite completa:
 y comprobar en el `script-output/data-raw-dump.json` que queda bajo el
 `write-data` del perfil que cada tier lleva exactamente sus overlays y ninguno
 ajeno. Lo que debe salir, contando rutas bajo
-`__5dim_space_age__/graphics/tier-overlay/`: 12 familias, 10 prototipos cada una,
+`__dimensional-engineering-space-age__/graphics/tier-overlay/`: 12 familias, 10 prototipos cada una,
 mismo numero de capas en los 10 y **un solo** numero de tier por prototipo. Que
 se cuelen dos numeros de tier en el mismo prototipo significa que
 `stripInheritedOverlays` no esta limpiando.
@@ -297,7 +297,7 @@ se cuelen dos numeros de tier en el mismo prototipo significa que
 Ojo con el tier 1 cuando el generador no lo construye. El silo es el caso: su
 bucle empieza en el tier 2 y el MK1 es el prototipo vanilla parcheado en sitio,
 asi que su `applyTierArt` va aparte, en
-[../5dim_space_age/prototypes/gen-rocket-silo.lua](../5dim_space_age/prototypes/gen-rocket-silo.lua).
+[../dimensional-engineering-space-age/prototypes/gen-rocket-silo.lua](../dimensional-engineering-space-age/prototypes/gen-rocket-silo.lua).
 Sin eso el tier 1 se queda sin overlay y la carga pasa igual.
 
 La revision final es visual, en el juego: colocar los 10 tiers en fila **y dejarlos
@@ -325,7 +325,7 @@ arriba, que no la cubre ninguna suite.
 no estan en el arbol. Hay que recuperarlos antes:
 
 ```bash
-git archive '<commit-con-el-arte>' 5dim_space_age/graphics/entity | tar -x -C .
+git archive '<commit-con-el-arte>' dimensional-engineering-space-age/graphics/entity | tar -x -C .
 ```
 
 Y hay que regenerar **sin `--only`**: el manifiesto se reescribe solo con lo

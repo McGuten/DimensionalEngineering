@@ -12,11 +12,11 @@ Objetivo:
 
 Este archivo no sustituye a los prototipos.
 
-- La implementacion actual sigue viviendo en 5dim_core/lib/costs/ y en
-  5dim_*/prototypes/.
+- La implementacion actual sigue viviendo en dimensional-engineering-core/lib/costs/ y en
+  dimensional-engineering-*/prototypes/.
 - Este documento conserva reglas de lectura y estructura por modulo.
 
-## 5dim_automation
+## dimensional-engineering-automation
 
 | Familia | Primer tier SA | Ruta SA |
 | --- | --- | --- |
@@ -29,7 +29,7 @@ Este archivo no sustituye a los prototipos.
 - Categorias: assembling machine entra en metallurgy en T6, electromagnetics en T7-T9 y cryogenics en T10; chemical plant usa crafting-with-fluid en T4-T5 vanilla, chemistry en T6, electromagnetics en T7-T9 y cryogenics en T10; lab entra en electromagnetics en T7-T9 y cryogenics en T10; oil refinery usa crafting-with-fluid en T4 vanilla, metallurgy en T4-T6 SA, electromagnetics en T7-T9 y cryogenics en T10.
 - Lectura y validacion: oil refinery es la puerta SA mas temprana del modulo; lab conserva mas tiempo una identidad vanilla; chemical plant debe seguir leyendose como proceso quimico real; Aquilo solo debe aparecer en el ultimo tier de cada familia y la recipe category visible debe coincidir con el edificio esperado.
 
-## 5dim_battlefield
+## dimensional-engineering-battlefield
 
 | Bloque | Primer tier SA | Ruta SA |
 | --- | --- | --- |
@@ -46,7 +46,7 @@ Este archivo no sustituye a los prototipos.
 - Categorias: gun, mortar, walls, gates y artilleria usan crafting generico en vanilla, metallurgy cuando domine estructura o chasis, electromagnetics en control tardio y cryogenics solo en cierre; laser, tesla, radar, sniper y combat support usan electromagnetics como categoria SA principal; denegacion quimica debe usar crafting-with-fluid o una categoria de proceso real cuando el delta visible sea acido, veneno, combustible o biologia.
 - Lectura y validacion: el modulo se lee por bloques funcionales, no por una cola comun; Gleba solo entra en ramas toxicas o biologicas reales; artilleria puede cerrar con densidad energetica fuerte; tesla, laser, artilleria, soporte movil e infraestructura no deben converger en una misma cola tardia solo con cantidades distintas.
 
-## 5dim_energy
+## dimensional-engineering-energy
 
 | Familia | Primer tier SA | Ruta SA |
 | --- | --- | --- |
@@ -63,7 +63,7 @@ Este archivo no sustituye a los prototipos.
 - Categorias: boiler y steam engine usan metallurgy en T5-T7 SA, electromagnetics en T8-T9 y cryogenics en T10; accumulator, solar panel, poles, lamp y substation usan electromagnetics en la banda SA de Fulgora y cryogenics solo al cierre.
 - Lectura y validacion: boiler y steam engine abren por Vulcanus y no deben volverse simples ramas de control electrico; accumulator, solar panel y la red cargan la mayor parte del peso SA en Fulgora; poles, lamp, substation, accumulator y solar panel no deben convertirse en una misma cola tardia con cantidades distintas.
 
-## 5dim_equipment
+## dimensional-engineering-equipment
 
 | Familia | Primer tier SA | Ruta SA |
 | --- | --- | --- |
@@ -82,7 +82,7 @@ Este archivo no sustituye a los prototipos.
 - Categorias: power armor, exoskeleton y fission reactor equipment usan metallurgy en T6-T7 SA y cryogenics en T10; exoskeleton y power armor mantienen crafting generico con gating por carbon-fiber y materiales orbitales en T8-T9; fission reactor equipment usa electromagnetics en T8-T9; el resto del equipo personal usa electromagnetics en su banda SA y cryogenics al final.
 - Lectura y validacion: el modulo separa plataforma pesada, energia, defensa y soporte; exoskeleton y power armor son una excepcion canonica que desvia la cola media y tardia a Gleba y orbita; night vision se capea en MK2; power armor no debe recaer por inercia en otra cola Fulgora y las familias de energia portatil, defensa y soporte no deben converger en una sola cola tardia.
 
-## 5dim_logistic
+## dimensional-engineering-logistics
 
 | Familia | Primer tier SA | Ruta SA |
 | --- | --- | --- |
@@ -94,7 +94,7 @@ Este archivo no sustituye a los prototipos.
 - Categorias: robots usan electromagnetics en T6 SA, crafting generico con gating del material visible en T7-T9 redistribuido y cryogenics en T10; roboport usa electromagnetics en T7-T9 y cryogenics en T10.
 - Lectura y validacion: construction robot y logistic robot deben divergir de forma material y no solo por cantidades; construction robot es una excepcion canonica porque cruza Gleba y vuelve un escalon a Fulgora antes de orbita; roboport mantiene un cierre mas energetico que los robots; las tres familias no deben converger en la misma cola tardia.
 
-## 5dim_mining
+## dimensional-engineering-mining
 
 | Familia | Primer tier SA | Ruta SA |
 | --- | --- | --- |
@@ -107,7 +107,7 @@ Este archivo no sustituye a los prototipos.
 - Categorias: electric mining drill usa metallurgy en T5-T7 SA, electromagnetics en T8-T9 y cryogenics en T10; pumpjack y water pumpjack usan crafting-with-fluid cuando el delta visible es de proceso y luego la misma secuencia metallurgy -> electromagnetics -> cryogenics; offshore pump entra en electromagnetics desde T7.
 - Lectura y validacion: mining drill debe sentirse como maquinaria pesada; offshore pump es captacion y red, mas cercana a Fulgora que a una larga cadena metalurgica; pumpjack y water pumpjack comparten afinidad de fluidos pero no deben copiarse entre si; offshore pump no debe heredar por reutilizacion la misma cola tardia de pumpjack.
 
-## 5dim_module
+## dimensional-engineering-modules
 
 | Familia o bloque | Primer tier SA | Ruta SA |
 | --- | --- | --- |
@@ -121,10 +121,10 @@ Este archivo no sustituye a los prototipos.
 
 - Bandas: speed, effectivity, productivity y quality usan una progresion propia completa T1-T10. T1 define receta base propia; T2-T5 siguen 4 modulos del tier anterior + 1 delta vanilla; T6-T10 mantienen esa regla y, cuando Space Age esta activo, sustituyen el delta base por la ruta calcite -> tungsten-plate -> holmium-plate -> supercapacitor -> quantum-processor. Beacon sigue separado, con entrada SA tardia en T8.
 - Categorias: las ramas de modulos mantienen crafting generico fuera de SA y no adelantan categorias especiales solo por introducir deltas SA en T6-T7; electromagnetics sigue en T8-T9 y cryogenics en T10. Beacon mantiene su lectura propia como infraestructura electronica y no como modulo gigante. El pollution module standalone queda fuera de la escalera tiered y usa crafting vanilla temprano.
-- Estadisticas del beacon: es la unica familia de maquina que no pasa por el multiplicador exponencial de trabajo (`calculateMachineWorkValue`) ni por `scaleMachineEnergy`. Huecos de modulo y eficiencia de distribucion se multiplican entre si, asi que crecer los dos en exponencial se vuelve cuadratico: llego a 82 huecos y area 64 en el MK10. Sus cuatro ejes viven en la tabla de tiers de `5dim_module/prototypes/gen-beacon.lua` con la misma forma lineal contenida que la linea de modulos que difunde, y por eso tampoco aplica el capstone `5d-machine-t10-extra-module-slots`: los +2 huecos ya estan repartidos por la escalera. Cierre en MK10: 6 huecos x 3.0 de eficiencia, 6x el beacon vanilla.
+- Estadisticas del beacon: es la unica familia de maquina que no pasa por el multiplicador exponencial de trabajo (`calculateMachineWorkValue`) ni por `scaleMachineEnergy`. Huecos de modulo y eficiencia de distribucion se multiplican entre si, asi que crecer los dos en exponencial se vuelve cuadratico: llego a 82 huecos y area 64 en el MK10. Sus cuatro ejes viven en la tabla de tiers de `dimensional-engineering-modules/prototypes/gen-beacon.lua` con la misma forma lineal contenida que la linea de modulos que difunde, y por eso tampoco aplica el capstone `dimensional-engineering-machine-t10-extra-module-slots`: los +2 huecos ya estan repartidos por la escalera. Cierre en MK10: 6 huecos x 3.0 de eficiencia, 6x el beacon vanilla.
 - Lectura y validacion: Pollution deja de existir como familia tiered, pero se conserva un modulo standalone temprano desbloqueado tras electronics para dar un -8% de pollution con coste solo de circuitos verdes. Merged deja de fusionar cuatro ramas y pasa a combinar speed, effectivity y productivity con receta premium propia. Los modulos no pueden usarse como atajo para abaratar tiers altos y la rama SA debe sentirse ya desde banda media sin abrir una cola larga de Aquilo.
 
-## 5dim_nuclear
+## dimensional-engineering-nuclear
 
 | Familia | Primer tier SA | Ruta SA |
 | --- | --- | --- |
@@ -138,7 +138,7 @@ Este archivo no sustituye a los prototipos.
 - Categorias: reactor, heat exchanger, heat pipe y steam turbine usan metallurgy en T5-T7 SA, electromagnetics en T8-T9 y cryogenics en T10; centrifuge sigue el mismo patron como proceso avanzado.
 - Lectura y validacion: Nuclear debe mantener identidad de calor, proceso y densidad energetica en todas las familias; Vulcanus abre por calor y metalurgia, Fulgora entra como control de proceso y seguridad; heat exchanger y heat pipe no pueden cerrar exactamente igual que reactor y centrifuge.
 
-## 5dim_resources
+## dimensional-engineering-resources
 
 | Bloque | Punto de entrada SA | Ruta SA |
 | --- | --- | --- |
@@ -154,12 +154,12 @@ Este archivo no sustituye a los prototipos.
 - Categorias: electric furnace usa crafting vanilla en tiers no SA, metallurgy para Vulcanus, electromagnetics para Fulgora y cryogenics para cierre; industrial furnace y masher necesitan categorias propias explicitas; dusts metalicas usan categoria industrial o metallurgy; dusts de Fulgora y orbitales deben mostrar electromagnetics u orbita cuando el recurso lo exija.
 - Lectura y validacion: el modulo se divide por bloques y no por una sola familia; dust basica no debe contaminar el modulo con requisitos SA innecesarios; dust planetaria y soporte planetario son subfamilias SA nativas, no overrides cosmeticos; las recipe categories son parte central del comportamiento y cada proceso debe mostrar un lugar de fabricacion claro y no saltable.
 
-## 5dim_space_age
+## dimensional-engineering-space-age
 
 | Bloque | Punto de entrada | Ruta |
 | --- | --- | --- |
-| Produccion industrial de Vulcanus | Vulcanus nativo | Vulcanus -> Fulgora -> Aquilo cuando haya cadena 5Dim completa |
-| Produccion electromagnetica de Fulgora | Fulgora nativo | Fulgora -> Aquilo cuando haya cadena 5Dim completa |
+| Produccion industrial de Vulcanus | Vulcanus nativo | Vulcanus -> Fulgora -> Aquilo cuando haya cadena Dimensional Engineering completa |
+| Produccion electromagnetica de Fulgora | Fulgora nativo | Fulgora -> Aquilo cuando haya cadena Dimensional Engineering completa |
 | Produccion biologica de Gleba | Gleba nativo | Gleba -> Fulgora -> Aquilo cuando la familia suba a tiers altos |
 | Produccion criogenica de Aquilo | Aquilo nativo | Aquilo nativo |
 | Logistica orbital y de plataforma | Orbita nativa | Orbita o gravedad cero -> Aquilo o fusion |
@@ -171,7 +171,7 @@ Este archivo no sustituye a los prototipos.
 - Categorias: cada bloque debe mostrar su edificio o categoria propia de superficie; defensa avanzada sigue el recurso dominante del tier; mech armor usa crafting-with-fluid desde que entra en su cadena propia con fluidos.
 - Lectura y validacion: el modulo se lee por superficie real, proceso y restriccion de fabricacion; las familias nativas de Aquilo, orbita y fusion son excepciones estructurales; mech armor es una excepcion canonica porque arranca en Fulgora, cruza Gleba y cierra en Aquilo con una cadena de fluidos; ningun bloque SA nativo debe perder su identidad planetaria por converger artificialmente en una cola comun.
 
-## 5dim_storage
+## dimensional-engineering-storage
 
 | Familia | Primer tier SA | Ruta SA |
 | --- | --- | --- |
@@ -184,7 +184,7 @@ Este archivo no sustituye a los prototipos.
 - Categorias: logistic chest y steel chest usan electromagnetics en T7-T9 SA y cryogenics en T10; storage tank y storage tank multi usan crafting-with-fluid cuando el delta es de proceso, metallurgy en T5-T7 SA, electromagnetics en T8-T9 y cryogenics en T10.
 - Lectura y validacion: el modulo se divide en almacenamiento solido y de fluidos; los cofres cargan su peso SA casi entero en Fulgora; los tanques abren SA por contencion y material de proceso en Vulcanus; steel chest y logistic chest no deben converger en la misma cola tardia y storage tank multi debe leerse como macroalmacenamiento, no como simple storage tank con mas capacidad.
 
-## 5dim_trains
+## dimensional-engineering-trains
 
 | Familia | Primer tier SA | Ruta SA |
 | --- | --- | --- |
@@ -196,7 +196,7 @@ Este archivo no sustituye a los prototipos.
 - Categorias: cargo wagon y locomotive usan crafting generico de infraestructura y vehiculo pesado, con metallurgy en T5-T7 SA, electromagnetics en T8-T9 y cryogenics en T10; fluid wagon usa crafting-with-fluid cuando el delta es de proceso y sigue el mismo patron SA.
 - Lectura y validacion: el modulo abre SA por chasis y material de Vulcanus; locomotive debe mantener una identidad de potencia y traccion distinta de los vagones; cargo wagon y fluid wagon deben separarse por capacidad y contencion, no solo por el tipo de carga; fluid wagon no debe reutilizar por inercia la misma cola tardia que cargo wagon o storage tank.
 
-## 5dim_transport
+## dimensional-engineering-transport
 
 | Familia | Primer tier SA | Ruta SA |
 | --- | --- | --- |
@@ -210,7 +210,7 @@ Este archivo no sustituye a los prototipos.
 - Categorias: inserter, stack inserter y transport belt usan electromagnetics en T7-T9 SA y cryogenics en T10; pump y underground pipe extensions usan crafting-with-fluid cuando el delta es de proceso, metallurgy en T5-T7 SA, electromagnetics en T8-T9 y cryogenics en T10.
 - Lectura y validacion: el modulo separa manipulacion de items, transporte continuo y fluidos; Fulgora es el eje del control fino y Vulcanus abre solo las ramas de fluidos; la dependencia de Bob Inserters debe seguir cubierta en prerequisitos y gating; belt, inserter, stack inserter, pump y tuberias no deben colapsar en la misma identidad material.
 
-## 5dim_vehicles
+## dimensional-engineering-vehicles
 
 | Familia | Primer tier SA | Ruta SA |
 | --- | --- | --- |

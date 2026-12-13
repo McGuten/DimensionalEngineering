@@ -1,10 +1,10 @@
 # Mapa Planetario De Crafteo
 
-Mapa global por superficie de la progresion Space Age en 5Dim.
+Mapa global por superficie de la progresion Space Age en Dimensional Engineering.
 
 - Sintetiza los docs transversales de docs/ para dar una vista transversal por planeta.
 - Una familia puede aparecer en varias superficies si su ruta SA cruza varios planetas.
-- En 5dim_space_age se listan bloques nativos de superficie y familias especiales de orbita o gravedad cero, no una sola curva lineal comun.
+- En dimensional-engineering-space-age se listan bloques nativos de superficie y familias especiales de orbita o gravedad cero, no una sola curva lineal comun.
 
 ## Resumen Rapido
 
@@ -32,88 +32,88 @@ Mapa global por superficie de la progresion Space Age en 5Dim.
 
 | Modulo | Familias / items | Rol aqui |
 | --- | --- | --- |
-| 5dim_automation | Assembling machine, Oil refinery | Apertura industrial y metalurgica |
-| 5dim_battlefield | Gun y mortar turrets, Walls y gates, Artillery branch, parte estructural de Denegacion quimica | Chasis, estructura y proceso duro |
-| 5dim_energy | Boiler, Steam engine | Apertura termica |
-| 5dim_equipment | Exoskeleton equipment, Fission reactor equipment, Power armor | Plataforma, estructura y potencia |
-| 5dim_mining | Electric mining drill, Pumpjack, Water pumpjack | Maquinaria pesada |
-| 5dim_nuclear | Centrifuge, Heat exchanger, Heat pipe, Nuclear reactor, Steam turbine | Proceso, calor y estructura |
-| 5dim_resources | Electric furnace, Masher, Industrial furnace, Dust metalica, dust-calcite, dust-tungsten | Refino, triturado y metalurgia |
-| 5dim_storage | Storage tank, Storage tank multi | Contencion estructural |
-| 5dim_trains | Cargo wagon, Fluid wagon, Locomotive | Chasis pesado |
-| 5dim_transport | Pump, Underground pipe extensions | Fluidos industriales |
-| 5dim_vehicles | Tank | Blindado pesado |
-| 5dim_space_age | Foundry, Crusher, Big mining drill, rama industrial de Railgun turret y Rocket turret | Familias nativas de Vulcanus |
+| dimensional-engineering-automation | Assembling machine, Oil refinery | Apertura industrial y metalurgica |
+| dimensional-engineering-battlefield | Gun y mortar turrets, Walls y gates, Artillery branch, parte estructural de Denegacion quimica | Chasis, estructura y proceso duro |
+| dimensional-engineering-energy | Boiler, Steam engine | Apertura termica |
+| dimensional-engineering-equipment | Exoskeleton equipment, Fission reactor equipment, Power armor | Plataforma, estructura y potencia |
+| dimensional-engineering-mining | Electric mining drill, Pumpjack, Water pumpjack | Maquinaria pesada |
+| dimensional-engineering-nuclear | Centrifuge, Heat exchanger, Heat pipe, Nuclear reactor, Steam turbine | Proceso, calor y estructura |
+| dimensional-engineering-resources | Electric furnace, Masher, Industrial furnace, Dust metalica, dust-calcite, dust-tungsten | Refino, triturado y metalurgia |
+| dimensional-engineering-storage | Storage tank, Storage tank multi | Contencion estructural |
+| dimensional-engineering-trains | Cargo wagon, Fluid wagon, Locomotive | Chasis pesado |
+| dimensional-engineering-transport | Pump, Underground pipe extensions | Fluidos industriales |
+| dimensional-engineering-vehicles | Tank | Blindado pesado |
+| dimensional-engineering-space-age | Foundry, Crusher, Big mining drill, rama industrial de Railgun turret y Rocket turret | Familias nativas de Vulcanus |
 
 ## Fulgora
 
 | Modulo | Familias / items | Rol aqui |
 | --- | --- | --- |
-| 5dim_automation | Assembling machine, Chemical plant, Lab, Oil refinery | Control fino y electronica |
-| 5dim_battlefield | Gun y mortar turrets, Laser y tesla turrets, Denegacion quimica, Sniper branch, Combat support, Walls y gates, Radar, Artillery branch | Control, sensores y electronica militar |
-| 5dim_energy | Accumulator, Big pole, Boiler, Lamp, Medium pole, Solar panel, Steam engine, Substation | Red electrica, almacenamiento y gestion |
-| 5dim_equipment | Battery equipment, Energy shield equipment, Fission reactor equipment, Personal laser defense equipment, Personal roboport equipment, Personal tesla defense equipment, Solar panel equipment | Energia personal, control y soporte |
-| 5dim_logistic | Construction robot, Logistic robot, Roboport | Robotica y logistica |
-| 5dim_mining | Electric mining drill, Offshore pump, Pumpjack, Water pumpjack | Control de maquinaria y captacion |
-| 5dim_module | Beacon, Speed, Effectivity, Productivity, Pollution, Quality, Merged | Modulos y control extremo |
-| 5dim_nuclear | Centrifuge, Heat exchanger, Heat pipe, Nuclear reactor, Steam turbine | Control de proceso y seguridad |
-| 5dim_resources | Electric furnace, Masher, Industrial furnace, Dust metalica, dust-holmium, resource-scrap | Refino avanzado y soporte planetario de Fulgora |
-| 5dim_storage | Logistic chest, Steel chest, Storage tank, Storage tank multi | Logistica y control de almacenaje |
-| 5dim_trains | Cargo wagon, Fluid wagon, Locomotive | Control y sensorizacion de trenes |
-| 5dim_transport | Inserter, Stack inserter, Transport belt, Pump, Underground pipe extensions | Movimiento, automatizacion y red de fluidos |
-| 5dim_vehicles | Tank | Control, movilidad y soporte tardio |
-| 5dim_space_age | Electromagnetic plant, Lightning rod, Lightning collector, Recycler, Tesla turret SA | Familias nativas de Fulgora |
-| 5dim_space_age | Mech armor | Arranque electromagnetico de equipo pesado |
+| dimensional-engineering-automation | Assembling machine, Chemical plant, Lab, Oil refinery | Control fino y electronica |
+| dimensional-engineering-battlefield | Gun y mortar turrets, Laser y tesla turrets, Denegacion quimica, Sniper branch, Combat support, Walls y gates, Radar, Artillery branch | Control, sensores y electronica militar |
+| dimensional-engineering-energy | Accumulator, Big pole, Boiler, Lamp, Medium pole, Solar panel, Steam engine, Substation | Red electrica, almacenamiento y gestion |
+| dimensional-engineering-equipment | Battery equipment, Energy shield equipment, Fission reactor equipment, Personal laser defense equipment, Personal roboport equipment, Personal tesla defense equipment, Solar panel equipment | Energia personal, control y soporte |
+| dimensional-engineering-logistics | Construction robot, Logistic robot, Roboport | Robotica y logistica |
+| dimensional-engineering-mining | Electric mining drill, Offshore pump, Pumpjack, Water pumpjack | Control de maquinaria y captacion |
+| dimensional-engineering-modules | Beacon, Speed, Effectivity, Productivity, Pollution, Quality, Merged | Modulos y control extremo |
+| dimensional-engineering-nuclear | Centrifuge, Heat exchanger, Heat pipe, Nuclear reactor, Steam turbine | Control de proceso y seguridad |
+| dimensional-engineering-resources | Electric furnace, Masher, Industrial furnace, Dust metalica, dust-holmium, resource-scrap | Refino avanzado y soporte planetario de Fulgora |
+| dimensional-engineering-storage | Logistic chest, Steel chest, Storage tank, Storage tank multi | Logistica y control de almacenaje |
+| dimensional-engineering-trains | Cargo wagon, Fluid wagon, Locomotive | Control y sensorizacion de trenes |
+| dimensional-engineering-transport | Inserter, Stack inserter, Transport belt, Pump, Underground pipe extensions | Movimiento, automatizacion y red de fluidos |
+| dimensional-engineering-vehicles | Tank | Control, movilidad y soporte tardio |
+| dimensional-engineering-space-age | Electromagnetic plant, Lightning rod, Lightning collector, Recycler, Tesla turret SA | Familias nativas de Fulgora |
+| dimensional-engineering-space-age | Mech armor | Arranque electromagnetico de equipo pesado |
 
 ## Gleba
 
 | Modulo | Familias / items | Rol aqui |
 | --- | --- | --- |
-| 5dim_battlefield | Denegacion quimica | Ramas toxicas y biologicas |
-| 5dim_equipment | Exoskeleton equipment, Power armor | Fibras estructurales para movilidad y armadura pesada |
-| 5dim_logistic | Construction robot, Logistic robot | Desvio de la cola de robots fuera de Fulgora |
-| 5dim_resources | Masher, resource-gleba | Proceso organico y soporte planetario |
-| 5dim_vehicles | Spidertron | Apertura organica de control fino tardio |
-| 5dim_space_age | Biochamber, Biolab, Agricultural tower, Captive biter spawner | Familias nativas de Gleba |
-| 5dim_space_age | Mech armor | Desvio biologico corto dentro de una ruta que arranca en Fulgora y cierra en Aquilo |
+| dimensional-engineering-battlefield | Denegacion quimica | Ramas toxicas y biologicas |
+| dimensional-engineering-equipment | Exoskeleton equipment, Power armor | Fibras estructurales para movilidad y armadura pesada |
+| dimensional-engineering-logistics | Construction robot, Logistic robot | Desvio de la cola de robots fuera de Fulgora |
+| dimensional-engineering-resources | Masher, resource-gleba | Proceso organico y soporte planetario |
+| dimensional-engineering-vehicles | Spidertron | Apertura organica de control fino tardio |
+| dimensional-engineering-space-age | Biochamber, Biolab, Agricultural tower, Captive biter spawner | Familias nativas de Gleba |
+| dimensional-engineering-space-age | Mech armor | Desvio biologico corto dentro de una ruta que arranca en Fulgora y cierra en Aquilo |
 
 ## Aquilo
 
 | Modulo | Familias / items | Rol aqui |
 | --- | --- | --- |
-| 5dim_automation | Assembling machine, Chemical plant, Lab, Oil refinery | Cierre criogenico |
-| 5dim_battlefield | Gun y mortar turrets, Laser y tesla turrets, Denegacion quimica, Sniper branch, Combat support, Walls y gates, Radar, Artillery branch | Cierre final de defensa |
-| 5dim_energy | Accumulator, Big pole, Boiler, Lamp, Medium pole, Solar panel, Steam engine, Substation | Refuerzo final de red y potencia |
-| 5dim_equipment | Battery equipment, Energy shield equipment, Exoskeleton equipment, Fission reactor equipment, Personal laser defense equipment, Personal roboport equipment, Personal tesla defense equipment, Power armor, Solar panel equipment | Cierre final de equipo |
-| 5dim_logistic | Construction robot, Logistic robot, Roboport | Cierre de logistica avanzada |
-| 5dim_mining | Electric mining drill, Offshore pump, Pumpjack, Water pumpjack | Cierre de maquinaria y captacion |
-| 5dim_module | Beacon, Speed, Effectivity, Productivity, Pollution, Quality, Merged | Cierre final de modulos |
-| 5dim_nuclear | Centrifuge, Heat exchanger, Heat pipe, Nuclear reactor, Steam turbine | Medio termico y energetico avanzado |
-| 5dim_resources | Electric furnace, Masher, Industrial furnace, resource-aquilo | Cierre criogenico y soporte planetario |
-| 5dim_storage | Logistic chest, Steel chest, Storage tank, Storage tank multi | Cierre de almacenaje |
-| 5dim_trains | Cargo wagon, Fluid wagon, Locomotive | Cierre material y energetico |
-| 5dim_transport | Inserter, Stack inserter, Transport belt, Pump, Underground pipe extensions | Cierre final de red de movimiento |
-| 5dim_vehicles | Tank, Spidertron | Cierre de vehiculos |
-| 5dim_space_age | Cryogenic plant, Heating tower, Fusion generator, Fusion reactor building, Fusion reactor equipment | Familias nativas de Aquilo y fusion |
-| 5dim_space_age | Mech armor | Cierre criogenico de equipo pesado |
+| dimensional-engineering-automation | Assembling machine, Chemical plant, Lab, Oil refinery | Cierre criogenico |
+| dimensional-engineering-battlefield | Gun y mortar turrets, Laser y tesla turrets, Denegacion quimica, Sniper branch, Combat support, Walls y gates, Radar, Artillery branch | Cierre final de defensa |
+| dimensional-engineering-energy | Accumulator, Big pole, Boiler, Lamp, Medium pole, Solar panel, Steam engine, Substation | Refuerzo final de red y potencia |
+| dimensional-engineering-equipment | Battery equipment, Energy shield equipment, Exoskeleton equipment, Fission reactor equipment, Personal laser defense equipment, Personal roboport equipment, Personal tesla defense equipment, Power armor, Solar panel equipment | Cierre final de equipo |
+| dimensional-engineering-logistics | Construction robot, Logistic robot, Roboport | Cierre de logistica avanzada |
+| dimensional-engineering-mining | Electric mining drill, Offshore pump, Pumpjack, Water pumpjack | Cierre de maquinaria y captacion |
+| dimensional-engineering-modules | Beacon, Speed, Effectivity, Productivity, Pollution, Quality, Merged | Cierre final de modulos |
+| dimensional-engineering-nuclear | Centrifuge, Heat exchanger, Heat pipe, Nuclear reactor, Steam turbine | Medio termico y energetico avanzado |
+| dimensional-engineering-resources | Electric furnace, Masher, Industrial furnace, resource-aquilo | Cierre criogenico y soporte planetario |
+| dimensional-engineering-storage | Logistic chest, Steel chest, Storage tank, Storage tank multi | Cierre de almacenaje |
+| dimensional-engineering-trains | Cargo wagon, Fluid wagon, Locomotive | Cierre material y energetico |
+| dimensional-engineering-transport | Inserter, Stack inserter, Transport belt, Pump, Underground pipe extensions | Cierre final de red de movimiento |
+| dimensional-engineering-vehicles | Tank, Spidertron | Cierre de vehiculos |
+| dimensional-engineering-space-age | Cryogenic plant, Heating tower, Fusion generator, Fusion reactor building, Fusion reactor equipment | Familias nativas de Aquilo y fusion |
+| dimensional-engineering-space-age | Mech armor | Cierre criogenico de equipo pesado |
 
 ## Yeters
 
 | Modulo | Familias / items | Rol aqui |
 | --- | --- | --- |
-| 5dim_yeters | Planeta Yeters, ruta desde el borde del sistema y tecnologia de descubrimiento | Base terrestre post-Promitio para concentrar recursos tardios y validar el cruce de biomas extremos. |
-| 5dim_space_age | Recursos y procesos de Vulcanus, Fulgora, Gleba, Aquilo y orbita | Fuente de materiales endgame; las recetas vanilla no se reescriben en el MVP de Yeters. |
+| dimensional-engineering-yeters | Planeta Yeters, ruta desde el borde del sistema y tecnologia de descubrimiento | Base terrestre post-Promitio para concentrar recursos tardios y validar el cruce de biomas extremos. |
+| dimensional-engineering-space-age | Recursos y procesos de Vulcanus, Fulgora, Gleba, Aquilo y orbita | Fuente de materiales endgame; las recetas vanilla no se reescriben en el MVP de Yeters. |
 
 ## Orbita Y Gravedad Cero
 
 | Modulo | Familias / items | Rol aqui |
 | --- | --- | --- |
-| 5dim_equipment | Exoskeleton equipment, Power armor | Refuerzo tardio con materiales orbitales importados |
-| 5dim_logistic | Construction robot, Logistic robot | Cola tardia de robots con chunks orbitales |
-| 5dim_resources | dust-orbit y otras dusts orbitales | Recursos con gating orbital explicito |
-| 5dim_vehicles | Spidertron | Plataforma avanzada reforzada con foundation orbital |
-| 5dim_space_age | Cargo bay, Cargo landing pad, Asteroid collector, Thruster | Logistica orbital y de plataforma |
-| 5dim_space_age | Fusion generator, Fusion reactor building, Fusion reactor equipment | Parte orbital de energia extrema y fusion |
+| dimensional-engineering-equipment | Exoskeleton equipment, Power armor | Refuerzo tardio con materiales orbitales importados |
+| dimensional-engineering-logistics | Construction robot, Logistic robot | Cola tardia de robots con chunks orbitales |
+| dimensional-engineering-resources | dust-orbit y otras dusts orbitales | Recursos con gating orbital explicito |
+| dimensional-engineering-vehicles | Spidertron | Plataforma avanzada reforzada con foundation orbital |
+| dimensional-engineering-space-age | Cargo bay, Cargo landing pad, Asteroid collector, Thruster | Logistica orbital y de plataforma |
+| dimensional-engineering-space-age | Fusion generator, Fusion reactor building, Fusion reactor equipment | Parte orbital de energia extrema y fusion |
 
 ## Como Leer Este Mapa
 

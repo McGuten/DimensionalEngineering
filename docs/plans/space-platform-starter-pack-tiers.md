@@ -2,7 +2,7 @@
 
 ## Objetivo
 
-Crear una familia 5Dim de `space-platform-starter-pack` por tiers centrada en dos mejoras visibles y faciles de entender:
+Crear una familia Dimensional Engineering de `space-platform-starter-pack` por tiers centrada en dos mejoras visibles y faciles de entender:
 
 - Plataforma inicial mas grande al lanzar el pack.
 - Mas `space-platform-foundation` iniciales dentro de la plataforma creada.
@@ -12,10 +12,10 @@ La progresion debe sentirse como una mejora real para nuevas plataformas sin con
 ## Decision de diseno
 
 - Mantener el starter pack vanilla como MK1.
-- Generar MK2-MK10 en `5dim_space_age`, siguiendo el patron habitual de familias 5Dim de 10 tiers.
-- Usar nombres de prototipo con dos digitos: `5d-space-platform-starter-pack-02` hasta `5d-space-platform-starter-pack-10`.
-- Usar tecnologias encadenadas sin cero inicial: `5d-space-platform-starter-pack-2` hasta `5d-space-platform-starter-pack-10`.
-- Cada receta debe exigir el pack anterior como primer ingrediente visible, igual que las familias upgrade acumulativas de 5Dim.
+- Generar MK2-MK10 en `dimensional-engineering-space-age`, siguiendo el patron habitual de familias Dimensional Engineering de 10 tiers.
+- Usar nombres de prototipo con dos digitos: `dimensional-engineering-space-platform-starter-pack-02` hasta `dimensional-engineering-space-platform-starter-pack-10`.
+- Usar tecnologias encadenadas sin cero inicial: `dimensional-engineering-space-platform-starter-pack-2` hasta `dimensional-engineering-space-platform-starter-pack-10`.
+- Cada receta debe exigir el pack anterior como primer ingrediente visible, igual que las familias upgrade acumulativas de Dimensional Engineering.
 - Cada tier debe mantener `weight = 1 * tons` y `stack_size = 1` para que el pack siga siendo lanzable con el limite vanilla de Space Age.
 - El beneficio debe estar en `tiles` e `initial_items`, no en abaratar lanzamientos, payload, hubs MK ni scripts runtime.
 
@@ -39,7 +39,7 @@ La definicion vanilla crea el hub, una zona 10x10 de foundation y 10 foundations
 - Nuevas recetas MK2-MK10.
 - Nuevas tecnologias MK2-MK10.
 - Iconos con badge de tier si no hay graficos dedicados.
-- Locale del modulo y sincronizacion con `5dim_locale`.
+- Locale del modulo y sincronizacion con `dimensional-engineering-locale`.
 - Ordenacion en `orbit-platform` junto a `space-platform-foundation` y el pack vanilla.
 
 ### Excluido por ahora
@@ -57,15 +57,15 @@ La curva conserva una lectura simple: cada tier aumenta el lado del cuadrado ini
 | Tier | Pack | Area inicial | Tiles iniciales | Foundations extra | Total practico |
 | --- | --- | ---: | ---: | ---: | ---: |
 | MK1 | `space-platform-starter-pack` | 10x10 | 100 | 10 | 110 |
-| MK2 | `5d-space-platform-starter-pack-02` | 12x12 | 144 | 20 | 164 |
-| MK3 | `5d-space-platform-starter-pack-03` | 14x14 | 196 | 35 | 231 |
-| MK4 | `5d-space-platform-starter-pack-04` | 16x16 | 256 | 55 | 311 |
-| MK5 | `5d-space-platform-starter-pack-05` | 18x18 | 324 | 80 | 404 |
-| MK6 | `5d-space-platform-starter-pack-06` | 20x20 | 400 | 110 | 510 |
-| MK7 | `5d-space-platform-starter-pack-07` | 22x22 | 484 | 145 | 629 |
-| MK8 | `5d-space-platform-starter-pack-08` | 24x24 | 576 | 185 | 761 |
-| MK9 | `5d-space-platform-starter-pack-09` | 26x26 | 676 | 230 | 906 |
-| MK10 | `5d-space-platform-starter-pack-10` | 28x28 | 784 | 280 | 1064 |
+| MK2 | `dimensional-engineering-space-platform-starter-pack-02` | 12x12 | 144 | 20 | 164 |
+| MK3 | `dimensional-engineering-space-platform-starter-pack-03` | 14x14 | 196 | 35 | 231 |
+| MK4 | `dimensional-engineering-space-platform-starter-pack-04` | 16x16 | 256 | 55 | 311 |
+| MK5 | `dimensional-engineering-space-platform-starter-pack-05` | 18x18 | 324 | 80 | 404 |
+| MK6 | `dimensional-engineering-space-platform-starter-pack-06` | 20x20 | 400 | 110 | 510 |
+| MK7 | `dimensional-engineering-space-platform-starter-pack-07` | 22x22 | 484 | 145 | 629 |
+| MK8 | `dimensional-engineering-space-platform-starter-pack-08` | 24x24 | 576 | 185 | 761 |
+| MK9 | `dimensional-engineering-space-platform-starter-pack-09` | 26x26 | 676 | 230 | 906 |
+| MK10 | `dimensional-engineering-space-platform-starter-pack-10` | 28x28 | 784 | 280 | 1064 |
 
 Lectura de balance:
 
@@ -75,13 +75,13 @@ Lectura de balance:
 
 ## Recetas objetivo
 
-Crear `Templates.spacePlatformStarterPack` en `5dim_core/lib/costs/templates/space-age.lua`.
+Crear `Templates.spacePlatformStarterPack` en `dimensional-engineering-core/lib/costs/templates/space-age.lua`.
 
 Reglas:
 
 - MK1 queda vanilla.
 - MK2 usa `space-platform-starter-pack` como primer ingrediente.
-- MK3-MK10 usan el pack 5Dim anterior como primer ingrediente.
+- MK3-MK10 usan el pack Dimensional Engineering anterior como primer ingrediente.
 - La receta visible debe incluir foundations adicionales en cada salto para que el beneficio tenga coste directo.
 - Los deltas Space Age deben entrar de forma gradual y tematica: estructura orbital primero, luego control avanzado, y cierre Aquilo/fusion solo en tiers altos.
 - Evitar fluidos de thruster como ingrediente inicial salvo decision explicita, porque convertirian el pack en una receta con manejo de fluidos y pueden complicar el lugar de fabricacion.
@@ -124,7 +124,7 @@ Antes de implementar, confirmar los IDs exactos de tecnologias en `data.raw.tech
 
 ## Archivos a tocar
 
-### `5dim_space_age`
+### `dimensional-engineering-space-age`
 
 - Crear `prototypes/gen-space-platform-starter-pack.lua`.
 - Anadir `require("prototypes.gen-space-platform-starter-pack")` en el bloque orbital de `data.lua`.
@@ -140,7 +140,7 @@ Antes de implementar, confirmar los IDs exactos de tecnologias en `data.raw.tech
   - `stack_size = 1`
   - `subgroup = "orbit-platform"`
 
-### `5dim_core`
+### `dimensional-engineering-core`
 
 - Anadir `Templates.spacePlatformStarterPack` en `lib/costs/templates/space-age.lua`.
 - Revisar `prototypes/item-sort-changes.lua` solo si hace falta reforzar ordenacion del pack vanilla y de los nuevos tiers.
@@ -149,8 +149,8 @@ Antes de implementar, confirmar los IDs exactos de tecnologias en `data.raw.tech
 
 - Actualizar locale base en ingles dentro del modulo origen.
 - Sincronizar despues con:
-  - `5dim_locale/locale/en/space_age.cfg`
-  - `5dim_locale/locale/en.example/space_age.cfg`
+  - `dimensional-engineering-locale/locale/en/space-age.cfg`
+  - `dimensional-engineering-locale/locale/en.example/space-age.cfg`
 - Anadir traducciones espanolas si se mantiene el estado actual del modulo.
 - No usar `localised_name` ni `localised_description` inline en Lua.
 
@@ -189,7 +189,7 @@ trigger = {
 
 ### Iconos
 
-- Si no existen iconos dedicados, usar el helper compartido de badge de tier de `5dim_core`.
+- Si no existen iconos dedicados, usar el helper compartido de badge de tier de `dimensional-engineering-core`.
 - No duplicar badge si en el futuro se anaden iconos propios por tier.
 
 ### Orden
@@ -198,7 +198,7 @@ Mantener todos los packs en `orbit-platform`:
 
 - `space-platform-foundation`: orden `a`.
 - starter pack vanilla: orden `b`.
-- starter packs 5Dim: orden `b-02`, `b-03`, etc., o equivalente que los deje juntos despues del vanilla.
+- starter packs Dimensional Engineering: orden `b-02`, `b-03`, etc., o equivalente que los deje juntos despues del vanilla.
 
 ## Riesgos y limites
 
@@ -210,11 +210,11 @@ Mantener todos los packs en `orbit-platform`:
 
 ## Validacion
 
-- Cargar perfil con Space Age y Quality, porque `5dim_space_age` depende de ambos.
+- Cargar perfil con Space Age y Quality, porque `dimensional-engineering-space-age` depende de ambos.
 - Ejecutar validacion local del workspace si se implementa codigo:
 
 ```bash
-./scripts/validate-factorio-profiles.py --profiles module-5dim_space_age --keep-artifacts
+./scripts/validate-factorio-profiles.py --profiles module-dimensional-engineering-space-age --keep-artifacts
 ```
 
 - Validar que cada tecnologia desbloquea exactamente una receta nueva.
@@ -232,10 +232,10 @@ Mantener todos los packs en `orbit-platform`:
 ## Orden de trabajo recomendado
 
 1. Confirmar curva final de area y foundations extra.
-2. Crear template de costes en `5dim_core`.
-3. Crear generador `gen-space-platform-starter-pack.lua` en `5dim_space_age`.
+2. Crear template de costes en `dimensional-engineering-core`.
+3. Crear generador `gen-space-platform-starter-pack.lua` en `dimensional-engineering-space-age`.
 4. Anadir require en `data.lua`.
-5. Anadir locale del modulo y sincronizar `5dim_locale`.
+5. Anadir locale del modulo y sincronizar `dimensional-engineering-locale`.
 6. Revisar ordenacion en `orbit-platform`.
 7. Validar carga con Space Age + Quality.
 8. Ajustar cantidades si el coste por foundation queda demasiado bajo frente al ahorro de lanzamientos.

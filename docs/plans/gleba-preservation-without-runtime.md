@@ -4,7 +4,7 @@
 
 Guardar una propuesta de diseno para reducir la friccion de la podredumbre de
 Gleba sin depender de `control.lua` ni de logica runtime. La intencion es dar al
-jugador una solucion cara, progresiva y muy 5Dim, pero implementada solo con
+jugador una solucion cara, progresiva y muy Dimensional Engineering, pero implementada solo con
 prototipos: items, recetas, tecnologias y maquinas.
 
 La idea preferida es estabilizar productos biologicos y despues permitir
@@ -83,11 +83,11 @@ Variante nueva con duracion ampliada. Puede tener `spoil_ticks` alto y el mismo
 
 Ejemplos de nombres provisionales:
 
-- `5d-stabilized-yumako`
-- `5d-stabilized-jellynut`
-- `5d-stabilized-bioflux`
-- `5d-stabilized-nutrients`
-- `5d-stabilized-agricultural-science-pack`
+- `dimensional-engineering-stabilized-yumako`
+- `dimensional-engineering-stabilized-jellynut`
+- `dimensional-engineering-stabilized-bioflux`
+- `dimensional-engineering-stabilized-nutrients`
+- `dimensional-engineering-stabilized-agricultural-science-pack`
 
 ### Item criopreservado MK10
 
@@ -97,9 +97,9 @@ sin presion de tiempo mientras sigan sellados.
 
 Ejemplos:
 
-- `5d-cryo-stabilized-yumako`
-- `5d-cryo-stabilized-bioflux`
-- `5d-cryo-stabilized-agricultural-science-pack`
+- `dimensional-engineering-cryo-stabilized-yumako`
+- `dimensional-engineering-cryo-stabilized-bioflux`
+- `dimensional-engineering-cryo-stabilized-agricultural-science-pack`
 
 ## Modelo De Recetas
 
@@ -112,14 +112,14 @@ Ejemplo conceptual:
 ```lua
 {
     type = "recipe",
-    name = "5d-stabilize-yumako",
-    category = "5d-bio-stabilization",
+    name = "dimensional-engineering-stabilize-yumako",
+    category = "dimensional-engineering-bio-stabilization",
     ingredients = {
         {type = "item", name = "yumako", amount = 10},
-        {type = "item", name = "5d-bio-stabilizer-agent", amount = 1}
+        {type = "item", name = "dimensional-engineering-bio-stabilizer-agent", amount = 1}
     },
     results = {
-        {type = "item", name = "5d-stabilized-yumako", amount = 10}
+        {type = "item", name = "dimensional-engineering-stabilized-yumako", amount = 10}
     },
     reset_freshness_on_craft = true
 }
@@ -143,10 +143,10 @@ Ejemplo conceptual:
 ```lua
 {
     type = "recipe",
-    name = "5d-destabilize-yumako",
-    category = "5d-bio-destabilization",
+    name = "dimensional-engineering-destabilize-yumako",
+    category = "dimensional-engineering-bio-destabilization",
     ingredients = {
-        {type = "item", name = "5d-stabilized-yumako", amount = 10}
+        {type = "item", name = "dimensional-engineering-stabilized-yumako", amount = 10}
     },
     results = {
         {type = "item", name = "yumako", amount = 10}
@@ -169,7 +169,7 @@ version estabilizada.
 
 Uso recomendado:
 
-- Recetas nuevas 5Dim donde el estabilizado sea parte de la identidad.
+- Recetas nuevas Dimensional Engineering donde el estabilizado sea parte de la identidad.
 - Rutas logisticas tardias donde desempaquetar siempre sea ruido.
 - Cadenas de science agricola si se decide que el sistema debe aliviar esa parte
   de forma explicita.
@@ -204,9 +204,9 @@ varios intermediarios consumibles.
 
 Opciones:
 
-- `5d-bio-stabilizer-agent`: agente base de Gleba.
-- `5d-advanced-stabilizer-agent`: agente con materiales de Fulgora.
-- `5d-cryo-stabilizer-agent`: agente final con materiales de Aquilo.
+- `dimensional-engineering-bio-stabilizer-agent`: agente base de Gleba.
+- `dimensional-engineering-advanced-stabilizer-agent`: agente con materiales de Fulgora.
+- `dimensional-engineering-cryo-stabilizer-agent`: agente final con materiales de Aquilo.
 
 Esto permite que MK10 no sea simplemente una receta barata que borra la
 podredumbre, sino una cadena industrial propia.
@@ -235,14 +235,14 @@ Prioridad delicada:
 
 Archivos probables si se implementa:
 
-- `5dim_space_age/prototypes/gen-bio-stabilizer.lua`
-- `5dim_space_age/prototypes/gen-bio-stabilization-recipes.lua`
-- `5dim_space_age/data.lua`
-- `5dim_core/lib/costs/templates/space-age.lua`
-- `5dim_space_age/locale/en/locale.cfg`
-- `5dim_space_age/locale/es/locale.cfg`
-- `5dim_locale/locale/en/5dim_space_age.cfg`
-- `5dim_locale/locale/en.example/5dim_space_age.cfg`
+- `dimensional-engineering-space-age/prototypes/gen-bio-stabilizer.lua`
+- `dimensional-engineering-space-age/prototypes/gen-bio-stabilization-recipes.lua`
+- `dimensional-engineering-space-age/data.lua`
+- `dimensional-engineering-core/lib/costs/templates/space-age.lua`
+- `dimensional-engineering-space-age/locale/en/locale.cfg`
+- `dimensional-engineering-space-age/locale/es/locale.cfg`
+- `dimensional-engineering-locale/locale/en/dimensional-engineering-space-age.cfg`
+- `dimensional-engineering-locale/locale/en.example/dimensional-engineering-space-age.cfg`
 
 No deberia requerir:
 
