@@ -58,7 +58,7 @@ If you want the whole suite in one step, install **dimensional-engineering-modpa
 ### Utility modules
   - **Modpack**.
     - Metapackage that installs the complete Dimensional Engineering suite in one step **(Requires Bob's Inserters, Space Age and Quality)**.
-  - **Automated Fuel and Ammo**.
+  - **Autofill**.
     - Automatically fills vehicles and buildings when you place them.
   - **Development Tools**.
     - Debug and inspection helpers for balancing, validation and enemy generation work.
