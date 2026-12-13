@@ -1,4 +1,6 @@
-# Dimensional Engineering Mod - Locales
+# Dimensional Engineering - Locales
+
+![Dimensional Engineering - Locales](thumbnail.png)
 
 Play the Dimensional Engineering suite in your language.
 
