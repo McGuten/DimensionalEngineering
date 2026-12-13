@@ -1,32 +1,24 @@
 # Dimensional Engineering - Mining
 
-![Dimensional Engineering - Mining](thumbnail.png)
+<p align="center"><img src="../docs/images/modules/mining.jpg" alt="Dimensional Engineering - Mining" width="512"></p>
 
-Pull more resources out of the map with stronger extraction tools.
+Pull more out of every resource patch.
 
-Dimensional Engineering Mining adds more tiers of drills, pumpjacks and pumps so ore, oil and water extraction can keep pace with a much larger factory.
+Mining continues the extraction buildings past vanilla and adds a way to get water away from the shore.
 
 ## What This Mod Adds
 
-- 10 tiers of electric mining drills.
-- 10 tiers of pumpjacks.
-- 10 tiers of water pumpjacks that can extract water on land.
-- 10 tiers of offshore pumps.
-- Stronger extraction tools for larger production chains.
-
-## Good Fit If You Want
-
-- More raw resource throughput.
-- Better remote outposts and mining expansions.
-- New options for solving water logistics in complex bases.
+- Electric mining drills up to tier 10.
+- Pumpjacks up to tier 10.
+- Offshore pumps up to tier 10.
+- Water pumpjacks, tiers 1 to 10: pump water anywhere on land.
 
 ## Requirements
 
 - Requires dimensional-engineering-core.
 
-## Notes
+## Works Well With
 
-- Water pumpjacks are one of the most practical changes in the module.
-- Pairs well with Dimensional Engineering Resources, Transport and Trains.
+- Resources, Transport, Trains.
 
-Part of the Dimensional Engineering mod collection for Factorio.
+Part of the Dimensional Engineering mod collection for Factorio. Formerly 5Dim's mod.
