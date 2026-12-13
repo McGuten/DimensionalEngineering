@@ -1,6 +1,6 @@
 # Dimensional Engineering - Yeters
 
-![Dimensional Engineering - Yeters](thumbnail.png)
+<p align="center"><img src="../docs/images/modules/yeters.jpg" alt="Dimensional Engineering - Yeters" width="512"></p>
 
 Push past the solar system edge with a new post-edge endgame planet.
 
@@ -48,4 +48,4 @@ Because so many resource chains overlap on one surface, Yeters lets you build a 
 - The spoilage pause preserves partial progress rather than resetting it.
 - This is an early implementation focused on a playable planet, route and discovery. Future passes can add Yeters-specific machinery, compact hybrid assembly lanes and alternate local-fluid recipes.
 
-Part of the Dimensional Engineering mod collection for Factorio.
+Part of the Dimensional Engineering mod collection for Factorio. Formerly 5Dim's mod.
