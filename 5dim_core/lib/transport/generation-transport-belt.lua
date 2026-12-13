@@ -408,6 +408,13 @@ function genTransportBelts(inputs)
     entityLoader1.fast_replaceable_group = "loader-1x1"
     entityLoader1.hidden = false
 
+    -- The vanilla loader-1x1 has no circuit connection; take the 1x2 loader's.
+    local circuitLoader = data.raw["loader"]["loader"]
+    if circuitLoader and circuitLoader.circuit_connector then
+        entityLoader1.circuit_connector = table.deepcopy(circuitLoader.circuit_connector)
+        entityLoader1.circuit_wire_max_distance = circuitLoader.circuit_wire_max_distance
+    end
+
     entityLoader1.belt_animation_set.animation_set.filename =
         "__5dim_transport__/graphics/entities/transport-belt/transport-belt-" .. inputs.number .. ".png"
 
