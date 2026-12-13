@@ -2,7 +2,7 @@ _G.data:extend(
     {
         {
             type = "int-setting",
-            name = "folk-fill-ammo-stack-size",
+            name = "dimensional-engineering-autofill-ammo-stack-size",
             setting_type = "runtime-per-user",
             default_value = 100,
             maximum_value = 100,
@@ -10,7 +10,7 @@ _G.data:extend(
         },
         {
             type = "int-setting",
-            name = "folk-fill-fuel-stack-size",
+            name = "dimensional-engineering-autofill-fuel-stack-size",
             setting_type = "runtime-per-user",
             default_value = 100,
             maximum_value = 100,

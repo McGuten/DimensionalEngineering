@@ -2,7 +2,7 @@
     "name": "dimensional-engineering-autofill",
     "version": "2.1.0",
     "factorio_version": "2.1",
-    "title": "Dimensional Engineering - Automated Fuel & Ammo",
+    "title": "Dimensional Engineering - Autofill",
     "author": "5Dim",
     "homepage": "https://mods.factorio.com/user/McGuten",
     "description": "Place turrets and vehicles ready to use.\n\rAutomatically fills supported turrets with ammo and vehicles with fuel when you place them.\n\rRequires dimensional-engineering-core.\n\rFormerly 5Dim's mod.",

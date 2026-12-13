@@ -125,9 +125,8 @@ end
 
 local getStackSize
 do
-    -- ini == best format ever
-    local iniFuel = "folk-fill-fuel-stack-size"
-    local iniAmmo = "folk-fill-ammo-stack-size"
+    local iniFuel = "dimensional-engineering-autofill-fuel-stack-size"
+    local iniAmmo = "dimensional-engineering-autofill-ammo-stack-size"
     local playerSettings = {}
 
     local type = type
