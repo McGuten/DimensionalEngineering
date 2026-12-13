@@ -1,4 +1,6 @@
-# Dimensional Engineering Mod - Yeters
+# Dimensional Engineering - Yeters
+
+![Dimensional Engineering - Yeters](thumbnail.png)
 
 Push past the solar system edge with a new post-edge endgame planet.
 
