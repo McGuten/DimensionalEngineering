@@ -1,6 +1,6 @@
 # Dimensional Engineering - Autofill
 
-![Dimensional Engineering - Autofill](thumbnail.png)
+<p align="center"><img src="../docs/images/modules/autofill.jpg" alt="Dimensional Engineering - Autofill" width="512"></p>
 
 Place turrets and vehicles ready to use.
 Dimensional Engineering Autofill automatically loads supported turrets with ammo and vehicles with fuel when you place them, so you can build, defend and expand with less micromanagement.
@@ -29,6 +29,8 @@ Dimensional Engineering Autofill automatically loads supported turrets with ammo
 - It does not empty all your ammo or fuel at once.
 - Especially useful if you play with several Dimensional Engineering combat or vehicle modules together.
 
-Part of the Dimensional Engineering mod collection for Factorio.
+Part of the Dimensional Engineering mod collection for Factorio. Formerly 5Dim's mod.
 
 Based on [Automated Fuel & Ammo](https://mods.factorio.com/mod/folk-fill) by folk, licensed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).
+
+Part of the Dimensional Engineering mod collection for Factorio. Formerly 5Dim's mod.
