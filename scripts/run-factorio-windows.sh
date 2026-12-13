@@ -33,7 +33,9 @@ PASSTHROUGH=()
 # Mods que no se sincronizan como habilitados, los mismos que quedan fuera de las
 # suites de validate-factorio-profiles.py y del enlazado de WSL:
 #   - dimensional-engineering-compatibility solo actua sobre mods de terceros.
-DISABLED_MODS=(dimensional-engineering-compatibility)
+#   - dimensional-engineering-modpack no trae contenido y exige compatibility:
+#     habilitado sin el, el juego no arranca.
+DISABLED_MODS=(dimensional-engineering-compatibility dimensional-engineering-modpack)
 
 usage() {
     awk 'NR > 1 { if ($0 !~ /^#/) exit; sub(/^# ?/, ""); print }' "${BASH_SOURCE[0]}"
