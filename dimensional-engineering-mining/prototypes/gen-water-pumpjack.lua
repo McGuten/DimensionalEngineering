@@ -1,73 +1,75 @@
 -------------------------------------------------------------------------------
--- 5Dim's Mining - Electric Mining Drill Generation
--- Uses the centralized cost system from 5dim_core
+-- Dimensional Engineering Mining - Water Pumpjack Generation
+-- Uses the centralized cost system from dimensional-engineering-core
 -------------------------------------------------------------------------------
 
-local genMiningDrills = require("__5dim_core__.lib.mining.generation-electric-mining-drill")
+require("__dimensional-engineering-core__.lib.mining.generation-water-pumpjack")
 
-local CostConfig = require("__5dim_core__.lib.costs.config")
-local CostCalculator = require("__5dim_core__.lib.costs.calculator")
-local RecipeTemplates = require("__5dim_core__.lib.recipe-templates")
+local CostConfig = require("__dimensional-engineering-core__.lib.costs.config")
+local CostCalculator = require("__dimensional-engineering-core__.lib.costs.calculator")
+local RecipeTemplates = require("__dimensional-engineering-core__.lib.recipe-templates")
 
 -------------------------------------------------------------------------------
 -- BASE CONFIGURATION
 -------------------------------------------------------------------------------
 
-local baseSpeed = 0.5
+local baseSpeed = 20
 local baseModules = 2
 local baseEnergy = 90
-local baseEmissions = 10
-local baseTechCount = 200
+local baseEmissions = 0
+local baseTechCount = 150
 
-local miningDrillTechCounts = {
-    [2] = 450,
-    [3] = 700,
-    [4] = 1050,
-    [5] = 1500,
-    [6] = 2100,
-    [7] = 2800,
-    [8] = 3600,
-    [9] = 4500,
-    [10] = 5500
+local waterPumpjackTechCounts = {
+    [1] = 180,
+    [2] = 320,
+    [3] = 500,
+    [4] = 800,
+    [5] = 1200,
+    [6] = 1700,
+    [7] = 2300,
+    [8] = 3000,
+    [9] = 3800,
+    [10] = 4700
 }
 
-local miningDrillSpaceAgeMaterials = {
+local waterPumpjackSpaceAgeMaterials = {
     [5] = { name = "calcite", amount = 12, category = "metallurgy" },
-    [6] = { type = "fluid", name = "molten-iron", amount = 140, category = "metallurgy" },
-    [7] = { name = "tungsten-plate", amount = 10, category = "metallurgy" },
-    [8] = { name = "holmium-plate", amount = 10, category = "electromagnetics" },
-    [9] = { name = "supercapacitor", amount = 6, category = "electromagnetics" },
-    [10] = { name = "fusion-power-cell", amount = 4, category = "cryogenics" }
+    [6] = { type = "fluid", name = "holmium-solution", amount = 120, category = "electromagnetics" },
+    [7] = { type = "fluid", name = "electrolyte", amount = 120, category = "electromagnetics" },
+    [8] = { name = "supercapacitor", amount = 6, category = "electromagnetics" },
+    [9] = { name = "superconductor", amount = 6, category = "electromagnetics" },
+    [10] = { type = "fluid", name = "fluoroketone-cold", amount = 120, category = "cryogenics" }
 }
 
-local miningDrillSpaceAgeSciencePacks = {
+local waterPumpjackSpaceAgeSciencePacks = {
     [5] = { "space-science-pack", "metallurgic-science-pack" },
-    [6] = { "space-science-pack", "metallurgic-science-pack" },
-    [7] = { "space-science-pack", "metallurgic-science-pack" },
+    [6] = { "space-science-pack", "electromagnetic-science-pack" },
+    [7] = { "space-science-pack", "electromagnetic-science-pack" },
     [8] = { "space-science-pack", "electromagnetic-science-pack" },
     [9] = { "space-science-pack", "electromagnetic-science-pack" },
     [10] = { "space-science-pack", "cryogenic-science-pack" }
 }
 
-local miningDrillSpaceAgeDeltaPrerequisites = {
+local waterPumpjackSpaceAgeDeltaPrerequisites = {
     [5] = "foundry",
-    [6] = "foundry",
-    [7] = "tungsten-steel",
+    [6] = "holmium-processing",
+    [7] = "electromagnetic-plant",
     [8] = "electromagnetic-plant",
     [9] = "electromagnetic-plant",
-    [10] = "fusion-reactor"
+    [10] = "cryogenic-plant"
 }
 
-local miningDrillDeltaPrerequisites = {
+local waterPumpjackDeltaPrerequisites = {
+    [1] = "steel-processing",
     [2] = "steel-processing",
-    [3] = "concrete",
+    [3] = "fluid-handling",
     [4] = "engine",
-    [5] = "electric-engine",
-    [6] = "advanced-circuit",
+    [5] = "battery",
+    [6] = "electric-engine",
     [7] = "processing-unit",
     [8] = "low-density-structure",
-    [9] = "productivity-module-2",
-    [10] = "speed-module-3"
+    [9] = "speed-module-2",
+    [10] = "productivity-module-2"
 }
 
 local function copyPrerequisites(values)
@@ -94,50 +96,59 @@ local function addPrerequisiteIfMissing(prerequisites, prerequisite)
     table.insert(prerequisites, prerequisite)
 end
 
-local function getMiningDrillDeltaPrerequisite(tier)
-    if CostConfig.shouldUseSpaceAgeMaterials() and miningDrillSpaceAgeDeltaPrerequisites[tier] then
-        return miningDrillSpaceAgeDeltaPrerequisites[tier]
+local function getWaterPumpjackDeltaPrerequisite(tier)
+    if CostConfig.shouldUseSpaceAgeMaterials() and waterPumpjackSpaceAgeDeltaPrerequisites[tier] then
+        return waterPumpjackSpaceAgeDeltaPrerequisites[tier]
     end
 
-    return miningDrillDeltaPrerequisites[tier]
+    return waterPumpjackDeltaPrerequisites[tier]
 end
 
 -------------------------------------------------------------------------------
 -- TIER DEFINITIONS
--- Each tier defines: speed bonus, module bonus, order, vanilla flag
+-- Each tier defines: speed bonus, module bonus, order
+-- Note: Water pumpjack tier 1 is NOT vanilla, all tiers are new
 -------------------------------------------------------------------------------
 
 local tierConfig = {
-    [1]  = { speedBonus = 0,   moduleBonus = 0, order = "a", isVanilla = true },
-    [2]  = { speedBonus = 0.4, moduleBonus = 1, order = "b" },
-    [3]  = { speedBonus = 0.8, moduleBonus = 1, order = "c" },
-    [4]  = { speedBonus = 1.3, moduleBonus = 2, order = "d" },
-    [5]  = { speedBonus = 1.8, moduleBonus = 2, order = "e" },
-    [6]  = { speedBonus = 2.3, moduleBonus = 2, order = "f" },
-    [7]  = { speedBonus = 2.9, moduleBonus = 3, order = "g" },
-    [8]  = { speedBonus = 3.5, moduleBonus = 3, order = "h" },
-    [9]  = { speedBonus = 4.1, moduleBonus = 3, order = "i" },
-    [10] = { speedBonus = 4.7, moduleBonus = 3, order = "j" }
+    [1]  = { speedBonus = 0,  moduleBonus = 0, order = "a" },
+    [2]  = { speedBonus = 4,  moduleBonus = 1, order = "b" },
+    [3]  = { speedBonus = 8, moduleBonus = 1, order = "c" },
+    [4]  = { speedBonus = 12, moduleBonus = 2, order = "d" },
+    [5]  = { speedBonus = 16, moduleBonus = 2, order = "e" },
+    [6]  = { speedBonus = 20, moduleBonus = 2, order = "f" },
+    [7]  = { speedBonus = 24, moduleBonus = 3, order = "g" },
+    [8]  = { speedBonus = 28, moduleBonus = 3, order = "h" },
+    [9]  = { speedBonus = 31, moduleBonus = 3, order = "i" },
+    [10] = { speedBonus = 34, moduleBonus = 3, order = "j" }
 }
 
 -------------------------------------------------------------------------------
 -- TECHNOLOGY CONFIGURATION BY TIER
+-- Note: All tiers have technology since none are vanilla
 -------------------------------------------------------------------------------
 
 local techConfig = {
-    [2] = {
+    [1] = {
         basePacks = {
             { "automation-science-pack", 1 },
             { "logistic-science-pack", 1 }
         },
         prerequisites = { "automation-2", "logistic-science-pack" }
     },
+    [2] = {
+        basePacks = {
+            { "automation-science-pack", 1 },
+            { "logistic-science-pack", 1 }
+        },
+        prerequisites = { "dimensional-engineering-water-pumpjack-1" }
+    },
     [3] = {
         basePacks = {
             { "automation-science-pack", 1 },
             { "logistic-science-pack", 1 }
         },
-        prerequisites = { "5d-mining-1" }
+        prerequisites = { "dimensional-engineering-water-pumpjack-2" }
     },
     [4] = {
         basePacks = {
@@ -145,7 +156,7 @@ local techConfig = {
             { "logistic-science-pack", 1 },
             { "chemical-science-pack", 1 }
         },
-        prerequisites = { "5d-mining-2", "chemical-science-pack" }
+        prerequisites = { "dimensional-engineering-water-pumpjack-3", "chemical-science-pack" }
     },
     [5] = {
         basePacks = {
@@ -154,7 +165,7 @@ local techConfig = {
             { "chemical-science-pack", 1 },
             { "production-science-pack", 1 }
         },
-        prerequisites = { "5d-mining-3", "production-science-pack" }
+        prerequisites = { "dimensional-engineering-water-pumpjack-4", "production-science-pack" }
     },
     [6] = {
         basePacks = {
@@ -163,16 +174,17 @@ local techConfig = {
             { "chemical-science-pack", 1 },
             { "production-science-pack", 1 }
         },
-        prerequisites = { "5d-mining-4", "production-science-pack" }
+        prerequisites = { "dimensional-engineering-water-pumpjack-5" }
     },
     [7] = {
         basePacks = {
             { "automation-science-pack", 1 },
             { "logistic-science-pack", 1 },
             { "chemical-science-pack", 1 },
-            { "production-science-pack", 1 }
+            { "production-science-pack", 1 },
+            { "utility-science-pack", 1 }
         },
-        prerequisites = { "5d-mining-5" }
+        prerequisites = { "dimensional-engineering-water-pumpjack-6", "utility-science-pack" }
     },
     [8] = {
         basePacks = {
@@ -182,7 +194,7 @@ local techConfig = {
             { "production-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "5d-mining-6", "utility-science-pack" }
+        prerequisites = { "dimensional-engineering-water-pumpjack-7" }
     },
     [9] = {
         basePacks = {
@@ -192,7 +204,7 @@ local techConfig = {
             { "production-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "5d-mining-7" }
+        prerequisites = { "dimensional-engineering-water-pumpjack-8" }
     },
     [10] = {
         basePacks = {
@@ -202,7 +214,7 @@ local techConfig = {
             { "production-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "5d-mining-8" }
+        prerequisites = { "dimensional-engineering-water-pumpjack-9" }
     }
 }
 
@@ -225,59 +237,56 @@ for tier = 1, 10 do
 
     modules = CostCalculator.applyT10CapstoneModuleBonus(modules, tier, 10, previousModules)
     local energy = CostCalculator.scaleMachineEnergy(baseEnergy, tier)
-    local emissions = CostCalculator.scalePollution(baseEmissions, baseSpeed, speed, 0.6)
+    local emissions = CostCalculator.scalePollution(baseEmissions, baseSpeed, speed)
     
     -- Get ingredients from template and process them
-    local baseIngredients = RecipeTemplates.miningDrill[tier]
+    local baseIngredients = RecipeTemplates.waterPumpjack[tier]
     local ingredients = CostCalculator.processIngredients(baseIngredients, tier, {
         isBulkItem = false,
         skipTierScaling = true,  -- Templates already have tier-appropriate amounts
         applyMachineRecipeProgression = true,
-        spaceAgeMaterialOverrides = miningDrillSpaceAgeMaterials,
+        spaceAgeMaterialOverrides = waterPumpjackSpaceAgeMaterials,
         replaceSpaceAgeDelta = true
     })
     
     -- Determine next upgrade (nil for tier 10)
     local nextUpgrade = nil
     if tier < 10 then
-        nextUpgrade = "5d-electric-mining-drill-" .. string.format("%02d", tier + 1)
+        nextUpgrade = "dimensional-engineering-water-pumpjack-" .. string.format("%02d", tier + 1)
     end
     
-    -- Build tech configuration if not vanilla (tier 1)
+    -- Build tech configuration (all tiers have tech since none are vanilla)
     local tech = nil
-    if tier > 1 and techConfig[tier] then
+    if techConfig[tier] then
         local tc = techConfig[tier]
         local prerequisites = copyPrerequisites(tc.prerequisites)
 
-        addPrerequisiteIfMissing(prerequisites, getMiningDrillDeltaPrerequisite(tier))
+        addPrerequisiteIfMissing(prerequisites, getWaterPumpjackDeltaPrerequisite(tier))
 
         tech = {
-            number = tier - 1,
+            number = tier,
             count = CostCalculator.calculateMachineTechCount(baseTechCount, tier),
             packs = CostCalculator.getTechPacks(tc.basePacks, tier, {
-                spaceAgePackOverrides = miningDrillSpaceAgeSciencePacks,
+                spaceAgePackOverrides = waterPumpjackSpaceAgeSciencePacks,
                 forceSpaceAgePackOverrides = CostConfig.shouldUseSpaceAgeMaterials()
             }),
             prerequisites = prerequisites
         }
     end
     
-    -- Generate the mining drill
-    genMiningDrills {
+    -- Generate the water pumpjack
+    genWaterPumpjacks {
         number = tierNum,
-        subgroup = "mining-speed",
+        subgroup = "liquid-water",
         craftingSpeed = speed,
         moduleSlots = modules,
         energyUsage = energy,
-        new = not config.isVanilla,
+        new = true,  -- All water pumpjacks are new (not vanilla)
         order = config.order,
         ingredients = ingredients,
         pollution = { pollution = emissions },
         nextUpdate = nextUpgrade,
-        recipeCategory = CostCalculator.getSpaceAgeRecipeCategory(tier, miningDrillSpaceAgeMaterials),
+        recipeCategory = CostCalculator.getSpaceAgeRecipeCategory(tier, waterPumpjackSpaceAgeMaterials),
         tech = tech
     }
 end
-
--- Log configuration at startup
-CostConfig.printDebugInfo()

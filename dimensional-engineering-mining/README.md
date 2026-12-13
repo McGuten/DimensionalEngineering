@@ -1,8 +1,8 @@
-# 5Dim's Mod - Mining
+# Dimensional Engineering Mod - Mining
 
 Pull more resources out of the map with stronger extraction tools.
 
-5Dim Mining adds more tiers of drills, pumpjacks and pumps so ore, oil and water extraction can keep pace with a much larger factory.
+Dimensional Engineering Mining adds more tiers of drills, pumpjacks and pumps so ore, oil and water extraction can keep pace with a much larger factory.
 
 ## What This Mod Adds
 
@@ -20,11 +20,11 @@ Pull more resources out of the map with stronger extraction tools.
 
 ## Requirements
 
-- Requires 5dim_core.
+- Requires dimensional-engineering-core.
 
 ## Notes
 
 - Water pumpjacks are one of the most practical changes in the module.
-- Pairs well with 5Dim Resources, Transport and Trains.
+- Pairs well with Dimensional Engineering Resources, Transport and Trains.
 
-Part of the 5Dim mod collection for Factorio.
+Part of the Dimensional Engineering mod collection for Factorio.

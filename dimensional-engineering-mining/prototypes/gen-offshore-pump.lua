@@ -1,13 +1,13 @@
 -------------------------------------------------------------------------------
--- 5Dim's Mining - Offshore Pump Generation
--- Uses the centralized cost system from 5dim_core
+-- Dimensional Engineering Mining - Offshore Pump Generation
+-- Uses the centralized cost system from dimensional-engineering-core
 -------------------------------------------------------------------------------
 
-require("__5dim_core__.lib.mining.generation-offshore-pump")
+require("__dimensional-engineering-core__.lib.mining.generation-offshore-pump")
 
-local CostConfig = require("__5dim_core__.lib.costs.config")
-local CostCalculator = require("__5dim_core__.lib.costs.calculator")
-local RecipeTemplates = require("__5dim_core__.lib.recipe-templates")
+local CostConfig = require("__dimensional-engineering-core__.lib.costs.config")
+local CostCalculator = require("__dimensional-engineering-core__.lib.costs.calculator")
+local RecipeTemplates = require("__dimensional-engineering-core__.lib.recipe-templates")
 
 -------------------------------------------------------------------------------
 -- BASE CONFIGURATION
@@ -129,7 +129,7 @@ local techConfig = {
             { "automation-science-pack", 1 },
             { "logistic-science-pack", 1 }
         },
-        prerequisites = { "5d-offshore-pump-1" }
+        prerequisites = { "dimensional-engineering-offshore-pump-1" }
     },
     [4] = {
         basePacks = {
@@ -137,7 +137,7 @@ local techConfig = {
             { "logistic-science-pack", 1 },
             { "chemical-science-pack", 1 }
         },
-        prerequisites = { "5d-offshore-pump-2", "chemical-science-pack" }
+        prerequisites = { "dimensional-engineering-offshore-pump-2", "chemical-science-pack" }
     },
     [5] = {
         basePacks = {
@@ -145,7 +145,7 @@ local techConfig = {
             { "logistic-science-pack", 1 },
             { "chemical-science-pack", 1 }
         },
-        prerequisites = { "5d-offshore-pump-3" }
+        prerequisites = { "dimensional-engineering-offshore-pump-3" }
     },
     [6] = {
         basePacks = {
@@ -154,7 +154,7 @@ local techConfig = {
             { "chemical-science-pack", 1 },
             { "production-science-pack", 1 }
         },
-        prerequisites = { "5d-offshore-pump-4", "production-science-pack" }
+        prerequisites = { "dimensional-engineering-offshore-pump-4", "production-science-pack" }
     },
     [7] = {
         basePacks = {
@@ -163,7 +163,7 @@ local techConfig = {
             { "chemical-science-pack", 1 },
             { "production-science-pack", 1 }
         },
-        prerequisites = { "5d-offshore-pump-5" }
+        prerequisites = { "dimensional-engineering-offshore-pump-5" }
     },
     [8] = {
         basePacks = {
@@ -172,7 +172,7 @@ local techConfig = {
             { "chemical-science-pack", 1 },
             { "production-science-pack", 1 }
         },
-        prerequisites = { "5d-offshore-pump-6" }
+        prerequisites = { "dimensional-engineering-offshore-pump-6" }
     },
     [9] = {
         basePacks = {
@@ -182,7 +182,7 @@ local techConfig = {
             { "production-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "5d-offshore-pump-7", "utility-science-pack" }
+        prerequisites = { "dimensional-engineering-offshore-pump-7", "utility-science-pack" }
     },
     [10] = {
         basePacks = {
@@ -192,7 +192,7 @@ local techConfig = {
             { "production-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "5d-offshore-pump-8" }
+        prerequisites = { "dimensional-engineering-offshore-pump-8" }
     }
 }
 
@@ -221,7 +221,7 @@ for tier = 1, 10 do
     -- Determine next upgrade (nil for tier 10)
     local nextUpgrade = nil
     if tier < 10 then
-        nextUpgrade = "5d-offshore-pump-" .. string.format("%02d", tier + 1)
+        nextUpgrade = "dimensional-engineering-offshore-pump-" .. string.format("%02d", tier + 1)
     end
     
     -- Build tech configuration if not vanilla (tier 1)
