@@ -1,31 +1,23 @@
 # Dimensional Engineering - Logistics
 
-![Dimensional Engineering - Logistics](thumbnail.png)
+<p align="center"><img src="../docs/images/modules/logistics.jpg" alt="Dimensional Engineering - Logistics" width="512"></p>
 
-Make your robot network faster, wider and more capable.
+Faster, wider, more capable robot networks.
 
-Dimensional Engineering Logistic adds more tiers of robots and roboports so construction, supply and large-area automation can scale much further than vanilla.
+Logistics continues robots and roboports past vanilla, and adds roboports built for a single job.
 
 ## What This Mod Adds
 
-- 10 tiers of construction robots.
-- 10 tiers of logistic robots.
-- 10 tiers of roboports.
-- Stronger robot coverage and better logistics network growth.
-
-## Good Fit If You Want
-
-- Faster construction across large areas.
-- Better robot-based malls and supply systems.
-- A stronger late-game logistics network than vanilla offers.
+- Construction and logistic robots up to tier 10.
+- Roboports up to tier 10.
+- Specialised roboports, tiers 1 to 10: charging-only, compact, construction-only and logistic-only.
 
 ## Requirements
 
 - Requires dimensional-engineering-core.
 
-## Notes
+## Works Well With
 
-- Pairs especially well with Dimensional Engineering Storage and Transport.
-- Great for players who lean heavily on bots and large build projects.
+- Storage, Transport.
 
-Part of the Dimensional Engineering mod collection for Factorio.
+Part of the Dimensional Engineering mod collection for Factorio. Formerly 5Dim's mod.
