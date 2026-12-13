@@ -1,0 +1,15 @@
+{
+    "name": "dimensional-engineering-dev",
+    "version": "2.1.0",
+    "title": "Dimensional Engineering - Development Tools",
+    "author": "5Dim",
+    "contact": "",
+    "homepage": "",
+    "description": "Internal testing tools for Dimensional Engineering development.\n\rDevelopment-only module for debugging, inspection and balance checks while working on the suite.\n\rNot intended for normal gameplay.",
+    "factorio_version": "2.1",
+    "dependencies": [
+        "base >= 2.0.0",
+        "dimensional-engineering-core",
+        "? dimensional-engineering-enemies"
+    ]
+}

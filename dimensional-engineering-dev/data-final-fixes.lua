@@ -1,10 +1,10 @@
--- 5Dim's Development Tools
+-- Dimensional Engineering Development Tools
 -- Final fixes stage debugging (after all mods have loaded)
 
 local DevTools = require("lib.dev-tools")
 
 log("================================================================================")
-log("[5dim_dev] Final Stage Report - All Mods Loaded")
+log("[dimensional-engineering-dev] Final Stage Report - All Mods Loaded")
 log("================================================================================")
 
 -- Final report of all spawners
@@ -20,5 +20,5 @@ DevTools.reportSpawnerUnits()
 DevTools.reportEnemySummary()
 
 log("================================================================================")
-log("[5dim_dev] Final Stage Report Complete")
+log("[dimensional-engineering-dev] Final Stage Report Complete")
 log("================================================================================")

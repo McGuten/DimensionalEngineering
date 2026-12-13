@@ -1,13 +1,13 @@
--- 5Dim's Development Tools
+-- Dimensional Engineering Development Tools
 -- Runtime debugging, commands and GUI
 -- Updated for TypeMultipliers system with DYNAMIC configuration loading
 
 -- =============================================================================
 -- DYNAMIC CONFIGURATION LOADING
 -- =============================================================================
--- This module now loads configuration dynamically from 5dim_enemies via
+-- This module now loads configuration dynamically from dimensional-engineering-enemies via
 -- remote interface. This means adding new enemy types only requires updating
--- 5dim_enemies - no changes needed here!
+-- dimensional-engineering-enemies - no changes needed here!
 -- =============================================================================
 
 local TierConfig = nil
@@ -16,7 +16,7 @@ local TypeOrder = nil
 local CategoryDisplay = nil
 local configLoaded = false
 
--- Fallback configuration (used if 5dim_enemies is not loaded)
+-- Fallback configuration (used if dimensional-engineering-enemies is not loaded)
 local FallbackConfig = {
     COUNT = 10,
     base = {
@@ -79,14 +79,14 @@ local FallbackTypeDisplay = {
 
 local FallbackTypeOrder = {"normal"}
 
--- Load configuration from 5dim_enemies remote interface
+-- Load configuration from dimensional-engineering-enemies remote interface
 local function loadConfig()
     if configLoaded then return end
     
-    -- Check if 5dim_enemies remote interface is available
-    if remote.interfaces["5dim_enemies"] then
+    -- Check if dimensional-engineering-enemies remote interface is available
+    if remote.interfaces["dimensional-engineering-enemies"] then
         local success, config = pcall(function()
-            return remote.call("5dim_enemies", "get_config")
+            return remote.call("dimensional-engineering-enemies", "get_config")
         end)
         
         if success and config then
@@ -101,13 +101,13 @@ local function loadConfig()
             TypeDisplay = config.TypeDisplay
             TypeOrder = config.TypeOrder
             configLoaded = true
-            log("[5dim_dev] Configuration loaded dynamically from 5dim_enemies")
+            log("[dimensional-engineering-dev] Configuration loaded dynamically from dimensional-engineering-enemies")
             return
         end
     end
     
     -- Fallback to hardcoded config if remote interface not available
-    log("[5dim_dev] WARNING: 5dim_enemies remote interface not available, using fallback config")
+    log("[dimensional-engineering-dev] WARNING: dimensional-engineering-enemies remote interface not available, using fallback config")
     TierConfig = FallbackConfig
     TypeDisplay = FallbackTypeDisplay
     TypeOrder = FallbackTypeOrder
@@ -280,8 +280,8 @@ end
 -- UTILITY FUNCTIONS
 -- =============================================================================
 local function log_msg(msg)
-    game.print("[5dim_dev] " .. msg)
-    log("[5dim_dev] " .. msg)
+    game.print("[dimensional-engineering-dev] " .. msg)
+    log("[dimensional-engineering-dev] " .. msg)
 end
 
 -- =============================================================================
@@ -304,8 +304,8 @@ end
 -- =============================================================================
 -- GUI CREATION
 -- =============================================================================
-local GUI_NAME = "5dim_dev_gui"
-local BUTTON_NAME = "5dim_dev_toggle_button"
+local GUI_NAME = "dimensional-engineering-dev-gui"
+local BUTTON_NAME = "dimensional-engineering-dev-toggle-button"
 
 local function destroy_gui(player)
     if player.gui.screen[GUI_NAME] then
@@ -331,7 +331,7 @@ local function create_gui(player)
         type = "frame",
         name = GUI_NAME,
         direction = "vertical",
-        caption = "5Dim Enemy Debug - TypeMultipliers"
+        caption = "Dimensional Engineering Enemy Debug - TypeMultipliers"
     }
     frame.auto_center = true
     
@@ -343,7 +343,7 @@ local function create_gui(player)
     spacer.style.horizontally_stretchable = true
     header.add{
         type = "sprite-button",
-        name = "5dim_dev_close",
+        name = "dimensional-engineering-dev-close",
         sprite = "utility/close",
         style = "frame_action_button",
         tooltip = "Close"
@@ -386,7 +386,7 @@ local function create_gui(player)
     
     local type_dropdown = type_flow.add{
         type = "drop-down",
-        name = "5dim_dev_type_dropdown",
+        name = "dimensional-engineering-dev-type-dropdown",
         items = typeItems,
         selected_index = typeIndex
     }
@@ -411,7 +411,7 @@ local function create_gui(player)
     
     local category_dropdown = type_flow.add{
         type = "drop-down",
-        name = "5dim_dev_category_dropdown",
+        name = "dimensional-engineering-dev-category-dropdown",
         items = categoryItems,
         selected_index = categoryIndex
     }
@@ -458,7 +458,7 @@ local function create_gui(player)
     local toggle_flow = stats_frame.add{type = "flow", direction = "horizontal"}
     toggle_flow.add{
         type = "checkbox",
-        name = "5dim_dev_show_all_tiers",
+        name = "dimensional-engineering-dev-show-all-tiers",
         caption = "Show all tiers (not just active)",
         state = settings.show_all_tiers
     }
@@ -536,7 +536,7 @@ local function create_gui(player)
     
     local slider = slider_flow.add{
         type = "slider",
-        name = "5dim_dev_evolution_slider",
+        name = "dimensional-engineering-dev-evolution-slider",
         minimum_value = 0,
         maximum_value = 100,
         value = evolution * 100
@@ -545,14 +545,14 @@ local function create_gui(player)
     
     local slider_label = slider_flow.add{
         type = "label",
-        name = "5dim_dev_evolution_label",
+        name = "dimensional-engineering-dev-evolution-label",
         caption = string.format("%.0f%%", evolution * 100)
     }
     slider_label.style.width = 50
     
     slider_flow.add{
         type = "button",
-        name = "5dim_dev_apply_evolution",
+        name = "dimensional-engineering-dev-apply-evolution",
         caption = "Apply",
         tooltip = "Set evolution factor to this value"
     }
@@ -563,21 +563,21 @@ local function create_gui(player)
     
     button_frame.add{
         type = "button",
-        name = "5dim_dev_refresh",
+        name = "dimensional-engineering-dev-refresh",
         caption = "Refresh",
         tooltip = "Update displayed values"
     }
     
     button_frame.add{
         type = "button",
-        name = "5dim_dev_list_spawners_btn",
+        name = "dimensional-engineering-dev-list-spawners-btn",
         caption = "List Spawners",
         tooltip = "List all spawners on current surface"
     }
     
     button_frame.add{
         type = "button",
-        name = "5dim_dev_list_units_btn",
+        name = "dimensional-engineering-dev-list-units-btn",
         caption = "List Units",
         tooltip = "List all units on current surface"
     }
@@ -594,8 +594,8 @@ local function create_toggle_button(player)
     player.gui.top.add{
         type = "sprite-button",
         name = BUTTON_NAME,
-        sprite = "5dim-dev-icon",
-        tooltip = "5Dim Enemy Debug GUI"
+        sprite = "dimensional-engineering-dev-icon",
+        tooltip = "Dimensional Engineering Enemy Debug GUI"
     }
 end
 
@@ -621,16 +621,16 @@ local function on_gui_click(event)
     
     if name == BUTTON_NAME then
         toggle_gui(player)
-    elseif name == "5dim_dev_close" then
+    elseif name == "dimensional-engineering-dev-close" then
         destroy_gui(player)
-    elseif name == "5dim_dev_refresh" then
+    elseif name == "dimensional-engineering-dev-refresh" then
         create_gui(player)
-    elseif name == "5dim_dev_apply_evolution" then
+    elseif name == "dimensional-engineering-dev-apply-evolution" then
         local gui = player.gui.screen[GUI_NAME]
         if gui then
             local function findSlider(container)
                 for _, child in pairs(container.children) do
-                    if child.name == "5dim_dev_evolution_slider" then
+                    if child.name == "dimensional-engineering-dev-evolution-slider" then
                         return child
                     elseif child.type == "frame" or child.type == "flow" or child.type == "scroll-pane" then
                         local found = findSlider(child)
@@ -648,7 +648,7 @@ local function on_gui_click(event)
                 create_gui(player)
             end
         end
-    elseif name == "5dim_dev_list_spawners_btn" then
+    elseif name == "dimensional-engineering-dev-list-spawners-btn" then
         local surface = player.surface
         local spawners = surface.find_entities_filtered{type = "unit-spawner"}
         
@@ -663,7 +663,7 @@ local function on_gui_click(event)
         for sname, count in pairs(spawnerCounts) do
             log_msg("  " .. sname .. ": " .. count)
         end
-    elseif name == "5dim_dev_list_units_btn" then
+    elseif name == "dimensional-engineering-dev-list-units-btn" then
         local surface = player.surface
         local units = surface.find_entities_filtered{type = "unit"}
         
@@ -690,7 +690,7 @@ local function on_gui_selection_state_changed(event)
     
     local settings = getPlayerSettings(player.index)
     
-    if element.name == "5dim_dev_type_dropdown" then
+    if element.name == "dimensional-engineering-dev-type-dropdown" then
         -- Map index to type name using TypeOrder
         settings.selected_type = TypeOrder[element.selected_index] or "normal"
         
@@ -709,7 +709,7 @@ local function on_gui_selection_state_changed(event)
         
         create_gui(player)
         
-    elseif element.name == "5dim_dev_category_dropdown" then
+    elseif element.name == "dimensional-engineering-dev-category-dropdown" then
         local availableCategories = TierConfig.typeCategories[settings.selected_type] or {"biter", "spitter", "worm"}
         settings.selected_category = availableCategories[element.selected_index] or "biter"
         create_gui(player)
@@ -723,7 +723,7 @@ local function on_gui_checked_state_changed(event)
     local player = game.get_player(event.player_index)
     if not player then return end
     
-    if element.name == "5dim_dev_show_all_tiers" then
+    if element.name == "dimensional-engineering-dev-show-all-tiers" then
         local settings = getPlayerSettings(player.index)
         settings.show_all_tiers = element.state
         create_gui(player)
@@ -734,7 +734,7 @@ local function on_gui_value_changed(event)
     local element = event.element
     if not element or not element.valid then return end
     
-    if element.name == "5dim_dev_evolution_slider" then
+    if element.name == "dimensional-engineering-dev-evolution-slider" then
         local player = game.get_player(event.player_index)
         if not player then return end
         
@@ -742,7 +742,7 @@ local function on_gui_value_changed(event)
         if gui then
             local function find_and_update_label(container)
                 for _, child in pairs(container.children) do
-                    if child.name == "5dim_dev_evolution_label" then
+                    if child.name == "dimensional-engineering-dev-evolution-label" then
                         child.caption = string.format("%.0f%%", element.slider_value)
                         return true
                     elseif child.type == "frame" or child.type == "flow" or child.type == "scroll-pane" then
@@ -764,17 +764,17 @@ local function on_player_created(event)
 end
 
 local function on_init()
-    loadConfig()  -- Load configuration from 5dim_enemies
+    loadConfig()  -- Load configuration from dimensional-engineering-enemies
     storage.player_settings = {}
     for _, player in pairs(game.players) do
         create_toggle_button(player)
     end
-    game.print("[5dim_dev] Development tools loaded. Type /5d-help for commands or click the debug button.")
+    game.print("[dimensional-engineering-dev] Development tools loaded. Type /dimensional-engineering-help for commands or click the debug button.")
 end
 
 local function on_configuration_changed()
     configLoaded = false  -- Force reload on configuration change
-    loadConfig()  -- Reload configuration from 5dim_enemies
+    loadConfig()  -- Reload configuration from dimensional-engineering-enemies
     if not storage.player_settings then
         storage.player_settings = {}
     end
@@ -782,14 +782,14 @@ local function on_configuration_changed()
         create_toggle_button(player)
         destroy_gui(player)
     end
-    game.print("[5dim_dev] Development tools updated. Configuration reloaded from 5dim_enemies.")
+    game.print("[dimensional-engineering-dev] Development tools updated. Configuration reloaded from dimensional-engineering-enemies.")
 end
 
 -- =============================================================================
 -- CONSOLE COMMANDS
 -- =============================================================================
 
-commands.add_command("5d-list-spawners", "List all spawners on the current surface", function(cmd)
+commands.add_command("dimensional-engineering-list-spawners", "List all spawners on the current surface", function(cmd)
     local player = game.get_player(cmd.player_index)
     if not player then return end
     
@@ -815,7 +815,7 @@ commands.add_command("5d-list-spawners", "List all spawners on the current surfa
     end
 end)
 
-commands.add_command("5d-list-units", "List all units on the current surface", function(cmd)
+commands.add_command("dimensional-engineering-list-units", "List all units on the current surface", function(cmd)
     local player = game.get_player(cmd.player_index)
     if not player then return end
     
@@ -841,7 +841,7 @@ commands.add_command("5d-list-units", "List all units on the current surface", f
     end
 end)
 
-commands.add_command("5d-list-worms", "List all worms on the current surface", function(cmd)
+commands.add_command("dimensional-engineering-list-worms", "List all worms on the current surface", function(cmd)
     local player = game.get_player(cmd.player_index)
     if not player then return end
     
@@ -871,7 +871,7 @@ commands.add_command("5d-list-worms", "List all worms on the current surface", f
     end
 end)
 
-commands.add_command("5d-spawn", "Spawn an enemy near you. Usage: /5d-spawn <entity-name> [count]", function(cmd)
+commands.add_command("dimensional-engineering-spawn", "Spawn an enemy near you. Usage: /dimensional-engineering-spawn <entity-name> [count]", function(cmd)
     local player = game.get_player(cmd.player_index)
     if not player then return end
     
@@ -886,8 +886,8 @@ commands.add_command("5d-spawn", "Spawn an enemy near you. Usage: /5d-spawn <ent
     local count = tonumber(args[2]) or 1
     
     if not entityName then
-        log_msg("Usage: /5d-spawn <entity-name> [count]")
-        log_msg("Example: /5d-spawn 5d-fire-spitter-t1 5")
+        log_msg("Usage: /dimensional-engineering-spawn <entity-name> [count]")
+        log_msg("Example: /dimensional-engineering-spawn dimensional-engineering-fire-spitter-t1 5")
         return
     end
     
@@ -911,17 +911,17 @@ commands.add_command("5d-spawn", "Spawn an enemy near you. Usage: /5d-spawn <ent
     log_msg("Spawned " .. spawned .. " x " .. entityName)
 end)
 
-commands.add_command("5d-spawn-spawner", "Spawn a spawner near you. Usage: /5d-spawn-spawner <spawner-name>", function(cmd)
+commands.add_command("dimensional-engineering-spawn-spawner", "Spawn a spawner near you. Usage: /dimensional-engineering-spawn-spawner <spawner-name>", function(cmd)
     local player = game.get_player(cmd.player_index)
     if not player then return end
     
     local spawnerName = cmd.parameter
     
     if not spawnerName then
-        log_msg("Usage: /5d-spawn-spawner <spawner-name>")
+        log_msg("Usage: /dimensional-engineering-spawn-spawner <spawner-name>")
         log_msg("Examples:")
-        log_msg("  /5d-spawn-spawner 5d-fire-spitter-spawner")
-        log_msg("  /5d-spawn-spawner 5d-laser-biter-spawner")
+        log_msg("  /dimensional-engineering-spawn-spawner dimensional-engineering-fire-spitter-spawner")
+        log_msg("  /dimensional-engineering-spawn-spawner dimensional-engineering-laser-biter-spawner")
         return
     end
     
@@ -942,7 +942,7 @@ commands.add_command("5d-spawn-spawner", "Spawn a spawner near you. Usage: /5d-s
     end
 end)
 
-commands.add_command("5d-evolution", "Show current evolution factor", function(cmd)
+commands.add_command("dimensional-engineering-evolution", "Show current evolution factor", function(cmd)
     local player = game.get_player(cmd.player_index)
     if not player then return end
     
@@ -954,13 +954,13 @@ commands.add_command("5d-evolution", "Show current evolution factor", function(c
     log_msg("By killing spawners: " .. string.format("%.4f", enemy_force.get_evolution_factor_by_killing_spawners(player.surface)))
 end)
 
-commands.add_command("5d-set-evolution", "Set evolution factor. Usage: /5d-set-evolution <0.0-1.0>", function(cmd)
+commands.add_command("dimensional-engineering-set-evolution", "Set evolution factor. Usage: /dimensional-engineering-set-evolution <0.0-1.0>", function(cmd)
     local player = game.get_player(cmd.player_index)
     if not player then return end
     
     local value = tonumber(cmd.parameter)
     if not value or value < 0 or value > 1 then
-        log_msg("Usage: /5d-set-evolution <0.0-1.0>")
+        log_msg("Usage: /dimensional-engineering-set-evolution <0.0-1.0>")
         return
     end
     
@@ -968,15 +968,15 @@ commands.add_command("5d-set-evolution", "Set evolution factor. Usage: /5d-set-e
     log_msg("Evolution factor set to " .. value)
 end)
 
-commands.add_command("5d-list-prototypes", "List all 5dim enemy prototypes", function(cmd)
+commands.add_command("dimensional-engineering-list-prototypes", "List all Dimensional Engineering enemy prototypes", function(cmd)
     local player = game.get_player(cmd.player_index)
     if not player then return end
     
-    log_msg("=== 5Dim Enemy Prototypes ===")
+    log_msg("=== Dimensional Engineering Enemy Prototypes ===")
     
     local spawners = {}
     for pname, _ in pairs(prototypes.entity) do
-        if string.find(pname, "^5d%-.*%-spawner$") then
+        if string.find(pname, "^dimensional%-engineering%-.*%-spawner$") then
             table.insert(spawners, pname)
         end
     end
@@ -989,7 +989,7 @@ commands.add_command("5d-list-prototypes", "List all 5dim enemy prototypes", fun
     
     local unitTypes = {}
     for pname, _ in pairs(prototypes.entity) do
-        if string.find(pname, "^5d%-.*%-t1$") and (string.find(pname, "biter") or string.find(pname, "spitter")) then
+        if string.find(pname, "^dimensional%-engineering%-.*%-t1$") and (string.find(pname, "biter") or string.find(pname, "spitter")) then
             table.insert(unitTypes, pname)
         end
     end
@@ -1001,7 +1001,7 @@ commands.add_command("5d-list-prototypes", "List all 5dim enemy prototypes", fun
     end
 end)
 
-commands.add_command("5d-type-stats", "Show stats for a specific type. Usage: /5d-type-stats <type> [category]", function(cmd)
+commands.add_command("dimensional-engineering-type-stats", "Show stats for a specific type. Usage: /dimensional-engineering-type-stats <type> [category]", function(cmd)
     local player = game.get_player(cmd.player_index)
     if not player then return end
     
@@ -1037,28 +1037,28 @@ commands.add_command("5d-type-stats", "Show stats for a specific type. Usage: /5
     end
 end)
 
-commands.add_command("5d-gui", "Toggle the 5Dim debug GUI", function(cmd)
+commands.add_command("dimensional-engineering-gui", "Toggle the Dimensional Engineering debug GUI", function(cmd)
     local player = game.get_player(cmd.player_index)
     if player then
         toggle_gui(player)
     end
 end)
 
-commands.add_command("5d-help", "Show all 5dim development commands", function(cmd)
+commands.add_command("dimensional-engineering-help", "Show all Dimensional Engineering development commands", function(cmd)
     local player = game.get_player(cmd.player_index)
     if not player then return end
     
-    log_msg("=== 5Dim Development Commands ===")
-    log_msg("/5d-gui - Toggle debug GUI")
-    log_msg("/5d-list-spawners - List all spawners on surface")
-    log_msg("/5d-list-units - List all units on surface")
-    log_msg("/5d-list-worms - List all worms on surface")
-    log_msg("/5d-list-prototypes - List all 5dim enemy prototypes")
-    log_msg("/5d-type-stats <type> [category] - Show stats for a type")
-    log_msg("/5d-spawn <name> [count] - Spawn enemies")
-    log_msg("/5d-spawn-spawner <name> - Spawn a spawner")
-    log_msg("/5d-evolution - Show evolution factor")
-    log_msg("/5d-set-evolution <value> - Set evolution factor")
+    log_msg("=== Dimensional Engineering Development Commands ===")
+    log_msg("/dimensional-engineering-gui - Toggle debug GUI")
+    log_msg("/dimensional-engineering-list-spawners - List all spawners on surface")
+    log_msg("/dimensional-engineering-list-units - List all units on surface")
+    log_msg("/dimensional-engineering-list-worms - List all worms on surface")
+    log_msg("/dimensional-engineering-list-prototypes - List all Dimensional Engineering enemy prototypes")
+    log_msg("/dimensional-engineering-type-stats <type> [category] - Show stats for a type")
+    log_msg("/dimensional-engineering-spawn <name> [count] - Spawn enemies")
+    log_msg("/dimensional-engineering-spawn-spawner <name> - Spawn a spawner")
+    log_msg("/dimensional-engineering-evolution - Show evolution factor")
+    log_msg("/dimensional-engineering-set-evolution <value> - Set evolution factor")
 end)
 
 -- =============================================================================

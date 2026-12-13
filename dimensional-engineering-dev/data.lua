@@ -1,12 +1,12 @@
--- 5Dim's Development Tools
+-- Dimensional Engineering Development Tools
 -- Data stage debugging
 
 -- Register sprite for GUI button
 data:extend({
     {
         type = "sprite",
-        name = "5dim-dev-icon",
-        filename = "__5dim_dev__/thumbnail.png",
+        name = "dimensional-engineering-dev-icon",
+        filename = "__dimensional-engineering-dev__/thumbnail.png",
         size = 100,
         scale = 0.36,  -- Scale down 100px thumbnail to ~36px for GUI button
         flags = {"gui-icon"}
@@ -16,7 +16,7 @@ data:extend({
 local DevTools = require("lib.dev-tools")
 
 log("================================================================================")
-log("[5dim_dev] Development Tools Loaded - Data Stage")
+log("[dimensional-engineering-dev] Development Tools Loaded - Data Stage")
 log("================================================================================")
 
 -- Report all spawners in the game
@@ -32,5 +32,5 @@ DevTools.reportDamageTypes()
 DevTools.reportAutoplaceControls()
 
 log("================================================================================")
-log("[5dim_dev] Data Stage Report Complete")
+log("[dimensional-engineering-dev] Data Stage Report Complete")
 log("================================================================================")

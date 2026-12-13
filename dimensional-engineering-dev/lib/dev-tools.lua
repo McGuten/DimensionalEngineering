@@ -1,4 +1,4 @@
--- 5Dim's Development Tools Library
+-- Dimensional Engineering Development Tools Library
 -- Utility functions for debugging and testing
 
 local DevTools = {}
@@ -32,10 +32,10 @@ end
 
 -- Report all unit-spawners in the game
 function DevTools.reportSpawners()
-    log("[5dim_dev] === SPAWNERS REPORT ===")
+    log("[dimensional-engineering-dev] === SPAWNERS REPORT ===")
     
     if not data.raw["unit-spawner"] then
-        log("[5dim_dev] No spawners found in data.raw")
+        log("[dimensional-engineering-dev] No spawners found in data.raw")
         return
     end
     
@@ -51,8 +51,8 @@ function DevTools.reportSpawners()
 
             -- Determine which mod this spawner belongs to
             local modName = "unknown"
-            if string.find(name, "^5d%-") then
-                modName = "5dim_enemies"
+            if string.find(name, "^dimensional%-engineering%-") then
+                modName = "dimensional-engineering-enemies"
             elseif string.find(name, "^biter%-spawner") or string.find(name, "^spitter%-spawner") then
                 modName = "base"
             end
@@ -67,31 +67,31 @@ function DevTools.reportSpawners()
         end
     end
     
-    log("[5dim_dev] Total gameplay spawners: " .. spawnerCount)
-    log("[5dim_dev] Skipped synthetic debug spawners: " .. syntheticSpawnerCount)
+    log("[dimensional-engineering-dev] Total gameplay spawners: " .. spawnerCount)
+    log("[dimensional-engineering-dev] Skipped synthetic debug spawners: " .. syntheticSpawnerCount)
     
     for modName, spawners in pairs(spawnersByMod) do
-        log("[5dim_dev] --- " .. modName .. " (" .. #spawners .. " spawners) ---")
+        log("[dimensional-engineering-dev] --- " .. modName .. " (" .. #spawners .. " spawners) ---")
         for _, s in ipairs(spawners) do
             local autoplaceInfo = s.hasAutoplace and ("order=" .. s.autoplaceOrder) or "NO AUTOPLACE!"
-            log("[5dim_dev]   " .. s.name .. " [" .. autoplaceInfo .. "] units=" .. s.resultUnitsCount)
+            log("[dimensional-engineering-dev]   " .. s.name .. " [" .. autoplaceInfo .. "] units=" .. s.resultUnitsCount)
         end
     end
 end
 
 -- Report all units (biters/spitters) in the game
 function DevTools.reportUnits()
-    log("[5dim_dev] === UNITS REPORT ===")
+    log("[dimensional-engineering-dev] === UNITS REPORT ===")
     
     if not data.raw["unit"] then
-        log("[5dim_dev] No units found in data.raw")
+        log("[dimensional-engineering-dev] No units found in data.raw")
         return
     end
     
     local unitCount = 0
     local unitsByType = {
-        biters_5dim = {},
-        spitters_5dim = {},
+        biters_ours = {},
+        spitters_ours = {},
         biters_vanilla = {},
         spitters_vanilla = {},
         other = {}
@@ -101,10 +101,10 @@ function DevTools.reportUnits()
         unitCount = unitCount + 1
         
         local category = "other"
-        if string.find(name, "^5d%-.*%-biter") then
-            category = "biters_5dim"
-        elseif string.find(name, "^5d%-.*%-spitter") then
-            category = "spitters_5dim"
+        if string.find(name, "^dimensional%-engineering%-.*%-biter") then
+            category = "biters_ours"
+        elseif string.find(name, "^dimensional%-engineering%-.*%-spitter") then
+            category = "spitters_ours"
         elseif string.find(name, "%-biter$") or string.find(name, "%-biter%-") then
             category = "biters_vanilla"
         elseif string.find(name, "%-spitter$") or string.find(name, "%-spitter%-") then
@@ -114,20 +114,20 @@ function DevTools.reportUnits()
         table.insert(unitsByType[category], name)
     end
     
-    log("[5dim_dev] Total units: " .. unitCount)
-    log("[5dim_dev] 5Dim Biters: " .. #unitsByType.biters_5dim)
-    log("[5dim_dev] 5Dim Spitters: " .. #unitsByType.spitters_5dim)
-    log("[5dim_dev] Vanilla Biters: " .. #unitsByType.biters_vanilla)
-    log("[5dim_dev] Vanilla Spitters: " .. #unitsByType.spitters_vanilla)
-    log("[5dim_dev] Other: " .. #unitsByType.other)
+    log("[dimensional-engineering-dev] Total units: " .. unitCount)
+    log("[dimensional-engineering-dev] Dimensional Engineering Biters: " .. #unitsByType.biters_ours)
+    log("[dimensional-engineering-dev] Dimensional Engineering Spitters: " .. #unitsByType.spitters_ours)
+    log("[dimensional-engineering-dev] Vanilla Biters: " .. #unitsByType.biters_vanilla)
+    log("[dimensional-engineering-dev] Vanilla Spitters: " .. #unitsByType.spitters_vanilla)
+    log("[dimensional-engineering-dev] Other: " .. #unitsByType.other)
 end
 
 -- Report all damage types
 function DevTools.reportDamageTypes()
-    log("[5dim_dev] === DAMAGE TYPES REPORT ===")
+    log("[dimensional-engineering-dev] === DAMAGE TYPES REPORT ===")
     
     if not data.raw["damage-type"] then
-        log("[5dim_dev] No damage types found in data.raw")
+        log("[dimensional-engineering-dev] No damage types found in data.raw")
         return
     end
     
@@ -138,18 +138,18 @@ function DevTools.reportDamageTypes()
     
     table.sort(damageTypes)
     
-    log("[5dim_dev] Available damage types (" .. #damageTypes .. "):")
+    log("[dimensional-engineering-dev] Available damage types (" .. #damageTypes .. "):")
     for _, name in ipairs(damageTypes) do
-        log("[5dim_dev]   - " .. name)
+        log("[dimensional-engineering-dev]   - " .. name)
     end
 end
 
 -- Report autoplace controls for enemies
 function DevTools.reportAutoplaceControls()
-    log("[5dim_dev] === AUTOPLACE CONTROLS REPORT ===")
+    log("[dimensional-engineering-dev] === AUTOPLACE CONTROLS REPORT ===")
     
     if not data.raw["autoplace-control"] then
-        log("[5dim_dev] No autoplace controls found")
+        log("[dimensional-engineering-dev] No autoplace controls found")
         return
     end
     
@@ -162,25 +162,25 @@ function DevTools.reportAutoplaceControls()
     
     table.sort(enemyControls)
     
-    log("[5dim_dev] Enemy autoplace controls (" .. #enemyControls .. "):")
+    log("[dimensional-engineering-dev] Enemy autoplace controls (" .. #enemyControls .. "):")
     for _, name in ipairs(enemyControls) do
-        log("[5dim_dev]   - " .. name)
+        log("[dimensional-engineering-dev]   - " .. name)
     end
 end
 
 -- Report what units each spawner can spawn
 function DevTools.reportSpawnerUnits()
-    log("[5dim_dev] === SPAWNER -> UNITS MAPPING ===")
+    log("[dimensional-engineering-dev] === SPAWNER -> UNITS MAPPING ===")
     
     if not data.raw["unit-spawner"] then
-        log("[5dim_dev] No spawners found")
+        log("[dimensional-engineering-dev] No spawners found")
         return
     end
     
-    -- Only report 5dim spawners to keep log readable
+    -- Only report Dimensional Engineering spawners to keep log readable
     for name, spawner in pairs(data.raw["unit-spawner"]) do
-        if string.find(name, "^5d%-") then
-            log("[5dim_dev] " .. name .. ":")
+        if string.find(name, "^dimensional%-engineering%-") then
+            log("[dimensional-engineering-dev] " .. name .. ":")
             if spawner.result_units then
                 for _, result in ipairs(spawner.result_units) do
                     local unitName = result[1]
@@ -191,10 +191,10 @@ function DevTools.reportSpawnerUnits()
                             table.insert(spawnInfo, string.format("%.2f@%.1f", point[2] or point.weight or 0, point[1] or point.evolution_factor or 0))
                         end
                     end
-                    log("[5dim_dev]   -> " .. unitName .. " [" .. table.concat(spawnInfo, ", ") .. "]")
+                    log("[dimensional-engineering-dev]   -> " .. unitName .. " [" .. table.concat(spawnInfo, ", ") .. "]")
                 end
             else
-                log("[5dim_dev]   (no result_units defined!)")
+                log("[dimensional-engineering-dev]   (no result_units defined!)")
             end
         end
     end
@@ -202,7 +202,7 @@ end
 
 -- Report enemy statistics summary
 function DevTools.reportEnemySummary()
-    log("[5dim_dev] === ENEMY SUMMARY ===")
+    log("[dimensional-engineering-dev] === ENEMY SUMMARY ===")
     
     local stats = {
         spawners = { total = 0, with_autoplace = 0, without_autoplace = 0 },
@@ -222,7 +222,7 @@ function DevTools.reportEnemySummary()
                     stats.spawners.with_autoplace = stats.spawners.with_autoplace + 1
                 else
                     stats.spawners.without_autoplace = stats.spawners.without_autoplace + 1
-                    log("[5dim_dev] WARNING: Spawner without autoplace: " .. name)
+                    log("[dimensional-engineering-dev] WARNING: Spawner without autoplace: " .. name)
                 end
             end
         end
@@ -249,21 +249,21 @@ function DevTools.reportEnemySummary()
         end
     end
     
-    log("[5dim_dev] Spawners: " .. stats.spawners.total .. " total (" .. stats.spawners.with_autoplace .. " with autoplace, " .. stats.spawners.without_autoplace .. " without)")
-    log("[5dim_dev] Synthetic debug spawners skipped: " .. stats.synthetic_spawners)
-    log("[5dim_dev] Units: " .. stats.units.total .. " total (" .. stats.units.biters .. " biters, " .. stats.units.spitters .. " spitters)")
-    log("[5dim_dev] Worms: " .. stats.worms.total .. " total")
+    log("[dimensional-engineering-dev] Spawners: " .. stats.spawners.total .. " total (" .. stats.spawners.with_autoplace .. " with autoplace, " .. stats.spawners.without_autoplace .. " without)")
+    log("[dimensional-engineering-dev] Synthetic debug spawners skipped: " .. stats.synthetic_spawners)
+    log("[dimensional-engineering-dev] Units: " .. stats.units.total .. " total (" .. stats.units.biters .. " biters, " .. stats.units.spitters .. " spitters)")
+    log("[dimensional-engineering-dev] Worms: " .. stats.worms.total .. " total")
     
-    -- Calculate expected 5dim enemies
-    local expected5dimBiters = 4 * 10 * 2  -- 4 types * 10 tiers * 2 (normal + behemoth)
-    local expected5dimSpitters = 8 * 10 * 2  -- 8 types * 10 tiers * 2
-    local expected5dimBiterSpawners = 4
-    local expected5dimSpitterSpawners = 8
+    -- Calculate expected Dimensional Engineering enemies
+    local expectedOursBiters = 4 * 10 * 2  -- 4 types * 10 tiers * 2 (normal + behemoth)
+    local expectedOursSpitters = 8 * 10 * 2  -- 8 types * 10 tiers * 2
+    local expectedOursBiterSpawners = 4
+    local expectedOursSpitterSpawners = 8
     
-    log("[5dim_dev] Expected 5dim biters: " .. expected5dimBiters)
-    log("[5dim_dev] Expected 5dim spitters: " .. expected5dimSpitters)
-    log("[5dim_dev] Expected 5dim biter spawners: " .. expected5dimBiterSpawners)
-    log("[5dim_dev] Expected 5dim spitter spawners: " .. expected5dimSpitterSpawners)
+    log("[dimensional-engineering-dev] Expected Dimensional Engineering biters: " .. expectedOursBiters)
+    log("[dimensional-engineering-dev] Expected Dimensional Engineering spitters: " .. expectedOursSpitters)
+    log("[dimensional-engineering-dev] Expected Dimensional Engineering biter spawners: " .. expectedOursBiterSpawners)
+    log("[dimensional-engineering-dev] Expected Dimensional Engineering spitter spawners: " .. expectedOursSpitterSpawners)
 end
 
 return DevTools
