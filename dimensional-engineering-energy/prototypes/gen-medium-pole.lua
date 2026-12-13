@@ -1,13 +1,13 @@
 -------------------------------------------------------------------------------
--- 5Dim's Energy - Medium Electric Pole Generation
--- Uses the centralized cost system from 5dim_core
+-- Dimensional Engineering Energy - Medium Electric Pole Generation
+-- Uses the centralized cost system from dimensional-engineering-core
 -------------------------------------------------------------------------------
 
-require("__5dim_core__.lib.energy.generation-medium-pole")
+require("__dimensional-engineering-core__.lib.energy.generation-medium-pole")
 
-local CostConfig = require("__5dim_core__.lib.costs.config")
-local CostCalculator = require("__5dim_core__.lib.costs.calculator")
-local RecipeTemplates = require("__5dim_core__.lib.recipe-templates")
+local CostConfig = require("__dimensional-engineering-core__.lib.costs.config")
+local CostCalculator = require("__dimensional-engineering-core__.lib.costs.calculator")
+local RecipeTemplates = require("__dimensional-engineering-core__.lib.recipe-templates")
 
 -------------------------------------------------------------------------------
 -- BASE CONFIGURATION
@@ -129,7 +129,7 @@ local techConfig = {
             { "logistic-science-pack", 1 },
             { "chemical-science-pack", 1 }
         },
-        prerequisites = { "5d-substation-1", "5d-medium-electric-pole-1", "5d-big-electric-pole-1", "chemical-science-pack" }
+        prerequisites = { "dimensional-engineering-substation-1", "dimensional-engineering-medium-electric-pole-1", "dimensional-engineering-big-electric-pole-1", "chemical-science-pack" }
     },
     [4] = {
         basePacks = {
@@ -137,7 +137,7 @@ local techConfig = {
             { "logistic-science-pack", 1 },
             { "chemical-science-pack", 1 }
         },
-        prerequisites = { "5d-substation-2", "5d-medium-electric-pole-2", "5d-big-electric-pole-2" }
+        prerequisites = { "dimensional-engineering-substation-2", "dimensional-engineering-medium-electric-pole-2", "dimensional-engineering-big-electric-pole-2" }
     },
     [5] = {
         basePacks = {
@@ -146,7 +146,7 @@ local techConfig = {
             { "chemical-science-pack", 1 },
             { "production-science-pack", 1 }
         },
-        prerequisites = { "5d-substation-3", "5d-medium-electric-pole-3", "5d-big-electric-pole-3", "production-science-pack" }
+        prerequisites = { "dimensional-engineering-substation-3", "dimensional-engineering-medium-electric-pole-3", "dimensional-engineering-big-electric-pole-3", "production-science-pack" }
     },
     [6] = {
         basePacks = {
@@ -155,7 +155,7 @@ local techConfig = {
             { "chemical-science-pack", 1 },
             { "production-science-pack", 1 }
         },
-        prerequisites = { "5d-substation-4", "5d-medium-electric-pole-4", "5d-big-electric-pole-4" }
+        prerequisites = { "dimensional-engineering-substation-4", "dimensional-engineering-medium-electric-pole-4", "dimensional-engineering-big-electric-pole-4" }
     },
     [7] = {
         basePacks = {
@@ -164,7 +164,7 @@ local techConfig = {
             { "chemical-science-pack", 1 },
             { "production-science-pack", 1 }
         },
-        prerequisites = { "5d-substation-5", "5d-medium-electric-pole-5", "5d-big-electric-pole-5" }
+        prerequisites = { "dimensional-engineering-substation-5", "dimensional-engineering-medium-electric-pole-5", "dimensional-engineering-big-electric-pole-5" }
     },
     [8] = {
         basePacks = {
@@ -174,7 +174,7 @@ local techConfig = {
             { "production-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "5d-substation-6", "5d-medium-electric-pole-6", "5d-big-electric-pole-6" }
+        prerequisites = { "dimensional-engineering-substation-6", "dimensional-engineering-medium-electric-pole-6", "dimensional-engineering-big-electric-pole-6" }
     },
     [9] = {
         basePacks = {
@@ -184,7 +184,7 @@ local techConfig = {
             { "production-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "5d-substation-7", "5d-medium-electric-pole-7", "5d-big-electric-pole-7" }
+        prerequisites = { "dimensional-engineering-substation-7", "dimensional-engineering-medium-electric-pole-7", "dimensional-engineering-big-electric-pole-7" }
     },
     [10] = {
         basePacks = {
@@ -194,7 +194,7 @@ local techConfig = {
             { "production-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "5d-substation-8", "5d-medium-electric-pole-8", "5d-big-electric-pole-8" }
+        prerequisites = { "dimensional-engineering-substation-8", "dimensional-engineering-medium-electric-pole-8", "dimensional-engineering-big-electric-pole-8" }
     }
 }
 
@@ -254,7 +254,7 @@ for tier = 1, 10 do
         new = not config.isVanilla,
         order = config.order,
         ingredients = ingredients,
-        nextUpdate = tier < 10 and ("5d-medium-electric-pole-" .. string.format("%02d", tier + 1)) or nil,
+        nextUpdate = tier < 10 and ("dimensional-engineering-medium-electric-pole-" .. string.format("%02d", tier + 1)) or nil,
         recipeCategory = CostCalculator.getSpaceAgeRecipeCategory(tier, mediumPoleSpaceAgeMaterials),
         tech = tech
     }

@@ -1,33 +1,34 @@
 -------------------------------------------------------------------------------
--- 5Dim's Energy - Boiler Generation
--- Uses the centralized cost system from 5dim_core
+-- Dimensional Engineering Energy - Steam Engine Generation
+-- Uses the centralized cost system from dimensional-engineering-core
 -------------------------------------------------------------------------------
 
-require("__5dim_core__.lib.energy.generation-boiler")
+require("__dimensional-engineering-core__.lib.energy.generation-steam-engine")
 
-local CostConfig = require("__5dim_core__.lib.costs.config")
-local CostCalculator = require("__5dim_core__.lib.costs.calculator")
-local RecipeTemplates = require("__5dim_core__.lib.recipe-templates")
+local CostConfig = require("__dimensional-engineering-core__.lib.costs.config")
+local CostCalculator = require("__dimensional-engineering-core__.lib.costs.calculator")
+local RecipeTemplates = require("__dimensional-engineering-core__.lib.recipe-templates")
 
 -------------------------------------------------------------------------------
 -- BASE CONFIGURATION
 -------------------------------------------------------------------------------
 
-local baseCraftingSpeed = 1.8     -- MW de vapor producido (60 vapor/s en vanilla)
+local baseCraftingSpeed = 1        -- Power output multiplier
 local baseModuleSlots = 2
+local baseFluidUsage = 0.5         -- vapor por tick (30 vapor/s en vanilla)
 local baseEmissions = 30
 local baseTechCount = 350
 
-local boilerSpaceAgeMaterials = {
+local steamEngineSpaceAgeMaterials = {
     [5] = { name = "calcite", amount = 20, category = "metallurgy" },
-    [6] = { type = "fluid", name = "molten-iron", amount = 180, category = "metallurgy" },
+    [6] = { type = "fluid", name = "molten-copper", amount = 180, category = "metallurgy" },
     [7] = { name = "tungsten-plate", amount = 12, category = "metallurgy" },
-    [8] = { name = "holmium-plate", amount = 8, category = "electromagnetics" },
-    [9] = { name = "supercapacitor", amount = 6, category = "electromagnetics" },
-    [10] = { type = "fluid", name = "fluoroketone-hot", amount = 120, category = "cryogenics" }
+    [8] = { type = "fluid", name = "electrolyte", amount = 120, category = "electromagnetics" },
+    [9] = { name = "superconductor", amount = 6, category = "electromagnetics" },
+    [10] = { name = "fusion-power-cell", amount = 4, category = "cryogenics" }
 }
 
-local boilerSpaceAgeSciencePacks = {
+local steamEngineSpaceAgeSciencePacks = {
     [5] = { "space-science-pack", "metallurgic-science-pack" },
     [6] = { "space-science-pack", "metallurgic-science-pack" },
     [7] = { "space-science-pack", "metallurgic-science-pack" },
@@ -36,25 +37,25 @@ local boilerSpaceAgeSciencePacks = {
     [10] = { "space-science-pack", "cryogenic-science-pack" }
 }
 
-local boilerSpaceAgeDeltaPrerequisites = {
+local steamEngineSpaceAgeDeltaPrerequisites = {
     [5] = "foundry",
     [6] = "foundry",
     [7] = "tungsten-steel",
     [8] = "electromagnetic-plant",
     [9] = "electromagnetic-plant",
-    [10] = "cryogenic-plant"
+    [10] = "fusion-reactor"
 }
 
-local boilerDeltaPrerequisites = {
+local steamEngineDeltaPrerequisites = {
     [2] = "steel-processing",
     [3] = "fluid-handling",
     [4] = "engine",
-    [5] = "concrete",
-    [6] = "concrete",
-    [7] = "electric-engine",
-    [8] = "processing-unit",
+    [5] = "battery",
+    [6] = "electric-engine",
+    [7] = "concrete",
+    [8] = "concrete",
     [9] = "low-density-structure",
-    [10] = "speed-module-3"
+    [10] = "speed-module-2"
 }
 
 local function copyPrerequisites(values)
@@ -81,12 +82,12 @@ local function addPrerequisiteIfMissing(prerequisites, prerequisite)
     table.insert(prerequisites, prerequisite)
 end
 
-local function getBoilerDeltaPrerequisite(tier)
-    if CostConfig.shouldUseSpaceAgeMaterials() and boilerSpaceAgeDeltaPrerequisites[tier] then
-        return boilerSpaceAgeDeltaPrerequisites[tier]
+local function getSteamEngineDeltaPrerequisite(tier)
+    if CostConfig.shouldUseSpaceAgeMaterials() and steamEngineSpaceAgeDeltaPrerequisites[tier] then
+        return steamEngineSpaceAgeDeltaPrerequisites[tier]
     end
 
-    return boilerDeltaPrerequisites[tier]
+    return steamEngineDeltaPrerequisites[tier]
 end
 
 -------------------------------------------------------------------------------
@@ -123,7 +124,7 @@ local techConfig = {
             { "automation-science-pack", 1 },
             { "logistic-science-pack", 1 }
         },
-        prerequisites = { "5d-boiler-1", "5d-steam-engine-1" }
+        prerequisites = { "dimensional-engineering-boiler-1", "dimensional-engineering-steam-engine-1" }
     },
     [4] = {
         basePacks = {
@@ -131,7 +132,7 @@ local techConfig = {
             { "logistic-science-pack", 1 },
             { "chemical-science-pack", 1 }
         },
-        prerequisites = { "5d-boiler-2", "5d-steam-engine-2", "chemical-science-pack" }
+        prerequisites = { "dimensional-engineering-boiler-2", "dimensional-engineering-steam-engine-2", "chemical-science-pack" }
     },
     [5] = {
         basePacks = {
@@ -139,7 +140,7 @@ local techConfig = {
             { "logistic-science-pack", 1 },
             { "chemical-science-pack", 1 }
         },
-        prerequisites = { "5d-boiler-3", "5d-steam-engine-3" }
+        prerequisites = { "dimensional-engineering-boiler-3", "dimensional-engineering-steam-engine-3" }
     },
     [6] = {
         basePacks = {
@@ -148,7 +149,7 @@ local techConfig = {
             { "chemical-science-pack", 1 },
             { "production-science-pack", 1 }
         },
-        prerequisites = { "5d-boiler-4", "5d-steam-engine-4", "production-science-pack" }
+        prerequisites = { "dimensional-engineering-boiler-4", "dimensional-engineering-steam-engine-4", "production-science-pack" }
     },
     [7] = {
         basePacks = {
@@ -157,7 +158,7 @@ local techConfig = {
             { "chemical-science-pack", 1 },
             { "production-science-pack", 1 }
         },
-        prerequisites = { "5d-boiler-5", "5d-steam-engine-5" }
+        prerequisites = { "dimensional-engineering-boiler-5", "dimensional-engineering-steam-engine-5" }
     },
     [8] = {
         basePacks = {
@@ -167,7 +168,7 @@ local techConfig = {
             { "production-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "5d-boiler-6", "5d-steam-engine-6", "utility-science-pack" }
+        prerequisites = { "dimensional-engineering-boiler-6", "dimensional-engineering-steam-engine-6", "utility-science-pack" }
     },
     [9] = {
         basePacks = {
@@ -177,7 +178,7 @@ local techConfig = {
             { "production-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "5d-boiler-7", "5d-steam-engine-7" }
+        prerequisites = { "dimensional-engineering-boiler-7", "dimensional-engineering-steam-engine-7" }
     },
     [10] = {
         basePacks = {
@@ -187,7 +188,7 @@ local techConfig = {
             { "production-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "5d-boiler-8", "5d-steam-engine-8" }
+        prerequisites = { "dimensional-engineering-boiler-8", "dimensional-engineering-steam-engine-8" }
     }
 }
 
@@ -200,6 +201,10 @@ for tier = 1, 10 do
     local tierNum = string.format("%02d", tier)
     
     local craftingSpeed = CostCalculator.calculateMachineWorkValue(baseCraftingSpeed, tier, 10, 2)
+    -- El vapor que consume es una stat de rendimiento, no de consumo electrico: tiene
+    -- que escalar con el mismo factor que la produccion del boiler para que se mantenga
+    -- el 1 boiler por cada 2 motores de vanilla en todos los tiers.
+    local fluidUsage = CostCalculator.calculateMachineWorkValue(baseFluidUsage, tier, 10, 2)
     local emissions = CostCalculator.scalePollution(baseEmissions, baseCraftingSpeed, craftingSpeed, 0.8)
     local previousModuleSlots = nil
 
@@ -210,11 +215,11 @@ for tier = 1, 10 do
     local moduleSlots = CostCalculator.applyT10CapstoneModuleBonus(config.moduleSlots, tier, 10, previousModuleSlots)
     
     -- Get ingredients from template and process them
-    local baseIngredients = RecipeTemplates.boiler[tier]
+    local baseIngredients = RecipeTemplates.steamEngine[tier]
     local ingredients = CostCalculator.processIngredients(baseIngredients, tier, {
         skipTierScaling = true,
         applyMachineRecipeProgression = true,
-        spaceAgeMaterialOverrides = boilerSpaceAgeMaterials,
+        spaceAgeMaterialOverrides = steamEngineSpaceAgeMaterials,
         replaceSpaceAgeDelta = true
     })
     
@@ -224,31 +229,32 @@ for tier = 1, 10 do
         local tc = techConfig[tier]
         local prerequisites = copyPrerequisites(tc.prerequisites)
 
-        addPrerequisiteIfMissing(prerequisites, getBoilerDeltaPrerequisite(tier))
+        addPrerequisiteIfMissing(prerequisites, getSteamEngineDeltaPrerequisite(tier))
 
         tech = {
             number = tier - 1,
             count = CostCalculator.calculateMachineTechCount(baseTechCount, tier),
             packs = CostCalculator.getTechPacks(tc.basePacks, tier, {
-                spaceAgePackOverrides = boilerSpaceAgeSciencePacks,
+                spaceAgePackOverrides = steamEngineSpaceAgeSciencePacks,
                 forceSpaceAgePackOverrides = CostConfig.shouldUseSpaceAgeMaterials()
             }),
             prerequisites = prerequisites
         }
     end
     
-    -- Generate the boiler
-    genBoilers {
+    -- Generate the steam engine
+    genSteamEngines {
         number = tierNum,
-        subgroup = "energy-boiler",
+        subgroup = "energy-engine-1",
         craftingSpeed = craftingSpeed,
         moduleSlots = moduleSlots,
+        energyUsage = fluidUsage,
         new = not config.isVanilla,
         order = config.order,
         ingredients = ingredients,
         pollution = { pollution = emissions },
-        nextUpdate = tier < 10 and ("5d-boiler-" .. string.format("%02d", tier + 1)) or nil,
-        recipeCategory = CostCalculator.getSpaceAgeRecipeCategory(tier, boilerSpaceAgeMaterials),
+        nextUpdate = tier < 10 and ("dimensional-engineering-steam-engine-" .. string.format("%02d", tier + 1)) or nil,
+        recipeCategory = CostCalculator.getSpaceAgeRecipeCategory(tier, steamEngineSpaceAgeMaterials),
         tech = tech
     }
 end

@@ -1,13 +1,13 @@
 -------------------------------------------------------------------------------
--- 5Dim's Energy - Accumulator Generation
--- Uses the centralized cost system from 5dim_core
+-- Dimensional Engineering Energy - Accumulator Generation
+-- Uses the centralized cost system from dimensional-engineering-core
 -------------------------------------------------------------------------------
 
-require("__5dim_core__.lib.energy.generation-accumulator")
+require("__dimensional-engineering-core__.lib.energy.generation-accumulator")
 
-local CostConfig = require("__5dim_core__.lib.costs.config")
-local CostCalculator = require("__5dim_core__.lib.costs.calculator")
-local RecipeTemplates = require("__5dim_core__.lib.recipe-templates")
+local CostConfig = require("__dimensional-engineering-core__.lib.costs.config")
+local CostCalculator = require("__dimensional-engineering-core__.lib.costs.calculator")
+local RecipeTemplates = require("__dimensional-engineering-core__.lib.recipe-templates")
 
 -------------------------------------------------------------------------------
 -- BASE CONFIGURATION
@@ -120,7 +120,7 @@ local techConfig = {
             { "logistic-science-pack", 1 },
             { "chemical-science-pack", 1 }
         },
-        prerequisites = { "5d-electric-energy-accumulators-2", "chemical-science-pack" }
+        prerequisites = { "dimensional-engineering-electric-energy-accumulators-2", "chemical-science-pack" }
     },
     [4] = {
         basePacks = {
@@ -129,7 +129,7 @@ local techConfig = {
             { "chemical-science-pack", 1 },
             { "production-science-pack", 1 }
         },
-        prerequisites = { "5d-electric-energy-accumulators-3", "production-science-pack" }
+        prerequisites = { "dimensional-engineering-electric-energy-accumulators-3", "production-science-pack" }
     },
     [5] = {
         basePacks = {
@@ -138,7 +138,7 @@ local techConfig = {
             { "chemical-science-pack", 1 },
             { "production-science-pack", 1 }
         },
-        prerequisites = { "5d-electric-energy-accumulators-4" }
+        prerequisites = { "dimensional-engineering-electric-energy-accumulators-4" }
     },
     [6] = {
         basePacks = {
@@ -147,7 +147,7 @@ local techConfig = {
             { "chemical-science-pack", 1 },
             { "production-science-pack", 1 }
         },
-        prerequisites = { "5d-electric-energy-accumulators-5" }
+        prerequisites = { "dimensional-engineering-electric-energy-accumulators-5" }
     },
     [7] = {
         basePacks = {
@@ -156,7 +156,7 @@ local techConfig = {
             { "chemical-science-pack", 1 },
             { "production-science-pack", 1 }
         },
-        prerequisites = { "5d-electric-energy-accumulators-6" }
+        prerequisites = { "dimensional-engineering-electric-energy-accumulators-6" }
     },
     [8] = {
         basePacks = {
@@ -166,7 +166,7 @@ local techConfig = {
             { "production-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "5d-electric-energy-accumulators-7" }
+        prerequisites = { "dimensional-engineering-electric-energy-accumulators-7" }
     },
     [9] = {
         basePacks = {
@@ -176,7 +176,7 @@ local techConfig = {
             { "production-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "5d-electric-energy-accumulators-8" }
+        prerequisites = { "dimensional-engineering-electric-energy-accumulators-8" }
     },
     [10] = {
         basePacks = {
@@ -186,7 +186,7 @@ local techConfig = {
             { "production-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "5d-electric-energy-accumulators-9" }
+        prerequisites = { "dimensional-engineering-electric-energy-accumulators-9" }
     }
 }
 
@@ -238,7 +238,7 @@ for tier = 1, 10 do
         new = not config.isVanilla,
         order = config.order,
         ingredients = ingredients,
-        nextUpdate = tier < 10 and ("5d-accumulator-" .. string.format("%02d", tier + 1)) or nil,
+        nextUpdate = tier < 10 and ("dimensional-engineering-accumulator-" .. string.format("%02d", tier + 1)) or nil,
         recipeCategory = CostCalculator.getSpaceAgeRecipeCategory(tier, accumulatorSpaceAgeMaterials),
         tech = tech
     }

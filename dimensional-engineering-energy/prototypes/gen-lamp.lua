@@ -1,13 +1,13 @@
 -------------------------------------------------------------------------------
--- 5Dim's Energy - Lamp Generation
--- Uses the centralized cost system from 5dim_core
+-- Dimensional Engineering Energy - Lamp Generation
+-- Uses the centralized cost system from dimensional-engineering-core
 -------------------------------------------------------------------------------
 
-require("__5dim_core__.lib.energy.generation-lamp")
+require("__dimensional-engineering-core__.lib.energy.generation-lamp")
 
-local CostConfig = require("__5dim_core__.lib.costs.config")
-local CostCalculator = require("__5dim_core__.lib.costs.calculator")
-local RecipeTemplates = require("__5dim_core__.lib.recipe-templates")
+local CostConfig = require("__dimensional-engineering-core__.lib.costs.config")
+local CostCalculator = require("__dimensional-engineering-core__.lib.costs.calculator")
+local RecipeTemplates = require("__dimensional-engineering-core__.lib.recipe-templates")
 
 -------------------------------------------------------------------------------
 -- BASE CONFIGURATION
@@ -114,7 +114,7 @@ local techConfig = {
             { "logistic-science-pack", 1 },
             { "chemical-science-pack", 1 }
         },
-        prerequisites = { "5d-lamp-2", "chemical-science-pack" }
+        prerequisites = { "dimensional-engineering-lamp-2", "chemical-science-pack" }
     },
     [4] = {
         basePacks = {
@@ -123,7 +123,7 @@ local techConfig = {
             { "chemical-science-pack", 1 },
             { "production-science-pack", 1 }
         },
-        prerequisites = { "5d-lamp-3", "production-science-pack" }
+        prerequisites = { "dimensional-engineering-lamp-3", "production-science-pack" }
     },
     [5] = {
         basePacks = {
@@ -132,7 +132,7 @@ local techConfig = {
             { "chemical-science-pack", 1 },
             { "production-science-pack", 1 }
         },
-        prerequisites = { "5d-lamp-4" }
+        prerequisites = { "dimensional-engineering-lamp-4" }
     },
     [6] = {
         basePacks = {
@@ -141,7 +141,7 @@ local techConfig = {
             { "chemical-science-pack", 1 },
             { "production-science-pack", 1 }
         },
-        prerequisites = { "5d-lamp-5" }
+        prerequisites = { "dimensional-engineering-lamp-5" }
     },
     [7] = {
         basePacks = {
@@ -150,7 +150,7 @@ local techConfig = {
             { "chemical-science-pack", 1 },
             { "production-science-pack", 1 }
         },
-        prerequisites = { "5d-lamp-6" }
+        prerequisites = { "dimensional-engineering-lamp-6" }
     },
     [8] = {
         basePacks = {
@@ -160,7 +160,7 @@ local techConfig = {
             { "production-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "5d-lamp-7" }
+        prerequisites = { "dimensional-engineering-lamp-7" }
     },
     [9] = {
         basePacks = {
@@ -170,7 +170,7 @@ local techConfig = {
             { "production-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "5d-lamp-8" }
+        prerequisites = { "dimensional-engineering-lamp-8" }
     },
     [10] = {
         basePacks = {
@@ -180,7 +180,7 @@ local techConfig = {
             { "production-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "5d-lamp-9" }
+        prerequisites = { "dimensional-engineering-lamp-9" }
     }
 }
 
@@ -232,7 +232,7 @@ for tier = 1, 10 do
         new = not config.isVanilla,
         order = config.order,
         ingredients = ingredients,
-        nextUpdate = tier < 10 and ("5d-lamp-" .. string.format("%02d", tier + 1)) or nil,
+        nextUpdate = tier < 10 and ("dimensional-engineering-lamp-" .. string.format("%02d", tier + 1)) or nil,
         recipeCategory = CostCalculator.getSpaceAgeRecipeCategory(tier, lampSpaceAgeMaterials),
         tech = tech
     }

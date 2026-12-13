@@ -1,8 +1,8 @@
-# 5Dim's Mod - Energy
+# Dimensional Engineering Mod - Energy
 
 Expand your power grid from early boilers to late-game megabases.
 
-5Dim Energy adds more tiers of generation, storage and power distribution, helping your factory stay supplied as demand keeps climbing.
+Dimensional Engineering Energy adds more tiers of generation, storage and power distribution, helping your factory stay supplied as demand keeps climbing.
 
 ## What This Mod Adds
 
@@ -20,11 +20,11 @@ Expand your power grid from early boilers to late-game megabases.
 
 ## Requirements
 
-- Requires 5dim_core.
+- Requires dimensional-engineering-core.
 
 ## Notes
 
-- Pairs very well with 5Dim Automation, Nuclear and Space Age.
+- Pairs very well with Dimensional Engineering Automation, Nuclear and Space Age.
 - Useful in both compact bases and large distributed power grids.
 
-Part of the 5Dim mod collection for Factorio.
+Part of the Dimensional Engineering mod collection for Factorio.

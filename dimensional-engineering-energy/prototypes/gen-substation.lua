@@ -1,46 +1,49 @@
 -------------------------------------------------------------------------------
--- 5Dim's Energy - Solar Panel Generation
--- Uses the centralized cost system from 5dim_core
+-- Dimensional Engineering Energy - Substation Generation
+-- Uses the centralized cost system from dimensional-engineering-core
 -------------------------------------------------------------------------------
 
-require("__5dim_core__.lib.energy.generation-solar-panel")
+require("__dimensional-engineering-core__.lib.energy.generation-substation")
 
-local CostConfig = require("__5dim_core__.lib.costs.config")
-local CostCalculator = require("__5dim_core__.lib.costs.calculator")
-local RecipeTemplates = require("__5dim_core__.lib.recipe-templates")
+local CostConfig = require("__dimensional-engineering-core__.lib.costs.config")
+local CostCalculator = require("__dimensional-engineering-core__.lib.costs.calculator")
+local RecipeTemplates = require("__dimensional-engineering-core__.lib.recipe-templates")
 
 -------------------------------------------------------------------------------
 -- BASE CONFIGURATION
 -------------------------------------------------------------------------------
 
-local basePower = 60               -- kW power output
-local baseTechCount = 450
+local baseWireDistance = 18
+local baseSupplyArea = 9
+local baseHealth = data.raw["electric-pole"]["substation"].max_health
+local baseTechCount = 250
+local wireDistanceMultiplier = 3
+local supplyAreaMultiplier = 5
+local maxWireDistance = math.min(64, baseWireDistance * wireDistanceMultiplier)
+local maxSupplyArea = math.min(64, baseSupplyArea * supplyAreaMultiplier)
 
-local solarPanelSpaceAgeMaterials = {
-    [6] = { name = "holmium-plate", amount = 12, category = "electromagnetics" },
-    [7] = { name = "supercapacitor", amount = 8, category = "electromagnetics" },
-    [8] = { name = "superconductor", amount = 6, category = "electromagnetics" },
-    [9] = { name = "lithium-plate", amount = 10, category = "cryogenics" },
-    [10] = { name = "quantum-processor", amount = 4, category = "cryogenics" }
+local substationSpaceAgeMaterials = {
+    [7] = { name = "holmium-plate", amount = 10, category = "electromagnetics" },
+    [8] = { type = "fluid", name = "electrolyte", amount = 120, category = "electromagnetics" },
+    [9] = { name = "supercapacitor", amount = 8, category = "electromagnetics" },
+    [10] = { name = "quantum-processor", amount = 3, category = "cryogenics" }
 }
 
-local solarPanelSpaceAgeSciencePacks = {
-    [6] = { "space-science-pack", "electromagnetic-science-pack" },
+local substationSpaceAgeSciencePacks = {
     [7] = { "space-science-pack", "electromagnetic-science-pack" },
     [8] = { "space-science-pack", "electromagnetic-science-pack" },
-    [9] = { "space-science-pack", "cryogenic-science-pack" },
+    [9] = { "space-science-pack", "electromagnetic-science-pack" },
     [10] = { "space-science-pack", "cryogenic-science-pack" }
 }
 
-local solarPanelSpaceAgeDeltaPrerequisites = {
-    [6] = "electromagnetic-plant",
+local substationSpaceAgeDeltaPrerequisites = {
     [7] = "electromagnetic-plant",
     [8] = "electromagnetic-plant",
-    [9] = "lithium-processing",
+    [9] = "electromagnetic-plant",
     [10] = "quantum-processor"
 }
 
-local solarPanelDeltaPrerequisites = {
+local substationDeltaPrerequisites = {
     [2] = "steel-processing",
     [3] = "battery",
     [4] = "advanced-circuit",
@@ -48,7 +51,7 @@ local solarPanelDeltaPrerequisites = {
     [6] = "low-density-structure",
     [7] = "speed-module",
     [8] = "speed-module-2",
-    [9] = "efficiency-module-2",
+    [9] = "productivity-module-2",
     [10] = "speed-module-3"
 }
 
@@ -76,12 +79,30 @@ local function addPrerequisiteIfMissing(prerequisites, prerequisite)
     table.insert(prerequisites, prerequisite)
 end
 
-local function getSolarPanelDeltaPrerequisite(tier)
-    if CostConfig.shouldUseSpaceAgeMaterials() and solarPanelSpaceAgeDeltaPrerequisites[tier] then
-        return solarPanelSpaceAgeDeltaPrerequisites[tier]
+local function getSubstationDeltaPrerequisite(tier)
+    if CostConfig.shouldUseSpaceAgeMaterials() and substationSpaceAgeDeltaPrerequisites[tier] then
+        return substationSpaceAgeDeltaPrerequisites[tier]
     end
 
-    return solarPanelDeltaPrerequisites[tier]
+    return substationDeltaPrerequisites[tier]
+end
+
+local function applyTier11Bonus(value, decimals)
+    local boostedValue = math.min(value * CostConfig.getMachineWorkFactor(), 64)
+    local factor = 10 ^ (decimals or 0)
+
+    return math.floor((boostedValue * factor) + 0.5) / factor
+end
+
+-- The 2x2 substation only aligns its supply area on whole distances, so an odd
+-- wire distance would round the supply up past the wire reach. Keeping the wire
+-- even makes poles placed edge to edge on their supply area always connect.
+local function getEvenWireDistance(wireDistance)
+    return math.min(64, 2 * math.ceil(wireDistance / 2))
+end
+
+local function getSubstationSupplyArea(wireDistance)
+    return wireDistance / 2
 end
 
 -------------------------------------------------------------------------------
@@ -111,7 +132,7 @@ local techConfig = {
             { "automation-science-pack", 1 },
             { "logistic-science-pack", 1 }
         },
-        prerequisites = { "solar-energy" }
+        prerequisites = { "electric-energy-distribution-2" }
     },
     [3] = {
         basePacks = {
@@ -119,16 +140,15 @@ local techConfig = {
             { "logistic-science-pack", 1 },
             { "chemical-science-pack", 1 }
         },
-        prerequisites = { "5d-solar-energy-2", "chemical-science-pack" }
+        prerequisites = { "dimensional-engineering-substation-1", "dimensional-engineering-medium-electric-pole-2", "dimensional-engineering-big-electric-pole-2", "chemical-science-pack" }
     },
     [4] = {
         basePacks = {
             { "automation-science-pack", 1 },
             { "logistic-science-pack", 1 },
-            { "chemical-science-pack", 1 },
-            { "production-science-pack", 1 }
+            { "chemical-science-pack", 1 }
         },
-        prerequisites = { "5d-solar-energy-3", "production-science-pack" }
+        prerequisites = { "dimensional-engineering-substation-2", "dimensional-engineering-medium-electric-pole-3", "dimensional-engineering-big-electric-pole-3" }
     },
     [5] = {
         basePacks = {
@@ -137,7 +157,7 @@ local techConfig = {
             { "chemical-science-pack", 1 },
             { "production-science-pack", 1 }
         },
-        prerequisites = { "5d-solar-energy-4" }
+        prerequisites = { "dimensional-engineering-substation-3", "dimensional-engineering-medium-electric-pole-4", "dimensional-engineering-big-electric-pole-4", "production-science-pack" }
     },
     [6] = {
         basePacks = {
@@ -146,7 +166,7 @@ local techConfig = {
             { "chemical-science-pack", 1 },
             { "production-science-pack", 1 }
         },
-        prerequisites = { "5d-solar-energy-5" }
+        prerequisites = { "dimensional-engineering-substation-4", "dimensional-engineering-medium-electric-pole-5", "dimensional-engineering-big-electric-pole-5" }
     },
     [7] = {
         basePacks = {
@@ -155,7 +175,7 @@ local techConfig = {
             { "chemical-science-pack", 1 },
             { "production-science-pack", 1 }
         },
-        prerequisites = { "5d-solar-energy-6" }
+        prerequisites = { "dimensional-engineering-substation-5", "dimensional-engineering-medium-electric-pole-6", "dimensional-engineering-big-electric-pole-6" }
     },
     [8] = {
         basePacks = {
@@ -165,7 +185,7 @@ local techConfig = {
             { "production-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "5d-solar-energy-7" }
+        prerequisites = { "dimensional-engineering-substation-6", "dimensional-engineering-medium-electric-pole-7", "dimensional-engineering-big-electric-pole-7" }
     },
     [9] = {
         basePacks = {
@@ -175,7 +195,7 @@ local techConfig = {
             { "production-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "5d-solar-energy-8" }
+        prerequisites = { "dimensional-engineering-substation-7", "dimensional-engineering-medium-electric-pole-8", "dimensional-engineering-big-electric-pole-8" }
     },
     [10] = {
         basePacks = {
@@ -185,7 +205,7 @@ local techConfig = {
             { "production-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "5d-solar-energy-9" }
+        prerequisites = { "dimensional-engineering-substation-8", "dimensional-engineering-medium-electric-pole-9", "dimensional-engineering-big-electric-pole-9" }
     }
 }
 
@@ -197,14 +217,23 @@ for tier = 1, 10 do
     local config = tierConfig[tier]
     local tierNum = string.format("%02d", tier)
     
-    local power = CostCalculator.calculateMachineWorkValue(basePower, tier, 10, 0)
+    -- Calculate stats for this tier
+    local wireDistance = CostCalculator.calculateCappedMachineWorkValue(baseWireDistance, tier, 10, maxWireDistance, 0)
+    local health = CostCalculator.calculateMachineWorkValue(baseHealth, tier, 10, 0)
+
+    if tier == 10 then
+        wireDistance = applyTier11Bonus(wireDistance, 0)
+    end
+
+    wireDistance = getEvenWireDistance(wireDistance)
+    local supplyArea = getSubstationSupplyArea(wireDistance)
     
     -- Get ingredients from template and process them
-    local baseIngredients = RecipeTemplates.solarPanel[tier]
+    local baseIngredients = RecipeTemplates.substation[tier]
     local ingredients = CostCalculator.processIngredients(baseIngredients, tier, {
         skipTierScaling = true,
         applyMachineRecipeProgression = true,
-        spaceAgeMaterialOverrides = solarPanelSpaceAgeMaterials,
+        spaceAgeMaterialOverrides = substationSpaceAgeMaterials,
         replaceSpaceAgeDelta = true
     })
     
@@ -214,29 +243,31 @@ for tier = 1, 10 do
         local tc = techConfig[tier]
         local prerequisites = copyPrerequisites(tc.prerequisites)
 
-        addPrerequisiteIfMissing(prerequisites, getSolarPanelDeltaPrerequisite(tier))
+        addPrerequisiteIfMissing(prerequisites, getSubstationDeltaPrerequisite(tier))
 
         tech = {
-            number = tier,
+            number = tier - 1,
             count = CostCalculator.calculateMachineTechCount(baseTechCount, tier),
             packs = CostCalculator.getTechPacks(tc.basePacks, tier, {
-                spaceAgePackOverrides = solarPanelSpaceAgeSciencePacks,
+                spaceAgePackOverrides = substationSpaceAgeSciencePacks,
                 forceSpaceAgePackOverrides = CostConfig.shouldUseSpaceAgeMaterials()
             }),
             prerequisites = prerequisites
         }
     end
     
-    -- Generate the solar panel
-    genSolarPanels {
+    -- Generate the substation
+    genSubstations {
         number = tierNum,
-        subgroup = "energy-solar-panel",
-        craftingSpeed = power,
+        subgroup = "energy-substation",
+        craftingSpeed = wireDistance,
+        energyUsage = supplyArea,
+        maxHealth = health,
         new = not config.isVanilla,
         order = config.order,
         ingredients = ingredients,
-        nextUpdate = tier < 10 and ("5d-solar-panel-" .. string.format("%02d", tier + 1)) or nil,
-        recipeCategory = CostCalculator.getSpaceAgeRecipeCategory(tier, solarPanelSpaceAgeMaterials),
+        nextUpdate = tier < 10 and ("dimensional-engineering-substation-" .. string.format("%02d", tier + 1)) or nil,
+        recipeCategory = CostCalculator.getSpaceAgeRecipeCategory(tier, substationSpaceAgeMaterials),
         tech = tech
     }
 end

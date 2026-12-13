@@ -1,57 +1,59 @@
 -------------------------------------------------------------------------------
--- 5Dim's Energy - Big Electric Pole Generation
--- Uses the centralized cost system from 5dim_core
+-- Dimensional Engineering Energy - Boiler Generation
+-- Uses the centralized cost system from dimensional-engineering-core
 -------------------------------------------------------------------------------
 
-require("__5dim_core__.lib.energy.generation-big-pole")
+require("__dimensional-engineering-core__.lib.energy.generation-boiler")
 
-local CostConfig = require("__5dim_core__.lib.costs.config")
-local CostCalculator = require("__5dim_core__.lib.costs.calculator")
-local RecipeTemplates = require("__5dim_core__.lib.recipe-templates")
+local CostConfig = require("__dimensional-engineering-core__.lib.costs.config")
+local CostCalculator = require("__dimensional-engineering-core__.lib.costs.calculator")
+local RecipeTemplates = require("__dimensional-engineering-core__.lib.recipe-templates")
 
 -------------------------------------------------------------------------------
 -- BASE CONFIGURATION
 -------------------------------------------------------------------------------
 
-local baseWireDistance = 32
-local baseSupplyArea = 2
-local baseHealth = data.raw["electric-pole"]["big-electric-pole"].max_health
-local baseTechCount = 150
-local wireDistanceMultiplier = 3
-local supplyAreaMultiplier = 5
-local maxWireDistance = math.min(64, baseWireDistance * wireDistanceMultiplier)
-local maxSupplyArea = math.min(64, baseSupplyArea * supplyAreaMultiplier)
+local baseCraftingSpeed = 1.8     -- MW de vapor producido (60 vapor/s en vanilla)
+local baseModuleSlots = 2
+local baseEmissions = 30
+local baseTechCount = 350
 
-local bigPoleSpaceAgeMaterials = {
-    [7] = { name = "holmium-plate", amount = 8, category = "electromagnetics" },
-    [8] = { name = "supercapacitor", amount = 6, category = "electromagnetics" },
-    [9] = { name = "superconductor", amount = 4, category = "electromagnetics" },
-    [10] = { name = "lithium-plate", amount = 8, category = "cryogenics" }
+local boilerSpaceAgeMaterials = {
+    [5] = { name = "calcite", amount = 20, category = "metallurgy" },
+    [6] = { type = "fluid", name = "molten-iron", amount = 180, category = "metallurgy" },
+    [7] = { name = "tungsten-plate", amount = 12, category = "metallurgy" },
+    [8] = { name = "holmium-plate", amount = 8, category = "electromagnetics" },
+    [9] = { name = "supercapacitor", amount = 6, category = "electromagnetics" },
+    [10] = { type = "fluid", name = "fluoroketone-hot", amount = 120, category = "cryogenics" }
 }
 
-local bigPoleSpaceAgeSciencePacks = {
-    [7] = { "space-science-pack", "electromagnetic-science-pack" },
+local boilerSpaceAgeSciencePacks = {
+    [5] = { "space-science-pack", "metallurgic-science-pack" },
+    [6] = { "space-science-pack", "metallurgic-science-pack" },
+    [7] = { "space-science-pack", "metallurgic-science-pack" },
     [8] = { "space-science-pack", "electromagnetic-science-pack" },
     [9] = { "space-science-pack", "electromagnetic-science-pack" },
     [10] = { "space-science-pack", "cryogenic-science-pack" }
 }
 
-local bigPoleSpaceAgeDeltaPrerequisites = {
-    [7] = "electromagnetic-plant",
+local boilerSpaceAgeDeltaPrerequisites = {
+    [5] = "foundry",
+    [6] = "foundry",
+    [7] = "tungsten-steel",
     [8] = "electromagnetic-plant",
     [9] = "electromagnetic-plant",
-    [10] = "lithium-processing"
+    [10] = "cryogenic-plant"
 }
 
-local bigPoleDeltaPrerequisites = {
+local boilerDeltaPrerequisites = {
     [2] = "steel-processing",
-    [3] = "concrete",
-    [4] = "battery",
-    [5] = "advanced-circuit",
-    [6] = "processing-unit",
-    [7] = "low-density-structure",
-    [8] = "efficiency-module",
-    [9] = "speed-module-2",
+    [3] = "fluid-handling",
+    [4] = "engine",
+    [5] = "concrete",
+    [6] = "concrete",
+    [7] = "electric-engine",
+    [8] = "processing-unit",
+    [9] = "low-density-structure",
     [10] = "speed-module-3"
 }
 
@@ -79,19 +81,12 @@ local function addPrerequisiteIfMissing(prerequisites, prerequisite)
     table.insert(prerequisites, prerequisite)
 end
 
-local function getBigPoleDeltaPrerequisite(tier)
-    if CostConfig.shouldUseSpaceAgeMaterials() and bigPoleSpaceAgeDeltaPrerequisites[tier] then
-        return bigPoleSpaceAgeDeltaPrerequisites[tier]
+local function getBoilerDeltaPrerequisite(tier)
+    if CostConfig.shouldUseSpaceAgeMaterials() and boilerSpaceAgeDeltaPrerequisites[tier] then
+        return boilerSpaceAgeDeltaPrerequisites[tier]
     end
 
-    return bigPoleDeltaPrerequisites[tier]
-end
-
-local function applyTier11Bonus(value, decimals)
-    local boostedValue = math.min(value * CostConfig.getMachineWorkFactor(), 64)
-    local factor = 10 ^ (decimals or 0)
-
-    return math.floor((boostedValue * factor) + 0.5) / factor
+    return boilerDeltaPrerequisites[tier]
 end
 
 -------------------------------------------------------------------------------
@@ -99,16 +94,16 @@ end
 -------------------------------------------------------------------------------
 
 local tierConfig = {
-    [1]  = { order = "a", isVanilla = true },
-    [2]  = { order = "b" },
-    [3]  = { order = "c" },
-    [4]  = { order = "d" },
-    [5]  = { order = "e" },
-    [6]  = { order = "f" },
-    [7]  = { order = "g" },
-    [8]  = { order = "h" },
-    [9]  = { order = "i" },
-    [10] = { order = "j" }
+    [1]  = { order = "a", isVanilla = true, moduleSlots = 2 },
+    [2]  = { order = "b", moduleSlots = 3 },
+    [3]  = { order = "c", moduleSlots = 4 },
+    [4]  = { order = "d", moduleSlots = 4 },
+    [5]  = { order = "e", moduleSlots = 5 },
+    [6]  = { order = "f", moduleSlots = 5 },
+    [7]  = { order = "g", moduleSlots = 6 },
+    [8]  = { order = "h", moduleSlots = 6 },
+    [9]  = { order = "i", moduleSlots = 7 },
+    [10] = { order = "j", moduleSlots = 8 }
 }
 
 -------------------------------------------------------------------------------
@@ -121,15 +116,14 @@ local techConfig = {
             { "automation-science-pack", 1 },
             { "logistic-science-pack", 1 }
         },
-        prerequisites = { "electric-energy-distribution-1" }
+        prerequisites = { "fluid-handling", "logistic-science-pack" }
     },
     [3] = {
         basePacks = {
             { "automation-science-pack", 1 },
-            { "logistic-science-pack", 1 },
-            { "chemical-science-pack", 1 }
+            { "logistic-science-pack", 1 }
         },
-        prerequisites = { "5d-substation-1", "5d-medium-electric-pole-1", "5d-big-electric-pole-1", "chemical-science-pack" }
+        prerequisites = { "dimensional-engineering-boiler-1", "dimensional-engineering-steam-engine-1" }
     },
     [4] = {
         basePacks = {
@@ -137,16 +131,15 @@ local techConfig = {
             { "logistic-science-pack", 1 },
             { "chemical-science-pack", 1 }
         },
-        prerequisites = { "5d-substation-2", "5d-medium-electric-pole-2", "5d-big-electric-pole-2" }
+        prerequisites = { "dimensional-engineering-boiler-2", "dimensional-engineering-steam-engine-2", "chemical-science-pack" }
     },
     [5] = {
         basePacks = {
             { "automation-science-pack", 1 },
             { "logistic-science-pack", 1 },
-            { "chemical-science-pack", 1 },
-            { "production-science-pack", 1 }
+            { "chemical-science-pack", 1 }
         },
-        prerequisites = { "5d-substation-3", "5d-medium-electric-pole-3", "5d-big-electric-pole-3", "production-science-pack" }
+        prerequisites = { "dimensional-engineering-boiler-3", "dimensional-engineering-steam-engine-3" }
     },
     [6] = {
         basePacks = {
@@ -155,7 +148,7 @@ local techConfig = {
             { "chemical-science-pack", 1 },
             { "production-science-pack", 1 }
         },
-        prerequisites = { "5d-substation-4", "5d-medium-electric-pole-4", "5d-big-electric-pole-4" }
+        prerequisites = { "dimensional-engineering-boiler-4", "dimensional-engineering-steam-engine-4", "production-science-pack" }
     },
     [7] = {
         basePacks = {
@@ -164,7 +157,7 @@ local techConfig = {
             { "chemical-science-pack", 1 },
             { "production-science-pack", 1 }
         },
-        prerequisites = { "5d-substation-5", "5d-medium-electric-pole-5", "5d-big-electric-pole-5" }
+        prerequisites = { "dimensional-engineering-boiler-5", "dimensional-engineering-steam-engine-5" }
     },
     [8] = {
         basePacks = {
@@ -174,7 +167,7 @@ local techConfig = {
             { "production-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "5d-substation-6", "5d-medium-electric-pole-6", "5d-big-electric-pole-6" }
+        prerequisites = { "dimensional-engineering-boiler-6", "dimensional-engineering-steam-engine-6", "utility-science-pack" }
     },
     [9] = {
         basePacks = {
@@ -184,7 +177,7 @@ local techConfig = {
             { "production-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "5d-substation-7", "5d-medium-electric-pole-7", "5d-big-electric-pole-7" }
+        prerequisites = { "dimensional-engineering-boiler-7", "dimensional-engineering-steam-engine-7" }
     },
     [10] = {
         basePacks = {
@@ -194,7 +187,7 @@ local techConfig = {
             { "production-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "5d-substation-8", "5d-medium-electric-pole-8", "5d-big-electric-pole-8" }
+        prerequisites = { "dimensional-engineering-boiler-8", "dimensional-engineering-steam-engine-8" }
     }
 }
 
@@ -206,22 +199,22 @@ for tier = 1, 10 do
     local config = tierConfig[tier]
     local tierNum = string.format("%02d", tier)
     
-    -- Calculate stats for this tier
-    local wireDistance = CostCalculator.calculateCappedMachineWorkValue(baseWireDistance, tier, 10, maxWireDistance, 0)
-    local supplyArea = CostCalculator.calculateCappedMachineWorkValue(baseSupplyArea, tier, 10, maxSupplyArea, 1)
-    local health = CostCalculator.calculateMachineWorkValue(baseHealth, tier, 10, 0)
+    local craftingSpeed = CostCalculator.calculateMachineWorkValue(baseCraftingSpeed, tier, 10, 2)
+    local emissions = CostCalculator.scalePollution(baseEmissions, baseCraftingSpeed, craftingSpeed, 0.8)
+    local previousModuleSlots = nil
 
-    if tier == 10 then
-        wireDistance = applyTier11Bonus(wireDistance, 0)
-        supplyArea = applyTier11Bonus(supplyArea, 1)
+    if tier > 1 then
+        previousModuleSlots = tierConfig[tier - 1].moduleSlots
     end
+
+    local moduleSlots = CostCalculator.applyT10CapstoneModuleBonus(config.moduleSlots, tier, 10, previousModuleSlots)
     
     -- Get ingredients from template and process them
-    local baseIngredients = RecipeTemplates.bigElectricPole[tier]
+    local baseIngredients = RecipeTemplates.boiler[tier]
     local ingredients = CostCalculator.processIngredients(baseIngredients, tier, {
         skipTierScaling = true,
         applyMachineRecipeProgression = true,
-        spaceAgeMaterialOverrides = bigPoleSpaceAgeMaterials,
+        spaceAgeMaterialOverrides = boilerSpaceAgeMaterials,
         replaceSpaceAgeDelta = true
     })
     
@@ -231,31 +224,31 @@ for tier = 1, 10 do
         local tc = techConfig[tier]
         local prerequisites = copyPrerequisites(tc.prerequisites)
 
-        addPrerequisiteIfMissing(prerequisites, getBigPoleDeltaPrerequisite(tier))
+        addPrerequisiteIfMissing(prerequisites, getBoilerDeltaPrerequisite(tier))
 
         tech = {
             number = tier - 1,
             count = CostCalculator.calculateMachineTechCount(baseTechCount, tier),
             packs = CostCalculator.getTechPacks(tc.basePacks, tier, {
-                spaceAgePackOverrides = bigPoleSpaceAgeSciencePacks,
+                spaceAgePackOverrides = boilerSpaceAgeSciencePacks,
                 forceSpaceAgePackOverrides = CostConfig.shouldUseSpaceAgeMaterials()
             }),
             prerequisites = prerequisites
         }
     end
     
-    -- Generate the big electric pole
-    genBigPoles {
+    -- Generate the boiler
+    genBoilers {
         number = tierNum,
-        subgroup = "energy-big",
-        craftingSpeed = wireDistance,
-        energyUsage = supplyArea,
-        maxHealth = health,
+        subgroup = "energy-boiler",
+        craftingSpeed = craftingSpeed,
+        moduleSlots = moduleSlots,
         new = not config.isVanilla,
         order = config.order,
         ingredients = ingredients,
-        nextUpdate = tier < 10 and ("5d-big-electric-pole-" .. string.format("%02d", tier + 1)) or nil,
-        recipeCategory = CostCalculator.getSpaceAgeRecipeCategory(tier, bigPoleSpaceAgeMaterials),
+        pollution = { pollution = emissions },
+        nextUpdate = tier < 10 and ("dimensional-engineering-boiler-" .. string.format("%02d", tier + 1)) or nil,
+        recipeCategory = CostCalculator.getSpaceAgeRecipeCategory(tier, boilerSpaceAgeMaterials),
         tech = tech
     }
 end
