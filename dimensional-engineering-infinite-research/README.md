@@ -1,4 +1,6 @@
-# Dimensional Engineering Mod - Infinite Research
+# Dimensional Engineering - Infinite Research
+
+![Dimensional Engineering - Infinite Research](thumbnail.png)
 
 Keep late-game science useful.
 
