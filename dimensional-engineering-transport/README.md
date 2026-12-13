@@ -1,4 +1,6 @@
-# Dimensional Engineering Mod - Transport
+# Dimensional Engineering - Transport
+
+![Dimensional Engineering - Transport](thumbnail.png)
 
 Push more items and fluids through your factory.
 
