@@ -1,4 +1,6 @@
-# Dimensional Engineering Mod - Logistic
+# Dimensional Engineering - Logistics
+
+![Dimensional Engineering - Logistics](thumbnail.png)
 
 Make your robot network faster, wider and more capable.
 
