@@ -1,13 +1,13 @@
 -------------------------------------------------------------------------------
--- 5Dim's Nuclear - Nuclear Reactor Generation
--- Uses the centralized cost system from 5dim_core
+-- Dimensional Engineering Nuclear - Centrifuge Generation
+-- Uses the centralized cost system from dimensional-engineering-core
 -------------------------------------------------------------------------------
 
-require("__5dim_core__.lib.nuclear.generation-nuclear-reactor")
+require("__dimensional-engineering-core__.lib.nuclear.generation-centrifuge")
 
-local CostConfig = require("__5dim_core__.lib.costs.config")
-local CostCalculator = require("__5dim_core__.lib.costs.calculator")
-local RecipeTemplates = require("__5dim_core__.lib.recipe-templates")
+local CostConfig = require("__dimensional-engineering-core__.lib.costs.config")
+local CostCalculator = require("__dimensional-engineering-core__.lib.costs.calculator")
+local RecipeTemplates = require("__dimensional-engineering-core__.lib.recipe-templates")
 
 -------------------------------------------------------------------------------
 -- BASE CONFIGURATION
@@ -15,21 +15,20 @@ local RecipeTemplates = require("__5dim_core__.lib.recipe-templates")
 
 local baseCraftingSpeed = 1
 local baseModuleSlots = 2
-local baseEnergy = 40
-local baseEmissions = 10
-local baseMaxTemperature = 1000  -- Scales UP like heat exchangers (pipes always carry more)
-local baseTechCount = 300
+local baseEnergy = 350
+local baseEmissions = 4
+local baseTechCount = 250
 
-local nuclearReactorSpaceAgeMaterials = {
-    [5] = { name = "calcite", amount = 60, category = "metallurgy" },
-    [6] = { type = "fluid", name = "molten-iron", amount = 300, category = "metallurgy" },
-    [7] = { name = "tungsten-plate", amount = 30, category = "metallurgy" },
-    [8] = { name = "holmium-plate", amount = 20, category = "electromagnetics" },
-    [9] = { name = "superconductor", amount = 12, category = "electromagnetics" },
-    [10] = { name = "fusion-power-cell", amount = 8, category = "cryogenics" }
+local centrifugeSpaceAgeMaterials = {
+    [5] = { name = "calcite", amount = 30, category = "metallurgy" },
+    [6] = { type = "fluid", name = "molten-iron", amount = 200, category = "metallurgy" },
+    [7] = { name = "tungsten-plate", amount = 20, category = "metallurgy" },
+    [8] = { name = "holmium-plate", amount = 12, category = "electromagnetics" },
+    [9] = { name = "superconductor", amount = 8, category = "electromagnetics" },
+    [10] = { type = "fluid", name = "fluoroketone-cold", amount = 120, category = "cryogenics" }
 }
 
-local nuclearReactorSpaceAgeSciencePacks = {
+local centrifugeSpaceAgeSciencePacks = {
     [5] = { "space-science-pack", "metallurgic-science-pack" },
     [6] = { "space-science-pack", "metallurgic-science-pack" },
     [7] = { "space-science-pack", "metallurgic-science-pack" },
@@ -38,25 +37,25 @@ local nuclearReactorSpaceAgeSciencePacks = {
     [10] = { "space-science-pack", "cryogenic-science-pack" }
 }
 
-local nuclearReactorSpaceAgeDeltaPrerequisites = {
+local centrifugeSpaceAgeDeltaPrerequisites = {
     [5] = "foundry",
     [6] = "foundry",
     [7] = "tungsten-steel",
     [8] = "electromagnetic-plant",
     [9] = "electromagnetic-plant",
-    [10] = "fusion-reactor"
+    [10] = "cryogenic-plant"
 }
 
-local nuclearReactorDeltaPrerequisites = {
-    [2] = "concrete",
+local centrifugeDeltaPrerequisites = {
+    [2] = "steel-processing",
     [3] = "concrete",
-    [4] = "steel-processing",
+    [4] = "advanced-circuit",
     [5] = "electric-engine",
     [6] = "processing-unit",
     [7] = "low-density-structure",
-    [8] = "battery",
-    [9] = "speed-module-2",
-    [10] = "productivity-module-3"
+    [8] = "speed-module-2",
+    [9] = "productivity-module-2",
+    [10] = "speed-module-3"
 }
 
 local function copyPrerequisites(values)
@@ -83,12 +82,12 @@ local function addPrerequisiteIfMissing(prerequisites, prerequisite)
     table.insert(prerequisites, prerequisite)
 end
 
-local function getNuclearReactorDeltaPrerequisite(tier)
-    if CostConfig.shouldUseSpaceAgeMaterials() and nuclearReactorSpaceAgeDeltaPrerequisites[tier] then
-        return nuclearReactorSpaceAgeDeltaPrerequisites[tier]
+local function getCentrifugeDeltaPrerequisite(tier)
+    if CostConfig.shouldUseSpaceAgeMaterials() and centrifugeSpaceAgeDeltaPrerequisites[tier] then
+        return centrifugeSpaceAgeDeltaPrerequisites[tier]
     end
 
-    return nuclearReactorDeltaPrerequisites[tier]
+    return centrifugeDeltaPrerequisites[tier]
 end
 
 -------------------------------------------------------------------------------
@@ -117,19 +116,17 @@ local techConfig = {
         basePacks = {
             { "automation-science-pack", 1 },
             { "logistic-science-pack", 1 },
-            { "chemical-science-pack", 1 },
-            { "production-science-pack", 1 }
+            { "chemical-science-pack", 1 }
         },
-        prerequisites = { "nuclear-power", "production-science-pack" }
+        prerequisites = { "uranium-processing" }
     },
     [3] = {
         basePacks = {
             { "automation-science-pack", 1 },
             { "logistic-science-pack", 1 },
-            { "chemical-science-pack", 1 },
-            { "production-science-pack", 1 }
+            { "chemical-science-pack", 1 }
         },
-        prerequisites = { "5d-nuclear-reactor-1", "5d-steam-turbine-1", "5d-heat-pipe-1", "5d-heat-exchanger-1" }
+        prerequisites = { "dimensional-engineering-centrifuge-1" }
     },
     [4] = {
         basePacks = {
@@ -138,37 +135,34 @@ local techConfig = {
             { "chemical-science-pack", 1 },
             { "production-science-pack", 1 }
         },
-        prerequisites = { "5d-nuclear-reactor-2", "5d-steam-turbine-2", "5d-heat-pipe-2", "5d-heat-exchanger-2" }
+        prerequisites = { "dimensional-engineering-centrifuge-2", "production-science-pack" }
     },
     [5] = {
         basePacks = {
             { "automation-science-pack", 1 },
             { "logistic-science-pack", 1 },
             { "chemical-science-pack", 1 },
-            { "production-science-pack", 1 },
-            { "utility-science-pack", 1 }
+            { "production-science-pack", 1 }
         },
-        prerequisites = { "5d-nuclear-reactor-3", "5d-steam-turbine-3", "5d-heat-pipe-3", "5d-heat-exchanger-3", "utility-science-pack" }
+        prerequisites = { "dimensional-engineering-centrifuge-3" }
     },
     [6] = {
         basePacks = {
             { "automation-science-pack", 1 },
             { "logistic-science-pack", 1 },
             { "chemical-science-pack", 1 },
-            { "production-science-pack", 1 },
-            { "utility-science-pack", 1 }
+            { "production-science-pack", 1 }
         },
-        prerequisites = { "5d-nuclear-reactor-4", "5d-steam-turbine-4", "5d-heat-pipe-4", "5d-heat-exchanger-4" }
+        prerequisites = { "dimensional-engineering-centrifuge-4" }
     },
     [7] = {
         basePacks = {
             { "automation-science-pack", 1 },
             { "logistic-science-pack", 1 },
             { "chemical-science-pack", 1 },
-            { "production-science-pack", 1 },
-            { "utility-science-pack", 1 }
+            { "production-science-pack", 1 }
         },
-        prerequisites = { "5d-nuclear-reactor-5", "5d-steam-turbine-5", "5d-heat-pipe-5", "5d-heat-exchanger-5" }
+        prerequisites = { "dimensional-engineering-centrifuge-5" }
     },
     [8] = {
         basePacks = {
@@ -178,7 +172,7 @@ local techConfig = {
             { "production-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "5d-nuclear-reactor-6", "5d-steam-turbine-6", "5d-heat-pipe-6", "5d-heat-exchanger-6" }
+        prerequisites = { "dimensional-engineering-centrifuge-6", "utility-science-pack" }
     },
     [9] = {
         basePacks = {
@@ -188,7 +182,7 @@ local techConfig = {
             { "production-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "5d-nuclear-reactor-7", "5d-steam-turbine-7", "5d-heat-pipe-7", "5d-heat-exchanger-7" }
+        prerequisites = { "dimensional-engineering-centrifuge-7" }
     },
     [10] = {
         basePacks = {
@@ -198,7 +192,7 @@ local techConfig = {
             { "production-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "5d-nuclear-reactor-8", "5d-steam-turbine-8", "5d-heat-pipe-8", "5d-heat-exchanger-8" }
+        prerequisites = { "dimensional-engineering-centrifuge-8" }
     }
 }
 
@@ -211,14 +205,9 @@ for tier = 1, 10 do
     local tierNum = string.format("%02d", tier)
     
     -- Calculate stats for this tier
-    local craftingSpeed = baseCraftingSpeed + (tier - 1) * 0.5
-    -- More conservative energy scaling (factor 1.35 instead of 1.58 for better balance)
-    -- T10 will be ~72MW instead of ~2462MW
-    local energyFactor = 1.35
-    local energy = math.floor(baseEnergy * (energyFactor ^ (tier - 1)))
+    local craftingSpeed = CostCalculator.calculateMachineWorkValue(baseCraftingSpeed, tier, 10, 2)
+    local energy = CostCalculator.scaleMachineEnergy(baseEnergy, tier)
     local emissions = CostCalculator.scalePollution(baseEmissions, baseCraftingSpeed, craftingSpeed)
-    -- Temperature scales UP with tier, same as heat exchangers
-    local maxTemperature = baseMaxTemperature + (tier - 1) * 100
     
     -- Module slots: base + 1 every 2 tiers
     local moduleSlots = baseModuleSlots + math.floor((tier - 1) / 2)
@@ -226,19 +215,30 @@ for tier = 1, 10 do
     if tier >= 3 and tier % 2 == 1 then
         moduleSlots = moduleSlots + 1
     end
+
+    local previousModuleSlots = nil
+    if tier > 1 then
+        previousModuleSlots = baseModuleSlots + math.floor((tier - 2) / 2)
+        if tier >= 4 and (tier - 1) % 2 == 1 then
+            previousModuleSlots = previousModuleSlots + 1
+        end
+    end
+
+    moduleSlots = CostCalculator.applyT10CapstoneModuleBonus(moduleSlots, tier, 10, previousModuleSlots)
     
     -- Get ingredients from template
-    local ingredients = CostCalculator.processIngredients(RecipeTemplates.nuclearReactor[tier], tier, {
+    local ingredients = CostCalculator.processIngredients(RecipeTemplates.centrifuge[tier], tier, {
         isBulkItem = false,
         skipTierScaling = true,
-        spaceAgeMaterialOverrides = nuclearReactorSpaceAgeMaterials,
+        applyMachineRecipeProgression = true,
+        spaceAgeMaterialOverrides = centrifugeSpaceAgeMaterials,
         replaceSpaceAgeDelta = true
     })
     
     -- Determine next upgrade
     local nextUpgrade = nil
     if tier < 10 then
-        nextUpgrade = "5d-nuclear-reactor-" .. string.format("%02d", tier + 1)
+        nextUpgrade = "dimensional-engineering-centrifuge-" .. string.format("%02d", tier + 1)
     end
     
     -- Build tech configuration (tier 1 is vanilla)
@@ -247,31 +247,30 @@ for tier = 1, 10 do
         local tc = techConfig[tier]
         local prerequisites = copyPrerequisites(tc.prerequisites)
 
-        addPrerequisiteIfMissing(prerequisites, getNuclearReactorDeltaPrerequisite(tier))
+        addPrerequisiteIfMissing(prerequisites, getCentrifugeDeltaPrerequisite(tier))
 
         tech = {
             number = tier - 1,
-            count = baseTechCount * (tier - 1),
+            count = CostCalculator.calculateMachineTechCount(baseTechCount, tier),
             packs = CostCalculator.getTechPacks(tc.basePacks, tier, {
-                spaceAgePackOverrides = nuclearReactorSpaceAgeSciencePacks,
+                spaceAgePackOverrides = centrifugeSpaceAgeSciencePacks,
                 forceSpaceAgePackOverrides = CostConfig.shouldUseSpaceAgeMaterials()
             }),
             prerequisites = prerequisites
         }
     end
     
-    -- Generate the nuclear reactor
-    genNuclearReactors {
+    -- Generate the centrifuge
+    genCentrifuges {
         number = tierNum,
-        subgroup = "nuclear-reactor",
+        subgroup = "nuclear-centri",
         craftingSpeed = craftingSpeed,
         moduleSlots = moduleSlots,
         energyUsage = energy,
-        maxTemperature = maxTemperature,
         new = not config.isVanilla,
         order = config.order,
         ingredients = ingredients,
-        recipeCategory = CostCalculator.getSpaceAgeRecipeCategory(tier, nuclearReactorSpaceAgeMaterials),
+        recipeCategory = CostCalculator.getSpaceAgeRecipeCategory(tier, centrifugeSpaceAgeMaterials),
         pollution = { pollution = emissions },
         nextUpdate = nextUpgrade,
         tech = tech

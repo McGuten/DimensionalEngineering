@@ -1,8 +1,8 @@
-# 5Dim's Mod - Nuclear
+# Dimensional Engineering Mod - Nuclear
 
 Scale nuclear power far beyond vanilla.
 
-5Dim Nuclear extends the full nuclear chain with stronger reactors, heat systems, turbines and centrifuges for much larger power blocks.
+Dimensional Engineering Nuclear extends the full nuclear chain with stronger reactors, heat systems, turbines and centrifuges for much larger power blocks.
 
 ## What This Mod Adds
 
@@ -21,11 +21,11 @@ Scale nuclear power far beyond vanilla.
 
 ## Requirements
 
-- Requires 5dim_core.
+- Requires dimensional-engineering-core.
 
 ## Notes
 
-- Pairs naturally with 5Dim Energy.
+- Pairs naturally with Dimensional Engineering Energy.
 - Especially useful once your factory grows past what basic solar or steam setups can comfortably support.
 
-Part of the 5Dim mod collection for Factorio.
+Part of the Dimensional Engineering mod collection for Factorio.

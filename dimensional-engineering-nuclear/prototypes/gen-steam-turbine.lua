@@ -1,13 +1,13 @@
 -------------------------------------------------------------------------------
--- 5Dim's Nuclear - Steam Turbine Generation
--- Uses the centralized cost system from 5dim_core
+-- Dimensional Engineering Nuclear - Steam Turbine Generation
+-- Uses the centralized cost system from dimensional-engineering-core
 -------------------------------------------------------------------------------
 
-require("__5dim_core__.lib.nuclear.generation-steam-turbine")
+require("__dimensional-engineering-core__.lib.nuclear.generation-steam-turbine")
 
-local CostConfig = require("__5dim_core__.lib.costs.config")
-local CostCalculator = require("__5dim_core__.lib.costs.calculator")
-local RecipeTemplates = require("__5dim_core__.lib.recipe-templates")
+local CostConfig = require("__dimensional-engineering-core__.lib.costs.config")
+local CostCalculator = require("__dimensional-engineering-core__.lib.costs.calculator")
+local RecipeTemplates = require("__dimensional-engineering-core__.lib.recipe-templates")
 
 -------------------------------------------------------------------------------
 -- BASE CONFIGURATION
@@ -128,7 +128,7 @@ local techConfig = {
             { "chemical-science-pack", 1 },
             { "production-science-pack", 1 }
         },
-        prerequisites = { "5d-nuclear-reactor-1", "5d-steam-turbine-1", "5d-heat-pipe-1", "5d-heat-exchanger-1" }
+        prerequisites = { "dimensional-engineering-nuclear-reactor-1", "dimensional-engineering-steam-turbine-1", "dimensional-engineering-heat-pipe-1", "dimensional-engineering-heat-exchanger-1" }
     },
     [4] = {
         basePacks = {
@@ -137,7 +137,7 @@ local techConfig = {
             { "chemical-science-pack", 1 },
             { "production-science-pack", 1 }
         },
-        prerequisites = { "5d-nuclear-reactor-2", "5d-steam-turbine-2", "5d-heat-pipe-2", "5d-heat-exchanger-2" }
+        prerequisites = { "dimensional-engineering-nuclear-reactor-2", "dimensional-engineering-steam-turbine-2", "dimensional-engineering-heat-pipe-2", "dimensional-engineering-heat-exchanger-2" }
     },
     [5] = {
         basePacks = {
@@ -147,7 +147,7 @@ local techConfig = {
             { "production-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "5d-nuclear-reactor-3", "5d-steam-turbine-3", "5d-heat-pipe-3", "5d-heat-exchanger-3", "utility-science-pack" }
+        prerequisites = { "dimensional-engineering-nuclear-reactor-3", "dimensional-engineering-steam-turbine-3", "dimensional-engineering-heat-pipe-3", "dimensional-engineering-heat-exchanger-3", "utility-science-pack" }
     },
     [6] = {
         basePacks = {
@@ -157,7 +157,7 @@ local techConfig = {
             { "production-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "5d-nuclear-reactor-4", "5d-steam-turbine-4", "5d-heat-pipe-4", "5d-heat-exchanger-4" }
+        prerequisites = { "dimensional-engineering-nuclear-reactor-4", "dimensional-engineering-steam-turbine-4", "dimensional-engineering-heat-pipe-4", "dimensional-engineering-heat-exchanger-4" }
     },
     [7] = {
         basePacks = {
@@ -167,7 +167,7 @@ local techConfig = {
             { "production-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "5d-nuclear-reactor-5", "5d-steam-turbine-5", "5d-heat-pipe-5", "5d-heat-exchanger-5" }
+        prerequisites = { "dimensional-engineering-nuclear-reactor-5", "dimensional-engineering-steam-turbine-5", "dimensional-engineering-heat-pipe-5", "dimensional-engineering-heat-exchanger-5" }
     },
     [8] = {
         basePacks = {
@@ -177,7 +177,7 @@ local techConfig = {
             { "production-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "5d-nuclear-reactor-6", "5d-steam-turbine-6", "5d-heat-pipe-6", "5d-heat-exchanger-6" }
+        prerequisites = { "dimensional-engineering-nuclear-reactor-6", "dimensional-engineering-steam-turbine-6", "dimensional-engineering-heat-pipe-6", "dimensional-engineering-heat-exchanger-6" }
     },
     [9] = {
         basePacks = {
@@ -187,7 +187,7 @@ local techConfig = {
             { "production-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "5d-nuclear-reactor-7", "5d-steam-turbine-7", "5d-heat-pipe-7", "5d-heat-exchanger-7" }
+        prerequisites = { "dimensional-engineering-nuclear-reactor-7", "dimensional-engineering-steam-turbine-7", "dimensional-engineering-heat-pipe-7", "dimensional-engineering-heat-exchanger-7" }
     },
     [10] = {
         basePacks = {
@@ -197,7 +197,7 @@ local techConfig = {
             { "production-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "5d-nuclear-reactor-8", "5d-steam-turbine-8", "5d-heat-pipe-8", "5d-heat-exchanger-8" }
+        prerequisites = { "dimensional-engineering-nuclear-reactor-8", "dimensional-engineering-steam-turbine-8", "dimensional-engineering-heat-pipe-8", "dimensional-engineering-heat-exchanger-8" }
     }
 }
 
@@ -235,7 +235,7 @@ for tier = 1, 10 do
     -- Determine next upgrade
     local nextUpgrade = nil
     if tier < 10 then
-        nextUpgrade = "5d-steam-turbine-" .. string.format("%02d", tier + 1)
+        nextUpgrade = "dimensional-engineering-steam-turbine-" .. string.format("%02d", tier + 1)
     end
     
     -- Build tech configuration (tier 1 is vanilla)
