@@ -1,23 +1,24 @@
 # Dimensional Engineering - Enemies
 
-![Dimensional Engineering - Enemies](thumbnail.png)
+<p align="center"><img src="../docs/images/modules/enemies.jpg" alt="Dimensional Engineering - Enemies" width="512"></p>
 
 Turn biters into a real long-term threat.
 
-Dimensional Engineering Enemies adds stronger enemy variants and heavier combat pressure across the game, making defense planning and military investment much more important.
+Enemies fills the map with new biters, spitters and worms, each with its own strengths, resistances and attacks, and with ten tiers plus a boss for every kind.
 
 ## What This Mod Adds
 
-- Multiple new biter variants with different strengths and resistances.
-- Multiple new spitter variants with more dangerous attacks.
-- Stronger enemy scaling for longer saves.
-- A much harsher combat environment overall.
+- Biters: normal, physical, impact, laser, berserker, broodmother, swarm, regenerator and tank.
+- Spitters: normal, fire, rocket, suicide, laser, physical, poison, electric, broodmother, regenerator and tank.
+- Worms: normal, acid, electric, explosion, fire, poison and tank.
+- Railgun biters, spitters and worms (Space Age).
+- Ten tiers and a boss for every enemy, and a spawner for every biter and spitter kind.
 
-## Good Fit If You Want
+## Settings
 
-- A more dangerous map.
-- Heavier combat pressure through the whole game.
-- A reason to invest in stronger defenses and military upgrades.
+- Turn each enemy kind and the bosses on or off.
+- Health, damage and speed multipliers.
+- Death effects and their size, typed damage and status effects from attacks.
 
 ## Requirements
 
@@ -25,8 +26,10 @@ Dimensional Engineering Enemies adds stronger enemy variants and heavier combat 
 
 ## Notes
 
-- Mod settings let you toggle individual enemy variants and death effects.
-- This module significantly increases difficulty.
-- Recommended for experienced players, especially when paired with Dimensional Engineering Battlefield.
+- This module makes the game much harder. It pairs well with Battlefield.
 
-Part of the Dimensional Engineering mod collection for Factorio.
+## Works Well With
+
+- Battlefield, Equipment, Vehicles.
+
+Part of the Dimensional Engineering mod collection for Factorio. Formerly 5Dim's mod.
