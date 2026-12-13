@@ -1,34 +1,30 @@
 # Dimensional Engineering - Infinite Research
 
-![Dimensional Engineering - Infinite Research](thumbnail.png)
+<p align="center"><img src="../docs/images/modules/infinite-research.jpg" alt="Dimensional Engineering - Infinite Research" width="512"></p>
 
 Keep late-game science useful.
 
-Dimensional Engineering Infinite Research adds repeatable upgrades for production, mining, combat and logistics, giving large science bases a stronger long-term purpose.
+Infinite Research adds repeatable research for bonuses vanilla stops improving, giving big science bases something to spend on.
 
 ## What This Mod Adds
 
-- Infinite crafting speed research.
-- Infinite mining speed research.
-- Infinite bullet and laser damage research.
-- Infinite worker robot upgrades.
-- Infinite braking force and stack size improvements.
-- More science sinks for post-rocket and long-term saves.
+- Crafting speed and mining speed.
+- Research speed.
+- Weapon shooting speed and laser shooting speed.
+- Worker robot battery and cargo size.
+- Inserter capacity and train braking force.
+- Research productivity (without Space Age, which already has it).
 
-## Good Fit If You Want
+## Settings
 
-- More late-game progression.
-- Better rewards for giant science production.
-- A stronger endgame loop after the standard tech tree is complete.
+- Turn some research lines on or off (in Core's settings).
 
 ## Requirements
 
 - Requires dimensional-engineering-core.
 
-## Notes
+## Works Well With
 
-- Mod settings let you enable or disable individual infinite research lines.
-- Best suited for long-running factories with strong science throughput.
-- A natural fit alongside Automation, Module and Logistics-heavy setups.
+- Automation, Modules.
 
-Part of the Dimensional Engineering mod collection for Factorio.
+Part of the Dimensional Engineering mod collection for Factorio. Formerly 5Dim's mod.
