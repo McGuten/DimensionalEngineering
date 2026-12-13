@@ -1,4 +1,11 @@
 ---------------------------------------------------------------------------------------------------
+Version: 2.1.3
+Date: 2026-12-13
+  Bugfixes:
+    - Long underground pipes (30 and 50 tiles) no longer show connection
+      arrows when selected or in alt-mode, same as the vanilla underground
+      pipe.
+---------------------------------------------------------------------------------------------------
 Version: 2.1.2
 Date: 2026-12-09
   Changes:

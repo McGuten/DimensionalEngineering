@@ -54,15 +54,15 @@ data:extend({
       pipe_covers = pipecoverspictures(),
       pipe_connections =
       {
-        { direction = defines.direction.north, position = { 0, 0 } },
+        { direction = defines.direction.north, position = { 0, 0 }, hide_connection_info = true },
         {
           connection_type = "underground",
           direction = defines.direction.south,
           position = { 0, 0 },
-          max_underground_distance = 30
+          max_underground_distance = 30,
+          hide_connection_info = true
         }
-      },
-      hide_connection_info = true
+      }
     },
     pictures =
     {
