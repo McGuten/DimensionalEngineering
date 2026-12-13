@@ -1,35 +1,26 @@
 # Dimensional Engineering - Modules
 
-![Dimensional Engineering - Modules](thumbnail.png)
+<p align="center"><img src="../docs/images/modules/modules.jpg" alt="Dimensional Engineering - Modules" width="512"></p>
 
-Push your machines further with stronger module and beacon progression.
+Stronger modules and beacons.
 
-Dimensional Engineering Modules adds more tiers and more specialization to the module system, giving you better tools to optimize speed, efficiency, productivity and beacon builds.
+Modules continues every module line and the beacon past vanilla, and adds modules that combine effects.
 
 ## What This Mod Adds
 
-- 10 tiers of speed modules.
-- 10 tiers of productivity modules.
-- 10 tiers of efficiency modules.
-- 10 tiers of quality modules when the right content is available.
-- A standalone pollution module for early emission control.
-- Merged module options built from speed, efficiency and productivity.
-- 10 tiers of beacons.
-
-## Good Fit If You Want
-
-- More control over factory optimization.
-- Stronger beacon-based production builds.
-- More progression in high-end manufacturing.
+- Speed, efficiency and productivity modules up to tier 10.
+- Quality modules up to tier 10 (with Quality).
+- Merged modules, tiers 1 to 10, that combine speed, efficiency and productivity.
+- A pollution module.
+- Beacons up to tier 10.
 
 ## Requirements
 
 - Requires dimensional-engineering-core.
-- Quality-related content depends on the relevant DLC support being available.
+- Optional: Quality, for the quality modules.
 
-## Notes
+## Works Well With
 
-- Especially powerful with Automation, Resources and Space Age machines.
-- Best suited for players who enjoy tuning production lines for maximum output.
+- Automation, Resources, Space Age.
 
-Part of the Dimensional Engineering mod collection for Factorio.
+Part of the Dimensional Engineering mod collection for Factorio. Formerly 5Dim's mod.
