@@ -1,4 +1,4 @@
--- Krastorio 2 y 5Dim's Nuclear: los tiers 5d de reactor, intercambiador y
+-- Krastorio 2 y Dimensional Engineering Nuclear: los tiers de Dimensional Engineering de reactor, intercambiador y
 -- tuberia de calor escalan desde la entidad vanilla tal como la deja K2.
 --
 -- Sin esto, K2 sube el MK1 (reactor de 250 MW, intercambiador de 50 MW y vapor

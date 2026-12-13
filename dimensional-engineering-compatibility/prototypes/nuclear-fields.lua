@@ -1,5 +1,5 @@
 -- Campos de la central nuclear que se reescalan cuando K2 cambia la entidad
--- vanilla. Cada tier 5d guarda su proporcion respecto a la vanilla:
+-- vanilla. Cada tier de Dimensional Engineering guarda su proporcion respecto a la vanilla:
 --   - "ratio": el tier vale lo mismo veces la base nueva que veces la vanilla
 --     (energia, potencia, calor especifico, bonus de vecinos).
 --   - "offset": el tier se desplaza lo mismo que la base (temperaturas).
@@ -9,7 +9,7 @@ return {
     {
         type = "reactor",
         base = "nuclear-reactor",
-        prefix = "5d-nuclear-reactor-",
+        prefix = "dimensional-engineering-nuclear-reactor-",
         fields = {
             { path = { "consumption" }, kind = "power" },
             { path = { "neighbour_bonus" }, kind = "number" },
@@ -21,7 +21,7 @@ return {
     {
         type = "boiler",
         base = "heat-exchanger",
-        prefix = "5d-heat-exchanger-",
+        prefix = "dimensional-engineering-heat-exchanger-",
         fields = {
             { path = { "energy_consumption" }, kind = "power" },
             { path = { "target_temperature" }, kind = "temperature" },
@@ -33,7 +33,7 @@ return {
     {
         type = "heat-pipe",
         base = "heat-pipe",
-        prefix = "5d-heat-pipe-",
+        prefix = "dimensional-engineering-heat-pipe-",
         fields = {
             { path = { "heat_buffer", "max_transfer" }, kind = "power" },
             { path = { "heat_buffer", "specific_heat" }, kind = "energy" }

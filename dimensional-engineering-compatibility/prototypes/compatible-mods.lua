@@ -11,8 +11,8 @@ if mods["Kux-OrbitalIonCannon"] then
 end
 
 -- Loader Redux compatibility
-if mods["LoaderRedux"] and mods["5dim_transport"] then
-    data.raw["loader"]["express-loader"].next_upgrade = "5d-loader-04"
+if mods["LoaderRedux"] and mods["dimensional-engineering-transport"] then
+    data.raw["loader"]["express-loader"].next_upgrade = "dimensional-engineering-loader-04"
 end
 
 -- AAI Industry compatibility
@@ -22,12 +22,12 @@ if mods["aai-industry"] then
 end
 
 -- Krastorio 2 compatibility
--- Solo las tuberias vanilla y las 5d: las de otros mods (las submarinas de
+-- Solo las tuberias vanilla y las Dimensional Engineering: las de otros mods (las submarinas de
 -- underwater-pipes, por ejemplo) traen su propia colision y no se tocan.
 if mods["Krastorio2"] or mods["Krastorio2-spaced-out"] then
     for _, pipeType in ipairs({ "pipe", "pipe-to-ground" }) do
         for name, pipe in pairs(data.raw[pipeType]) do
-            if name == pipeType or string.sub(name, 1, 3) == "5d-" then
+            if name == pipeType or string.sub(name, 1, 24) == "dimensional-engineering-" then
                 pipe.collision_mask = { layers = { item = true, object = true, water_tile = true } }
             end
         end
@@ -48,11 +48,11 @@ if mods["aai-industry"] and mods["space-exploration"] then
 end
 
 -- Bob's mods compatibility
--- Bob's crea sus tiers copiando la entidad vanilla despues de que 5Dim la haya
+-- Bob's crea sus tiers copiando la entidad vanilla despues de que Dimensional Engineering la haya
 -- tocado, y le cambia el fast_replaceable_group. Factorio exige que toda cadena
 -- de next_upgrade comparta grupo, asi que aqui se recolocan las dos cadenas.
 
--- Los tiers 5d que cuelgan de una entidad vanilla siguen el grupo con el que
+-- Los tiers de Dimensional Engineering que cuelgan de una entidad vanilla siguen el grupo con el que
 -- acaba esa entidad (Bob's lo reasigna despues de que carguemos).
 local function follow_vanilla_group(entityType, vanillaName)
     local entities = data.raw[entityType]
@@ -63,42 +63,42 @@ local function follow_vanilla_group(entityType, vanillaName)
     local group = vanilla.fast_replaceable_group
     local seen = { [vanillaName] = true }
     local nextName = vanilla.next_upgrade
-    -- La cadena puede pasar primero por los tiers de Bob's antes de llegar a los 5d.
+    -- La cadena puede pasar primero por los tiers de Bob's antes de llegar a los Dimensional Engineering.
     while nextName and not seen[nextName] and entities[nextName] do
         seen[nextName] = true
-        if string.sub(nextName, 1, 3) == "5d-" then
+        if string.sub(nextName, 1, 24) == "dimensional-engineering-" then
             entities[nextName].fast_replaceable_group = group
         end
         nextName = entities[nextName].next_upgrade
     end
 end
 
--- Un tier de Bob's que hereda al copiar el vanilla nuestra mejora (hacia un 5d)
+-- Un tier de Bob's que hereda al copiar el vanilla nuestra mejora (hacia un Dimensional Engineering)
 -- la pierde: cada mod mantiene su propia cadena.
-local function drop_inherited_5d_upgrade(entityType, names)
+local function drop_inherited_dimensional_upgrade(entityType, names)
     local entities = data.raw[entityType]
     for _, name in ipairs(names) do
         local entity = entities and entities[name]
-        if entity and entity.next_upgrade and string.sub(entity.next_upgrade, 1, 3) == "5d-" then
+        if entity and entity.next_upgrade and string.sub(entity.next_upgrade, 1, 24) == "dimensional-engineering-" then
             entity.next_upgrade = nil
         end
     end
 end
 
-if mods["bobpower"] and mods["5dim_nuclear"] then
-    drop_inherited_5d_upgrade("boiler", { "bob-heat-exchanger-2", "bob-heat-exchanger-3", "bob-heat-exchanger-4" })
+if mods["bobpower"] and mods["dimensional-engineering-nuclear"] then
+    drop_inherited_dimensional_upgrade("boiler", { "bob-heat-exchanger-2", "bob-heat-exchanger-3", "bob-heat-exchanger-4" })
     follow_vanilla_group("boiler", "heat-exchanger")
 end
-if mods["bobpower"] and mods["5dim_energy"] then
+if mods["bobpower"] and mods["dimensional-engineering-energy"] then
     follow_vanilla_group("electric-pole", "medium-electric-pole")
     follow_vanilla_group("electric-pole", "big-electric-pole")
     follow_vanilla_group("electric-pole", "substation")
 end
-if mods["bobtech"] and mods["5dim_automation"] then
+if mods["bobtech"] and mods["dimensional-engineering-automation"] then
     local inputLab = "bob-advanced-logistic-science-pack"
     if data.raw.item[inputLab] then
         for name, lab in pairs(data.raw["lab"]) do
-            if string.sub(name, 1, 7) == "5d-lab-" or string.sub(name, 1, 10) == "5d-biolab-" then
+            if string.sub(name, 1, 28) == "dimensional-engineering-lab-" or string.sub(name, 1, 31) == "dimensional-engineering-biolab-" then
                 local present = false
                 for _, input in ipairs(lab.inputs) do
                     if input == inputLab then
@@ -115,16 +115,16 @@ end
 
 -- Warp Drive Machine
 -- Copia entidades vanilla (poste mediano, taladro, pipe-to-ground...) y se
--- queda con nuestra mejora hacia el tier 5d. El terminal de energia es un poste
+-- queda con nuestra mejora hacia el tier de Dimensional Engineering. El terminal de energia es un poste
 -- de otro tamano, y Factorio no carga si next_upgrade apunta a otro tamano; en
--- el resto, el planificador de mejoras cambiaria piezas de la nave por las 5d.
+-- el resto, el planificador de mejoras cambiaria piezas de la nave por las Dimensional Engineering.
 if mods["Warp-Drive-Machine"] then
     for _, prototypes in pairs(data.raw) do
         for name, prototype in pairs(prototypes) do
             local prefix = string.sub(name, 1, 4)
             local own = prefix == "wdm_" or prefix == "wmd_" or string.sub(name, 1, 5) == "warp_"
             if own and type(prototype.next_upgrade) == "string"
-                and string.sub(prototype.next_upgrade, 1, 3) == "5d-" then
+                and string.sub(prototype.next_upgrade, 1, 24) == "dimensional-engineering-" then
                 prototype.next_upgrade = nil
             end
         end
@@ -132,6 +132,6 @@ if mods["Warp-Drive-Machine"] then
 end
 
 -- Transport drones
-if mods["Transport_Drones"] and mods["5dim_transport"] then
+if mods["Transport_Drones"] and mods["dimensional-engineering-transport"] then
     data.raw["pump"]["transport-depot-writer"].next_upgrade = nil
 end
