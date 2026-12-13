@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Guia para trabajar en este repositorio. El proyecto son los mods `5dim_*`, su
+Guia para trabajar en este repositorio. El proyecto son los mods `dimensional-engineering-*`, su
 documentacion en [docs/](docs/) y sus scripts en [scripts/](scripts/). Todas las
 rutas de este fichero son **relativas a la raiz del repo**.
 
@@ -24,50 +24,56 @@ Consultala antes de inventar campos, tipos o comportamientos.
 - [docs/README.md](docs/README.md): indice de diseno. Empieza por
   [docs/design-guide.md](docs/design-guide.md) y baja a
   [docs/design-modules.md](docs/design-modules.md).
-- [5dim_core/lib/README.md](5dim_core/lib/README.md): arquitectura de la
+- [dimensional-engineering-core/lib/README.md](dimensional-engineering-core/lib/README.md): arquitectura de la
   libreria compartida (generadores, API de costes, colores de tier).
 - [docs/space-age-tier-art.md](docs/space-age-tier-art.md): como se cablea el
-  arte por tier de `5dim_space_age` (capa base vanilla + overlay), con las
+  arte por tier de `dimensional-engineering-space-age` (capa base vanilla + overlay), con las
   alternativas ya descartadas y medidas. **Leelo antes de tocar
-  `5dim_space_age/graphics/` o `lib/space-age/tier-art.lua`.**
+  `dimensional-engineering-space-age/graphics/` o `lib/space-age/tier-art.lua`.**
 - [.claude/rules/locales.md](.claude/rules/locales.md): flujo de locales. Se
   carga solo al tocar un `.cfg`, pero aplica tambien si un cambio de Lua
   necesita texto nuevo.
 
 ## Arquitectura
 
-- Familia de mods Factorio bajo el prefijo `5dim_`. `5dim_core` es la base y
+- Familia de mods Factorio bajo el prefijo `dimensional-engineering-`. `dimensional-engineering-core` es la base y
   dependencia comun del resto; expone la libreria compartida en
-  [5dim_core/lib/](5dim_core/lib/).
+  [dimensional-engineering-core/lib/](dimensional-engineering-core/lib/).
 - Modulos opcionales amplian un sistema concreto (automation, battlefield, energy,
   equipment, logistic, mining, module, nuclear, resources, space_age, storage,
   trains, transport, vehicles, enemies, infiniteresearch, yeters).
-- Modulos utilitarios: `5dim_autofill`, `5dim_compatibility`, `5dim_locale`,
-  `5dim_dev`, `5dim_modpack`, `5dim_quality`.
+- Modulos utilitarios: `dimensional-engineering-autofill`, `dimensional-engineering-compatibility`, `dimensional-engineering-locale`,
+  `dimensional-engineering-dev`, `dimensional-engineering-modpack`, `dimensional-engineering-quality`.
 - `5dim_decoration` es un **mod historico**: no carga en Factorio 2.1 y no se
   mantiene. Ya no esta en master; se conserva en el tag `legacy/5dim_decoration`.
   Un reporte sobre el se cierra explicando que no se mantiene.
+- Hasta diciembre de 2026 la familia se llamaba 5Dim's mod (`5dim_*`, prototipos
+  `5d-*`). Esos mods quedaron como puentes vacios 2.1.99 en la rama `5dim`, que
+  solo instalan su equivalente nuevo. La migracion de nombres viejos a nuevos
+  vive en `dimensional-engineering-core/migrations/`: no se borra ni se
+  regenera, y ningun mod nuevo puede traer otra vez migraciones antiguas
+  (Factorio las ejecuta todas al anadir el mod a una partida).
 - Cada modulo declara metadata, version y dependencias en su `info.json` y carga
   prototipos desde `data.lua` / `data-updates.lua` mediante `require`, con
   `prototypes/` separados por dominio.
 
 ## Convenciones clave
 
-- Mantener el prefijo `5dim_` en carpetas, nombres y convenciones.
-- Los prototipos se generan con la libreria de `5dim_core`: cada
+- Mantener el prefijo `dimensional-engineering-` en carpetas, nombres y convenciones.
+- Los prototipos se generan con la libreria de `dimensional-engineering-core`: cada
   `lib/<dominio>/generation-*.lua` expone una global `gen<Entity>(inputs)`. El
   modulo aporta la **configuracion de tier**; `core/lib` decide **como** se
   vuelve prototipo. Lee escalado y conteos de tech desde `CostConfig` /
   `CostCalculator` / `RecipeTemplates.baseTechCounts`, nunca hardcodees multiplicadores.
 - **Nada de locale inline:** no asignar `localised_name` / `localised_description`
   en `.lua`. Los textos viven en `locale/en/*.cfg` del modulo origen y se
-  sincronizan despues con `5dim_locale/locale/en/` y `en.example/`
+  sincronizan despues con `dimensional-engineering-locale/locale/en/` y `en.example/`
   (detalle en [.claude/rules/locales.md](.claude/rules/locales.md)).
-- Diseno tiered: tiers vanilla intactos, tiers 5Dim acumulativos, cada tier
+- Diseno tiered: tiers vanilla intactos, tiers Dimensional Engineering acumulativos, cada tier
   aporta un delta visible no redundante. Reglas completas en
   [docs/design-guide.md](docs/design-guide.md).
 - Cambios pequenos y locales en el modulo responsable. Compatibilidad con mods
-  externos va preferentemente en `5dim_compatibility`. No mover contenido entre
+  externos va preferentemente en `dimensional-engineering-compatibility`. No mover contenido entre
   modulos ni hacer refactors amplios sin razon funcional clara.
 - Una dependencia externa nueva se declara en `info.json` y se documenta en el
   README.
@@ -78,11 +84,11 @@ Marcador de icono y marcador de entidad colocada son cosas distintas: cambiar
 `icon`/`icons` no pinta nada en el mundo.
 
 - **Iconos** (item, receta, tecnologia): PNG dedicado por tier si existe; si no,
-  el helper `__5dim_core__.lib.icon-tier-badge` anade un badge pequeno sobre el
+  el helper `__dimensional-engineering-core__.lib.icon-tier-badge` anade un badge pequeno sobre el
   icono base.
 - **Entidad colocada**: overlay runtime opcional en
-  [5dim_core/control.lua](5dim_core/control.lua), configurado en
-  `5dim_core/lib/tier-marker-config.lua`.
+  [dimensional-engineering-core/control.lua](dimensional-engineering-core/control.lua), configurado en
+  `dimensional-engineering-core/lib/tier-marker-config.lua`.
 - Si un modulo ya trae arte propio por tier, no se le anade un segundo badge
   salvo que el diseno lo pida.
 
@@ -97,7 +103,7 @@ la publicacion y nunca llega al jugador, sin que nada falle ni avise.
 - El changelog va **en ingles** y **para jugadores**: solo lo que notan en la
   partida, sin vocabulario tecnico. Todo texto de cara al jugador (changelog,
   Discord, portal) sigue [docs/escribir-para-jugadores.md](docs/escribir-para-jugadores.md).
-- Si el modulo necesita un `5dim_core` nuevo, se sube la cota en su `info.json`.
+- Si el modulo necesita un `dimensional-engineering-core` nuevo, se sube la cota en su `info.json`.
 
 El procedimiento completo (dry-run, diff contra el portal, formato del
 changelog, ejemplos) esta en la skill **`/cerrar-cambio`**
@@ -129,8 +135,8 @@ por que se entiende, sin extenderse. Sin cuerpo ni parrafos debajo, y sin
 `Co-Authored-By` ni ninguna otra linea de atribucion.
 
 ```text
-5dim_core: colorea por tier las maquinas de Space Age
-5dim_battlefield: iconos propios para la munición de sniper de tungsteno
+dimensional-engineering-core: colorea por tier las maquinas de Space Age
+dimensional-engineering-battlefield: iconos propios para la munición de sniper de tungsteno
 scripts: avisa de mods cambiados sin subir version
 ```
 
@@ -147,10 +153,10 @@ en Windows (Python, localiza Factorio solo):
 # Suite completa en las tres combinaciones de DLC (unos 7 segundos)
 ./scripts/validate-factorio-profiles.py --test-set smoke
 
-# Cada modulo por separado sobre 5dim_core
+# Cada modulo por separado sobre dimensional-engineering-core
 ./scripts/validate-factorio-profiles.py --test-set module
 
-# Locales: cobertura, sync con 5dim_locale y localised_* inline
+# Locales: cobertura, sync con dimensional-engineering-locale y localised_* inline
 ./scripts/validate-locales.py
 ```
 
@@ -158,8 +164,8 @@ La publicacion al Mod Portal tambien es Python y funciona en los dos entornos.
 Sin `--publish` no envia nada: solo consulta el portal y muestra el plan.
 
 ```bash
-./scripts/publish-5dim-mods.py              # dry-run
-./scripts/publish-5dim-mods.py --publish    # sube de verdad
+./scripts/publish-mods.py              # dry-run
+./scripts/publish-mods.py --publish    # sube de verdad
 ```
 
 En el dry-run, `SKIP` significa que local y portal estan en la misma version. Es
@@ -180,7 +186,7 @@ con los mods enlazados por symlink. Para probar los cambios en el juego:
 ```bash
 ./scripts/run-factorio-windows.sh        # sincroniza y abre el Factorio de Windows (GPU)
 ./scripts/run-factorio-wsl.sh            # abre la GUI via WSLg con los mods del repo
-./scripts/link-5dim-mods.sh              # solo al anadir, renombrar o borrar un mod
+./scripts/link-mods.sh              # solo al anadir, renombrar o borrar un mod
 ./scripts/setup-factorio-wsl.sh          # instalacion inicial (una sola vez)
 ```
 
