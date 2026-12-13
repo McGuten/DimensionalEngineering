@@ -12,7 +12,7 @@
 
 This mod is a **total conversion** with **many modules**, and we recommend using the full set in your game.
 
-If you want the whole suite in one step, install **dimensional-engineering-modpack**. It depends on every Dimensional Engineering module and therefore also requires **Bob's Inserters**, **Space Age** and **Quality**.
+If you want the whole suite in one step, install **dimensional-engineering-modpack**. It depends on every Dimensional Engineering module and also requires **Bob's Inserters**, **Space Age** and **Quality**.
 
 ## Mod list
 ### Core module
@@ -53,7 +53,7 @@ If you want the whole suite in one step, install **dimensional-engineering-modpa
   - **Trains**.
     - Add higher tiers of locomotives, cargo wagons and fluid wagons for heavier rail logistics.
   - **Transport**.
-    - Add higher tiers of belts, loaders, inserters, pumps and long underground transport **(Require [Bob Inserters](https://mods.factorio.com/mod/bobinserters))**.
+    - Add higher tiers of belts, loaders, inserters, pumps and long underground transport **(Recommended: [Bob's Inserters](https://mods.factorio.com/mod/bobinserters))**.
 
 ### Utility modules
   - **Modpack**.
