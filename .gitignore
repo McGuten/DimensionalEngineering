@@ -9,8 +9,7 @@ dimensional-engineering-ztemplate
 *.DS_Store
 .vscode
 # Ajustes locales de Claude Code: contienen rutas absolutas de la maquina y no
-# deben publicarse en este repo publico. El resto de .claude/ (reglas, skills,
-# agentes, hooks y settings.json) si se versiona.
+# se versionan en ningun sitio.
 .claude/settings.local.json
 .claude/scheduled_tasks.lock
 .claude/discord-triage.json
@@ -20,22 +19,10 @@ dimensional-engineering-ztemplate
 *.zip
 to-do.txt
 .git
-# Se ignora el contenido de scripts/ (no la carpeta: si se excluyera el
-# directorio, ningun "!" de dentro podria reincluir nada), salvo las
-# herramientas de validacion y empaquetado, que si son fuente del repo.
-/scripts/*
-!/scripts/*.ps1
-!/scripts/*.py
-!/scripts/*.sh
 .portal-key
-*.md
+# Notas sueltas dentro de los mods: de cada mod solo se versiona su README.
+dimensional-engineering-*/**/*.md
 !dimensional-engineering-*/README.md
-# La documentacion de diseno es fuente de verdad del repo (ver CLAUDE.md), asi
-# que se versiona pese a la regla *.md de arriba.
-!CLAUDE.md
-!docs/*.md
-!docs/**/*.md
-!.claude/**/*.md
 # Artefactos de WSL/Windows: alternate data streams de archivos descargados.
 *:Zone.Identifier
 

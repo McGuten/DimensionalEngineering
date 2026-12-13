@@ -75,8 +75,3 @@ If a module was added to an existing save and some recipes you already researche
 1. Copy the template in [dimensional-engineering-locale/locale/en.example](dimensional-engineering-locale/locale/en.example).
 2. Translate it into your language.
 3. Send it as a [pull request](https://github.com/McGuten/DimensionalEngineering/pulls).
-
-## For Developers
-
-- Design documentation starts at [docs/README.md](docs/README.md).
-- [scripts/validate-factorio-profiles.py](scripts/validate-factorio-profiles.py) loads the mods headless to check that they work. Commands and profiles are in [docs/comandos.md](docs/comandos.md) and [docs/validation-smoke-tests.md](docs/validation-smoke-tests.md).
