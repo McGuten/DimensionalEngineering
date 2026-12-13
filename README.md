@@ -18,6 +18,12 @@ Formerly 5Dim's mod. Saves from 5Dim's mod carry over: machines, items, research
 
 ## Modules
 
+### Core
+
+| Module | What it adds |
+| --- | --- |
+| [Core](dimensional-engineering-core/) | The shared base and the game settings. Required by every module. |
+
 ### Content
 
 | Module | What it adds |
@@ -49,7 +55,6 @@ Formerly 5Dim's mod. Saves from 5Dim's mod carry over: machines, items, research
 
 | Module | What it adds |
 | --- | --- |
-| [Core](dimensional-engineering-core/) | The shared base and the game settings. Required by every module. |
 | [Modpack](dimensional-engineering-modpack/) | Installs the whole suite in one step. |
 | [Autofill](dimensional-engineering-autofill/) | Fills turrets and vehicles with ammo and fuel when you place them. |
 | [Compatibility](dimensional-engineering-compatibility/) | Makes the suite work with Bob's mods, Krastorio 2, Space Exploration and other popular mods. |
