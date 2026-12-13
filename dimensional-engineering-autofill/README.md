@@ -1,4 +1,6 @@
-# Dimensional Engineering Mod - Autofill
+# Dimensional Engineering - Automated Fuel & Ammo
+
+![Dimensional Engineering - Automated Fuel & Ammo](thumbnail.png)
 
 Place turrets and vehicles ready to use.
 Dimensional Engineering Autofill automatically loads supported turrets with ammo and vehicles with fuel when you place them, so you can build, defend and expand with less micromanagement.
