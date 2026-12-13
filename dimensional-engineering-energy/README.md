@@ -1,4 +1,6 @@
-# Dimensional Engineering Mod - Energy
+# Dimensional Engineering - Energy
+
+![Dimensional Engineering - Energy](thumbnail.png)
 
 Expand your power grid from early boilers to late-game megabases.
 
