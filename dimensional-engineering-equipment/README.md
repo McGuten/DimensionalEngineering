@@ -1,33 +1,25 @@
 # Dimensional Engineering - Equipment
 
-![Dimensional Engineering - Equipment](thumbnail.png)
+<p align="center"><img src="../docs/images/modules/equipment.jpg" alt="Dimensional Engineering - Equipment" width="512"></p>
 
-Upgrade your armor with stronger personal power, mobility and combat tools.
+Stronger armor for building and fighting in person.
 
-Dimensional Engineering Equipment extends personal equipment progression with stronger batteries, movement, shields, reactors and combat systems for better late-game loadouts.
+Equipment continues personal armor and the equipment that goes in it, so your character keeps up with the rest of the factory.
 
 ## What This Mod Adds
 
-- 10 tiers of batteries.
-- 10 tiers of exoskeletons.
-- 10 tiers of personal roboports.
-- 10 tiers of personal laser defense and personal tesla defense.
-- 10 tiers of portable solar panels, reactors and energy shields.
-- Additional armor upgrades and stronger late-game personal setups.
-
-## Good Fit If You Want
-
-- Faster and more mobile personal movement.
-- Better personal combat strength.
-- Stronger builder and combat armor loadouts in the late game.
+- Power armor up to tier 10.
+- Batteries, energy shields and personal roboports up to tier 10.
+- Exoskeletons, portable solar panels and portable fission reactors up to tier 10.
+- Personal laser defense up to tier 10 and personal tesla defense from tier 1 to 10.
+- A second tier of night vision.
 
 ## Requirements
 
 - Requires dimensional-engineering-core.
 
-## Notes
+## Works Well With
 
-- A great companion module for Vehicles, Battlefield and Space Age saves.
-- Especially useful for players who spend a lot of time fighting or building in person.
+- Vehicles, Battlefield, Space Age.
 
-Part of the Dimensional Engineering mod collection for Factorio.
+Part of the Dimensional Engineering mod collection for Factorio. Formerly 5Dim's mod.
