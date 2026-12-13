@@ -4,7 +4,7 @@
     "factorio_version": "2.1",
     "title": "Dimensional Engineering - Modpack",
     "author": "5Dim",
-    "contact": "https://github.com/McGuten/Factorio5DimMods/issues",
+    "contact": "https://github.com/McGuten/DimensionalEngineering/issues",
     "homepage": "https://mods.factorio.com/user/McGuten",
     "description": "Enable the complete Dimensional Engineering suite in one install.\n\rPulls every Dimensional Engineering module, utility package and development helper as a single metapack.\n\rRequires Bob's Inserters plus the official Space Age and Quality mods because this pack includes dimensional-engineering-transport and dimensional-engineering-space-age.\n\rFormerly 5Dim's mod.",
     "dependencies": [
