@@ -1,4 +1,4 @@
--- 5Dim's Yeters mod
+-- Dimensional Engineering Yeters mod
 -- Pauses item spoilage on the Yeters surface only.
 --
 -- There is no native per-surface property to stop spoilage in Factorio, so this

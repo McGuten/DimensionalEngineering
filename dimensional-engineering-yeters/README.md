@@ -1,8 +1,8 @@
-# 5Dim's Mod - Yeters
+# Dimensional Engineering Mod - Yeters
 
 Push past the solar system edge with a new post-edge endgame planet.
 
-5Dim Yeters adds Yeters, a harsh hybrid planet for Factorio: Space Age. It is unlocked after Promethium science, sits beyond the solar system edge and concentrates late Space Age resources on a single demanding surface, with its own discovery technology, a dedicated space route and Gleba-style agriculture.
+Dimensional Engineering Yeters adds Yeters, a harsh hybrid planet for Factorio: Space Age. It is unlocked after Promethium science, sits beyond the solar system edge and concentrates late Space Age resources on a single demanding surface, with its own discovery technology, a dedicated space route and Gleba-style agriculture.
 
 ## What This Mod Adds
 
@@ -36,7 +36,7 @@ Because so many resource chains overlap on one surface, Yeters lets you build a 
 
 ## Requirements
 
-- Requires 5dim_core.
+- Requires dimensional-engineering-core.
 - Requires the Space Age DLC.
 - Works with Alien Biomes (optional). Plants that Alien Biomes stops spawning, such as water cane, don't spawn on Yeters either.
 
@@ -46,4 +46,4 @@ Because so many resource chains overlap on one surface, Yeters lets you build a 
 - The spoilage pause preserves partial progress rather than resetting it.
 - This is an early implementation focused on a playable planet, route and discovery. Future passes can add Yeters-specific machinery, compact hybrid assembly lanes and alternate local-fluid recipes.
 
-Part of the 5Dim mod collection for Factorio.
+Part of the Dimensional Engineering mod collection for Factorio.

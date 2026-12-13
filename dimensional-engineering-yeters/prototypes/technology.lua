@@ -1,8 +1,8 @@
 data:extend({
     {
         type = "technology",
-        name = "5d-yeters-discovery",
-        icon = "__5dim_yeters__/graphics/icons/yeters.png",
+        name = "dimensional-engineering-yeters-discovery",
+        icon = "__dimensional-engineering-yeters__/graphics/icons/yeters.png",
         icon_size = 64,
         effects = {
             {

@@ -1,0 +1,15 @@
+{
+    "name": "dimensional-engineering-yeters",
+    "version": "2.1.0",
+    "factorio_version": "2.1",
+    "title": "Dimensional Engineering - Yeters",
+    "author": "5Dim",
+    "contact": "https://github.com/McGuten/Factorio5DimMods/issues",
+    "homepage": "https://mods.factorio.com/user/McGuten",
+    "description": "Adds Yeters, a post-edge endgame planet for Space Age.\n\rUnlocked with initial Promethium science, it concentrates late Space Age resources, lets crops grow on dedicated soils, adds a biochamber spoilage recipe and pauses item spoilage on its surface.\n\rRequires Space Age and dimensional-engineering-core.\n\rFormerly 5Dim's mod.",
+    "dependencies": [
+        "dimensional-engineering-core >= 2.1.0",
+        "space-age >= 2.0.0",
+        "? alien-biomes"
+    ]
+}

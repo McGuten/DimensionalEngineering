@@ -1,4 +1,4 @@
--- 5Dim's Yeters mod
+-- Dimensional Engineering Yeters mod
 -- Adds the post-edge endgame planet Yeters.
 
 require("prototypes.autoplace-controls")

@@ -65,14 +65,14 @@ local function allowYetersAgriculture(prototype)
         end
     end
 
-    upsertSurfaceCondition(prototype, "5dim-agriculture", 1, 1)
+    upsertSurfaceCondition(prototype, "dimensional-engineering-agriculture", 1, 1)
 end
 
 local gleba = data.raw.planet and data.raw.planet.gleba
 
 if gleba then
     gleba.surface_properties = gleba.surface_properties or {}
-    gleba.surface_properties["5dim-agriculture"] = 1
+    gleba.surface_properties["dimensional-engineering-agriculture"] = 1
 end
 
 local plantTileRestrictions = {

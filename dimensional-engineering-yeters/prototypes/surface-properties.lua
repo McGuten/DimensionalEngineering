@@ -1,7 +1,7 @@
 data:extend({
     {
         type = "surface-property",
-        name = "5dim-agriculture",
+        name = "dimensional-engineering-agriculture",
         default_value = 0
     }
 })

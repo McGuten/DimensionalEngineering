@@ -1,4 +1,4 @@
--- 5Dim's Yeters mod
+-- Dimensional Engineering Yeters mod
 -- Recipes added by Yeters.
 
 data:extend({
