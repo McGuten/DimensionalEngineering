@@ -27,8 +27,6 @@ If you want the whole suite in one step, install **5dim_modpack**. It depends on
     - Add higher tiers of assembling machines, chemical plants, oil refineries and laboratories.
   - **Battlefield**.
     - Add higher tiers of gun, laser, tesla and support defenses, plus stronger walls, gates and radars.
-  - **Decoration**.
-    - Adds decorative items such as numbers and letters for base organization.
   - **Enemies**.
     - Adds many new biters, spitters and spawners; recommended for experienced players, so be careful.
   - **Energy**.

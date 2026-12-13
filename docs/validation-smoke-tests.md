@@ -23,7 +23,7 @@ partidas, no valida migraciones y no ejecuta pruebas runtime dentro del mapa.
   pero sin `space-age`.
 - `suite-full`: suite 5Dim completa con todos los mods oficiales.
 
-La suite incluye `5dim_dev` y excluye `5dim_decoration` y `5dim_compatibility`.
+La suite incluye `5dim_dev` y excluye `5dim_compatibility`.
 
 ### Module
 

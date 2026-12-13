@@ -153,12 +153,9 @@ Dos cosas que hace y conviene saber:
   imprescindible: los cambios de arte eliminan ficheros, y una copia sin borrado
   dejaria PNG viejos y el mod seguiria pesando lo que no debe.
 
-Tambien desactiva en `mod-list.json` los dos mods que impiden cargar, los mismos
-que quedan fuera del enlazado de WSL y de las suites de validacion:
-`5dim_compatibility` (solo actua sobre mods de terceros) y `5dim_decoration`
-(sigue en sintaxis de Factorio 1.x, con `result` en vez de `results`, asi que sus
-recetas quedan sin resultado y el mod `recycler` de Space Age aborta la carga al
-generar su receta de reciclaje).
+Tambien desactiva en `mod-list.json` `5dim_compatibility`, que solo actua sobre
+mods de terceros: es el mismo que queda fuera del enlazado de WSL y de las suites
+de validacion.
 
 Desde VSCode hay tareas para esto en `.vscode/tasks.json`, que **no se versiona**
 porque `.vscode` esta en `.gitignore` (ajustes locales con rutas de maquina). La
