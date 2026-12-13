@@ -1,4 +1,10 @@
 ---------------------------------------------------------------------------------------------------
+Version: 2.1.2
+Date: 2026-12-13
+  Changes:
+    - Removed the translations of 5Dim's Decoration, which is no longer
+      maintained and doesn't load on Factorio 2.1.
+---------------------------------------------------------------------------------------------------
 Version: 2.1.1
 Date: 2026-12-09
   Changes:
