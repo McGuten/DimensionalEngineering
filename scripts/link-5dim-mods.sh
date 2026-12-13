@@ -75,10 +75,7 @@ mkdir -p "$MODS_DIR"
 # Mods que no se enlazan al Factorio de pruebas, los mismos que quedan fuera de
 # las suites de validate-factorio-profiles.py:
 #   - 5dim_compatibility solo actua sobre mods de terceros que aqui no estan.
-#   - 5dim_decoration sigue en sintaxis de Factorio 1.x (recetas con `result` en
-#     vez de `results`), asi que sus recetas quedan sin resultado y el mod
-#     `recycler` de Space Age aborta la carga al generar su receta de reciclaje.
-EXCLUDED_MODS="5dim_compatibility 5dim_decoration"
+EXCLUDED_MODS="5dim_compatibility"
 
 # Cada mod se declara en su info.json; el nombre de la carpeta destino tiene que
 # ser el "name" del mod, que no siempre coincide con el de la carpeta del repo.

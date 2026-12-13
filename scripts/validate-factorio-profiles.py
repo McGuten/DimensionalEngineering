@@ -51,8 +51,8 @@ FALLBACK_OFFICIAL_MODS = {
 }
 
 # Not part of the "full suite" profiles: compatibility only reacts to third
-# party mods, decoration is cosmetic and pulls no prototypes worth validating.
-EXCLUDED_FROM_SUITE = {"5dim_compatibility", "5dim_decoration"}
+# party mods.
+EXCLUDED_FROM_SUITE = {"5dim_compatibility"}
 
 # Modules that get `space-age` enabled in their individual profile even when
 # they do not declare it as a hard dependency.

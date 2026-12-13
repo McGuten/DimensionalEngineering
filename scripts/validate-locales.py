@@ -15,7 +15,7 @@ Three read-only checks, none of which ever writes a file:
 Examples:
     ./scripts/validate-locales.py
     ./scripts/validate-locales.py --mods-root ~/factorioMods
-    ./scripts/validate-locales.py --exclude 5dim_dev --exclude 5dim_decoration
+    ./scripts/validate-locales.py --exclude 5dim_dev
 
 Exit codes: 0 clean, 1 inline localised_* or desynchronised locales.
 Missing keys are reported but do not fail the run.
@@ -30,7 +30,7 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 
-DEFAULT_EXCLUDED = ("5dim_decoration", "5dim_dev", "5dim_locale")
+DEFAULT_EXCLUDED = ("5dim_dev", "5dim_locale")
 
 AGGREGATE_MOD = "5dim_locale"
 AGGREGATE_EN = Path("locale") / "en"

@@ -33,10 +33,7 @@ PASSTHROUGH=()
 # Mods que no se sincronizan como habilitados, los mismos que quedan fuera de las
 # suites de validate-factorio-profiles.py y del enlazado de WSL:
 #   - 5dim_compatibility solo actua sobre mods de terceros.
-#   - 5dim_decoration sigue en sintaxis de Factorio 1.x (recetas con `result` en
-#     vez de `results`), asi que sus recetas quedan sin resultado y el mod
-#     `recycler` de Space Age aborta la carga al generar su receta de reciclaje.
-DISABLED_MODS=(5dim_compatibility 5dim_decoration)
+DISABLED_MODS=(5dim_compatibility)
 
 usage() {
     awk 'NR > 1 { if ($0 !~ /^#/) exit; sub(/^# ?/, ""); print }' "${BASH_SOURCE[0]}"

@@ -45,7 +45,7 @@ PORTAL_API = "https://mods.factorio.com/api/mods"
 
 # Mismos criterios que publish-5dim-mods.py, para comparar lo que de verdad viaja
 # en el zip y no el arbol de trabajo entero.
-NEVER_PUBLISHED = ("5dim_decoration", "5dim_dev", "5dim_compatibility")
+NEVER_PUBLISHED = ("5dim_dev",)
 EXCLUDED_NAMES = ("*.zip", ".git*", ".vscode", ".DS_Store")
 
 
