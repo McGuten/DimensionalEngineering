@@ -3,11 +3,10 @@
 
 ## **Global Links**
 
-- [Patreon](https://www.patreon.com/Dimensional Engineering)
+- [Patreon](https://www.patreon.com/5Dim)
 - [Download from ModPortal](https://mods.factorio.com/mods/McGuten)
 - [Issues](https://github.com/McGuten/Factorio5DimMods/issues)
 - [Discord community](https://discord.gg/CTEMFd9)
-- [Crowdin translation](https://crowdin.com/project/5dims-mod)
 
 ## Description
 
@@ -69,7 +68,7 @@ If you want the whole suite in one step, install **dimensional-engineering-modpa
     - Adds compatibility between Dimensional Engineering Mod and other mods.
 
 ## Translations
-1. If you want to translate the mod into another language, use the following template or contribute through [Crowdin translation](https://crowdin.com/project/5dims-mod)
+1. If you want to translate the mod into another language, use the following template
 2. [Dimensional Engineering Locale > locale > en.example](dimensional-engineering-locale/locale/en.example)
 3. Use this template to translate the mod and submit it in a [Pull Request](https://github.com/McGuten/Factorio5DimMods/pulls)
 
