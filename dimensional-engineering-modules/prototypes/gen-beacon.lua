@@ -1,13 +1,13 @@
 -------------------------------------------------------------------------------
--- 5Dim's Module - Beacon Generation
--- Uses the centralized cost system from 5dim_core
+-- Dimensional Engineering Module - Beacon Generation
+-- Uses the centralized cost system from dimensional-engineering-core
 -------------------------------------------------------------------------------
 
-require("__5dim_core__.lib.module.generation-beacon")
+require("__dimensional-engineering-core__.lib.module.generation-beacon")
 
-local CostConfig = require("__5dim_core__.lib.costs.config")
-local CostCalculator = require("__5dim_core__.lib.costs.calculator")
-local RecipeTemplates = require("__5dim_core__.lib.recipe-templates")
+local CostConfig = require("__dimensional-engineering-core__.lib.costs.config")
+local CostCalculator = require("__dimensional-engineering-core__.lib.costs.calculator")
+local RecipeTemplates = require("__dimensional-engineering-core__.lib.recipe-templates")
 
 -------------------------------------------------------------------------------
 -- BASE CONFIGURATION
@@ -141,7 +141,7 @@ local techConfig = {
             { "chemical-science-pack", 1 },
             { "production-science-pack", 1 }
         },
-        prerequisites = { "5d-effect-transmission-2" }
+        prerequisites = { "dimensional-engineering-effect-transmission-2" }
     },
     [4] = {
         basePacks = {
@@ -150,7 +150,7 @@ local techConfig = {
             { "chemical-science-pack", 1 },
             { "production-science-pack", 1 }
         },
-        prerequisites = { "5d-effect-transmission-3" }
+        prerequisites = { "dimensional-engineering-effect-transmission-3" }
     },
     [5] = {
         basePacks = {
@@ -160,7 +160,7 @@ local techConfig = {
             { "production-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "5d-effect-transmission-4", "utility-science-pack" }
+        prerequisites = { "dimensional-engineering-effect-transmission-4", "utility-science-pack" }
     },
     [6] = {
         basePacks = {
@@ -170,7 +170,7 @@ local techConfig = {
             { "production-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "5d-effect-transmission-5" }
+        prerequisites = { "dimensional-engineering-effect-transmission-5" }
     },
     [7] = {
         basePacks = {
@@ -180,7 +180,7 @@ local techConfig = {
             { "production-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "5d-effect-transmission-6" }
+        prerequisites = { "dimensional-engineering-effect-transmission-6" }
     },
     [8] = {
         basePacks = {
@@ -190,7 +190,7 @@ local techConfig = {
             { "production-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "5d-effect-transmission-7" }
+        prerequisites = { "dimensional-engineering-effect-transmission-7" }
     },
     [9] = {
         basePacks = {
@@ -200,7 +200,7 @@ local techConfig = {
             { "production-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "5d-effect-transmission-8" }
+        prerequisites = { "dimensional-engineering-effect-transmission-8" }
     },
     [10] = {
         basePacks = {
@@ -210,7 +210,7 @@ local techConfig = {
             { "production-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "5d-effect-transmission-9" }
+        prerequisites = { "dimensional-engineering-effect-transmission-9" }
     }
 }
 
@@ -240,7 +240,7 @@ for tier = 1, 10 do
     -- Determine next upgrade (nil for tier 10)
     local nextUpgrade = nil
     if tier < 10 then
-        nextUpgrade = "5d-beacon-" .. string.format("%02d", tier + 1)
+        nextUpgrade = "dimensional-engineering-beacon-" .. string.format("%02d", tier + 1)
     end
     
     -- Build tech configuration if not vanilla (tier 1)

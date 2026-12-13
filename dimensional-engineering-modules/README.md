@@ -1,8 +1,8 @@
-# 5Dim's Mod - Modules
+# Dimensional Engineering Mod - Modules
 
 Push your machines further with stronger module and beacon progression.
 
-5Dim Modules adds more tiers and more specialization to the module system, giving you better tools to optimize speed, efficiency, productivity and beacon builds.
+Dimensional Engineering Modules adds more tiers and more specialization to the module system, giving you better tools to optimize speed, efficiency, productivity and beacon builds.
 
 ## What This Mod Adds
 
@@ -22,7 +22,7 @@ Push your machines further with stronger module and beacon progression.
 
 ## Requirements
 
-- Requires 5dim_core.
+- Requires dimensional-engineering-core.
 - Quality-related content depends on the relevant DLC support being available.
 
 ## Notes
@@ -30,4 +30,4 @@ Push your machines further with stronger module and beacon progression.
 - Especially powerful with Automation, Resources and Space Age machines.
 - Best suited for players who enjoy tuning production lines for maximum output.
 
-Part of the 5Dim mod collection for Factorio.
+Part of the Dimensional Engineering mod collection for Factorio.

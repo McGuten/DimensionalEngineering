@@ -1,13 +1,13 @@
 -------------------------------------------------------------------------------
--- 5Dim's Module - Module Generation
--- Uses the centralized cost system from 5dim_core
+-- Dimensional Engineering Module - Module Generation
+-- Uses the centralized cost system from dimensional-engineering-core
 -------------------------------------------------------------------------------
 
-require("__5dim_core__.lib.module.generation-module")
+require("__dimensional-engineering-core__.lib.module.generation-module")
 
-local CostConfig = require("__5dim_core__.lib.costs.config")
-local CostCalculator = require("__5dim_core__.lib.costs.calculator")
-local RecipeTemplates = require("__5dim_core__.lib.recipe-templates")
+local CostConfig = require("__dimensional-engineering-core__.lib.costs.config")
+local CostCalculator = require("__dimensional-engineering-core__.lib.costs.calculator")
+local RecipeTemplates = require("__dimensional-engineering-core__.lib.recipe-templates")
 
 -------------------------------------------------------------------------------
 -- BASE CONFIGURATION
@@ -292,7 +292,7 @@ local techConfig = {
             { "chemical-science-pack", 1 }
         },
         prerequisites = {
-            merged = { "5d-merged-module-1", "speed-module-2", "efficiency-module-2", "productivity-module-2" }
+            merged = { "dimensional-engineering-merged-module-1", "speed-module-2", "efficiency-module-2", "productivity-module-2" }
         }
     },
     [3] = {
@@ -304,7 +304,7 @@ local techConfig = {
             { "production-science-pack", 1 }
         },
         prerequisites = {
-            merged = { "5d-merged-module-2", "speed-module-3", "efficiency-module-3", "productivity-module-3" }
+            merged = { "dimensional-engineering-merged-module-2", "speed-module-3", "efficiency-module-3", "productivity-module-3" }
         }
     },
     [4] = {
@@ -320,7 +320,7 @@ local techConfig = {
             effectivity = { "efficiency-module-3" },
             productivity = { "productivity-module-3" },
             quality = { "quality-module-3" },
-            merged = { "5d-merged-module-3", "5d-speed-module-4", "5d-efficiency-module-4", "5d-productivity-module-4" }
+            merged = { "dimensional-engineering-merged-module-3", "dimensional-engineering-speed-module-4", "dimensional-engineering-efficiency-module-4", "dimensional-engineering-productivity-module-4" }
         }
     },
     [5] = {
@@ -333,11 +333,11 @@ local techConfig = {
             { "utility-science-pack", 1 }
         },
         prerequisites = {
-            speed = { "5d-speed-module-4" },
-            effectivity = { "5d-efficiency-module-4" },
-            productivity = { "5d-productivity-module-4" },
-            quality = { "5d-quality-module-4" },
-            merged = { "5d-merged-module-4", "5d-speed-module-5", "5d-efficiency-module-5", "5d-productivity-module-5" }
+            speed = { "dimensional-engineering-speed-module-4" },
+            effectivity = { "dimensional-engineering-efficiency-module-4" },
+            productivity = { "dimensional-engineering-productivity-module-4" },
+            quality = { "dimensional-engineering-quality-module-4" },
+            merged = { "dimensional-engineering-merged-module-4", "dimensional-engineering-speed-module-5", "dimensional-engineering-efficiency-module-5", "dimensional-engineering-productivity-module-5" }
         }
     },
     [6] = {
@@ -350,11 +350,11 @@ local techConfig = {
             { "utility-science-pack", 1 }
         },
         prerequisites = {
-            speed = { "5d-speed-module-5" },
-            effectivity = { "5d-efficiency-module-5" },
-            productivity = { "5d-productivity-module-5" },
-            quality = { "5d-quality-module-5" },
-            merged = { "5d-merged-module-5", "5d-speed-module-6", "5d-efficiency-module-6", "5d-productivity-module-6" }
+            speed = { "dimensional-engineering-speed-module-5" },
+            effectivity = { "dimensional-engineering-efficiency-module-5" },
+            productivity = { "dimensional-engineering-productivity-module-5" },
+            quality = { "dimensional-engineering-quality-module-5" },
+            merged = { "dimensional-engineering-merged-module-5", "dimensional-engineering-speed-module-6", "dimensional-engineering-efficiency-module-6", "dimensional-engineering-productivity-module-6" }
         }
     },
     [7] = {
@@ -367,11 +367,11 @@ local techConfig = {
             { "utility-science-pack", 1 }
         },
         prerequisites = {
-            speed = { "5d-speed-module-6" },
-            effectivity = { "5d-efficiency-module-6" },
-            productivity = { "5d-productivity-module-6" },
-            quality = { "5d-quality-module-6" },
-            merged = { "5d-merged-module-6", "5d-speed-module-7", "5d-efficiency-module-7", "5d-productivity-module-7" }
+            speed = { "dimensional-engineering-speed-module-6" },
+            effectivity = { "dimensional-engineering-efficiency-module-6" },
+            productivity = { "dimensional-engineering-productivity-module-6" },
+            quality = { "dimensional-engineering-quality-module-6" },
+            merged = { "dimensional-engineering-merged-module-6", "dimensional-engineering-speed-module-7", "dimensional-engineering-efficiency-module-7", "dimensional-engineering-productivity-module-7" }
         }
     },
     [8] = {
@@ -385,11 +385,11 @@ local techConfig = {
             { "space-science-pack", 1 }
         },
         prerequisites = {
-            speed = { "5d-speed-module-7" },
-            effectivity = { "5d-efficiency-module-7" },
-            productivity = { "5d-productivity-module-7" },
-            quality = { "5d-quality-module-7" },
-            merged = { "5d-merged-module-7", "5d-speed-module-8", "5d-efficiency-module-8", "5d-productivity-module-8" }
+            speed = { "dimensional-engineering-speed-module-7" },
+            effectivity = { "dimensional-engineering-efficiency-module-7" },
+            productivity = { "dimensional-engineering-productivity-module-7" },
+            quality = { "dimensional-engineering-quality-module-7" },
+            merged = { "dimensional-engineering-merged-module-7", "dimensional-engineering-speed-module-8", "dimensional-engineering-efficiency-module-8", "dimensional-engineering-productivity-module-8" }
         }
     },
     [9] = {
@@ -403,11 +403,11 @@ local techConfig = {
             { "space-science-pack", 1 }
         },
         prerequisites = {
-            speed = { "5d-speed-module-8" },
-            effectivity = { "5d-efficiency-module-8" },
-            productivity = { "5d-productivity-module-8" },
-            quality = { "5d-quality-module-8" },
-            merged = { "5d-merged-module-8", "5d-speed-module-9", "5d-efficiency-module-9", "5d-productivity-module-9" }
+            speed = { "dimensional-engineering-speed-module-8" },
+            effectivity = { "dimensional-engineering-efficiency-module-8" },
+            productivity = { "dimensional-engineering-productivity-module-8" },
+            quality = { "dimensional-engineering-quality-module-8" },
+            merged = { "dimensional-engineering-merged-module-8", "dimensional-engineering-speed-module-9", "dimensional-engineering-efficiency-module-9", "dimensional-engineering-productivity-module-9" }
         }
     },
     [10] = {
@@ -421,11 +421,11 @@ local techConfig = {
             { "space-science-pack", 1 }
         },
         prerequisites = {
-            speed = { "5d-speed-module-9" },
-            effectivity = { "5d-efficiency-module-9" },
-            productivity = { "5d-productivity-module-9" },
-            quality = { "5d-quality-module-9" },
-            merged = { "5d-merged-module-9", "5d-speed-module-10", "5d-efficiency-module-10", "5d-productivity-module-10" }
+            speed = { "dimensional-engineering-speed-module-9" },
+            effectivity = { "dimensional-engineering-efficiency-module-9" },
+            productivity = { "dimensional-engineering-productivity-module-9" },
+            quality = { "dimensional-engineering-quality-module-9" },
+            merged = { "dimensional-engineering-merged-module-9", "dimensional-engineering-speed-module-10", "dimensional-engineering-efficiency-module-10", "dimensional-engineering-productivity-module-10" }
         }
     }
 }
@@ -579,8 +579,8 @@ local itemPollution = table.deepcopy(data.raw.module["speed-module"])
 local recipePollution = table.deepcopy(data.raw.recipe["speed-module"])
 local techPollution = table.deepcopy(data.raw.technology["speed-module"])
 
-itemPollution.name = "5d-pollution-module"
-itemPollution.icon = "__5dim_module__/graphics/icons/pollution-module/pollution-module-01.png"
+itemPollution.name = "dimensional-engineering-pollution-module"
+itemPollution.icon = "__dimensional-engineering-modules__/graphics/icons/pollution-module/pollution-module-01.png"
 itemPollution.subgroup = "pollution"
 itemPollution.order = "a"
 itemPollution.effect = {
@@ -601,7 +601,7 @@ recipePollution.results = {
 }
 recipePollution.energy_required = 5
 
-techPollution.name = "5d-pollution-module"
+techPollution.name = "dimensional-engineering-pollution-module"
 techPollution.icon = itemPollution.icon
 techPollution.icon_size = 64
 techPollution.icons = nil
