@@ -1,4 +1,6 @@
-# Dimensional Engineering Mod - Quality
+# Dimensional Engineering - Quality
+
+![Dimensional Engineering - Quality](thumbnail.png)
 
 Extends the quality ladder up to 10 levels to match Dimensional Engineering tiered progression.
 
