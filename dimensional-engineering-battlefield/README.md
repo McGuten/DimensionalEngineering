@@ -33,3 +33,7 @@ Battlefield extends every part of base defense: turrets, walls, mines, radars, g
 - Enemies, Equipment, Vehicles.
 
 Part of the Dimensional Engineering mod collection for Factorio. Formerly 5Dim's mod.
+
+## Play 5Dim
+
+From the author of this mod: [5Dim](https://play5dim.com/c/mods-factorio) is a free massively multiplayer space strategy game for your browser and Android. Colonize planets, design your own ships and fight other players' fleets. No pay-to-win.
