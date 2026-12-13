@@ -1,119 +1,77 @@
-# **Dimensional Engineering Mod**
-![logo](logo.png)
+# Dimensional Engineering
 
-## **Global Links**
+<p align="center"><img src="logo.png" alt="Dimensional Engineering" width="256"></p>
 
-- [Patreon](https://www.patreon.com/5Dim)
-- [Download from ModPortal](https://mods.factorio.com/mods/McGuten)
-- [Issues](https://github.com/McGuten/DimensionalEngineering/issues)
-- [Discord community](https://discord.gg/CTEMFd9)
+Dimensional Engineering is a modular expansion for Factorio. Each module continues one part of the game past vanilla, up to tier 10: machines, belts, power, robots, trains, defenses, armor and the Space Age buildings. Install only the modules you want, or the whole suite.
 
-## Description
+Formerly 5Dim's mod. Saves from 5Dim's mod carry over: machines, items, research and settings keep working under the new names.
 
-This mod is a **total conversion** with **many modules**, and we recommend using the full set in your game.
+- [Mod Portal](https://mods.factorio.com/user/McGuten)
+- [Discord](https://discord.gg/CTEMFd9)
+- [Report a bug](https://github.com/McGuten/DimensionalEngineering/issues)
 
-If you want the whole suite in one step, install **dimensional-engineering-modpack**. It depends on every Dimensional Engineering module and also requires **Bob's Inserters**, **Space Age** and **Quality**.
+## Getting Started
 
-## Mod list
-### Core module
-  - **Core**.
-    - Core library and settings for Dimensional Engineering Mod.
-    - You can install the modules in an existing save without problems.
-    - **REQUIRED for any other module**
+1. Install **Core**. Every other module needs it.
+2. Add the modules you want from the list below. They can be added to an existing save.
+3. Or install the **Modpack** to get the whole suite in one step. It also requires Space Age, Quality and Bob's Inserters.
 
-### Optional modules
-  - **Automation**.
-    - Add higher tiers of assembling machines, chemical plants, oil refineries and laboratories.
-  - **Battlefield**.
-    - Add higher tiers of gun, laser, tesla and support defenses, plus stronger walls, gates and radars.
-  - **Enemies**.
-    - Adds many new biters, spitters and spawners; recommended for experienced players, so be careful.
-  - **Energy**.
-    - Add more variety for power generation, storage and electric distribution.
-  - **Equipment**.
-    - Improves your character with a new bundle of equipment for power armor.
-  - **Infinite Research**.
-    - Includes infinite technologies and other late-game research upgrades.
-  - **Logistics**.
-    - Logistics network enhanced with higher tiers of construction robots, logistic robots and roboports.
-  - **Mining**.
-    - Extracts all kinds of resources at high productivity and also obtains water from almost anywhere.
-  - **Module**.
-    - Adds higher tiers of modules, pollution and merged modules, plus stronger beacons for dense factory scaling.
-  - **Nuclear**.
-    - Add higher tiers of reactors, heat hardware, turbines and centrifuges for dense late-game nuclear builds.
-  - **Resources**.
-    - Add tiered furnaces, mashers and dust processing to push ore refining and smelting throughput.
-  - **Space Age**.
-    - Add higher tiers for Space Age DLC buildings, equipment and planetary infrastructure.
-  - **Yeters**.
-    - Adds a post-edge endgame planet unlocked with Promethium science, combining harsh Space Age terrain and dense late-game resources.
-  - **Storage**.
-    - If you hate limited capacity of storage tanks, this mod extends it with new tiers.
-  - **Trains**.
-    - Add higher tiers of locomotives, cargo wagons and fluid wagons for heavier rail logistics.
-  - **Transport**.
-    - Add higher tiers of belts, loaders, inserters, pumps and long underground transport **(Recommended: [Bob's Inserters](https://mods.factorio.com/mod/bobinserters))**.
+## Modules
 
-### Utility modules
-  - **Modpack**.
-    - Metapackage that installs the complete Dimensional Engineering suite in one step **(Requires Bob's Inserters, Space Age and Quality)**.
-  - **Autofill**.
-    - Automatically fills vehicles and buildings when you place them.
-  - **Development Tools**.
-    - Debug and inspection helpers for balancing, validation and enemy generation work.
-  - **Locales**.
-    - Adds translations for Dimensional Engineering Mod.
-  - **Compatibility**.
-    - Adds compatibility between Dimensional Engineering Mod and other mods.
+### Content
 
-## Translations
-1. If you want to translate the mod into another language, use the following template
-2. [Dimensional Engineering Locale > locale > en.example](dimensional-engineering-locale/locale/en.example)
-3. Use this template to translate the mod and submit it in a [Pull Request](https://github.com/McGuten/DimensionalEngineering/pulls)
+| Module | What it adds |
+| --- | --- |
+| [Automation](dimensional-engineering-automation/) | Assembling machines, chemical plants, oil refineries and labs up to tier 10. |
+| [Battlefield](dimensional-engineering-battlefield/) | Turrets, walls, gates, mines, radars, grenades and combat robots up to tier 10, plus sniper weapons and special artillery shells. |
+| [Enemies](dimensional-engineering-enemies/) | Many new biters, spitters and worms, each with ten tiers and a boss. Much harder: for experienced players. |
+| [Energy](dimensional-engineering-energy/) | Boilers, steam engines, solar panels, accumulators, poles and lamps up to tier 10. |
+| [Equipment](dimensional-engineering-equipment/) | Power armor and personal equipment up to tier 10. |
+| [Infinite Research](dimensional-engineering-infinite-research/) | Repeatable research for crafting, mining, research and shooting speed, robots, inserters and more. |
+| [Logistics](dimensional-engineering-logistics/) | Robots and roboports up to tier 10, plus specialised roboports. |
+| [Mining](dimensional-engineering-mining/) | Mining drills, pumpjacks and offshore pumps up to tier 10, and water pumpjacks that work on land. |
+| [Modules](dimensional-engineering-modules/) | Speed, efficiency, productivity and quality modules and beacons up to tier 10, plus merged and pollution modules. |
+| [Nuclear](dimensional-engineering-nuclear/) | Reactors, heat exchangers, heat pipes, turbines and centrifuges up to tier 10. |
+| [Resources](dimensional-engineering-resources/) | Mashers and ore dust for more plates per ore, electric furnaces up to tier 10 and an industrial furnace. |
+| [Storage](dimensional-engineering-storage/) | Chests, storage tanks and logistic chests up to tier 10, plus multi-connection tanks. |
+| [Trains](dimensional-engineering-trains/) | Locomotives, cargo wagons and fluid wagons up to tier 10. |
+| [Transport](dimensional-engineering-transport/) | Belts, splitters, loaders, inserters and pumps up to tier 10, and long underground belts. Recommended: [Bob's Inserters](https://mods.factorio.com/mod/bobinserters). |
 
-## Errors
+### Space Age
 
-### **If you have problems with missing items or you add the mod in mid game you should use this command**
-You should also **empty your inventory**, because some items may disappear from it.
+| Module | What it adds |
+| --- | --- |
+| [Space Age](dimensional-engineering-space-age/) | The buildings of every planet and of space platforms up to tier 10. |
+| [Quality](dimensional-engineering-quality/) | Five qualities above Legendary, for a ladder of ten. |
+| [Yeters](dimensional-engineering-yeters/) | A new endgame planet beyond the solar system edge, with resources from every planet. |
 
-This command will refresh all your technologies.
+### Utilities
+
+| Module | What it adds |
+| --- | --- |
+| [Core](dimensional-engineering-core/) | The shared base and the game settings. Required by every module. |
+| [Modpack](dimensional-engineering-modpack/) | Installs the whole suite in one step. |
+| [Autofill](dimensional-engineering-autofill/) | Fills turrets and vehicles with ammo and fuel when you place them. |
+| [Compatibility](dimensional-engineering-compatibility/) | Makes the suite work with Bob's mods, Krastorio 2, Space Exploration and other popular mods. |
+| [Locales](dimensional-engineering-locale/) | Translations for the whole suite. |
+
+## Troubleshooting
+
+### Missing recipes after adding a module to a save
+
+If a module was added to an existing save and some recipes you already researched are still locked, run this command in the console. It keeps your research and unlocks what it should:
+
 ```lua
-/c tech = {}
-for name,technology in pairs(game.player.force.technologies) do
-  if technology.researched == true then
-    table.insert( tech, technology.name )
-  end
-end
-game.player.force.reset()
-for _, tech_name in pairs(tech) do
-  for name,technology in pairs(game.player.force.technologies) do
-    if (technology.name == tech_name) then
-      technology.researched = true
-    end
-  end
-end
+/c game.player.force.reset_technology_effects()
 ```
 
-## Documentation
+## Translations
 
-The documentation entry point lives in [docs/README.md](docs/README.md).
+1. Copy the template in [dimensional-engineering-locale/locale/en.example](dimensional-engineering-locale/locale/en.example).
+2. Translate it into your language.
+3. Send it as a [pull request](https://github.com/McGuten/DimensionalEngineering/pulls).
 
-Useful starting points:
+## For Developers
 
-- [docs/design-guide.md](docs/design-guide.md): general design rules and repo reading order.
-- [docs/design-modules.md](docs/design-modules.md): per-module summary, routes and canonical exceptions.
-- [docs/design-planets.md](docs/design-planets.md): planetary overview of Space Age progression.
-- [docs/design-resources.md](docs/design-resources.md): resource catalog, affinities and delta rules.
-
-## Validation
-
-The local validation runner lives in [scripts/validate-factorio-profiles.py](scripts/validate-factorio-profiles.py). It executes reusable smoke-test profiles for the Dimensional Engineering suite without mutating the tracked mod list or config files.
-
-Command examples and profile details are documented in [docs/comandos.md](docs/comandos.md) and [docs/validation-smoke-tests.md](docs/validation-smoke-tests.md).
-
-
-## Images
-
-![core](core-settings.png)
-![mod](mod-settings.png)
+- Design documentation starts at [docs/README.md](docs/README.md).
+- [scripts/validate-factorio-profiles.py](scripts/validate-factorio-profiles.py) loads the mods headless to check that they work. Commands and profiles are in [docs/comandos.md](docs/comandos.md) and [docs/validation-smoke-tests.md](docs/validation-smoke-tests.md).
