@@ -1,31 +1,22 @@
 # Dimensional Engineering - Modpack
 
-![Dimensional Engineering - Modpack](thumbnail.png)
+<p align="center"><img src="../docs/images/modules/modpack.jpg" alt="Dimensional Engineering - Modpack" width="512"></p>
 
-Enable the complete Dimensional Engineering suite in a single install.
+The whole Dimensional Engineering suite in one install.
 
-Dimensional Engineering Modpack is a metapackage that pulls in every Dimensional Engineering module, utility package and development helper at once, so you can run the full collection without adding each mod by hand.
+Modpack has no content of its own: it installs every Dimensional Engineering module at once and keeps them together.
 
 ## What This Mod Adds
 
-- A single dependency package that installs the whole Dimensional Engineering suite.
-- All core, content, utility and development modules in one step.
-- A simple way to keep the full collection enabled and in sync.
-
-## Good Fit If You Want
-
-- The entire Dimensional Engineering experience without managing each module individually.
-- A quick, all-in-one setup for a full Dimensional Engineering playthrough.
+- Every content and utility module of the suite (not the development tools).
 
 ## Requirements
 
-- Requires the Space Age and Quality DLC mods, because the pack includes dimensional-engineering-space-age.
-- Requires Bob's Inserters, because the pack includes dimensional-engineering-transport.
-- Pulls in every Dimensional Engineering module as a dependency.
+- Space Age and Quality, because it includes the Space Age, Quality and Yeters modules.
+- Bob's Inserters.
 
 ## Notes
 
-- This module contains no content of its own; it only declares dependencies.
-- Install individual Dimensional Engineering modules instead if you prefer a smaller, hand-picked mod list.
+- Prefer a smaller list? Install Core and pick the modules you want instead.
 
-Part of the Dimensional Engineering mod collection for Factorio.
+Part of the Dimensional Engineering mod collection for Factorio. Formerly 5Dim's mod.
