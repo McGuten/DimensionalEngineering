@@ -1,4 +1,6 @@
-# Dimensional Engineering Mod - Trains
+# Dimensional Engineering - Trains
+
+![Dimensional Engineering - Trains](thumbnail.png)
 
 Move bigger loads faster with stronger rail logistics.
 
