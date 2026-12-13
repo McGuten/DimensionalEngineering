@@ -1,8 +1,8 @@
-# 5Dim's Mod - Logistic
+# Dimensional Engineering Mod - Logistic
 
 Make your robot network faster, wider and more capable.
 
-5Dim Logistic adds more tiers of robots and roboports so construction, supply and large-area automation can scale much further than vanilla.
+Dimensional Engineering Logistic adds more tiers of robots and roboports so construction, supply and large-area automation can scale much further than vanilla.
 
 ## What This Mod Adds
 
@@ -19,11 +19,11 @@ Make your robot network faster, wider and more capable.
 
 ## Requirements
 
-- Requires 5dim_core.
+- Requires dimensional-engineering-core.
 
 ## Notes
 
-- Pairs especially well with 5Dim Storage and Transport.
+- Pairs especially well with Dimensional Engineering Storage and Transport.
 - Great for players who lean heavily on bots and large build projects.
 
-Part of the 5Dim mod collection for Factorio.
+Part of the Dimensional Engineering mod collection for Factorio.

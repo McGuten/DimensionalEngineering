@@ -1,65 +1,54 @@
 -------------------------------------------------------------------------------
--- 5Dim's Logistic - Roboport Generation
--- Uses the centralized cost system from 5dim_core
+-- Dimensional Engineering Logistic - Logistic Robot Generation
+-- Uses the centralized cost system from dimensional-engineering-core
 -------------------------------------------------------------------------------
 
-require("__5dim_core__.lib.logistic.generation-roboport")
+require("__dimensional-engineering-core__.lib.logistic.generation-logistic-robot")
 
-local CostConfig = require("__5dim_core__.lib.costs.config")
-local CostCalculator = require("__5dim_core__.lib.costs.calculator")
-local RecipeTemplates = require("__5dim_core__.lib.recipe-templates")
+local CostConfig = require("__dimensional-engineering-core__.lib.costs.config")
+local CostCalculator = require("__dimensional-engineering-core__.lib.costs.calculator")
+local RecipeTemplates = require("__dimensional-engineering-core__.lib.recipe-templates")
 
 -------------------------------------------------------------------------------
 -- BASE CONFIGURATION
 -------------------------------------------------------------------------------
 
-local baseChargingEnergy = 1000
-local baseBufferCapacity = 100
-local baseEnergy = 50
-local baseInputFlowLimit = 100
--- REBALANCED: Reduced coverage scaling to prevent T10 from trivializing logistics
--- T10 logistics: 97 tiles (was 137.5), construction: 205 (was 280)
-local baseLogistic = 25
-local baseConstruction = 55
-local logisticIncrement = 8      -- Reduced from 12.5
-local constructionIncrement = 17 -- Reduced from 25
-local baseBotSlot = 7
-local baseRecharge = 40
--- Increased recharge slots increment for better bot support
-local baseSlots = 4
-local slotsIncrement = 3         -- Increased from 2 (better ratio)
-local baseTechCount = 250
+local baseSpeed = 0.05
+local baseMaxEnergy = 1.5
+local baseTechCount = 200
 
-local roboportSpaceAgeMaterials = {
-    [7] = { name = "holmium-plate", amount = 10, category = "electromagnetics" },
-    [8] = { type = "fluid", name = "electrolyte", amount = 120, category = "electromagnetics" },
-    [9] = { name = "supercapacitor", amount = 6, category = "electromagnetics" },
-    [10] = { name = "fusion-power-cell", amount = 4, category = "cryogenics" }
+local logisticRobotSpaceAgeMaterials = {
+    [6] = { name = "holmium-plate", amount = 2, category = "electromagnetics" },
+    [7] = { name = "carbon-fiber", amount = 2 },
+    [8] = { name = "metallic-asteroid-chunk", amount = 1 },
+    [9] = { name = "lithium-plate", amount = 1, category = "cryogenics" },
+    [10] = { name = "quantum-processor", amount = 1, category = "cryogenics" }
 }
 
-local roboportSpaceAgeSciencePacks = {
-    [7] = { "space-science-pack", "electromagnetic-science-pack" },
-    [8] = { "space-science-pack", "electromagnetic-science-pack" },
-    [9] = { "space-science-pack", "electromagnetic-science-pack" },
+local logisticRobotSpaceAgeSciencePacks = {
+    [6] = { "space-science-pack", "electromagnetic-science-pack" },
+    [7] = { "space-science-pack", "agricultural-science-pack" },
+    [8] = { "space-science-pack" },
+    [9] = { "space-science-pack", "cryogenic-science-pack" },
     [10] = { "space-science-pack", "cryogenic-science-pack" }
 }
 
-local roboportSpaceAgeDeltaPrerequisites = {
-    [7] = "electromagnetic-plant",
-    [8] = "electromagnetic-plant",
-    [9] = "electromagnetic-plant",
-    [10] = "fusion-reactor"
+local logisticRobotSpaceAgeDeltaPrerequisites = {
+    [6] = "electromagnetic-plant",
+    [7] = "carbon-fiber",
+    [8] = "space-platform",
+    [9] = "lithium-processing",
+    [10] = "quantum-processor"
 }
 
-local roboportDeltaPrerequisites = {
-    [2] = "steel-processing",
+local logisticRobotDeltaPrerequisites = {
     [3] = "battery",
     [4] = "advanced-circuit",
     [5] = "electric-engine",
     [6] = "processing-unit",
     [7] = "low-density-structure",
-    [8] = "speed-module-2",
-    [9] = "productivity-module-2",
+    [8] = "speed-module",
+    [9] = "speed-module-2",
     [10] = "speed-module-3"
 }
 
@@ -87,17 +76,17 @@ local function addPrerequisiteIfMissing(prerequisites, prerequisite)
     table.insert(prerequisites, prerequisite)
 end
 
-local function getRoboportDeltaPrerequisite(tier)
-    if CostConfig.shouldUseSpaceAgeMaterials() and roboportSpaceAgeDeltaPrerequisites[tier] then
-        return roboportSpaceAgeDeltaPrerequisites[tier]
+local function getLogisticRobotDeltaPrerequisite(tier)
+    if CostConfig.shouldUseSpaceAgeMaterials() and logisticRobotSpaceAgeDeltaPrerequisites[tier] then
+        return logisticRobotSpaceAgeDeltaPrerequisites[tier]
     end
 
-    return roboportDeltaPrerequisites[tier]
+    return logisticRobotDeltaPrerequisites[tier]
 end
 
 -------------------------------------------------------------------------------
 -- TIER DEFINITIONS
--- Each tier defines: order, vanilla flag, and stat bonuses
+-- Each tier defines: order, vanilla flag
 -------------------------------------------------------------------------------
 
 local tierConfig = {
@@ -130,7 +119,7 @@ local techConfig = {
             { "automation-science-pack", 1 },
             { "logistic-science-pack", 1 }
         },
-        prerequisites = { "5d-construction-robot-1", "5d-logistic-robot-1", "5d-roboport-1" }
+        prerequisites = { "dimensional-engineering-construction-robot-1", "dimensional-engineering-logistic-robot-1", "dimensional-engineering-roboport-1" }
     },
     [4] = {
         basePacks = {
@@ -138,7 +127,7 @@ local techConfig = {
             { "logistic-science-pack", 1 },
             { "chemical-science-pack", 1 }
         },
-        prerequisites = { "5d-construction-robot-2", "5d-logistic-robot-2", "5d-roboport-2", "chemical-science-pack" }
+        prerequisites = { "dimensional-engineering-construction-robot-2", "dimensional-engineering-logistic-robot-2", "dimensional-engineering-roboport-2", "chemical-science-pack" }
     },
     [5] = {
         basePacks = {
@@ -146,7 +135,7 @@ local techConfig = {
             { "logistic-science-pack", 1 },
             { "chemical-science-pack", 1 }
         },
-        prerequisites = { "5d-construction-robot-3", "5d-logistic-robot-3", "5d-roboport-3" }
+        prerequisites = { "dimensional-engineering-construction-robot-3", "dimensional-engineering-logistic-robot-3", "dimensional-engineering-roboport-3" }
     },
     [6] = {
         basePacks = {
@@ -155,7 +144,7 @@ local techConfig = {
             { "chemical-science-pack", 1 },
             { "production-science-pack", 1 }
         },
-        prerequisites = { "5d-construction-robot-4", "5d-logistic-robot-4", "5d-roboport-4", "production-science-pack" }
+        prerequisites = { "dimensional-engineering-construction-robot-4", "dimensional-engineering-logistic-robot-4", "dimensional-engineering-roboport-4", "production-science-pack" }
     },
     [7] = {
         basePacks = {
@@ -164,7 +153,7 @@ local techConfig = {
             { "chemical-science-pack", 1 },
             { "production-science-pack", 1 }
         },
-        prerequisites = { "5d-construction-robot-5", "5d-logistic-robot-5", "5d-roboport-5" }
+        prerequisites = { "dimensional-engineering-construction-robot-5", "dimensional-engineering-logistic-robot-5", "dimensional-engineering-roboport-5" }
     },
     [8] = {
         basePacks = {
@@ -174,7 +163,7 @@ local techConfig = {
             { "production-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "5d-construction-robot-6", "5d-logistic-robot-6", "5d-roboport-6", "utility-science-pack" }
+        prerequisites = { "dimensional-engineering-construction-robot-6", "dimensional-engineering-logistic-robot-6", "dimensional-engineering-roboport-6", "utility-science-pack" }
     },
     [9] = {
         basePacks = {
@@ -184,7 +173,7 @@ local techConfig = {
             { "production-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "5d-construction-robot-7", "5d-logistic-robot-7", "5d-roboport-7" }
+        prerequisites = { "dimensional-engineering-construction-robot-7", "dimensional-engineering-logistic-robot-7", "dimensional-engineering-roboport-7" }
     },
     [10] = {
         basePacks = {
@@ -194,7 +183,7 @@ local techConfig = {
             { "production-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "5d-construction-robot-8", "5d-logistic-robot-8", "5d-roboport-8" }
+        prerequisites = { "dimensional-engineering-construction-robot-8", "dimensional-engineering-logistic-robot-8", "dimensional-engineering-roboport-8" }
     }
 }
 
@@ -206,32 +195,19 @@ for tier = 1, 10 do
     local config = tierConfig[tier]
     local tierNum = string.format("%02d", tier)
     
-    -- Every improving utility stat follows the shared work factor; energy usage keeps its own factor.
-    local chargingEnergy = CostCalculator.calculateMachineWorkValue(baseChargingEnergy, tier, 10, 0)
-    local bufferCapacity = CostCalculator.calculateMachineWorkValue(baseBufferCapacity, tier, 10, 0)
-    local energy = CostCalculator.scaleMachineEnergy(baseEnergy, tier)
-    local inputFlowLimit = CostCalculator.calculateMachineWorkValue(baseInputFlowLimit, tier, 10, 0)
-    local logistic = CostCalculator.calculateMachineWorkValue(baseLogistic, tier, 10, 0)
-    local construction = CostCalculator.calculateMachineWorkValue(baseConstruction, tier, 10, 0)
-    local botSlot = CostCalculator.calculateMachineWorkValue(baseBotSlot, tier, 10, 0)
-    local recharge = CostCalculator.calculateMachineWorkValue(baseRecharge, tier, 10, 0)
-    local slots = CostCalculator.calculateMachineWorkValue(baseSlots, tier, 10, 0)
+    -- Calculate stats for this tier
+    local speed = CostCalculator.calculateMachineWorkValue(baseSpeed, tier, 10, 3)
+    local maxEnergy = CostCalculator.scaleMachineEnergy(baseMaxEnergy, tier, 2)
     
     -- Get ingredients from template and process them
-    local baseIngredients = RecipeTemplates.roboport[tier]
+    local baseIngredients = RecipeTemplates.logisticRobot[tier]
     local ingredients = CostCalculator.processIngredients(baseIngredients, tier, {
-        isBulkItem = false,
+        isBulkItem = true,  -- Robots are bulk items
         skipTierScaling = true,  -- Templates already have tier-appropriate amounts
         applyMachineRecipeProgression = true,
-        spaceAgeMaterialOverrides = roboportSpaceAgeMaterials,
+        spaceAgeMaterialOverrides = logisticRobotSpaceAgeMaterials,
         replaceSpaceAgeDelta = true
     })
-    
-    -- Determine next upgrade (nil for tier 10)
-    local nextUpgrade = nil
-    if tier < 10 then
-        nextUpgrade = "5d-roboport-" .. string.format("%02d", tier + 1)
-    end
     
     -- Build tech configuration if not vanilla (tier 1)
     local tech = nil
@@ -239,37 +215,29 @@ for tier = 1, 10 do
         local tc = techConfig[tier]
         local prerequisites = copyPrerequisites(tc.prerequisites)
 
-        addPrerequisiteIfMissing(prerequisites, getRoboportDeltaPrerequisite(tier))
+        addPrerequisiteIfMissing(prerequisites, getLogisticRobotDeltaPrerequisite(tier))
 
         tech = {
             number = tier - 1,
             count = CostCalculator.calculateMachineTechCount(baseTechCount, tier),
             packs = CostCalculator.getTechPacks(tc.basePacks, tier, {
-                spaceAgePackOverrides = roboportSpaceAgeSciencePacks,
+                spaceAgePackOverrides = logisticRobotSpaceAgeSciencePacks,
                 forceSpaceAgePackOverrides = CostConfig.shouldUseSpaceAgeMaterials()
             }),
             prerequisites = prerequisites
         }
     end
     
-    -- Generate the roboport
-    genRoboports {
+    -- Generate the logistic robot
+    genLogisticRobots {
         number = tierNum,
-        subgroup = "logistic-roboport",
-        chargingEnergy = chargingEnergy,
-        bufferCapacity = bufferCapacity,
-        energyUsage = energy,
-        rechargeSlots = slots,
+        subgroup = "logistic-robot",
+        speed = speed,
+        maxEnergy = maxEnergy,
         new = not config.isVanilla,
         order = config.order,
         ingredients = ingredients,
-        inputFlowLimit = inputFlowLimit,
-        logistics = logistic,
-        construction = construction,
-        botSlots = botSlot,
-        recharge = recharge,
-        nextUpdate = nextUpgrade,
-        recipeCategory = CostCalculator.getSpaceAgeRecipeCategory(tier, roboportSpaceAgeMaterials),
+        recipeCategory = CostCalculator.getSpaceAgeRecipeCategory(tier, logisticRobotSpaceAgeMaterials),
         tech = tech
     }
 end

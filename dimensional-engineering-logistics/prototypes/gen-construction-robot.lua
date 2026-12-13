@@ -1,13 +1,13 @@
 -------------------------------------------------------------------------------
--- 5Dim's Logistic - Construction Robot Generation
--- Uses the centralized cost system from 5dim_core
+-- Dimensional Engineering Logistic - Construction Robot Generation
+-- Uses the centralized cost system from dimensional-engineering-core
 -------------------------------------------------------------------------------
 
-require("__5dim_core__.lib.logistic.generation-construction-robot")
+require("__dimensional-engineering-core__.lib.logistic.generation-construction-robot")
 
-local CostConfig = require("__5dim_core__.lib.costs.config")
-local CostCalculator = require("__5dim_core__.lib.costs.calculator")
-local RecipeTemplates = require("__5dim_core__.lib.recipe-templates")
+local CostConfig = require("__dimensional-engineering-core__.lib.costs.config")
+local CostCalculator = require("__dimensional-engineering-core__.lib.costs.calculator")
+local RecipeTemplates = require("__dimensional-engineering-core__.lib.recipe-templates")
 
 -------------------------------------------------------------------------------
 -- BASE CONFIGURATION
@@ -119,7 +119,7 @@ local techConfig = {
             { "automation-science-pack", 1 },
             { "logistic-science-pack", 1 }
         },
-        prerequisites = { "5d-construction-robot-1", "5d-logistic-robot-1", "5d-roboport-1" }
+        prerequisites = { "dimensional-engineering-construction-robot-1", "dimensional-engineering-logistic-robot-1", "dimensional-engineering-roboport-1" }
     },
     [4] = {
         basePacks = {
@@ -127,7 +127,7 @@ local techConfig = {
             { "logistic-science-pack", 1 },
             { "chemical-science-pack", 1 }
         },
-        prerequisites = { "5d-construction-robot-2", "5d-logistic-robot-2", "5d-roboport-2", "chemical-science-pack" }
+        prerequisites = { "dimensional-engineering-construction-robot-2", "dimensional-engineering-logistic-robot-2", "dimensional-engineering-roboport-2", "chemical-science-pack" }
     },
     [5] = {
         basePacks = {
@@ -135,7 +135,7 @@ local techConfig = {
             { "logistic-science-pack", 1 },
             { "chemical-science-pack", 1 }
         },
-        prerequisites = { "5d-construction-robot-3", "5d-logistic-robot-3", "5d-roboport-3" }
+        prerequisites = { "dimensional-engineering-construction-robot-3", "dimensional-engineering-logistic-robot-3", "dimensional-engineering-roboport-3" }
     },
     [6] = {
         basePacks = {
@@ -144,7 +144,7 @@ local techConfig = {
             { "chemical-science-pack", 1 },
             { "production-science-pack", 1 }
         },
-        prerequisites = { "5d-construction-robot-4", "5d-logistic-robot-4", "5d-roboport-4", "production-science-pack" }
+        prerequisites = { "dimensional-engineering-construction-robot-4", "dimensional-engineering-logistic-robot-4", "dimensional-engineering-roboport-4", "production-science-pack" }
     },
     [7] = {
         basePacks = {
@@ -153,7 +153,7 @@ local techConfig = {
             { "chemical-science-pack", 1 },
             { "production-science-pack", 1 }
         },
-        prerequisites = { "5d-construction-robot-5", "5d-logistic-robot-5", "5d-roboport-5" }
+        prerequisites = { "dimensional-engineering-construction-robot-5", "dimensional-engineering-logistic-robot-5", "dimensional-engineering-roboport-5" }
     },
     [8] = {
         basePacks = {
@@ -163,7 +163,7 @@ local techConfig = {
             { "production-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "5d-construction-robot-6", "5d-logistic-robot-6", "5d-roboport-6", "utility-science-pack" }
+        prerequisites = { "dimensional-engineering-construction-robot-6", "dimensional-engineering-logistic-robot-6", "dimensional-engineering-roboport-6", "utility-science-pack" }
     },
     [9] = {
         basePacks = {
@@ -173,7 +173,7 @@ local techConfig = {
             { "production-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "5d-construction-robot-7", "5d-logistic-robot-7", "5d-roboport-7" }
+        prerequisites = { "dimensional-engineering-construction-robot-7", "dimensional-engineering-logistic-robot-7", "dimensional-engineering-roboport-7" }
     },
     [10] = {
         basePacks = {
@@ -183,7 +183,7 @@ local techConfig = {
             { "production-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "5d-construction-robot-8", "5d-logistic-robot-8", "5d-roboport-8" }
+        prerequisites = { "dimensional-engineering-construction-robot-8", "dimensional-engineering-logistic-robot-8", "dimensional-engineering-roboport-8" }
     }
 }
 

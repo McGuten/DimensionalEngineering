@@ -1,12 +1,12 @@
 -------------------------------------------------------------------------------
--- 5Dim's Logistic - Specialized Roboport Generation
+-- Dimensional Engineering Logistic - Specialized Roboport Generation
 -- Charging, logistic, construction and compact variants unlocked with roboport tech
 -------------------------------------------------------------------------------
 
-require("__5dim_core__.lib.logistic.generation-roboport")
+require("__dimensional-engineering-core__.lib.logistic.generation-roboport")
 
-local CostCalculator = require("__5dim_core__.lib.costs.calculator")
-local RecipeTemplates = require("__5dim_core__.lib.recipe-templates")
+local CostCalculator = require("__dimensional-engineering-core__.lib.costs.calculator")
+local RecipeTemplates = require("__dimensional-engineering-core__.lib.recipe-templates")
 
 local baseChargingEnergy = 1000
 local baseBufferCapacity = 100
@@ -86,25 +86,25 @@ local function getUnlockTechnologyName(tier)
         return "logistic-robotics"
     end
 
-    return "5d-roboport-" .. (tier - 1)
+    return "dimensional-engineering-roboport-" .. (tier - 1)
 end
 
 local function buildFamilyIconPath(familyName, tierNum)
-    return "__5dim_logistic__/graphics/icons/roboport-" .. familyName .. "/roboport-icon-" .. tierNum .. ".png"
+    return "__dimensional-engineering-logistics__/graphics/icons/roboport-" .. familyName .. "/roboport-icon-" .. tierNum .. ".png"
 end
 
 local function buildFamilyBasePath(familyName, tierNum)
-    return "__5dim_logistic__/graphics/entities/roboport/roboport-base-" .. familyName .. "/roboport-base-" .. tierNum .. ".png"
+    return "__dimensional-engineering-logistics__/graphics/entities/roboport/roboport-base-" .. familyName .. "/roboport-base-" .. tierNum .. ".png"
 end
 
 local function buildFamilyBasePatchPath(familyName, tierNum)
-    return "__5dim_logistic__/graphics/entities/roboport/roboport-base-patch-" .. familyName .. "/roboport-base-patch-" .. tierNum .. ".png"
+    return "__dimensional-engineering-logistics__/graphics/entities/roboport/roboport-base-patch-" .. familyName .. "/roboport-base-patch-" .. tierNum .. ".png"
 end
 
 local familyConfigs = {
     {
         familyName = "charging",
-        namePrefix = "5d-roboport-charging-",
+        namePrefix = "dimensional-engineering-roboport-charging-",
         subgroup = "logistic-roboport-charging",
         fastReplaceableGroup = "roboport-charging",
         templates = RecipeTemplates.roboportCharging,
@@ -140,7 +140,7 @@ local familyConfigs = {
     },
     {
         familyName = "logistic",
-        namePrefix = "5d-roboport-logistic-",
+        namePrefix = "dimensional-engineering-roboport-logistic-",
         subgroup = "logistic-roboport-logistic",
         fastReplaceableGroup = "roboport-logistic",
         templates = RecipeTemplates.roboportLogistic,
@@ -170,7 +170,7 @@ local familyConfigs = {
     },
     {
         familyName = "construction",
-        namePrefix = "5d-roboport-construction-",
+        namePrefix = "dimensional-engineering-roboport-construction-",
         subgroup = "logistic-roboport-construction",
         fastReplaceableGroup = "roboport-construction",
         templates = RecipeTemplates.roboportConstruction,
@@ -200,7 +200,7 @@ local familyConfigs = {
     },
     {
         familyName = "compact",
-        namePrefix = "5d-roboport-compact-",
+        namePrefix = "dimensional-engineering-roboport-compact-",
         subgroup = "logistic-roboport-compact",
         fastReplaceableGroup = "roboport-compact",
         templates = RecipeTemplates.roboportCompact,
