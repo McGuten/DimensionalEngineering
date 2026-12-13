@@ -34,3 +34,7 @@ Part of the Dimensional Engineering mod collection for Factorio. Formerly 5Dim's
 Based on [Automated Fuel & Ammo](https://mods.factorio.com/mod/folk-fill) by folk, licensed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).
 
 Part of the Dimensional Engineering mod collection for Factorio. Formerly 5Dim's mod.
+
+## Play 5Dim
+
+From the author of this mod: [5Dim](https://play5dim.com/c/mods-factorio) is a free massively multiplayer space strategy game for your browser and Android. Colonize planets, design your own ships and fight other players' fleets. No pay-to-win.
