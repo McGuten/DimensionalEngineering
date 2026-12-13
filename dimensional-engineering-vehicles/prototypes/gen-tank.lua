@@ -1,14 +1,14 @@
 -------------------------------------------------------------------------------
--- 5Dim's Vehicles - Tank Generation
--- Uses the centralized cost system from 5dim_core
+-- Dimensional Engineering Vehicles - Tank Generation
+-- Uses the centralized cost system from dimensional-engineering-core
 -------------------------------------------------------------------------------
 
-require("__5dim_core__.lib.vehicles.generation-tank")
+require("__dimensional-engineering-core__.lib.vehicles.generation-tank")
 
-local CostConfig = require("__5dim_core__.lib.costs.config")
-local CostCalculator = require("__5dim_core__.lib.costs.calculator")
-local GridProgression = require("__5dim_core__.lib.equipment.grid-progression")
-local tierColors = require("__5dim_core__.lib.tier-colors")
+local CostConfig = require("__dimensional-engineering-core__.lib.costs.config")
+local CostCalculator = require("__dimensional-engineering-core__.lib.costs.calculator")
+local GridProgression = require("__dimensional-engineering-core__.lib.equipment.grid-progression")
+local tierColors = require("__dimensional-engineering-core__.lib.tier-colors")
 
 -------------------------------------------------------------------------------
 -- BASE CONFIGURATION
@@ -73,35 +73,35 @@ local tankRecipeTemplates = {
         { type = "item", name = "battery", amount = 20 }
     },
     [3] = {
-        { type = "item", name = "5d-tank-2", amount = 1 },
+        { type = "item", name = "dimensional-engineering-tank-2", amount = 1 },
         { type = "item", name = "electric-engine-unit", amount = 16 }
     },
     [4] = {
-        { type = "item", name = "5d-tank-3", amount = 1 },
+        { type = "item", name = "dimensional-engineering-tank-3", amount = 1 },
         { type = "item", name = "processing-unit", amount = 20 }
     },
     [5] = {
-        { type = "item", name = "5d-tank-4", amount = 1 },
+        { type = "item", name = "dimensional-engineering-tank-4", amount = 1 },
         { type = "item", name = "low-density-structure", amount = 20 }
     },
     [6] = {
-        { type = "item", name = "5d-tank-5", amount = 1 },
+        { type = "item", name = "dimensional-engineering-tank-5", amount = 1 },
         { type = "item", name = "rocket-fuel", amount = 20 }
     },
     [7] = {
-        { type = "item", name = "5d-tank-6", amount = 1 },
+        { type = "item", name = "dimensional-engineering-tank-6", amount = 1 },
         { type = "item", name = "exoskeleton-equipment", amount = 2 }
     },
     [8] = {
-        { type = "item", name = "5d-tank-7", amount = 1 },
+        { type = "item", name = "dimensional-engineering-tank-7", amount = 1 },
         { type = "item", name = "energy-shield-mk2-equipment", amount = 4 }
     },
     [9] = {
-        { type = "item", name = "5d-tank-8", amount = 1 },
+        { type = "item", name = "dimensional-engineering-tank-8", amount = 1 },
         { type = "item", name = "personal-laser-defense-equipment", amount = 4 }
     },
     [10] = {
-        { type = "item", name = "5d-tank-9", amount = 1 },
+        { type = "item", name = "dimensional-engineering-tank-9", amount = 1 },
         { type = "item", name = "fission-reactor-equipment", amount = 2 }
     }
 }
@@ -181,7 +181,7 @@ for tier = 2, 10 do
     data:extend({
         {
             type = "equipment-grid",
-            name = "5d-tank-equipment-grid-" .. tier,
+            name = "dimensional-engineering-tank-equipment-grid-" .. tier,
             width = gridSize.width,
             height = gridSize.height,
             equipment_categories = {"armor"}
@@ -227,7 +227,7 @@ local techConfig = {
             { "chemical-science-pack", 1 },
             { "military-science-pack", 1 }
         },
-        prerequisites = { "5d-tank-2" }
+        prerequisites = { "dimensional-engineering-tank-2" }
     },
     [4] = {
         basePacks = {
@@ -237,7 +237,7 @@ local techConfig = {
             { "military-science-pack", 1 },
             { "production-science-pack", 1 }
         },
-        prerequisites = { "5d-tank-3", "production-science-pack" }
+        prerequisites = { "dimensional-engineering-tank-3", "production-science-pack" }
     },
     [5] = {
         basePacks = {
@@ -247,7 +247,7 @@ local techConfig = {
             { "military-science-pack", 1 },
             { "production-science-pack", 1 }
         },
-        prerequisites = { "5d-tank-4" }
+        prerequisites = { "dimensional-engineering-tank-4" }
     },
     [6] = {
         basePacks = {
@@ -258,7 +258,7 @@ local techConfig = {
             { "production-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "5d-tank-5", "utility-science-pack" }
+        prerequisites = { "dimensional-engineering-tank-5", "utility-science-pack" }
     },
     [7] = {
         basePacks = {
@@ -269,7 +269,7 @@ local techConfig = {
             { "production-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "5d-tank-6" }
+        prerequisites = { "dimensional-engineering-tank-6" }
     },
     [8] = {
         basePacks = {
@@ -280,7 +280,7 @@ local techConfig = {
             { "production-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "5d-tank-7" }
+        prerequisites = { "dimensional-engineering-tank-7" }
     },
     [9] = {
         basePacks = {
@@ -291,7 +291,7 @@ local techConfig = {
             { "production-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "5d-tank-8" }
+        prerequisites = { "dimensional-engineering-tank-8" }
     },
     [10] = {
         basePacks = {
@@ -302,7 +302,7 @@ local techConfig = {
             { "production-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "5d-tank-9" }
+        prerequisites = { "dimensional-engineering-tank-9" }
     }
 }
 
@@ -319,7 +319,7 @@ for tier = 1, 10 do
     local health = healthByTier[tier]
     local consumption = baseConsumption + (tier - 1) * consumptionIncrement
     local brakingPower = baseBrakingPower + (tier - 1) * brakingPowerIncrement
-    local equipmentGrid = tier == 1 and "medium-equipment-grid" or "5d-tank-equipment-grid-" .. tier
+    local equipmentGrid = tier == 1 and "medium-equipment-grid" or "dimensional-engineering-tank-equipment-grid-" .. tier
     
     -- Get tier color
     local tierColor = tierColors[tier]
@@ -357,7 +357,7 @@ for tier = 1, 10 do
     -- Next upgrade
     local nextUpgrade = nil
     if tier < 10 then
-        nextUpgrade = "5d-tank-" .. (tier + 1)
+        nextUpgrade = "dimensional-engineering-tank-" .. (tier + 1)
     end
 
     -- Generate tank

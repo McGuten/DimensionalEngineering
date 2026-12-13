@@ -1,14 +1,14 @@
 -------------------------------------------------------------------------------
--- 5Dim's Vehicles - Spidertron Generation
--- Uses the centralized cost system from 5dim_core
+-- Dimensional Engineering Vehicles - Spidertron Generation
+-- Uses the centralized cost system from dimensional-engineering-core
 -------------------------------------------------------------------------------
 
-require("__5dim_core__.lib.vehicles.generation-spidertron")
+require("__dimensional-engineering-core__.lib.vehicles.generation-spidertron")
 
-local CostConfig = require("__5dim_core__.lib.costs.config")
-local CostCalculator = require("__5dim_core__.lib.costs.calculator")
-local GridProgression = require("__5dim_core__.lib.equipment.grid-progression")
-local tierColors = require("__5dim_core__.lib.tier-colors")
+local CostConfig = require("__dimensional-engineering-core__.lib.costs.config")
+local CostCalculator = require("__dimensional-engineering-core__.lib.costs.calculator")
+local GridProgression = require("__dimensional-engineering-core__.lib.equipment.grid-progression")
+local tierColors = require("__dimensional-engineering-core__.lib.tier-colors")
 
 -------------------------------------------------------------------------------
 -- BASE CONFIGURATION
@@ -74,35 +74,35 @@ local spidertronRecipeTemplates = {
         { type = "item", name = "battery-mk2-equipment", amount = 2 }
     },
     [3] = {
-        { type = "item", name = "5d-spidertron-2", amount = 1 },
+        { type = "item", name = "dimensional-engineering-spidertron-2", amount = 1 },
         { type = "item", name = "energy-shield-mk2-equipment", amount = 2 }
     },
     [4] = {
-        { type = "item", name = "5d-spidertron-3", amount = 1 },
+        { type = "item", name = "dimensional-engineering-spidertron-3", amount = 1 },
         { type = "item", name = "personal-laser-defense-equipment", amount = 2 }
     },
     [5] = {
-        { type = "item", name = "5d-spidertron-4", amount = 1 },
+        { type = "item", name = "dimensional-engineering-spidertron-4", amount = 1 },
         { type = "item", name = "discharge-defense-equipment", amount = 2 }
     },
     [6] = {
-        { type = "item", name = "5d-spidertron-5", amount = 1 },
+        { type = "item", name = "dimensional-engineering-spidertron-5", amount = 1 },
         { type = "item", name = "personal-roboport-mk2-equipment", amount = 2 }
     },
     [7] = {
-        { type = "item", name = "5d-spidertron-6", amount = 1 },
+        { type = "item", name = "dimensional-engineering-spidertron-6", amount = 1 },
         { type = "item", name = "power-armor-mk2", amount = 1 }
     },
     [8] = {
-        { type = "item", name = "5d-spidertron-7", amount = 1 },
+        { type = "item", name = "dimensional-engineering-spidertron-7", amount = 1 },
         { type = "item", name = "speed-module-3", amount = 4 }
     },
     [9] = {
-        { type = "item", name = "5d-spidertron-8", amount = 1 },
+        { type = "item", name = "dimensional-engineering-spidertron-8", amount = 1 },
         { type = "item", name = "productivity-module-3", amount = 4 }
     },
     [10] = {
-        { type = "item", name = "5d-spidertron-9", amount = 1 },
+        { type = "item", name = "dimensional-engineering-spidertron-9", amount = 1 },
         { type = "item", name = "atomic-bomb", amount = 1 }
     }
 }
@@ -199,7 +199,7 @@ for tier = 2, 10 do
     data:extend({
         {
             type = "equipment-grid",
-            name = "5d-spidertron-equipment-grid-" .. tier,
+            name = "dimensional-engineering-spidertron-equipment-grid-" .. tier,
             width = gridSize.width,
             height = gridSize.height,
             equipment_categories = {"armor"}
@@ -249,7 +249,7 @@ local techConfig = {
             { "production-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "5d-spidertron-2" }
+        prerequisites = { "dimensional-engineering-spidertron-2" }
     },
     [4] = {
         basePacks = {
@@ -260,7 +260,7 @@ local techConfig = {
             { "production-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "5d-spidertron-3" }
+        prerequisites = { "dimensional-engineering-spidertron-3" }
     },
     [5] = {
         basePacks = {
@@ -271,7 +271,7 @@ local techConfig = {
             { "production-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "5d-spidertron-4" }
+        prerequisites = { "dimensional-engineering-spidertron-4" }
     },
     [6] = {
         basePacks = {
@@ -282,7 +282,7 @@ local techConfig = {
             { "production-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "5d-spidertron-5" }
+        prerequisites = { "dimensional-engineering-spidertron-5" }
     },
     [7] = {
         basePacks = {
@@ -293,7 +293,7 @@ local techConfig = {
             { "production-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "5d-spidertron-6" }
+        prerequisites = { "dimensional-engineering-spidertron-6" }
     },
     [8] = {
         basePacks = {
@@ -304,7 +304,7 @@ local techConfig = {
             { "production-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "5d-spidertron-7" }
+        prerequisites = { "dimensional-engineering-spidertron-7" }
     },
     [9] = {
         basePacks = {
@@ -315,7 +315,7 @@ local techConfig = {
             { "production-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "5d-spidertron-8" }
+        prerequisites = { "dimensional-engineering-spidertron-8" }
     },
     [10] = {
         basePacks = {
@@ -326,7 +326,7 @@ local techConfig = {
             { "production-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "5d-spidertron-9" }
+        prerequisites = { "dimensional-engineering-spidertron-9" }
     }
 }
 
@@ -344,7 +344,7 @@ for tier = 1, 10 do
     local movementEnergy = baseMovementEnergy + (tier - 1) * movementEnergyIncrement
     local inventorySize = baseInventory + (tier - 1) * inventoryIncrement
     local trashSize = 20 + (tier - 1) * 5
-    local equipmentGrid = tier == 1 and "spidertron-equipment-grid" or "5d-spidertron-equipment-grid-" .. tier
+    local equipmentGrid = tier == 1 and "spidertron-equipment-grid" or "dimensional-engineering-spidertron-equipment-grid-" .. tier
     
     -- Get tier color
     local tierColor = tierColors[tier]
@@ -382,7 +382,7 @@ for tier = 1, 10 do
     -- Next upgrade
     local nextUpgrade = nil
     if tier < 10 then
-        nextUpgrade = "5d-spidertron-" .. (tier + 1)
+        nextUpgrade = "dimensional-engineering-spidertron-" .. (tier + 1)
     end
 
     -- Generate spidertron

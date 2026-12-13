@@ -1,0 +1,13 @@
+{
+    "name": "dimensional-engineering-vehicles",
+    "version": "2.1.0",
+    "factorio_version": "2.1",
+    "title": "Dimensional Engineering - Vehicles",
+    "author": "5Dim",
+    "contact": "https://github.com/McGuten/Factorio5DimMods/issues",
+    "homepage": "https://mods.factorio.com/user/McGuten",
+    "description": "Take combat and mobility further with stronger tanks and spidertrons.\n\rAdds more tiers of combat vehicles for expansion, nest clearing and late-game warfare.\n\rRequires dimensional-engineering-core.\n\rFormerly 5Dim's mod.",
+    "dependencies": [
+        "dimensional-engineering-core >= 2.1.0"
+    ]
+}
