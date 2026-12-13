@@ -1,4 +1,6 @@
-# Dimensional Engineering Mod - Battlefield
+# Dimensional Engineering - Battlefield
+
+![Dimensional Engineering - Battlefield](thumbnail.png)
 
 Build defenses that keep up with a more dangerous world.
 
