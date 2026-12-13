@@ -1,6 +1,6 @@
 # Dimensional Engineering - Quality
 
-![Dimensional Engineering - Quality](thumbnail.png)
+<p align="center"><img src="../docs/images/modules/quality.jpg" alt="Dimensional Engineering - Quality" width="512"></p>
 
 Extends the quality ladder up to 10 levels to match Dimensional Engineering tiered progression.
 
@@ -22,3 +22,5 @@ Dimensional Engineering Quality keeps the vanilla qualities and adds five more o
 
 - dimensional-engineering-core
 - Quality (Space Age quality system)
+
+Part of the Dimensional Engineering mod collection for Factorio. Formerly 5Dim's mod.
