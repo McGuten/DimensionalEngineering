@@ -1,13 +1,13 @@
 -------------------------------------------------------------------------------
--- 5Dim's Automation - Assembling Machine Generation
--- Uses the centralized cost system from 5dim_core
+-- Dimensional Engineering Automation - Assembling Machine Generation
+-- Uses the centralized cost system from dimensional-engineering-core
 -------------------------------------------------------------------------------
 
-require("__5dim_core__.lib.automation.generation-assembling-machine")
+require("__dimensional-engineering-core__.lib.automation.generation-assembling-machine")
 
-local CostConfig = require("__5dim_core__.lib.costs.config")
-local CostCalculator = require("__5dim_core__.lib.costs.calculator")
-local RecipeTemplates = require("__5dim_core__.lib.recipe-templates")
+local CostConfig = require("__dimensional-engineering-core__.lib.costs.config")
+local CostCalculator = require("__dimensional-engineering-core__.lib.costs.calculator")
+local RecipeTemplates = require("__dimensional-engineering-core__.lib.recipe-templates")
 
 -------------------------------------------------------------------------------
 -- BASE CONFIGURATION
@@ -57,7 +57,7 @@ local techConfig = {
             { "chemical-science-pack", 1 },
             { "production-science-pack", 1 }
         },
-        prerequisites = { "5d-automation-4" }
+        prerequisites = { "dimensional-engineering-automation-4" }
     },
     [6] = {
         basePacks = {
@@ -66,7 +66,7 @@ local techConfig = {
             { "chemical-science-pack", 1 },
             { "production-science-pack", 1 }
         },
-        prerequisites = { "5d-automation-5" }
+        prerequisites = { "dimensional-engineering-automation-5" }
     },
     [7] = {
         basePacks = {
@@ -76,7 +76,7 @@ local techConfig = {
             { "production-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "5d-automation-6", "utility-science-pack" }
+        prerequisites = { "dimensional-engineering-automation-6", "utility-science-pack" }
     },
     [8] = {
         basePacks = {
@@ -86,7 +86,7 @@ local techConfig = {
             { "production-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "5d-automation-7" }
+        prerequisites = { "dimensional-engineering-automation-7" }
     },
     [9] = {
         basePacks = {
@@ -96,7 +96,7 @@ local techConfig = {
             { "production-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "5d-automation-8" }
+        prerequisites = { "dimensional-engineering-automation-8" }
     },
     [10] = {
         basePacks = {
@@ -106,7 +106,7 @@ local techConfig = {
             { "production-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "5d-automation-9" }
+        prerequisites = { "dimensional-engineering-automation-9" }
     }
 }
 
@@ -213,7 +213,7 @@ for tier = 1, 10 do
         if tier < 3 then
             nextUpgrade = "assembling-machine-" .. (tier + 1)
         else
-            nextUpgrade = "5d-assembling-machine-" .. string.format("%02d", tier + 1)
+            nextUpgrade = "dimensional-engineering-assembling-machine-" .. string.format("%02d", tier + 1)
         end
     end
     

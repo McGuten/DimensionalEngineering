@@ -1,8 +1,8 @@
-# 5Dim's Mod - Automation
+# Dimensional Engineering Mod - Automation
 
 Scale production without outgrowing your machines.
 
-5Dim Automation extends your factory with more tiers of assemblers, chemical plants, refineries and labs, giving big production lines room to keep growing.
+Dimensional Engineering Automation extends your factory with more tiers of assemblers, chemical plants, refineries and labs, giving big production lines room to keep growing.
 
 ## What This Mod Adds
 
@@ -20,11 +20,11 @@ Scale production without outgrowing your machines.
 
 ## Requirements
 
-- Requires 5dim_core.
+- Requires dimensional-engineering-core.
 
 ## Notes
 
-- Works especially well with 5Dim Module, Energy and Resources.
+- Works especially well with Dimensional Engineering Module, Energy and Resources.
 - Keeps the familiar production chain, but extends it through many more tiers.
 
-Part of the 5Dim mod collection for Factorio.
+Part of the Dimensional Engineering mod collection for Factorio.

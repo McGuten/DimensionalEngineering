@@ -1,13 +1,13 @@
 -------------------------------------------------------------------------------
--- 5Dim's Automation - Chemical Plant Generation
--- Uses the centralized cost system from 5dim_core
+-- Dimensional Engineering Automation - Oil Refinery Generation
+-- Uses the centralized cost system from dimensional-engineering-core
 -------------------------------------------------------------------------------
 
-require("__5dim_core__.lib.automation.generation-chemical-plant")
+require("__dimensional-engineering-core__.lib.automation.generation-oil-refinery")
 
-local CostConfig = require("__5dim_core__.lib.costs.config")
-local CostCalculator = require("__5dim_core__.lib.costs.calculator")
-local RecipeTemplates = require("__5dim_core__.lib.recipe-templates")
+local CostConfig = require("__dimensional-engineering-core__.lib.costs.config")
+local CostCalculator = require("__dimensional-engineering-core__.lib.costs.calculator")
+local RecipeTemplates = require("__dimensional-engineering-core__.lib.recipe-templates")
 
 -------------------------------------------------------------------------------
 -- BASE CONFIGURATION
@@ -15,49 +15,54 @@ local RecipeTemplates = require("__5dim_core__.lib.recipe-templates")
 
 local baseSpeed = 1
 local baseModules = 3
-local baseEnergy = 210
-local baseEmissions = 4
-local baseTechCount = RecipeTemplates.baseTechCounts.chemicalPlant
+local baseEnergy = 420
+local baseEmissions = 6
+local baseTechCount = RecipeTemplates.baseTechCounts.oilRefinery
 
-local chemicalPlantSpaceAgeMaterials = {
-    [6] = { type = "fluid", name = "holmium-solution", amount = 160, category = "chemistry" },
-    [7] = { name = "holmium-plate", amount = 16, category = "electromagnetics" },
-    [8] = { name = "superconductor", amount = 10, category = "electromagnetics" },
-    [9] = { name = "supercapacitor", amount = 12, category = "electromagnetics" },
+local oilRefinerySpaceAgeMaterials = {
+    [4] = { name = "calcite", amount = 20, category = "metallurgy" },
+    [5] = { type = "fluid", name = "molten-iron", amount = 180, category = "metallurgy" },
+    [6] = { name = "tungsten-plate", amount = 24, category = "metallurgy" },
+    [7] = { type = "fluid", name = "electrolyte", amount = 180, category = "electromagnetics" },
+    [8] = { name = "supercapacitor", amount = 12, category = "electromagnetics" },
+    [9] = { name = "superconductor", amount = 10, category = "electromagnetics" },
     [10] = { type = "fluid", name = "fluoroketone-cold", amount = 160, category = "cryogenics" }
 }
 
-local chemicalPlantSpaceAgeSciencePacks = {
-    [6] = { "space-science-pack", "electromagnetic-science-pack" },
+local oilRefinerySpaceAgeSciencePacks = {
+    [4] = { "space-science-pack", "metallurgic-science-pack" },
+    [5] = { "space-science-pack", "metallurgic-science-pack" },
+    [6] = { "space-science-pack", "metallurgic-science-pack" },
     [7] = { "space-science-pack", "electromagnetic-science-pack" },
     [8] = { "space-science-pack", "electromagnetic-science-pack" },
     [9] = { "space-science-pack", "electromagnetic-science-pack" },
     [10] = { "space-science-pack", "cryogenic-science-pack" }
 }
 
-local chemicalPlantSpaceAgeDeltaPrerequisites = {
-    [6] = "holmium-processing",
+local oilRefinerySpaceAgeDeltaPrerequisites = {
+    [4] = "foundry",
+    [5] = "foundry",
+    [6] = "tungsten-steel",
     [7] = "electromagnetic-plant",
     [8] = "electromagnetic-plant",
     [9] = "electromagnetic-plant",
     [10] = "cryogenic-plant"
 }
 
-local chemicalPlantBaseRecipeCategories = {
-    [4] = "crafting-with-fluid",
-    [5] = "crafting-with-fluid"
+local oilRefineryBaseRecipeCategories = {
+    [4] = "crafting-with-fluid"
 }
 
-local chemicalPlantDeltaPrerequisites = {
-    [2] = "sulfur-processing",
-    [3] = "plastics",
-    [4] = "sulfur-processing",
-    [5] = "lubricant",
-    [6] = "concrete",
-    [7] = "processing-unit",
-    [8] = "low-density-structure",
-    [9] = "productivity-module-2",
-    [10] = "speed-module-3"
+local oilRefineryDeltaPrerequisites = {
+    [2] = "concrete",
+    [3] = "sulfur-processing",
+    [4] = "lubricant",
+    [5] = "concrete",
+    [6] = "plastics",
+    [7] = "battery",
+    [8] = "processing-unit",
+    [9] = "low-density-structure",
+    [10] = "productivity-module-3"
 }
 
 local function copyPrerequisites(values)
@@ -84,12 +89,12 @@ local function addPrerequisiteIfMissing(prerequisites, prerequisite)
     table.insert(prerequisites, prerequisite)
 end
 
-local function getChemicalPlantDeltaPrerequisite(tier)
-    if CostConfig.shouldUseSpaceAgeMaterials() and chemicalPlantSpaceAgeDeltaPrerequisites[tier] then
-        return chemicalPlantSpaceAgeDeltaPrerequisites[tier]
+local function getOilRefineryDeltaPrerequisite(tier)
+    if CostConfig.shouldUseSpaceAgeMaterials() and oilRefinerySpaceAgeDeltaPrerequisites[tier] then
+        return oilRefinerySpaceAgeDeltaPrerequisites[tier]
     end
 
-    return chemicalPlantDeltaPrerequisites[tier]
+    return oilRefineryDeltaPrerequisites[tier]
 end
 
 -------------------------------------------------------------------------------
@@ -99,15 +104,15 @@ end
 
 local tierConfig = {
     [1]  = { speedBonus = 0, moduleBonus = 0, order = "a", isVanilla = true },
-    [2]  = { speedBonus = 0.5, moduleBonus = 0, order = "b" },
-    [3]  = { speedBonus = 1.0, moduleBonus = 1, order = "c" },
-    [4]  = { speedBonus = 1.6, moduleBonus = 1, order = "d" },
-    [5]  = { speedBonus = 2.3, moduleBonus = 2, order = "e" },
-    [6]  = { speedBonus = 3.1, moduleBonus = 2, order = "f" },
-    [7]  = { speedBonus = 4.0, moduleBonus = 3, order = "g" },
-    [8]  = { speedBonus = 5.0, moduleBonus = 3, order = "h" },
-    [9]  = { speedBonus = 6.1, moduleBonus = 4, order = "i" },
-    [10] = { speedBonus = 7.3, moduleBonus = 5, order = "j" }
+    [2]  = { speedBonus = 0.4, moduleBonus = 0, order = "b" },
+    [3]  = { speedBonus = 0.8, moduleBonus = 0, order = "c" },
+    [4]  = { speedBonus = 1.2, moduleBonus = 1, order = "d" },
+    [5]  = { speedBonus = 1.7, moduleBonus = 1, order = "e" },
+    [6]  = { speedBonus = 2.3, moduleBonus = 2, order = "f" },
+    [7]  = { speedBonus = 3.0, moduleBonus = 2, order = "g" },
+    [8]  = { speedBonus = 3.8, moduleBonus = 3, order = "h" },
+    [9]  = { speedBonus = 4.7, moduleBonus = 3, order = "i" },
+    [10] = { speedBonus = 5.7, moduleBonus = 4, order = "j" }
 }
 
 -------------------------------------------------------------------------------
@@ -118,9 +123,10 @@ local techConfig = {
     [2] = {
         basePacks = {
             { "automation-science-pack", 1 },
-            { "logistic-science-pack", 1 }
+            { "logistic-science-pack", 1 },
+            { "chemical-science-pack", 1 }
         },
-        prerequisites = { "oil-processing", "logistic-science-pack" }
+        prerequisites = { "advanced-oil-processing" }
     },
     [3] = {
         basePacks = {
@@ -128,7 +134,7 @@ local techConfig = {
             { "logistic-science-pack", 1 },
             { "chemical-science-pack", 1 }
         },
-        prerequisites = { "5d-chemical-plant-1", "chemical-science-pack" }
+        prerequisites = { "dimensional-engineering-oil-refinery-1" }
     },
     [4] = {
         basePacks = {
@@ -136,7 +142,7 @@ local techConfig = {
             { "logistic-science-pack", 1 },
             { "chemical-science-pack", 1 }
         },
-        prerequisites = { "5d-chemical-plant-2", "advanced-oil-processing" }
+        prerequisites = { "dimensional-engineering-oil-refinery-2" }
     },
     [5] = {
         basePacks = {
@@ -145,7 +151,7 @@ local techConfig = {
             { "chemical-science-pack", 1 },
             { "production-science-pack", 1 }
         },
-        prerequisites = { "5d-chemical-plant-3", "production-science-pack" }
+        prerequisites = { "dimensional-engineering-oil-refinery-3", "production-science-pack" }
     },
     [6] = {
         basePacks = {
@@ -154,7 +160,7 @@ local techConfig = {
             { "chemical-science-pack", 1 },
             { "production-science-pack", 1 }
         },
-        prerequisites = { "5d-chemical-plant-4", "production-science-pack" }
+        prerequisites = { "dimensional-engineering-oil-refinery-4", "production-science-pack" }
     },
     [7] = {
         basePacks = {
@@ -163,7 +169,7 @@ local techConfig = {
             { "chemical-science-pack", 1 },
             { "production-science-pack", 1 }
         },
-        prerequisites = { "5d-chemical-plant-5" }
+        prerequisites = { "dimensional-engineering-oil-refinery-5" }
     },
     [8] = {
         basePacks = {
@@ -173,7 +179,7 @@ local techConfig = {
             { "production-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "5d-chemical-plant-6", "utility-science-pack" }
+        prerequisites = { "dimensional-engineering-oil-refinery-6", "utility-science-pack" }
     },
     [9] = {
         basePacks = {
@@ -183,7 +189,7 @@ local techConfig = {
             { "production-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "5d-chemical-plant-7" }
+        prerequisites = { "dimensional-engineering-oil-refinery-7" }
     },
     [10] = {
         basePacks = {
@@ -193,7 +199,7 @@ local techConfig = {
             { "production-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "5d-chemical-plant-8" }
+        prerequisites = { "dimensional-engineering-oil-refinery-8" }
     }
 }
 
@@ -219,19 +225,19 @@ for tier = 1, 10 do
     local emissions = CostCalculator.scalePollution(baseEmissions, baseSpeed, speed)
     
     -- Get ingredients from template and process them
-    local baseIngredients = RecipeTemplates.chemicalPlant[tier]
+    local baseIngredients = RecipeTemplates.oilRefinery[tier]
     local ingredients = CostCalculator.processIngredients(baseIngredients, tier, {
         isBulkItem = false,
         skipTierScaling = true,  -- Templates already have tier-appropriate amounts
         applyMachineRecipeProgression = true,
-        spaceAgeMaterialOverrides = chemicalPlantSpaceAgeMaterials,
+        spaceAgeMaterialOverrides = oilRefinerySpaceAgeMaterials,
         replaceSpaceAgeDelta = true
     })
     
     -- Determine next upgrade (nil for tier 10)
     local nextUpgrade = nil
     if tier < 10 then
-        nextUpgrade = "5d-chemical-plant-" .. string.format("%02d", tier + 1)
+        nextUpgrade = "dimensional-engineering-oil-refinery-" .. string.format("%02d", tier + 1)
     end
     
     -- Build tech configuration if not vanilla (tier 1)
@@ -240,26 +246,26 @@ for tier = 1, 10 do
         local tc = techConfig[tier]
         local prerequisites = copyPrerequisites(tc.prerequisites)
 
-        addPrerequisiteIfMissing(prerequisites, getChemicalPlantDeltaPrerequisite(tier))
+        addPrerequisiteIfMissing(prerequisites, getOilRefineryDeltaPrerequisite(tier))
 
         tech = {
             number = tier - 1,
             count = CostCalculator.calculateMachineTechCount(baseTechCount, tier),
             packs = CostCalculator.getTechPacks(tc.basePacks, tier, {
-                spaceAgePackOverrides = chemicalPlantSpaceAgeSciencePacks,
+                spaceAgePackOverrides = oilRefinerySpaceAgeSciencePacks,
                 forceSpaceAgePackOverrides = CostConfig.shouldUseSpaceAgeMaterials()
             }),
             prerequisites = prerequisites
         }
     end
 
-    local recipeCategory = CostCalculator.getSpaceAgeRecipeCategory(tier, chemicalPlantSpaceAgeMaterials)
-        or chemicalPlantBaseRecipeCategories[tier]
+    local recipeCategory = CostCalculator.getSpaceAgeRecipeCategory(tier, oilRefinerySpaceAgeMaterials)
+        or oilRefineryBaseRecipeCategories[tier]
     
-    -- Generate the chemical plant
-    genChemicalPlants {
+    -- Generate the oil refinery
+    genOilRefinery {
         number = tierNum,
-        subgroup = "liquid-plant",
+        subgroup = "liquid-refinery",
         craftingSpeed = speed,
         moduleSlots = modules,
         energyUsage = energy,
