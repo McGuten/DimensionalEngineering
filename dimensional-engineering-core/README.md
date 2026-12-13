@@ -1,4 +1,6 @@
-# Dimensional Engineering Mod - Core
+# Dimensional Engineering - Core
+
+![Dimensional Engineering - Core](thumbnail.png)
 
 Start every Dimensional Engineering setup on a clean, organized foundation.
 
