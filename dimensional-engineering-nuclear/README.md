@@ -1,33 +1,24 @@
 # Dimensional Engineering - Nuclear
 
-![Dimensional Engineering - Nuclear](thumbnail.png)
+<p align="center"><img src="../docs/images/modules/nuclear.jpg" alt="Dimensional Engineering - Nuclear" width="512"></p>
 
-Scale nuclear power far beyond vanilla.
+Nuclear power far beyond vanilla.
 
-Dimensional Engineering Nuclear extends the full nuclear chain with stronger reactors, heat systems, turbines and centrifuges for much larger power blocks.
+Nuclear continues the whole nuclear chain past vanilla for much bigger power plants.
 
 ## What This Mod Adds
 
-- 10 tiers of nuclear reactors.
-- 10 tiers of heat exchangers.
-- 10 tiers of heat pipes.
-- 10 tiers of steam turbines.
-- 10 tiers of centrifuges.
-- A longer progression for high-output power generation.
-
-## Good Fit If You Want
-
-- Bigger nuclear plants.
-- More late-game power options.
-- A stronger uranium-based energy path for large factories.
+- Nuclear reactors up to tier 10.
+- Heat exchangers and heat pipes up to tier 10.
+- Steam turbines up to tier 10.
+- Centrifuges up to tier 10.
 
 ## Requirements
 
 - Requires dimensional-engineering-core.
 
-## Notes
+## Works Well With
 
-- Pairs naturally with Dimensional Engineering Energy.
-- Especially useful once your factory grows past what basic solar or steam setups can comfortably support.
+- Energy.
 
-Part of the Dimensional Engineering mod collection for Factorio.
+Part of the Dimensional Engineering mod collection for Factorio. Formerly 5Dim's mod.
