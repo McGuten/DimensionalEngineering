@@ -4,8 +4,8 @@
       "Bash(./scripts/validate-factorio-profiles.py:*)",
       "Bash(./scripts/validate-locales.py:*)",
       "Bash(./scripts/diff-portal-releases.py:*)",
-      "Bash(./scripts/publish-5dim-mods.py)",
-      "Bash(./scripts/publish-5dim-mods.py --mods:*)",
+      "Bash(./scripts/publish-mods.py)",
+      "Bash(./scripts/publish-mods.py --mods:*)",
       "Bash(./scripts/extract-tier-overlays.py --verify:*)",
       "Bash(git status:*)",
       "Bash(git diff:*)",
@@ -28,8 +28,8 @@
       "mcp__discord__read_messages"
     ],
     "ask": [
-      "Bash(./scripts/publish-5dim-mods.py --publish:*)",
-      "Bash(./scripts/publish-5dim-mods.py * --publish:*)"
+      "Bash(./scripts/publish-mods.py --publish:*)",
+      "Bash(./scripts/publish-mods.py * --publish:*)"
     ]
   },
   "hooks": {

@@ -1,9 +1,9 @@
 ---
 name: cerrar-cambio
-description: Cierra un cambio en uno o varios mods 5dim_* - sube la version en info.json, escribe la entrada del changelog para jugadores, revisa la cota de 5dim_core y comprueba el plan de publicacion. Usar al terminar cualquier cambio funcional en un mod, antes de darlo por hecho o de commitear.
+description: Cierra un cambio en uno o varios mods dimensional-engineering-* - sube la version en info.json, escribe la entrada del changelog para jugadores, revisa la cota de dimensional-engineering-core y comprueba el plan de publicacion. Usar al terminar cualquier cambio funcional en un mod, antes de darlo por hecho o de commitear.
 ---
 
-# Cerrar un cambio en un mod 5dim
+# Cerrar un cambio en un mod Dimensional Engineering
 
 **Cada cambio funcional en un mod se cierra subiendo su version y anotando el
 changelog.** No es un paso de publicacion que se hace al final: es parte de
@@ -21,13 +21,13 @@ si" publicaria trabajo a medias.
 ## Pasos
 
 1. **Listar los mods que ha tocado este cambio**, no solo el principal, y
-   ninguno mas. El caso tipico de mas de uno es tocar `5dim_core` (la libreria
+   ninguno mas. El caso tipico de mas de uno es tocar `dimensional-engineering-core` (la libreria
    compartida) para que funcione algo de otro modulo: ahi si van los dos, porque
    los dos se han tocado.
 2. **Comprobar si esa version ya esta publicada**, que es lo que decide si hay
    que subirla:
    ```bash
-   ./scripts/publish-5dim-mods.py            # dry-run: local vs portal, no envia nada
+   ./scripts/publish-mods.py            # dry-run: local vs portal, no envia nada
    ```
    Si el portal ya tiene esa version, hay que subirla; el portal **no** deja
    reemplazar una version publicada.
@@ -35,14 +35,14 @@ si" publicaria trabajo a medias.
    publicada puede haberse quedado varias tandas atras, y entonces la entrada
    del changelog tiene que cubrirlo todo.
    ```bash
-   ./scripts/diff-portal-releases.py --mods 5dim_x --detail
+   ./scripts/diff-portal-releases.py --mods dimensional-engineering-x --detail
    ```
 4. **Subir la version en `info.json`** (patch para correcciones y cambios
    internos, minor para contenido nuevo) y **anadir la entrada al `changelog.txt`
    del mod** (ver abajo).
 5. **Revisar las dependencias en `info.json`.** Si el cambio de un modulo
-   necesita una version nueva de `5dim_core`, hay que **subir la cota**
-   (`5dim_core >= <version nueva>`). Sin eso, quien actualice solo el modulo se
+   necesita una version nueva de `dimensional-engineering-core`, hay que **subir la cota**
+   (`dimensional-engineering-core >= <version nueva>`). Sin eso, quien actualice solo el modulo se
    queda con el core viejo y la funcionalidad no aparece **sin ningun error**:
    carga bien y no se ve.
 6. **Volver a pasar el dry-run** y comprobar que el plan incluye los mods de este
@@ -56,13 +56,13 @@ version, que todavia se puede reescribir entera.
 
 ## El aviso del dry-run
 
-`publish-5dim-mods.py` compara cada mod `SKIP` con el commit que subio su
+`publish-mods.py` compara cada mod `SKIP` con el commit que subio su
 version y avisa en la columna `Aviso` si hay ficheros cambiados despues.
 
 El aviso **sobra avisos pero no se le escapa ninguno**: git no sabe cuando se
 subio la release, asi que un mod donde se siguio trabajando entre el bump y la
 publicacion tambien sale marcado. Para confirmar o descartar se usa
-`diff-portal-releases.py --mods 5dim_x --detail`, que compara contra el zip
+`diff-portal-releases.py --mods dimensional-engineering-x --detail`, que compara contra el zip
 publicado de verdad, sin falsos positivos. Un `identico (solo saltos de linea)`
 es ruido de CRLF entre Windows y WSL, no un cambio: no hay nada que publicar.
 

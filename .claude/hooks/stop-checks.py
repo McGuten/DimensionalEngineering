@@ -30,13 +30,13 @@ import sys
 from pathlib import Path, PurePosixPath
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-MOD_PATHSPEC = "5dim_*"
+MOD_PATHSPEC = "dimensional-engineering-*"
 SMOKE_TIMEOUT = 150
 
 
 def load_publish_module():
-    path = REPO_ROOT / "scripts" / "publish-5dim-mods.py"
-    spec = importlib.util.spec_from_file_location("publish_5dim_mods", path)
+    path = REPO_ROOT / "scripts" / "publish-mods.py"
+    spec = importlib.util.spec_from_file_location("publish_dimensional-engineering-mods", path)
     module = importlib.util.module_from_spec(spec)
     # dataclasses busca el modulo en sys.modules al procesar las clases.
     sys.modules[spec.name] = module
@@ -80,7 +80,7 @@ def unbumped_mods(paths: set[str], counts_as_drift) -> list[str]:
     bumped: set[str] = set()
     for path in paths:
         parts = PurePosixPath(path).parts
-        if len(parts) < 2 or not parts[0].startswith("5dim_"):
+        if len(parts) < 2 or not parts[0].startswith("dimensional-engineering-"):
             continue
         mod = parts[0]
         if parts[1:] == ("info.json",):
@@ -133,7 +133,7 @@ def smoke_problems(paths: set[str]) -> tuple[str, str]:
     """Devuelve (motivo de bloqueo, aviso sin bloqueo)."""
     touched = [
         p for p in paths
-        if PurePosixPath(p).parts[0].startswith("5dim_") and not p.endswith(".md")
+        if PurePosixPath(p).parts[0].startswith("dimensional-engineering-") and not p.endswith(".md")
     ]
     if not touched:
         return "", ""
@@ -206,7 +206,7 @@ def main() -> int:
     if locales:
         reasons.append(
             "./scripts/validate-locales.py falla. Sincroniza el modulo, "
-            "5dim_locale/locale/en y en.example:\n" + locales
+            "dimensional-engineering-locale/locale/en y en.example:\n" + locales
         )
 
     smoke_reason, smoke_warning = smoke_problems(paths)

@@ -1,6 +1,6 @@
 ---
 name: triaje-github
-description: Revisa los issues y pull requests abiertos del repo de 5Dim en GitHub, los cruza con el codigo y los clasifica en bug nuestro, incompatibilidad con otro mod, ya arreglado, no es bug, falta informacion o sugerencia (y los PR en aceptar, pedir cambios o cerrar), para que el usuario decida que se corrige. Redacta comentarios y propone etiquetas o cierres, y solo actua en GitHub con su OK. Argumento opcional - numero de elementos (p. ej. "20"), un issue o PR concreto ("#183"), "prs" o "todo".
+description: Revisa los issues y pull requests abiertos del repo de Dimensional Engineering en GitHub, los cruza con el codigo y los clasifica en bug nuestro, incompatibilidad con otro mod, ya arreglado, no es bug, falta informacion o sugerencia (y los PR en aceptar, pedir cambios o cerrar), para que el usuario decida que se corrige. Redacta comentarios y propone etiquetas o cierres, y solo actua en GitHub con su OK. Argumento opcional - numero de elementos (p. ej. "20"), un issue o PR concreto ("#183"), "prs" o "todo".
 disable-model-invocation: true
 ---
 
@@ -60,12 +60,12 @@ El estado vive en `.claude/github-triage.json` (no se versiona):
    nueva (`curl -sL --max-time 30 -o <scratchpad>/github/<n>/<nombre> "<url>"`)
    y abrelas con Read. Solo imagenes y texto (logs pegados o `.txt`/`.log`);
    ningun ejecutable, zip ni partida. Si falla, anotalo y sigue.
-3. **Extraer los hechos**: texto del error, mod y version de 5Dim, version de
+3. **Extraer los hechos**: texto del error, mod y version de Dimensional Engineering, version de
    Factorio, con o sin Space Age, y **otros mods** que aparezcan.
 4. **Cruzar con el repo**:
-   - `grep` del prototipo, fichero o clave que cite el error en `5dim_*/`.
+   - `grep` del prototipo, fichero o clave que cite el error en `dimensional-engineering-*/`.
    - `git log` y los `changelog.txt`: ¿ya se arreglo? ¿en que version, y esta
-     publicada? (dry-run: `./scripts/publish-5dim-mods.py`). Los issues viejos
+     publicada? (dry-run: `./scripts/publish-mods.py`). Los issues viejos
      suelen ser de versiones muy anteriores: comprueba si el codigo citado aun
      existe antes de darlo por vigente.
    - Commits o PR que lo mencionen: `git log --grep "#<n>"`,
@@ -75,7 +75,7 @@ El estado vive en `.claude/github-triage.json` (no se versiona):
    - `docs/design-*.md` si parece un comportamiento de diseno.
    - Si nombra un prototipo de otro mod o salta en su codigo
      (`__otro-mod__/...`), o solo pasa con ese mod, es candidato a
-     incompatibilidad. Comprueba si `5dim_compatibility` ya lo trata.
+     incompatibilidad. Comprueba si `dimensional-engineering-compatibility` ya lo trata.
    - Si hace falta reproducir y es barato,
      `./scripts/validate-factorio-profiles.py` con el perfil adecuado; si
      requiere mods de terceros que no hay, no se reproduce y se dice.
@@ -83,8 +83,8 @@ El estado vive en `.claude/github-triage.json` (no se versiona):
 
 | Categoria | Cuando | Que aportar | Etiqueta propuesta |
 | --- | --- | --- | --- |
-| Nuestro | Falla 5Dim solo, o 5Dim hace algo mal aunque haya otros mods | Mod, version, fichero y linea probables, causa en una frase, tamano del arreglo | `bug` |
-| Incompatibilidad | Solo pasa junto a otro mod concreto | Mod externo y version, quien rompe a quien, si se podria resolver en `5dim_compatibility` y con que coste | `compatibility` |
+| Nuestro | Falla Dimensional Engineering solo, o Dimensional Engineering hace algo mal aunque haya otros mods | Mod, version, fichero y linea probables, causa en una frase, tamano del arreglo | `bug` |
+| Incompatibilidad | Solo pasa junto a otro mod concreto | Mod externo y version, quien rompe a quien, si se podria resolver en `dimensional-engineering-compatibility` y con que coste | `compatibility` |
 | Ya arreglado | El arreglo existe | Version que lo arregla y si esta publicada | cerrar como completado |
 | Duplicado | Ya hay otro issue con lo mismo | Numero del original | `duplicate` y cerrar |
 | No es bug | Funciona segun el diseno | Regla y documento en `docs/` | `not a bug` y cerrar |
@@ -142,7 +142,7 @@ reporte de Discord conocido, dilo para responder a los dos a la vez.
   idioma, responde en ingles y, si ayuda, una linea en el idioma del autor.
 - Segun la categoria: confirmar el bug y que se arreglara en la proxima version
   (solo si el usuario decide arreglarlo); explicar la incompatibilidad con X y
-  lo que se hara o no; "Fixed in 5Dim's X 2.1.y" si ya esta publicado; pedir
+  lo que se hara o no; "Fixed in Dimensional Engineering X 2.1.y" si ya esta publicado; pedir
   exactamente lo que falta; explicar el comportamiento; o agradecer el PR y
   decir que falta.
 - No prometas fechas ni arreglos que el usuario no haya decidido.
