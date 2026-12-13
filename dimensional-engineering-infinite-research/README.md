@@ -1,8 +1,8 @@
-# 5Dim's Mod - Infinite Research
+# Dimensional Engineering Mod - Infinite Research
 
 Keep late-game science useful.
 
-5Dim Infinite Research adds repeatable upgrades for production, mining, combat and logistics, giving large science bases a stronger long-term purpose.
+Dimensional Engineering Infinite Research adds repeatable upgrades for production, mining, combat and logistics, giving large science bases a stronger long-term purpose.
 
 ## What This Mod Adds
 
@@ -21,7 +21,7 @@ Keep late-game science useful.
 
 ## Requirements
 
-- Requires 5dim_core.
+- Requires dimensional-engineering-core.
 
 ## Notes
 
@@ -29,4 +29,4 @@ Keep late-game science useful.
 - Best suited for long-running factories with strong science throughput.
 - A natural fit alongside Automation, Module and Logistics-heavy setups.
 
-Part of the 5Dim mod collection for Factorio.
+Part of the Dimensional Engineering mod collection for Factorio.

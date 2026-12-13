@@ -2,24 +2,23 @@ data:extend(
     {
         {
             type = "technology",
-            name = "5d-laser-shooting-speed-8",
-            icons = util.technology_icon_constant_speed("__base__/graphics/technology/laser-weapons-damage.png"),
+            name = "dimensional-engineering-worker-robots-storage-4",
+            icons = util.technology_icon_constant_capacity("__base__/graphics/technology/worker-robots-storage.png"),
             icon_size = 256,
             effects = {
                 {
-                    type = "gun-speed",
-                    ammo_category = "laser",
-                    modifier = 0.5
+                    type = "worker-robot-storage",
+                    modifier = 1
                 }
             },
-            prerequisites = {"laser-shooting-speed-7"},
+            prerequisites = {"worker-robots-storage-3"},
             unit = {
-                count_formula = "150*(L-5)",
+                count_formula = "1000*(L-3)",
                 ingredients = {
                     {"automation-science-pack", 1},
                     {"logistic-science-pack", 1},
                     {"chemical-science-pack", 1},
-                    {"military-science-pack", 1},
+                    {"production-science-pack", 1},
                     {"utility-science-pack", 1},
                     {"space-science-pack", 1}
                 },
@@ -27,7 +26,7 @@ data:extend(
             },
             max_level = "infinite",
             upgrade = true,
-            order = "e-n-n"
+            order = "c-k-g-c"
         }
     }
 )

@@ -2,7 +2,7 @@ data:extend(
     {
         {
             type = "technology",
-            name = "5d-worker-robots-battery-1",
+            name = "dimensional-engineering-worker-robots-battery-1",
             icons = {
                 {
                     icon = "__base__/graphics/technology/worker-robots-speed.png",
@@ -36,7 +36,7 @@ data:extend(
         },
         {
             type = "technology",
-            name = "5d-worker-robots-battery-2",
+            name = "dimensional-engineering-worker-robots-battery-2",
             icons = {
                 {
                     icon = "__base__/graphics/technology/worker-robots-speed.png",
@@ -55,7 +55,7 @@ data:extend(
                     modifier = 0.2
                 }
             },
-            prerequisites = {"5d-worker-robots-battery-1"},
+            prerequisites = {"dimensional-engineering-worker-robots-battery-1"},
             unit = {
                 count = 100,
                 ingredients = {
@@ -70,7 +70,7 @@ data:extend(
         },
         {
             type = "technology",
-            name = "5d-worker-robots-battery-3",
+            name = "dimensional-engineering-worker-robots-battery-3",
             icons = {
                 {
                     icon = "__base__/graphics/technology/worker-robots-speed.png",
@@ -89,7 +89,7 @@ data:extend(
                     modifier = 0.25
                 }
             },
-            prerequisites = {"5d-worker-robots-battery-2"},
+            prerequisites = {"dimensional-engineering-worker-robots-battery-2"},
             unit = {
                 count = 150,
                 ingredients = {
@@ -105,7 +105,7 @@ data:extend(
         },
         {
             type = "technology",
-            name = "5d-worker-robots-battery-4",
+            name = "dimensional-engineering-worker-robots-battery-4",
             icons = {
                 {
                     icon = "__base__/graphics/technology/worker-robots-speed.png",
@@ -124,7 +124,7 @@ data:extend(
                     modifier = 0.30
                 }
             },
-            prerequisites = {"5d-worker-robots-battery-3"},
+            prerequisites = {"dimensional-engineering-worker-robots-battery-3"},
             unit = {
                 count = 250,
                 ingredients = {
@@ -140,7 +140,7 @@ data:extend(
         },
         {
             type = "technology",
-            name = "5d-worker-robots-battery-5",
+            name = "dimensional-engineering-worker-robots-battery-5",
             icons = {
                 {
                     icon = "__base__/graphics/technology/worker-robots-speed.png",
@@ -159,7 +159,7 @@ data:extend(
                     modifier = 0.35
                 }
             },
-            prerequisites = {"5d-worker-robots-battery-4"},
+            prerequisites = {"dimensional-engineering-worker-robots-battery-4"},
             unit = {
                 count = 500,
                 ingredients = {
@@ -176,7 +176,7 @@ data:extend(
         },
         {
             type = "technology",
-            name = "5d-worker-robots-battery-6",
+            name = "dimensional-engineering-worker-robots-battery-6",
             icons = {
                 {
                     icon = "__base__/graphics/technology/worker-robots-speed.png",
@@ -195,7 +195,7 @@ data:extend(
                     modifier = 0.40
                 }
             },
-            prerequisites = {"5d-worker-robots-battery-5", "space-science-pack"},
+            prerequisites = {"dimensional-engineering-worker-robots-battery-5", "space-science-pack"},
             unit = {
                 count_formula = "2^(L-6)*1000",
                 ingredients = {

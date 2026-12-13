@@ -4,7 +4,7 @@ if not game then return end
 
 for _, force in pairs(game.forces) do
     local oldTech = force.technologies["research-productivity"]
-    local newTech = force.technologies["5d-research-productivity"]
+    local newTech = force.technologies["dimensional-engineering-research-productivity"]
 
     if oldTech and newTech then
         if force.current_research and force.current_research.name == "research-productivity" then

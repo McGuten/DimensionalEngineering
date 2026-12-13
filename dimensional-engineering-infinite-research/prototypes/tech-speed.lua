@@ -2,18 +2,18 @@ data:extend(
     {
         {
             type = "technology",
-            name = "5d-braking-force-8",
-            icons = util.technology_icon_constant_braking_force("__base__/graphics/technology/braking-force.png"),
+            name = "dimensional-engineering-research-speed-7",
+            icons = util.technology_icon_constant_speed("__base__/graphics/technology/research-speed.png"),
             icon_size = 256,
             effects = {
                 {
-                    type = "train-braking-force-bonus",
-                    modifier = 0.2
+                    type = "laboratory-speed",
+                    modifier = 0.6
                 }
             },
-            prerequisites = {"braking-force-7"},
+            prerequisites = {"research-speed-6"},
             unit = {
-                count_formula = "100*(L)",
+                count_formula = "500*(L-5)",
                 ingredients = {
                     {"automation-science-pack", 1},
                     {"logistic-science-pack", 1},
@@ -22,11 +22,10 @@ data:extend(
                     {"utility-science-pack", 1},
                     {"space-science-pack", 1}
                 },
-                time = 60
+                time = 30
             },
-            upgrade = true,
             max_level = "infinite",
-            order = "b-f-h"
+            order = "c-m-d"
         }
     }
 )

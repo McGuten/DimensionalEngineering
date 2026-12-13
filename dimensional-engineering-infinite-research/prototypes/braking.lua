@@ -2,18 +2,18 @@ data:extend(
     {
         {
             type = "technology",
-            name = "5d-worker-robots-storage-4",
-            icons = util.technology_icon_constant_capacity("__base__/graphics/technology/worker-robots-storage.png"),
+            name = "dimensional-engineering-braking-force-8",
+            icons = util.technology_icon_constant_braking_force("__base__/graphics/technology/braking-force.png"),
             icon_size = 256,
             effects = {
                 {
-                    type = "worker-robot-storage",
-                    modifier = 1
+                    type = "train-braking-force-bonus",
+                    modifier = 0.2
                 }
             },
-            prerequisites = {"worker-robots-storage-3"},
+            prerequisites = {"braking-force-7"},
             unit = {
-                count_formula = "1000*(L-3)",
+                count_formula = "100*(L)",
                 ingredients = {
                     {"automation-science-pack", 1},
                     {"logistic-science-pack", 1},
@@ -24,9 +24,9 @@ data:extend(
                 },
                 time = 60
             },
-            max_level = "infinite",
             upgrade = true,
-            order = "c-k-g-c"
+            max_level = "infinite",
+            order = "b-f-h"
         }
     }
 )

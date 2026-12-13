@@ -4,7 +4,7 @@ data:extend(
     {
         {
             type = "technology",
-            name = "5d-research-productivity",
+            name = "dimensional-engineering-research-productivity",
             icons = util.technology_icon_constant_productivity("__base__/graphics/technology/research-speed.png"),
             icon_size = 256,
             effects = {

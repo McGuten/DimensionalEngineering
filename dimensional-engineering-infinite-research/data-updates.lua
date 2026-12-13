@@ -1,10 +1,10 @@
--- 5Dim's Infinite Research - Space Age science pack integration
+-- Dimensional Engineering Infinite Research - Space Age science pack integration
 -- When Space Age is active and the global integration setting is enabled,
 -- late-game infinite techs added by this mod gain a staged planetary science
 -- progression. The DLC-owned research-productivity technology is left intact.
 
 if not mods["space-age"] then return end
-if not settings.startup["5d-space-age-materials"].value then return end
+if not settings.startup["dimensional-engineering-space-age-materials"].value then return end
 
 local finalSpaceAgePacks = {
     "metallurgic-science-pack",
@@ -13,55 +13,55 @@ local finalSpaceAgePacks = {
 }
 
 local techProgressions = {
-    ["5d-crafting-speed-16"] = {
+    ["dimensional-engineering-crafting-speed-16"] = {
         packs = { "metallurgic-science-pack" },
         prerequisites = { "metallurgic-science-pack" }
     },
-    ["5d-crafting-speed-21"] = {
+    ["dimensional-engineering-crafting-speed-21"] = {
         packs = { "electromagnetic-science-pack" },
         prerequisites = { "electromagnetic-science-pack" }
     },
-    ["5d-crafting-speed-26"] = {
+    ["dimensional-engineering-crafting-speed-26"] = {
         packs = { "cryogenic-science-pack" },
         prerequisites = { "cryogenic-science-pack" }
     },
-    ["5d-mining-speed-16"] = {
+    ["dimensional-engineering-mining-speed-16"] = {
         packs = { "metallurgic-science-pack" },
         prerequisites = { "metallurgic-science-pack" }
     },
-    ["5d-mining-speed-21"] = {
+    ["dimensional-engineering-mining-speed-21"] = {
         packs = { "electromagnetic-science-pack" },
         prerequisites = { "electromagnetic-science-pack" }
     },
-    ["5d-mining-speed-26"] = {
+    ["dimensional-engineering-mining-speed-26"] = {
         packs = { "cryogenic-science-pack" },
         prerequisites = { "cryogenic-science-pack" }
     },
-    ["5d-worker-robots-battery-6"] = {
+    ["dimensional-engineering-worker-robots-battery-6"] = {
         packs = { "electromagnetic-science-pack" },
         prerequisites = { "electromagnetic-science-pack" }
     },
-    ["5d-worker-robots-storage-4"] = {
+    ["dimensional-engineering-worker-robots-storage-4"] = {
         packs = { "electromagnetic-science-pack" },
         prerequisites = { "electromagnetic-science-pack" }
     },
-    ["5d-weapon-shooting-speed-7"] = {
+    ["dimensional-engineering-weapon-shooting-speed-7"] = {
         packs = finalSpaceAgePacks,
         prerequisites = finalSpaceAgePacks
     },
-    ["5d-laser-shooting-speed-8"] = {
+    ["dimensional-engineering-laser-shooting-speed-8"] = {
         packs = finalSpaceAgePacks,
         prerequisites = finalSpaceAgePacks
     },
-    ["5d-research-speed-7"] = {
+    ["dimensional-engineering-research-speed-7"] = {
         packs = finalSpaceAgePacks,
         prerequisites = finalSpaceAgePacks
     },
-    ["5d-braking-force-8"] = {
+    ["dimensional-engineering-braking-force-8"] = {
         packs = finalSpaceAgePacks,
         prerequisites = finalSpaceAgePacks
     },
-    ["5d-inserter-capacity-bonus-8"] = {
+    ["dimensional-engineering-inserter-capacity-bonus-8"] = {
         packs = finalSpaceAgePacks,
         prerequisites = finalSpaceAgePacks
     }

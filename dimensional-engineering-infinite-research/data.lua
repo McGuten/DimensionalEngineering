@@ -1,15 +1,15 @@
 -- Robots cargo size
-if settings.startup["5d-storage"].value then
+if settings.startup["dimensional-engineering-storage"].value then
     require("prototypes.worker-robots-storage")
 end
 
 -- Inserters capacity
-if settings.startup["5d-stack"].value then
+if settings.startup["dimensional-engineering-stack"].value then
     require("prototypes.stack")
 end
 
 -- Laboratoy speed
-if settings.startup["5d-speed"].value then
+if settings.startup["dimensional-engineering-speed"].value then
     require("prototypes.tech-speed")
     if not mods["space-age"] then
         require("prototypes.tech-productivity")
@@ -17,13 +17,13 @@ if settings.startup["5d-speed"].value then
 end
 
 --Speed research for ammo and turrets
-if settings.startup["5d-speed-gun-turret"].value then
+if settings.startup["dimensional-engineering-speed-gun-turret"].value then
     require("prototypes.bullet-ammo")
     require("prototypes.laser-turret")
 end
 
 --Braking
-if settings.startup["5d-braking"].value then
+if settings.startup["dimensional-engineering-braking"].value then
     require("prototypes.braking")
 end
 

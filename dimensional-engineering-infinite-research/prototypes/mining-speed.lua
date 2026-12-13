@@ -2,8 +2,8 @@ data:extend(
     {
         {
             type = "technology",
-            name = "5d-mining-speed-1",
-            icon = "__5dim_infiniteresearch__/graphics/icon/mining-speed.png",
+            name = "dimensional-engineering-mining-speed-1",
+            icon = "__dimensional-engineering-infinite-research__/graphics/icon/mining-speed.png",
             icon_size = 128,
             effects = {
                 {
@@ -24,8 +24,8 @@ data:extend(
         },
         {
             type = "technology",
-            name = "5d-mining-speed-6",
-            icon = "__5dim_infiniteresearch__/graphics/icon/mining-speed.png",
+            name = "dimensional-engineering-mining-speed-6",
+            icon = "__dimensional-engineering-infinite-research__/graphics/icon/mining-speed.png",
             icon_size = 128,
             effects = {
                 {
@@ -33,7 +33,7 @@ data:extend(
                     modifier = 0.2
                 }
             },
-            prerequisites = {"5d-mining-speed-1"},
+            prerequisites = {"dimensional-engineering-mining-speed-1"},
             unit = {
                 count_formula = "20*(L)",
                 ingredients = {
@@ -48,8 +48,8 @@ data:extend(
         },
         {
             type = "technology",
-            name = "5d-mining-speed-11",
-            icon = "__5dim_infiniteresearch__/graphics/icon/mining-speed.png",
+            name = "dimensional-engineering-mining-speed-11",
+            icon = "__dimensional-engineering-infinite-research__/graphics/icon/mining-speed.png",
             icon_size = 128,
             effects = {
                 {
@@ -57,7 +57,7 @@ data:extend(
                     modifier = 0.2
                 }
             },
-            prerequisites = {"5d-mining-speed-6"},
+            prerequisites = {"dimensional-engineering-mining-speed-6"},
             unit = {
                 count_formula = "20*(L)",
                 ingredients = {
@@ -73,8 +73,8 @@ data:extend(
         },
         {
             type = "technology",
-            name = "5d-mining-speed-16",
-            icon = "__5dim_infiniteresearch__/graphics/icon/mining-speed.png",
+            name = "dimensional-engineering-mining-speed-16",
+            icon = "__dimensional-engineering-infinite-research__/graphics/icon/mining-speed.png",
             icon_size = 128,
             effects = {
                 {
@@ -82,7 +82,7 @@ data:extend(
                     modifier = 0.2
                 }
             },
-            prerequisites = {"5d-mining-speed-11"},
+            prerequisites = {"dimensional-engineering-mining-speed-11"},
             unit = {
                 count_formula = "20*(L)",
                 ingredients = {
@@ -99,8 +99,8 @@ data:extend(
         },
         {
             type = "technology",
-            name = "5d-mining-speed-21",
-            icon = "__5dim_infiniteresearch__/graphics/icon/mining-speed.png",
+            name = "dimensional-engineering-mining-speed-21",
+            icon = "__dimensional-engineering-infinite-research__/graphics/icon/mining-speed.png",
             icon_size = 128,
             effects = {
                 {
@@ -108,7 +108,7 @@ data:extend(
                     modifier = 0.2
                 }
             },
-            prerequisites = {"5d-mining-speed-16"},
+            prerequisites = {"dimensional-engineering-mining-speed-16"},
             unit = {
                 count_formula = "20*(L)",
                 ingredients = {
@@ -126,8 +126,8 @@ data:extend(
         },
         {
             type = "technology",
-            name = "5d-mining-speed-26",
-            icon = "__5dim_infiniteresearch__/graphics/icon/mining-speed.png",
+            name = "dimensional-engineering-mining-speed-26",
+            icon = "__dimensional-engineering-infinite-research__/graphics/icon/mining-speed.png",
             icon_size = 128,
             effects = {
                 {
@@ -135,7 +135,7 @@ data:extend(
                     modifier = 0.2
                 }
             },
-            prerequisites = {"5d-mining-speed-21"},
+            prerequisites = {"dimensional-engineering-mining-speed-21"},
             unit = {
                 count_formula = "20*(L)",
                 ingredients = {
