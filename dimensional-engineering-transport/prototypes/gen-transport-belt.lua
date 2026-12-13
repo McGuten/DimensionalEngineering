@@ -104,8 +104,7 @@ local function addPrerequisiteIfMissing(prerequisites, prerequisite)
 end
 
 -- Cada Mk lo desbloquea su Logistics del mismo numero. Con Space Age el Mk4 es
--- la cinta turbo vanilla y no hay dimensional-engineering-logistics-4 jugable (ver
--- logistics-placeholder.lua y la migracion dimensional-engineering-transport-2.1.2.lua).
+-- la cinta turbo vanilla y no existe dimensional-engineering-logistics-4.
 local function getLogisticsTechLevel(tier)
     return tier
 end

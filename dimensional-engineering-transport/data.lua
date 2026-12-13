@@ -20,6 +20,4 @@ require("prototypes.changes")
 -- generator extends does not exist without the DLC)
 if mods["space-age"] then
     require("prototypes.gen-stack-inserter")
-    -- Reserva el nombre dimensional-engineering-logistics-4 para migrar partidas antiguas
-    require("prototypes.logistics-placeholder")
 end
