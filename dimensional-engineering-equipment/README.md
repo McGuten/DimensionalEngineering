@@ -1,4 +1,6 @@
-# Dimensional Engineering Mod - Equipment
+# Dimensional Engineering - Equipment
+
+![Dimensional Engineering - Equipment](thumbnail.png)
 
 Upgrade your armor with stronger personal power, mobility and combat tools.
 
