@@ -38,6 +38,7 @@ Because so many resource chains overlap on one surface, Yeters lets you build a 
 
 - Requires 5dim_core.
 - Requires the Space Age DLC.
+- Works with Alien Biomes (optional). Plants that Alien Biomes stops spawning, such as water cane, don't spawn on Yeters either.
 
 ## Notes
 

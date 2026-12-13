@@ -1,4 +1,10 @@
 ---------------------------------------------------------------------------------------------------
+Version: 2.1.5
+Date: 2026-12-13
+  Bugfixes:
+    - The game loads again with Alien Biomes and Space Age. Water cane doesn't
+      spawn on Yeters while Alien Biomes is active.
+---------------------------------------------------------------------------------------------------
 Version: 2.1.4
 Date: 2026-12-09
   Changes:
