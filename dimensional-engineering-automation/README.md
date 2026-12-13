@@ -1,4 +1,6 @@
-# Dimensional Engineering Mod - Automation
+# Dimensional Engineering - Automation
+
+![Dimensional Engineering - Automation](thumbnail.png)
 
 Scale production without outgrowing your machines.
 
