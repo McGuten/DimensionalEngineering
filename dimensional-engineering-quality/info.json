@@ -4,7 +4,7 @@
     "factorio_version": "2.1",
     "title": "Dimensional Engineering - Quality",
     "author": "5Dim",
-    "contact": "https://github.com/McGuten/Factorio5DimMods/issues",
+    "contact": "https://github.com/McGuten/DimensionalEngineering/issues",
     "homepage": "https://mods.factorio.com/user/McGuten",
     "description": "Extends the quality ladder up to 10 levels to match Dimensional Engineering's tiered progression.\n\rAdds Mythic, Ascended, Divine, Cosmic and Eternal qualities on top of the vanilla ones, recoloured with the Dimensional Engineering tier palette.\n\rRequires dimensional-engineering-core and the Quality system.\n\rFormerly 5Dim's mod.",
     "dependencies": [
