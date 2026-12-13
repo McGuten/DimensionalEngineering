@@ -4,7 +4,7 @@
     "factorio_version": "2.1",
     "title": "Dimensional Engineering - Modules",
     "author": "5Dim",
-    "contact": "https://github.com/McGuten/Factorio5DimMods/issues",
+    "contact": "https://github.com/McGuten/DimensionalEngineering/issues",
     "homepage": "https://mods.factorio.com/user/McGuten",
     "description": "Push your machines further with stronger module and beacon progression.\n\rAdds more tiers of modules and beacons for faster, cleaner and more productive factory builds.\n\rRequires dimensional-engineering-core.\n\rFormerly 5Dim's mod.",
     "dependencies": [
