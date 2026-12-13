@@ -4,7 +4,7 @@
     "factorio_version": "2.1",
     "title": "Dimensional Engineering - Core",
     "author": "5Dim",
-    "contact": "https://github.com/McGuten/Factorio5DimMods/issues",
+    "contact": "https://github.com/McGuten/DimensionalEngineering/issues",
     "homepage": "https://mods.factorio.com/user/McGuten",
     "description": "Start every Dimensional Engineering setup on a clean, organized foundation.\n\rRequired base module for the whole Dimensional Engineering suite, with shared systems and cleaner item organization.\n\rInstall this first before any other Dimensional Engineering module.\n\rPlaying with Bob's mods? Also install Dimensional Engineering's mod - Compatibility.\n\rFormerly 5Dim's mod.",
     "dependencies": [
