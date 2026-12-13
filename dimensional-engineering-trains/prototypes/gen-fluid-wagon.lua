@@ -1,34 +1,35 @@
 -------------------------------------------------------------------------------
--- 5Dim's Trains - Locomotive Generation
--- Uses the centralized cost system from 5dim_core
+-- Dimensional Engineering Trains - Fluid Wagon Generation
+-- Uses the centralized cost system from dimensional-engineering-core
 -------------------------------------------------------------------------------
 
-require("__5dim_core__.lib.trains.generation-locomotive")
+require("__dimensional-engineering-core__.lib.trains.generation-fluid-wagon")
 
-local CostConfig = require("__5dim_core__.lib.costs.config")
-local CostCalculator = require("__5dim_core__.lib.costs.calculator")
-local RecipeTemplates = require("__5dim_core__.lib.recipe-templates")
+local CostConfig = require("__dimensional-engineering-core__.lib.costs.config")
+local CostCalculator = require("__dimensional-engineering-core__.lib.costs.calculator")
+local RecipeTemplates = require("__dimensional-engineering-core__.lib.recipe-templates")
 
 -------------------------------------------------------------------------------
 -- BASE CONFIGURATION
 -------------------------------------------------------------------------------
 
-local baseSpeed = 1.2
-local baseEnergy = 600
-local baseWeight = 2000
-local baseHealth = 1000
+local baseSpeed = 1.5
+local baseCargo = 50000
+local baseWeight = 1000
 local baseTechCount = 100
+-- Vanilla wagons keep their own health; Dimensional Engineering tiers have always used a flat value.
+local tieredHealth = 1000
 
-local locomotiveSpaceAgeMaterials = {
-    [5] = { name = "calcite", amount = 30, category = "metallurgy" },
-    [6] = { type = "fluid", name = "molten-iron", amount = 240, category = "metallurgy" },
-    [7] = { name = "tungsten-plate", amount = 24, category = "metallurgy" },
-    [8] = { name = "holmium-plate", amount = 16, category = "electromagnetics" },
-    [9] = { name = "superconductor", amount = 10, category = "electromagnetics" },
-    [10] = { name = "fusion-power-cell", amount = 6, category = "cryogenics" }
+local fluidWagonSpaceAgeMaterials = {
+    [5] = { name = "calcite", amount = 20, category = "metallurgy" },
+    [6] = { type = "fluid", name = "molten-copper", amount = 200, category = "metallurgy" },
+    [7] = { name = "tungsten-plate", amount = 20, category = "metallurgy" },
+    [8] = { type = "fluid", name = "electrolyte", amount = 160, category = "electromagnetics" },
+    [9] = { name = "superconductor", amount = 8, category = "electromagnetics" },
+    [10] = { type = "fluid", name = "fluoroketone-cold", amount = 120, category = "cryogenics" }
 }
 
-local locomotiveSpaceAgeSciencePacks = {
+local fluidWagonSpaceAgeSciencePacks = {
     [5] = { "space-science-pack", "metallurgic-science-pack" },
     [6] = { "space-science-pack", "metallurgic-science-pack" },
     [7] = { "space-science-pack", "metallurgic-science-pack" },
@@ -37,25 +38,25 @@ local locomotiveSpaceAgeSciencePacks = {
     [10] = { "space-science-pack", "cryogenic-science-pack" }
 }
 
-local locomotiveSpaceAgeDeltaPrerequisites = {
+local fluidWagonSpaceAgeDeltaPrerequisites = {
     [5] = "foundry",
     [6] = "foundry",
     [7] = "tungsten-steel",
     [8] = "electromagnetic-plant",
     [9] = "electromagnetic-plant",
-    [10] = "fusion-reactor"
+    [10] = "cryogenic-plant"
 }
 
-local locomotiveDeltaPrerequisites = {
+local fluidWagonDeltaPrerequisites = {
     [2] = "steel-processing",
-    [3] = "engine",
+    [3] = "fluid-handling",
     [4] = "concrete",
-    [5] = "battery",
-    [6] = "electric-engine",
-    [7] = "processing-unit",
+    [5] = "engine",
+    [6] = "lubricant",
+    [7] = "electric-engine",
     [8] = "low-density-structure",
-    [9] = "speed-module-2",
-    [10] = "productivity-module-3"
+    [9] = "processing-unit",
+    [10] = "speed-module-2"
 }
 
 local function copyPrerequisites(values)
@@ -82,21 +83,31 @@ local function addPrerequisiteIfMissing(prerequisites, prerequisite)
     table.insert(prerequisites, prerequisite)
 end
 
-local function getLocomotiveDeltaPrerequisite(tier)
-    if CostConfig.shouldUseSpaceAgeMaterials() and locomotiveSpaceAgeDeltaPrerequisites[tier] then
-        return locomotiveSpaceAgeDeltaPrerequisites[tier]
+local function getFluidWagonDeltaPrerequisite(tier)
+    if CostConfig.shouldUseSpaceAgeMaterials() and fluidWagonSpaceAgeDeltaPrerequisites[tier] then
+        return fluidWagonSpaceAgeDeltaPrerequisites[tier]
     end
 
-    return locomotiveDeltaPrerequisites[tier]
+    return fluidWagonDeltaPrerequisites[tier]
+end
+
+local function getFluidWagonRecipeCategory(tier)
+    local spaceAgeCategory = CostCalculator.getSpaceAgeRecipeCategory(tier, fluidWagonSpaceAgeMaterials)
+    if spaceAgeCategory then
+        return spaceAgeCategory
+    end
+
+    if tier == 6 then
+        return "crafting-with-fluid"
+    end
+
+    return nil
 end
 
 -- Increments per tier
--- REBALANCED: Increase power faster than weight so late locomotives actually
--- pull high-tier wagons better instead of just preserving roughly the same ratio.
-local speedIncrement = 0.15
-local energyIncrement = 250
+local speedIncrement = 0.17
+local cargoIncrement = 25000
 local weightIncrement = 500
-local healthIncrement = 250
 
 -------------------------------------------------------------------------------
 -- TIER DEFINITIONS
@@ -125,7 +136,7 @@ local techConfig = {
             { "automation-science-pack", 1 },
             { "logistic-science-pack", 1 }
         },
-        prerequisites = { "railway" }
+        prerequisites = { "fluid-wagon", "logistic-science-pack" }
     },
     [3] = {
         basePacks = {
@@ -133,7 +144,7 @@ local techConfig = {
             { "logistic-science-pack", 1 },
             { "chemical-science-pack", 1 }
         },
-        prerequisites = { "5d-locomotive-2", "chemical-science-pack" }
+        prerequisites = { "dimensional-engineering-fluid-wagon-2", "chemical-science-pack" }
     },
     [4] = {
         basePacks = {
@@ -142,7 +153,7 @@ local techConfig = {
             { "chemical-science-pack", 1 },
             { "production-science-pack", 1 }
         },
-        prerequisites = { "5d-locomotive-3", "production-science-pack" }
+        prerequisites = { "dimensional-engineering-fluid-wagon-3", "production-science-pack" }
     },
     [5] = {
         basePacks = {
@@ -151,7 +162,7 @@ local techConfig = {
             { "chemical-science-pack", 1 },
             { "production-science-pack", 1 }
         },
-        prerequisites = { "5d-locomotive-4" }
+        prerequisites = { "dimensional-engineering-fluid-wagon-4" }
     },
     [6] = {
         basePacks = {
@@ -160,7 +171,7 @@ local techConfig = {
             { "chemical-science-pack", 1 },
             { "production-science-pack", 1 }
         },
-        prerequisites = { "5d-locomotive-5" }
+        prerequisites = { "dimensional-engineering-fluid-wagon-5" }
     },
     [7] = {
         basePacks = {
@@ -170,7 +181,7 @@ local techConfig = {
             { "production-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "5d-locomotive-6", "utility-science-pack" }
+        prerequisites = { "dimensional-engineering-fluid-wagon-6", "utility-science-pack" }
     },
     [8] = {
         basePacks = {
@@ -180,7 +191,7 @@ local techConfig = {
             { "production-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "5d-locomotive-7" }
+        prerequisites = { "dimensional-engineering-fluid-wagon-7" }
     },
     [9] = {
         basePacks = {
@@ -190,7 +201,7 @@ local techConfig = {
             { "production-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "5d-locomotive-8" }
+        prerequisites = { "dimensional-engineering-fluid-wagon-8" }
     },
     [10] = {
         basePacks = {
@@ -200,7 +211,7 @@ local techConfig = {
             { "production-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "5d-locomotive-9" }
+        prerequisites = { "dimensional-engineering-fluid-wagon-9" }
     }
 }
 
@@ -214,17 +225,16 @@ for tier = 1, 10 do
 
     -- Calculate stats for this tier
     local speed = CostCalculator.calculateMachineWorkValue(baseSpeed, tier, 10, 2)
-    local energy = CostCalculator.scaleMachineEnergy(baseEnergy, tier)
+    local cargo = CostCalculator.calculateMachineWorkValue(baseCargo, tier, 10, 0)
     local weight = CostCalculator.calculateMachineWorkValue(baseWeight, tier, 10, 0)
-    local health = CostCalculator.calculateMachineWorkValue(baseHealth, tier, 10, 0)
 
     -- Get ingredients from template and process them
-    local baseIngredients = RecipeTemplates.locomotive[tier]
+    local baseIngredients = RecipeTemplates.fluidWagon[tier]
     local ingredients = CostCalculator.processIngredients(baseIngredients, tier, {
         isBulkItem = false,
         skipTierScaling = true,  -- Templates already have tier-appropriate amounts
         applyMachineRecipeProgression = true,
-        spaceAgeMaterialOverrides = locomotiveSpaceAgeMaterials,
+        spaceAgeMaterialOverrides = fluidWagonSpaceAgeMaterials,
         replaceSpaceAgeDelta = true
     })
 
@@ -234,31 +244,31 @@ for tier = 1, 10 do
         local tc = techConfig[tier]
         local prerequisites = copyPrerequisites(tc.prerequisites)
 
-        addPrerequisiteIfMissing(prerequisites, getLocomotiveDeltaPrerequisite(tier))
+        addPrerequisiteIfMissing(prerequisites, getFluidWagonDeltaPrerequisite(tier))
 
         tech = {
             number = tier,
             count = CostCalculator.calculateMachineTechCount(baseTechCount, tier),
             packs = CostCalculator.getTechPacks(tc.basePacks, tier, {
-                spaceAgePackOverrides = locomotiveSpaceAgeSciencePacks,
+                spaceAgePackOverrides = fluidWagonSpaceAgeSciencePacks,
                 forceSpaceAgePackOverrides = CostConfig.shouldUseSpaceAgeMaterials()
             }),
             prerequisites = prerequisites
         }
     end
 
-    -- Generate the locomotive
-    genLocomotives {
+    -- Generate the fluid wagon
+    genFluidWagons {
         number = tierNum,
-        subgroup = "trains-locomotive",
+        subgroup = "trains-liquids",
         maxSpeed = speed,
-        maxPower = energy,
+        cargo = cargo,
         weight = weight,
-        health = health,
+        health = (not config.isVanilla) and tieredHealth or nil,
         new = not config.isVanilla,
         order = config.order,
         ingredients = ingredients,
         tech = tech,
-        recipeCategory = CostCalculator.getSpaceAgeRecipeCategory(tier, locomotiveSpaceAgeMaterials)
+        recipeCategory = getFluidWagonRecipeCategory(tier)
     }
 end
