@@ -1,4 +1,13 @@
 ---------------------------------------------------------------------------------------------------
+Version: 2.1.99
+Date: 2026-12-13
+  Info:
+    - 5Dim's mod is now called Dimensional Engineering. This version has no
+      content of its own: it installs Dimensional Engineering - Core, which
+      replaces it.
+    - Your saves keep working with the new mod.
+    - Mod settings go back to their default values.
+---------------------------------------------------------------------------------------------------
 Version: 2.1.11
 Date: 2026-12-13
   Changes:
