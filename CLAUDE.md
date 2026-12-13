@@ -43,7 +43,10 @@ Consultala antes de inventar campos, tipos o comportamientos.
   equipment, logistic, mining, module, nuclear, resources, space_age, storage,
   trains, transport, vehicles, enemies, infiniteresearch, yeters).
 - Modulos utilitarios: `5dim_autofill`, `5dim_compatibility`, `5dim_locale`,
-  `5dim_dev`, `5dim_modpack`, `5dim_decoration`, `5dim_quality`.
+  `5dim_dev`, `5dim_modpack`, `5dim_quality`.
+- `5dim_decoration` es un **mod historico**: no carga en Factorio 2.1 y no se
+  mantiene. Ya no esta en master; se conserva en el tag `legacy/5dim_decoration`.
+  Un reporte sobre el se cierra explicando que no se mantiene.
 - Cada modulo declara metadata, version y dependencias en su `info.json` y carga
   prototipos desde `data.lua` / `data-updates.lua` mediante `require`, con
   `prototypes/` separados por dominio.
