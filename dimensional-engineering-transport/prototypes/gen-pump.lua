@@ -1,13 +1,13 @@
 -------------------------------------------------------------------------------
--- 5Dim's Transport - Pump Generation
--- Uses the centralized cost system from 5dim_core
+-- Dimensional Engineering Transport - Pump Generation
+-- Uses the centralized cost system from dimensional-engineering-core
 -------------------------------------------------------------------------------
 
-require("__5dim_core__.lib.transport.generation-pump")
+require("__dimensional-engineering-core__.lib.transport.generation-pump")
 
-local CostConfig = require("__5dim_core__.lib.costs.config")
-local CostCalculator = require("__5dim_core__.lib.costs.calculator")
-local RecipeTemplates = require("__5dim_core__.lib.recipe-templates")
+local CostConfig = require("__dimensional-engineering-core__.lib.costs.config")
+local CostCalculator = require("__dimensional-engineering-core__.lib.costs.calculator")
+local RecipeTemplates = require("__dimensional-engineering-core__.lib.recipe-templates")
 
 -------------------------------------------------------------------------------
 -- BASE CONFIGURATION
@@ -152,7 +152,7 @@ local techConfig = {
             { "logistic-science-pack", 1 },
             { "chemical-science-pack", 1 }
         },
-        prerequisites = { "5d-pump-2" }
+        prerequisites = { "dimensional-engineering-pump-2" }
     },
     [4] = {
         basePacks = {
@@ -161,7 +161,7 @@ local techConfig = {
             { "chemical-science-pack", 1 },
             { "production-science-pack", 1 }
         },
-        prerequisites = { "5d-pump-3", "production-science-pack" }
+        prerequisites = { "dimensional-engineering-pump-3", "production-science-pack" }
     },
     [5] = {
         basePacks = {
@@ -170,7 +170,7 @@ local techConfig = {
             { "chemical-science-pack", 1 },
             { "production-science-pack", 1 }
         },
-        prerequisites = { "5d-pump-4" }
+        prerequisites = { "dimensional-engineering-pump-4" }
     },
     [6] = {
         basePacks = {
@@ -179,7 +179,7 @@ local techConfig = {
             { "chemical-science-pack", 1 },
             { "production-science-pack", 1 }
         },
-        prerequisites = { "5d-pump-5" }
+        prerequisites = { "dimensional-engineering-pump-5" }
     },
     [7] = {
         basePacks = {
@@ -188,7 +188,7 @@ local techConfig = {
             { "chemical-science-pack", 1 },
             { "production-science-pack", 1 }
         },
-        prerequisites = { "5d-pump-6" }
+        prerequisites = { "dimensional-engineering-pump-6" }
     },
     [8] = {
         basePacks = {
@@ -198,7 +198,7 @@ local techConfig = {
             { "production-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "5d-pump-7", "utility-science-pack" }
+        prerequisites = { "dimensional-engineering-pump-7", "utility-science-pack" }
     },
     [9] = {
         basePacks = {
@@ -208,7 +208,7 @@ local techConfig = {
             { "production-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "5d-pump-8" }
+        prerequisites = { "dimensional-engineering-pump-8" }
     },
     [10] = {
         basePacks = {
@@ -218,7 +218,7 @@ local techConfig = {
             { "production-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "5d-pump-9" }
+        prerequisites = { "dimensional-engineering-pump-9" }
     }
 }
 
@@ -255,7 +255,7 @@ for tier = 1, 10 do
     -- Determine next upgrade (nil for tier 10)
     local nextUpgrade = nil
     if tier < 10 then
-        nextUpgrade = "5d-pump-" .. string.format("%02d", tier + 1)
+        nextUpgrade = "dimensional-engineering-pump-" .. string.format("%02d", tier + 1)
     end
     
     -- Build tech configuration if not vanilla (tier 1)

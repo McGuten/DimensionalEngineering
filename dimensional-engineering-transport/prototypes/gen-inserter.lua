@@ -1,13 +1,13 @@
 -------------------------------------------------------------------------------
--- 5Dim's Transport - Inserter Generation
--- Uses the centralized cost system from 5dim_core
+-- Dimensional Engineering Transport - Inserter Generation
+-- Uses the centralized cost system from dimensional-engineering-core
 -------------------------------------------------------------------------------
 
-require("__5dim_core__.lib.transport.generation-inserter")
+require("__dimensional-engineering-core__.lib.transport.generation-inserter")
 
-local CostConfig = require("__5dim_core__.lib.costs.config")
-local CostCalculator = require("__5dim_core__.lib.costs.calculator")
-local RecipeTemplates = require("__5dim_core__.lib.recipe-templates")
+local CostConfig = require("__dimensional-engineering-core__.lib.costs.config")
+local CostCalculator = require("__dimensional-engineering-core__.lib.costs.calculator")
+local RecipeTemplates = require("__dimensional-engineering-core__.lib.recipe-templates")
 
 -------------------------------------------------------------------------------
 -- BASE CONFIGURATION
@@ -92,11 +92,11 @@ local function getTransportLogisticsPrerequisite(tier)
         return "turbo-transport-belt"
     end
 
-    -- Los niveles 1-3 son las tecnologias vanilla; del 4 en adelante, las de 5Dim.
+    -- Los niveles 1-3 son las tecnologias vanilla; del 4 en adelante, las de Dimensional Engineering.
     if tier <= 3 then
         return "logistics-" .. tier
     end
-    return "5d-logistics-" .. tier
+    return "dimensional-engineering-logistics-" .. tier
 end
 
 local function getInserterDeltaPrerequisite(tier)
@@ -160,7 +160,7 @@ local function getTechConfig(tier)
                 { "logistic-science-pack", 1 },
                 { "chemical-science-pack", 1 }
             },
-            prerequisites = { "5d-bulk-inserter-2", getTransportLogisticsPrerequisite(3) }
+            prerequisites = { "dimensional-engineering-bulk-inserter-2", getTransportLogisticsPrerequisite(3) }
         },
         [4] = {
             basePacks = {
@@ -168,7 +168,7 @@ local function getTechConfig(tier)
                 { "logistic-science-pack", 1 },
                 { "chemical-science-pack", 1 }
             },
-            prerequisites = { "5d-bulk-inserter-3", getTransportLogisticsPrerequisite(4) }
+            prerequisites = { "dimensional-engineering-bulk-inserter-3", getTransportLogisticsPrerequisite(4) }
         },
         [5] = {
             basePacks = {
@@ -177,7 +177,7 @@ local function getTechConfig(tier)
                 { "chemical-science-pack", 1 },
                 { "production-science-pack", 1 }
             },
-            prerequisites = { "5d-bulk-inserter-4", "production-science-pack", getTransportLogisticsPrerequisite(5) }
+            prerequisites = { "dimensional-engineering-bulk-inserter-4", "production-science-pack", getTransportLogisticsPrerequisite(5) }
         },
         [6] = {
             basePacks = {
@@ -186,7 +186,7 @@ local function getTechConfig(tier)
                 { "chemical-science-pack", 1 },
                 { "production-science-pack", 1 }
             },
-            prerequisites = { "5d-bulk-inserter-5", getTransportLogisticsPrerequisite(6) }
+            prerequisites = { "dimensional-engineering-bulk-inserter-5", getTransportLogisticsPrerequisite(6) }
         },
         [7] = {
             basePacks = {
@@ -195,7 +195,7 @@ local function getTechConfig(tier)
                 { "chemical-science-pack", 1 },
                 { "production-science-pack", 1 }
             },
-            prerequisites = { "5d-bulk-inserter-6", getTransportLogisticsPrerequisite(7) }
+            prerequisites = { "dimensional-engineering-bulk-inserter-6", getTransportLogisticsPrerequisite(7) }
         },
         [8] = {
             basePacks = {
@@ -205,7 +205,7 @@ local function getTechConfig(tier)
                 { "production-science-pack", 1 },
                 { "utility-science-pack", 1 }
             },
-            prerequisites = { "5d-bulk-inserter-7", "utility-science-pack", getTransportLogisticsPrerequisite(8) }
+            prerequisites = { "dimensional-engineering-bulk-inserter-7", "utility-science-pack", getTransportLogisticsPrerequisite(8) }
         },
         [9] = {
             basePacks = {
@@ -215,7 +215,7 @@ local function getTechConfig(tier)
                 { "production-science-pack", 1 },
                 { "utility-science-pack", 1 }
             },
-            prerequisites = { "5d-bulk-inserter-8", getTransportLogisticsPrerequisite(9) }
+            prerequisites = { "dimensional-engineering-bulk-inserter-8", getTransportLogisticsPrerequisite(9) }
         },
         [10] = {
             basePacks = {
@@ -225,7 +225,7 @@ local function getTechConfig(tier)
                 { "production-science-pack", 1 },
                 { "utility-science-pack", 1 }
             },
-            prerequisites = { "5d-bulk-inserter-9", getTransportLogisticsPrerequisite(10) }
+            prerequisites = { "dimensional-engineering-bulk-inserter-9", getTransportLogisticsPrerequisite(10) }
         }
     }
     return configs[tier]
@@ -289,13 +289,13 @@ for tier = 1, 10 do
         local nextTierNum = string.format("%02d", tier + 1)
         if tier == 1 then
             nextUpdate.inserter = "fast-inserter"
-            nextUpdate.bulkInserter = "5d-bulk-inserter-02"
+            nextUpdate.bulkInserter = "dimensional-engineering-bulk-inserter-02"
         elseif tier == 2 then
-            nextUpdate.inserter = "5d-inserter-03"
-            nextUpdate.bulkInserter = "5d-bulk-inserter-03"
+            nextUpdate.inserter = "dimensional-engineering-inserter-03"
+            nextUpdate.bulkInserter = "dimensional-engineering-bulk-inserter-03"
         else
-            nextUpdate.inserter = "5d-inserter-" .. nextTierNum
-            nextUpdate.bulkInserter = "5d-bulk-inserter-" .. nextTierNum
+            nextUpdate.inserter = "dimensional-engineering-inserter-" .. nextTierNum
+            nextUpdate.bulkInserter = "dimensional-engineering-bulk-inserter-" .. nextTierNum
         end
     end
     

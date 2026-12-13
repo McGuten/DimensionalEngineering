@@ -1,6 +1,6 @@
--- migrations/5dim_transport_fix_tech.lua
+-- migrations/dimensional-engineering-transport-fix-tech.lua
 -- When Space Age is active, logistics-4 doesn't exist (tier 4 uses turbo-transport-belt)
--- This migration ensures turbo-transport-belt is researched if user had 5dim tier 4
+-- This migration ensures turbo-transport-belt is researched if user had Dimensional Engineering tier 4
 if script.active_mods["space-age"] then
     if game then
         for _, force in pairs(game.forces) do

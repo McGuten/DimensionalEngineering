@@ -1,8 +1,8 @@
-# 5Dim's Mod - Transport
+# Dimensional Engineering Mod - Transport
 
 Push more items and fluids through your factory.
 
-5Dim Transport expands belts, inserters, loaders, pumps and pipe options so high-throughput factories can keep scaling without hitting vanilla transport limits too early.
+Dimensional Engineering Transport expands belts, inserters, loaders, pumps and pipe options so high-throughput factories can keep scaling without hitting vanilla transport limits too early.
 
 ## What This Mod Adds
 
@@ -21,7 +21,7 @@ Push more items and fluids through your factory.
 
 ## Requirements
 
-- Requires 5dim_core.
+- Requires dimensional-engineering-core.
 - Requires Bob's Inserters.
 - Space Age integration is available when the DLC is installed.
 
@@ -30,4 +30,4 @@ Push more items and fluids through your factory.
 - Bob's Inserters is a hard requirement for this module.
 - One of the best companion modules for Automation, Mining, Storage and Trains.
 
-Part of the 5Dim mod collection for Factorio.
+Part of the Dimensional Engineering mod collection for Factorio.

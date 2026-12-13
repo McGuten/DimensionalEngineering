@@ -1,15 +1,15 @@
 -------------------------------------------------------------------------------
--- 5Dim's Transport - Transport Belt Generation
--- Uses the centralized cost system from 5dim_core
+-- Dimensional Engineering Transport - Transport Belt Generation
+-- Uses the centralized cost system from dimensional-engineering-core
 -- 
 -- Note: This file handles complex vanilla/Space Age tier mappings
 -- and generates multiple entity types per tier (belt, underground, splitter, loader)
 -------------------------------------------------------------------------------
 
-require("__5dim_core__.lib.transport.generation-transport-belt")
+require("__dimensional-engineering-core__.lib.transport.generation-transport-belt")
 
-local CostConfig = require("__5dim_core__.lib.costs.config")
-local CostCalculator = require("__5dim_core__.lib.costs.calculator")
+local CostConfig = require("__dimensional-engineering-core__.lib.costs.config")
+local CostCalculator = require("__dimensional-engineering-core__.lib.costs.calculator")
 
 -------------------------------------------------------------------------------
 -- BASE CONFIGURATION
@@ -104,19 +104,19 @@ local function addPrerequisiteIfMissing(prerequisites, prerequisite)
 end
 
 -- Cada Mk lo desbloquea su Logistics del mismo numero. Con Space Age el Mk4 es
--- la cinta turbo vanilla y no hay 5d-logistics-4 jugable (ver
--- logistics-placeholder.lua y la migracion 5dim_transport_2.1.2.lua).
+-- la cinta turbo vanilla y no hay dimensional-engineering-logistics-4 jugable (ver
+-- logistics-placeholder.lua y la migracion dimensional-engineering-transport-2.1.2.lua).
 local function getLogisticsTechLevel(tier)
     return tier
 end
 
 local function getLogisticsTechName(tier)
-    -- Los niveles 1-3 son las tecnologias vanilla; del 4 en adelante, las de 5Dim.
+    -- Los niveles 1-3 son las tecnologias vanilla; del 4 en adelante, las de Dimensional Engineering.
     local level = getLogisticsTechLevel(tier)
     if level <= 3 then
         return "logistics-" .. level
     end
-    return "5d-logistics-" .. level
+    return "dimensional-engineering-logistics-" .. level
 end
 
 local function getTransportBeltProgressionTier(tier)
@@ -219,8 +219,8 @@ local function getPrevBeltName(tier)
     if tier == 2 then return "transport-belt" end
     if tier == 3 then return "fast-transport-belt" end
     if tier == 4 then return "express-transport-belt" end
-    if tier == 5 then return mods["space-age"] and "turbo-transport-belt" or "5d-transport-belt-04" end
-    return "5d-transport-belt-" .. string.format("%02d", tier - 1)
+    if tier == 5 then return mods["space-age"] and "turbo-transport-belt" or "dimensional-engineering-transport-belt-04" end
+    return "dimensional-engineering-transport-belt-" .. string.format("%02d", tier - 1)
 end
 
 local function getPrevUndergroundName(tier)
@@ -228,8 +228,8 @@ local function getPrevUndergroundName(tier)
     if tier == 2 then return "underground-belt" end
     if tier == 3 then return "fast-underground-belt" end
     if tier == 4 then return "express-underground-belt" end
-    if tier == 5 then return mods["space-age"] and "turbo-underground-belt" or "5d-underground-belt-04" end
-    return "5d-underground-belt-" .. string.format("%02d", tier - 1)
+    if tier == 5 then return mods["space-age"] and "turbo-underground-belt" or "dimensional-engineering-underground-belt-04" end
+    return "dimensional-engineering-underground-belt-" .. string.format("%02d", tier - 1)
 end
 
 local function getPrevSplitterName(tier)
@@ -237,8 +237,8 @@ local function getPrevSplitterName(tier)
     if tier == 2 then return "splitter" end
     if tier == 3 then return "fast-splitter" end
     if tier == 4 then return "express-splitter" end
-    if tier == 5 then return mods["space-age"] and "turbo-splitter" or "5d-splitter-04" end
-    return "5d-splitter-" .. string.format("%02d", tier - 1)
+    if tier == 5 then return mods["space-age"] and "turbo-splitter" or "dimensional-engineering-splitter-04" end
+    return "dimensional-engineering-splitter-" .. string.format("%02d", tier - 1)
 end
 
 local function getPrevLoaderName(tier)
@@ -246,8 +246,8 @@ local function getPrevLoaderName(tier)
     if tier == 2 then return "loader" end
     if tier == 3 then return "fast-loader" end
     if tier == 4 then return "express-loader" end
-    if tier == 5 then return mods["space-age"] and "turbo-loader" or "5d-loader-04" end
-    return "5d-loader-" .. string.format("%02d", tier - 1)
+    if tier == 5 then return mods["space-age"] and "turbo-loader" or "dimensional-engineering-loader-04" end
+    return "dimensional-engineering-loader-" .. string.format("%02d", tier - 1)
 end
 
 -------------------------------------------------------------------------------
@@ -291,7 +291,7 @@ local function getTierConfig(tier)
         }
     elseif tier == 4 then
         -- With Space Age: use turbo belts as tier 4 (vanilla Space Age)
-        -- Without Space Age: generate 5dim tier 4
+        -- Without Space Age: generate Dimensional Engineering tier 4
         if mods["space-age"] then
             return {
                 copy = { name = { preName = "turbo-", postName = "" }, tech = "turbo-transport-belt" },
@@ -350,56 +350,56 @@ local function getNextUpdate(tier)
         return {
             transportBelt = "fast-transport-belt",
             groundBelt = "fast-underground-belt",
-            groundBelt30 = "5d-fast-underground-belt-30-02",
-            groundBelt50 = "5d-fast-underground-belt-50-02",
+            groundBelt30 = "dimensional-engineering-fast-underground-belt-30-02",
+            groundBelt50 = "dimensional-engineering-fast-underground-belt-50-02",
             splitter = "fast-splitter",
             loader = "fast-loader",
-            loader1 = "5d-loader-1x1-02"
+            loader1 = "dimensional-engineering-loader-1x1-02"
         }
     elseif tier == 2 then
         return {
             transportBelt = "express-transport-belt",
             groundBelt = "express-underground-belt",
-            groundBelt30 = "5d-express-underground-belt-30-03",
-            groundBelt50 = "5d-express-underground-belt-50-03",
+            groundBelt30 = "dimensional-engineering-express-underground-belt-30-03",
+            groundBelt50 = "dimensional-engineering-express-underground-belt-50-03",
             splitter = "express-splitter",
             loader = "express-loader",
-            loader1 = "5d-loader-1x1-03"
+            loader1 = "dimensional-engineering-loader-1x1-03"
         }
     elseif tier == 3 then
         -- With Space Age: point to turbo belts for main entities
-        -- Extended variants (30, 50, 1x1) point to tier 4 which uses 5d naming (not turbo-)
-        -- Without Space Age: point to 5dim tier 4
+        -- Extended variants (30, 50, 1x1) point to tier 4 which uses Dimensional Engineering naming (not turbo-)
+        -- Without Space Age: point to Dimensional Engineering tier 4
         if mods["space-age"] then
             return {
                 transportBelt = "turbo-transport-belt",
                 groundBelt = "turbo-underground-belt",
-                groundBelt30 = "5d-underground-belt-30-04",  -- Tier 4 uses 5d naming
-                groundBelt50 = "5d-underground-belt-50-04",  -- Tier 4 uses 5d naming
+                groundBelt30 = "dimensional-engineering-underground-belt-30-04",  -- Tier 4 uses Dimensional Engineering naming
+                groundBelt50 = "dimensional-engineering-underground-belt-50-04",  -- Tier 4 uses Dimensional Engineering naming
                 splitter = "turbo-splitter",
                 loader = "turbo-loader",                     -- turbo-loader exists in Space Age
-                loader1 = "5d-loader-1x1-04"                 -- Tier 4 uses 5d naming
+                loader1 = "dimensional-engineering-loader-1x1-04"                 -- Tier 4 uses Dimensional Engineering naming
             }
         else
             return {
-                transportBelt = "5d-transport-belt-04",
-                groundBelt = "5d-underground-belt-04",
-                groundBelt30 = "5d-underground-belt-30-04",
-                groundBelt50 = "5d-underground-belt-50-04",
-                splitter = "5d-splitter-04",
-                loader = "5d-loader-04",
-                loader1 = "5d-loader-1x1-04"
+                transportBelt = "dimensional-engineering-transport-belt-04",
+                groundBelt = "dimensional-engineering-underground-belt-04",
+                groundBelt30 = "dimensional-engineering-underground-belt-30-04",
+                groundBelt50 = "dimensional-engineering-underground-belt-50-04",
+                splitter = "dimensional-engineering-splitter-04",
+                loader = "dimensional-engineering-loader-04",
+                loader1 = "dimensional-engineering-loader-1x1-04"
             }
         end
     else
         return {
-            transportBelt = "5d-transport-belt-" .. nextTier,
-            groundBelt = "5d-underground-belt-" .. nextTier,
-            groundBelt30 = "5d-underground-belt-30-" .. nextTier,
-            groundBelt50 = "5d-underground-belt-50-" .. nextTier,
-            splitter = "5d-splitter-" .. nextTier,
-            loader = "5d-loader-" .. nextTier,
-            loader1 = "5d-loader-1x1-" .. nextTier
+            transportBelt = "dimensional-engineering-transport-belt-" .. nextTier,
+            groundBelt = "dimensional-engineering-underground-belt-" .. nextTier,
+            groundBelt30 = "dimensional-engineering-underground-belt-30-" .. nextTier,
+            groundBelt50 = "dimensional-engineering-underground-belt-50-" .. nextTier,
+            splitter = "dimensional-engineering-splitter-" .. nextTier,
+            loader = "dimensional-engineering-loader-" .. nextTier,
+            loader1 = "dimensional-engineering-loader-1x1-" .. nextTier
         }
     end
 end
@@ -464,11 +464,11 @@ local function getIngredients(tier)
             },
             groundBelt30 = {
                 { type = "item", name = "iron-gear-wheel", amount = 40 },
-                { type = "item", name = "5d-underground-belt-30-01", amount = 2 }
+                { type = "item", name = "dimensional-engineering-underground-belt-30-01", amount = 2 }
             },
             groundBelt50 = {
                 { type = "item", name = "iron-gear-wheel", amount = 40 },
-                { type = "item", name = "5d-underground-belt-50-01", amount = 2 }
+                { type = "item", name = "dimensional-engineering-underground-belt-50-01", amount = 2 }
             },
             splitter = {
                 { type = "item", name = "splitter", amount = 1 },
@@ -481,7 +481,7 @@ local function getIngredients(tier)
             },
             loader1 = {
                 { type = "item", name = "fast-transport-belt", amount = 5 },
-                { type = "item", name = "5d-loader-1x1-01", amount = 1 }
+                { type = "item", name = "dimensional-engineering-loader-1x1-01", amount = 1 }
             }
         }
     -- Tier 3 - Express (requires lubricant)
@@ -499,12 +499,12 @@ local function getIngredients(tier)
             },
             groundBelt30 = {
                 { type = "item", name = "iron-gear-wheel", amount = 80 },
-                { type = "item", name = "5d-fast-underground-belt-30-02", amount = 2 },
+                { type = "item", name = "dimensional-engineering-fast-underground-belt-30-02", amount = 2 },
                 { type = "fluid", name = "lubricant", amount = 40 }
             },
             groundBelt50 = {
                 { type = "item", name = "iron-gear-wheel", amount = 80 },
-                { type = "item", name = "5d-fast-underground-belt-50-02", amount = 2 },
+                { type = "item", name = "dimensional-engineering-fast-underground-belt-50-02", amount = 2 },
                 { type = "fluid", name = "lubricant", amount = 40 }
             },
             splitter = {
@@ -519,33 +519,33 @@ local function getIngredients(tier)
             },
             loader1 = {
                 { type = "item", name = "express-transport-belt", amount = 5 },
-                { type = "item", name = "5d-loader-1x1-02", amount = 1 }
+                { type = "item", name = "dimensional-engineering-loader-1x1-02", amount = 1 }
             }
         }
-    -- Tier 4 - Turbo (Space Age) or 5d-04 (vanilla)
+    -- Tier 4 - Turbo (Space Age) or dimensional-engineering-04 (vanilla)
     elseif tier == 4 then
         if not mods["space-age"] then
             return buildGeneratedTierIngredients(
                 "express-transport-belt",
                 "express-underground-belt",
-                "5d-express-underground-belt-30-03",
-                "5d-express-underground-belt-50-03",
+                "dimensional-engineering-express-underground-belt-30-03",
+                "dimensional-engineering-express-underground-belt-50-03",
                 "express-splitter",
                 "express-loader",
-                "5d-loader-1x1-03",
-                "5d-transport-belt-04",
+                "dimensional-engineering-loader-1x1-03",
+                "dimensional-engineering-transport-belt-04",
                 tier
             )
         end
 
         local prevBelt = "express-transport-belt"
         local prevUnderground = "express-underground-belt"
-        local prevUnderground30 = "5d-express-underground-belt-30-03"
-        local prevUnderground50 = "5d-express-underground-belt-50-03"
+        local prevUnderground30 = "dimensional-engineering-express-underground-belt-30-03"
+        local prevUnderground50 = "dimensional-engineering-express-underground-belt-50-03"
         local prevSplitter = "express-splitter"
         local prevLoader = "express-loader"
-        local prevLoader1 = "5d-loader-1x1-03"
-        local currentBelt = mods["space-age"] and "turbo-transport-belt" or "5d-transport-belt-04"
+        local prevLoader1 = "dimensional-engineering-loader-1x1-03"
+        local currentBelt = mods["space-age"] and "turbo-transport-belt" or "dimensional-engineering-transport-belt-04"
         
         return {
             transportBelt = {
@@ -586,36 +586,36 @@ local function getIngredients(tier)
     -- Tier 5+
     else
         local prevBelt, prevUnderground, prevUnderground30, prevUnderground50, prevSplitter, prevLoader, prevLoader1
-        local currentBelt = "5d-transport-belt-" .. tierNum
+        local currentBelt = "dimensional-engineering-transport-belt-" .. tierNum
         
         if tier == 5 then
             -- With Space Age: use turbo as previous tier for main belts
-            -- Extended variants use tier 4 5dim naming (not turbo-)
+            -- Extended variants use tier 4 Dimensional Engineering naming (not turbo-)
             if mods["space-age"] then
                 prevBelt = "turbo-transport-belt"
                 prevUnderground = "turbo-underground-belt"
-                prevUnderground30 = "5d-underground-belt-30-04"  -- Tier 4 uses 5d naming
-                prevUnderground50 = "5d-underground-belt-50-04"  -- Tier 4 uses 5d naming
+                prevUnderground30 = "dimensional-engineering-underground-belt-30-04"  -- Tier 4 uses Dimensional Engineering naming
+                prevUnderground50 = "dimensional-engineering-underground-belt-50-04"  -- Tier 4 uses Dimensional Engineering naming
                 prevSplitter = "turbo-splitter"
                 prevLoader = "turbo-loader"                      -- turbo-loader exists in Space Age
-                prevLoader1 = "5d-loader-1x1-04"                 -- Tier 4 uses 5d naming
+                prevLoader1 = "dimensional-engineering-loader-1x1-04"                 -- Tier 4 uses Dimensional Engineering naming
             else
-                prevBelt = "5d-transport-belt-04"
-                prevUnderground = "5d-underground-belt-04"
-                prevUnderground30 = "5d-underground-belt-30-04"
-                prevUnderground50 = "5d-underground-belt-50-04"
-                prevSplitter = "5d-splitter-04"
-                prevLoader = "5d-loader-04"
-                prevLoader1 = "5d-loader-1x1-04"
+                prevBelt = "dimensional-engineering-transport-belt-04"
+                prevUnderground = "dimensional-engineering-underground-belt-04"
+                prevUnderground30 = "dimensional-engineering-underground-belt-30-04"
+                prevUnderground50 = "dimensional-engineering-underground-belt-50-04"
+                prevSplitter = "dimensional-engineering-splitter-04"
+                prevLoader = "dimensional-engineering-loader-04"
+                prevLoader1 = "dimensional-engineering-loader-1x1-04"
             end
         else
-            prevBelt = "5d-transport-belt-" .. prevTierNum
-            prevUnderground = "5d-underground-belt-" .. prevTierNum
-            prevUnderground30 = "5d-underground-belt-30-" .. prevTierNum
-            prevUnderground50 = "5d-underground-belt-50-" .. prevTierNum
-            prevSplitter = "5d-splitter-" .. prevTierNum
-            prevLoader = "5d-loader-" .. prevTierNum
-            prevLoader1 = "5d-loader-1x1-" .. prevTierNum
+            prevBelt = "dimensional-engineering-transport-belt-" .. prevTierNum
+            prevUnderground = "dimensional-engineering-underground-belt-" .. prevTierNum
+            prevUnderground30 = "dimensional-engineering-underground-belt-30-" .. prevTierNum
+            prevUnderground50 = "dimensional-engineering-underground-belt-50-" .. prevTierNum
+            prevSplitter = "dimensional-engineering-splitter-" .. prevTierNum
+            prevLoader = "dimensional-engineering-loader-" .. prevTierNum
+            prevLoader1 = "dimensional-engineering-loader-1x1-" .. prevTierNum
         end
 
         return buildGeneratedTierIngredients(
