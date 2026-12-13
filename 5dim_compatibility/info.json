@@ -1,6 +1,6 @@
 {
     "name": "5dim_compatibility",
-    "version": "2.1.2",
+    "version": "2.1.3",
     "factorio_version": "2.1",
     "title": "5Dim's mod - Compatibility",
     "author": "5Dim",
@@ -26,7 +26,6 @@
         "? bobrevamp",
         "? 5dim_automation",
         "? 5dim_battlefield",
-        "? 5dim_decoration",
         "? 5dim_energy",
         "? 5dim_module",
         "? 5dim_nuclear",
@@ -45,10 +44,6 @@
         "? logistic-memory-units",
         "? Transport_Drones",
         "? Orbital Ion Cannon",
-        "? Bio_Industries",
-        "? modmash",
-
-        "! omnifluid",
-        "! CircuitProcessing"
+        "? modmash"
     ]
 }

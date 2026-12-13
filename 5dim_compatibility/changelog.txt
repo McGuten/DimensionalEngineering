@@ -1,6 +1,11 @@
 ---------------------------------------------------------------------------------------------------
 Version: 2.1.3
 Date: 2026-12-13
+  Bugfixes:
+    - The game loads again with Warp Drive Machine and 5Dim's Energy.
+  Changes:
+    - Omnimatter Fluid and Circuit Processing are no longer marked as
+      incompatible: you can play them together with 5Dim's mods.
   Balancing:
     - With Krastorio 2 and 5Dim's Nuclear, the higher tier nuclear reactors,
       heat exchangers and heat pipes build on Krastorio 2's stronger versions,
