@@ -1,4 +1,6 @@
-# Dimensional Engineering Mod - Compatibility
+# Dimensional Engineering - Compatibility
+
+![Dimensional Engineering - Compatibility](thumbnail.png)
 
 Keep mixed modpacks cleaner and easier to navigate.
 
