@@ -1,7 +1,7 @@
-# 5Dim's Mod - Autofill
+# Dimensional Engineering Mod - Autofill
 
 Place turrets and vehicles ready to use.
-5Dim Autofill automatically loads supported turrets with ammo and vehicles with fuel when you place them, so you can build, defend and expand with less micromanagement.
+Dimensional Engineering Autofill automatically loads supported turrets with ammo and vehicles with fuel when you place them, so you can build, defend and expand with less micromanagement.
 
 ## What This Mod Adds
 
@@ -9,7 +9,7 @@ Place turrets and vehicles ready to use.
 - Automatic fuel loading for supported vehicles and locomotives.
 - Smart priority selection, so higher-tier ammo and fuel are used first.
 - Configurable behavior through mod settings.
-- Support for 5Dim tiered defenses without extra micromanagement.
+- Support for Dimensional Engineering tiered defenses without extra micromanagement.
 
 ## Good Fit If You Want
 
@@ -19,12 +19,12 @@ Place turrets and vehicles ready to use.
 
 ## Requirements
 
-- Requires 5dim_core.
+- Requires dimensional-engineering-core.
 
 ## Notes
 
 - Uses items from your own inventory only.
 - It does not empty all your ammo or fuel at once.
-- Especially useful if you play with several 5Dim combat or vehicle modules together.
+- Especially useful if you play with several Dimensional Engineering combat or vehicle modules together.
 
-Part of the 5Dim mod collection for Factorio.
+Part of the Dimensional Engineering mod collection for Factorio.

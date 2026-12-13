@@ -536,7 +536,7 @@ end
 -------------------------------------------------------------------------------
 -- ROBOT-BUILT AUTOFILL
 --
--- Optional behavior (startup setting "5d-autofill-robots"). Entities placed by
+-- Optional behavior (startup setting "dimensional-engineering-autofill-robots"). Entities placed by
 -- construction robots have no player inventory to pull from, so ammo and fuel
 -- are sourced from the robot's logistic network instead.
 
@@ -687,7 +687,7 @@ do
     -- Robot-built autofill is opt-in: the manual handler above pulls from the
     -- player inventory (which does not exist for robot builds), so a dedicated
     -- network-sourced handler is used instead, only when the setting is on.
-    local autofillRobotsSetting = settings.startup["5d-autofill-robots"]
+    local autofillRobotsSetting = settings.startup["dimensional-engineering-autofill-robots"]
     if autofillRobotsSetting and autofillRobotsSetting.value then
         script.on_event(defines.events.on_robot_built_entity, onRobotBuiltEntity, buildEventFilters)
     end

@@ -22,7 +22,7 @@ _G.data:extend(
             -- network. Off by default because network-sourced refills are
             -- stronger than the manual, player-inventory behavior.
             type = "bool-setting",
-            name = "5d-autofill-robots",
+            name = "dimensional-engineering-autofill-robots",
             setting_type = "startup",
             default_value = false
         }
