@@ -4,7 +4,7 @@
     "factorio_version": "2.1",
     "title": "Dimensional Engineering - Mining",
     "author": "5Dim",
-    "contact": "https://github.com/McGuten/Factorio5DimMods/issues",
+    "contact": "https://github.com/McGuten/DimensionalEngineering/issues",
     "homepage": "https://mods.factorio.com/user/McGuten",
     "description": "Pull more resources out of the map with stronger extraction tools.\n\rAdds more tiers of drills, pumpjacks and pumps so ore, oil and water keep pace with bigger factories.\n\rRequires dimensional-engineering-core.\n\rFormerly 5Dim's mod.",
     "dependencies": [
