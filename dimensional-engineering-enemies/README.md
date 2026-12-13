@@ -1,4 +1,6 @@
-# Dimensional Engineering Mod - Enemies
+# Dimensional Engineering - Enemies
+
+![Dimensional Engineering - Enemies](thumbnail.png)
 
 Turn biters into a real long-term threat.
 
