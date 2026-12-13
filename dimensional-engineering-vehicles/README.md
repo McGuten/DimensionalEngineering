@@ -1,4 +1,6 @@
-# Dimensional Engineering Mod - Vehicles
+# Dimensional Engineering - Vehicles
+
+![Dimensional Engineering - Vehicles](thumbnail.png)
 
 Take combat and mobility further with stronger tanks and spidertrons.
 
