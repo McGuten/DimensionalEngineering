@@ -1,4 +1,6 @@
-# Dimensional Engineering Mod - Modules
+# Dimensional Engineering - Modules
+
+![Dimensional Engineering - Modules](thumbnail.png)
 
 Push your machines further with stronger module and beacon progression.
 
