@@ -1,31 +1,22 @@
 # Dimensional Engineering - Vehicles
 
-![Dimensional Engineering - Vehicles](thumbnail.png)
+<p align="center"><img src="../docs/images/modules/vehicles.jpg" alt="Dimensional Engineering - Vehicles" width="512"></p>
 
-Take combat and mobility further with stronger tanks and spidertrons.
+Stronger tanks and spidertrons.
 
-Dimensional Engineering Vehicles adds more tiers of tanks and spidertrons so mobile warfare, expansion and nest clearing remain strong deeper into the game.
+Vehicles continues tanks and spidertrons past vanilla, for clearing nests and expanding deeper into the game.
 
 ## What This Mod Adds
 
-- 10 tiers of tanks.
-- 10 tiers of spidertrons.
-- Better survivability, power and equipment potential across vehicle progression.
-- More room for vehicle-based combat through the late game.
-
-## Good Fit If You Want
-
-- Stronger frontline vehicles.
-- Better mobile combat tools.
-- More progression for players who enjoy clearing territory in person.
+- Tanks up to tier 10.
+- Spidertrons up to tier 10.
 
 ## Requirements
 
 - Requires dimensional-engineering-core.
 
-## Notes
+## Works Well With
 
-- Works especially well with Dimensional Engineering Equipment and Battlefield.
-- A strong choice for combat-focused runs and aggressive expansion.
+- Equipment, Battlefield.
 
-Part of the Dimensional Engineering mod collection for Factorio.
+Part of the Dimensional Engineering mod collection for Factorio. Formerly 5Dim's mod.
