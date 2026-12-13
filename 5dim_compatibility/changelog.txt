@@ -1,4 +1,12 @@
 ---------------------------------------------------------------------------------------------------
+Version: 2.1.3
+Date: 2026-12-13
+  Balancing:
+    - With Krastorio 2 and 5Dim's Nuclear, the higher tier nuclear reactors,
+      heat exchangers and heat pipes build on Krastorio 2's stronger versions,
+      so every tier is an upgrade again instead of falling behind the first one.
+      Heat exchangers also make steam at Krastorio 2's temperature.
+---------------------------------------------------------------------------------------------------
 Version: 2.1.2
 Date: 2026-12-10
   Changes:

@@ -6,6 +6,11 @@ if mods["space-exploration"] or mods["Krastorio2"] or mods["Krastorio2-spaced-ou
     require("prototypes.tier-sync")
 end
 
+if (mods["Krastorio2"] or mods["Krastorio2-spaced-out"]) and mods["5dim_nuclear"] then
+    -- Reactor, intercambiador y tuberia de calor 5d escalan desde la base de K2
+    require("prototypes.nuclear-rescale")
+end
+
 if mods["Warehousing"] then
     -- Warehouse sort
     require("prototypes.sort-warehouse")
