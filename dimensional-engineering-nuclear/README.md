@@ -1,4 +1,6 @@
-# Dimensional Engineering Mod - Nuclear
+# Dimensional Engineering - Nuclear
+
+![Dimensional Engineering - Nuclear](thumbnail.png)
 
 Scale nuclear power far beyond vanilla.
 
