@@ -1,15 +1,15 @@
 -------------------------------------------------------------------------------
--- 5Dim's Quality - Technology prototypes
+-- Dimensional Engineering Quality - Technology prototypes
 --
 -- Extends the vanilla quality research chain so every added quality tier has a
 -- dedicated unlock technology.
 -------------------------------------------------------------------------------
 
-local ICON_PATH = "__5dim_quality__/graphics/icons/"
+local ICON_PATH = "__dimensional-engineering-quality__/graphics/icons/"
 local ICON_SIZE = 64
 local hasCryogenicScience = data.raw["tool"] and data.raw["tool"]["cryogenic-science-pack"]
 local hasPromethiumScience = data.raw["tool"] and data.raw["tool"]["promethium-science-pack"]
-local hasYetersDiscovery = data.raw["technology"] and data.raw["technology"]["5d-yeters-discovery"]
+local hasYetersDiscovery = data.raw["technology"] and data.raw["technology"]["dimensional-engineering-yeters-discovery"]
 
 local aquiloScienceIngredients = {
     { "automation-science-pack", 1 },
@@ -79,13 +79,13 @@ end
 data:extend({
     {
         type = "technology",
-        name = "5d-mythic-quality",
-        icon = ICON_PATH .. "quality-5d-mythic.png",
+        name = "dimensional-engineering-mythic-quality",
+        icon = ICON_PATH .. "quality-dimensional-engineering-mythic.png",
         icon_size = ICON_SIZE,
         effects = {
             {
                 type = "unlock-quality",
-                quality = "5d-mythic",
+                quality = "dimensional-engineering-mythic",
             },
         },
         prerequisites = hasPromethiumScience and { "legendary-quality", "promethium-science-pack" } or { "legendary-quality" },
@@ -97,16 +97,16 @@ data:extend({
     },
     {
         type = "technology",
-        name = "5d-ascended-quality",
-        icon = ICON_PATH .. "quality-5d-ascended.png",
+        name = "dimensional-engineering-ascended-quality",
+        icon = ICON_PATH .. "quality-dimensional-engineering-ascended.png",
         icon_size = ICON_SIZE,
         effects = {
             {
                 type = "unlock-quality",
-                quality = "5d-ascended",
+                quality = "dimensional-engineering-ascended",
             },
         },
-        prerequisites = { "5d-mythic-quality" },
+        prerequisites = { "dimensional-engineering-mythic-quality" },
         unit = {
             count = 20000,
             ingredients = table.deepcopy(promethiumScienceIngredients),
@@ -115,16 +115,16 @@ data:extend({
     },
     {
         type = "technology",
-        name = "5d-divine-quality",
-        icon = ICON_PATH .. "quality-5d-divine.png",
+        name = "dimensional-engineering-divine-quality",
+        icon = ICON_PATH .. "quality-dimensional-engineering-divine.png",
         icon_size = ICON_SIZE,
         effects = {
             {
                 type = "unlock-quality",
-                quality = "5d-divine",
+                quality = "dimensional-engineering-divine",
             },
         },
-        prerequisites = { "5d-ascended-quality" },
+        prerequisites = { "dimensional-engineering-ascended-quality" },
         unit = {
             count = 25000,
             ingredients = table.deepcopy(promethiumScienceIngredients),
@@ -133,16 +133,16 @@ data:extend({
     },
     {
         type = "technology",
-        name = "5d-cosmic-quality",
-        icon = ICON_PATH .. "quality-5d-cosmic.png",
+        name = "dimensional-engineering-cosmic-quality",
+        icon = ICON_PATH .. "quality-dimensional-engineering-cosmic.png",
         icon_size = ICON_SIZE,
         effects = {
             {
                 type = "unlock-quality",
-                quality = "5d-cosmic",
+                quality = "dimensional-engineering-cosmic",
             },
         },
-        prerequisites = { "5d-divine-quality" },
+        prerequisites = { "dimensional-engineering-divine-quality" },
         unit = {
             count = 30000,
             ingredients = table.deepcopy(promethiumScienceIngredients),
@@ -151,16 +151,16 @@ data:extend({
     },
     {
         type = "technology",
-        name = "5d-eternal-quality",
-        icon = ICON_PATH .. "quality-5d-eternal.png",
+        name = "dimensional-engineering-eternal-quality",
+        icon = ICON_PATH .. "quality-dimensional-engineering-eternal.png",
         icon_size = ICON_SIZE,
         effects = {
             {
                 type = "unlock-quality",
-                quality = "5d-eternal",
+                quality = "dimensional-engineering-eternal",
             },
         },
-        prerequisites = { "5d-cosmic-quality" },
+        prerequisites = { "dimensional-engineering-cosmic-quality" },
         unit = {
             count = 35000,
             ingredients = table.deepcopy(promethiumScienceIngredients),
@@ -170,5 +170,5 @@ data:extend({
 })
 
 if hasYetersDiscovery then
-    appendPrerequisite(data.raw["technology"]["5d-mythic-quality"], "5d-yeters-discovery")
+    appendPrerequisite(data.raw["technology"]["dimensional-engineering-mythic-quality"], "dimensional-engineering-yeters-discovery")
 end

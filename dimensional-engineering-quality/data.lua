@@ -1,6 +1,6 @@
 -------------------------------------------------------------------------------
--- 5Dim's Quality
--- Extends the vanilla quality ladder up to 10 levels using the 5Dim tier palette.
+-- Dimensional Engineering Quality
+-- Extends the vanilla quality ladder up to 10 levels using the Dimensional Engineering tier palette.
 -------------------------------------------------------------------------------
 
 require("prototypes.quality")

@@ -1,5 +1,5 @@
 -------------------------------------------------------------------------------
--- 5Dim's Quality - Quality prototypes
+-- Dimensional Engineering Quality - Quality prototypes
 --
 -- Extends the vanilla quality ladder up to 10 coloured levels (plus normal):
 --   0 normal     -> tier 1 (yellow, icon only)
@@ -7,20 +7,20 @@
 --   2 rare       -> tier 3
 --   3 epic       -> tier 4
 --   5 legendary  -> tier 5
---   6 5d-mythic  -> tier 6
---   7 5d-ascended-> tier 7
---   8 5d-divine  -> tier 8
---   9 5d-cosmic  -> tier 9
---  10 5d-eternal -> orange star
+--   6 dimensional-engineering-mythic  -> tier 6
+--   7 dimensional-engineering-ascended-> tier 7
+--   8 dimensional-engineering-divine  -> tier 8
+--   9 dimensional-engineering-cosmic  -> tier 9
+--  10 dimensional-engineering-eternal -> orange star
 --
 -- Vanilla qualities are only recoloured and re-iconed for visual consistency;
 -- their ids and levels are preserved. The new qualities use Factorio's default
 -- effect multipliers (no manual overrides).
 -------------------------------------------------------------------------------
 
-local tierColors = require("__5dim_core__.lib.tier-colors")
+local tierColors = require("__dimensional-engineering-core__.lib.tier-colors")
 
-local ICON_PATH = "__5dim_quality__/graphics/icons/"
+local ICON_PATH = "__dimensional-engineering-quality__/graphics/icons/"
 local ICON_SIZE = 64
 local NEXT_PROBABILITY = 0.1
 
@@ -59,18 +59,18 @@ restyleVanilla("legendary", 5)
 
 -- Legendary is no longer the final quality: chain it into the new ladder.
 if data.raw["quality"]["legendary"] then
-    data.raw["quality"]["legendary"].next = "5d-mythic"
+    data.raw["quality"]["legendary"].next = "dimensional-engineering-mythic"
     data.raw["quality"]["legendary"].next_probability = NEXT_PROBABILITY
 end
 
 -- New qualities, levels 6-10. Mythic..Cosmic use tiers 6-9; Eternal is a
 -- dedicated orange star with its own colour (no tier index).
 local newQualities = {
-    { name = "5d-mythic",   level = 6,  tier = 6, order = "f", next = "5d-ascended" },
-    { name = "5d-ascended", level = 7,  tier = 7, order = "g", next = "5d-divine" },
-    { name = "5d-divine",   level = 8,  tier = 8, order = "h", next = "5d-cosmic" },
-    { name = "5d-cosmic",   level = 9,  tier = 9, order = "i", next = "5d-eternal" },
-    { name = "5d-eternal",  level = 10, order = "j", color = { r = 1.0, g = 0.65, b = 0.0, a = 1 } },
+    { name = "dimensional-engineering-mythic",   level = 6,  tier = 6, order = "f", next = "dimensional-engineering-ascended" },
+    { name = "dimensional-engineering-ascended", level = 7,  tier = 7, order = "g", next = "dimensional-engineering-divine" },
+    { name = "dimensional-engineering-divine",   level = 8,  tier = 8, order = "h", next = "dimensional-engineering-cosmic" },
+    { name = "dimensional-engineering-cosmic",   level = 9,  tier = 9, order = "i", next = "dimensional-engineering-eternal" },
+    { name = "dimensional-engineering-eternal",  level = 10, order = "j", color = { r = 1.0, g = 0.65, b = 0.0, a = 1 } },
 }
 
 local qualityPrototypes = {}
