@@ -24,6 +24,15 @@ data:extend({
         maximum_value = 100,
         hidden = not mods["space-age"]
     },
+    -- Keep the base game crafting tabs: items go back to their vanilla rows and
+    -- Dimensional Engineering tiers sit right after their vanilla version.
+    {
+        type = "bool-setting",
+        name = "dimensional-engineering-vanilla-crafting-tabs",
+        order = "a-ab-a",
+        setting_type = "startup",
+        default_value = false
+    },
     {
         type = "bool-setting",
         name = "dimensional-engineering-icon-tier-overlay",

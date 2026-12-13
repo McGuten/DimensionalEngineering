@@ -6,5 +6,8 @@ Date: 2026-12-13
       your saves carry over: machines, items and research keep working under the
       new names.
     - Mod settings go back to their default values.
+  Features:
+    - New startup setting to keep the vanilla crafting tabs: every item stays in its
+      usual place, and each higher tier sits right after its vanilla version.
   Graphics:
     - New crafting tab icons, made from the game's own items.

@@ -17,6 +17,7 @@ Core holds the shared parts of the suite: item groups, tier colours, the scaling
 
 - **Progression:** how much work speed, energy use, recipe cost and research cost grow per tier, and whether tier 10 gets extra module slots.
 - **Costs:** global recipe cost and crafting time multipliers.
+- **Crafting tabs:** keep the vanilla tabs instead of the Dimensional Engineering ones.
 - **Quality of life:** inventory size, stack sizes, reach, mining speed, light radius, infinite ores, smaller tree hitboxes, starting items and equipment, and starting with train or robot research.
 - **Player:** health and healing.
 - **Enemies:** health, healing and spawner health multipliers.

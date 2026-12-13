@@ -1,5 +1,8 @@
--- Order sort
-require("prototypes.item-sort-changes")
+-- Order sort (skipped when the player keeps the vanilla crafting tabs)
+local vanillaCraftingTabs = settings.startup["dimensional-engineering-vanilla-crafting-tabs"].value
+if not vanillaCraftingTabs then
+    require("prototypes.item-sort-changes")
+end
 
 -- Register & propagate compound recipe-categories (e.g. "cryogenics-or-assembling")
 require("prototypes.recipe-categories-compat")
@@ -197,4 +200,9 @@ if not mods["Rampant"] then
             end
         end
     end
+end
+
+-- Put items back in the base game crafting tabs (startup setting, off by default)
+if vanillaCraftingTabs then
+    require("prototypes.vanilla-crafting-tabs")
 end

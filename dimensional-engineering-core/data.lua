@@ -9,6 +9,8 @@ for modName, version in pairs(mods) do
 end
 
 --Item group
+require("prototypes.vanilla-sort-snapshot")
+
 require("prototypes.item-groups-energy")
 require("prototypes.item-groups-logistic")
 require("prototypes.item-groups-mining")
