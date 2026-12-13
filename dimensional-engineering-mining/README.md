@@ -1,4 +1,6 @@
-# Dimensional Engineering Mod - Mining
+# Dimensional Engineering - Mining
+
+![Dimensional Engineering - Mining](thumbnail.png)
 
 Pull more resources out of the map with stronger extraction tools.
 
