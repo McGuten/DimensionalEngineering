@@ -1,4 +1,6 @@
-# Dimensional Engineering Mod - Storage
+# Dimensional Engineering - Storage
+
+![Dimensional Engineering - Storage](thumbnail.png)
 
 Store more items and fluids without constant rebuilds.
 
