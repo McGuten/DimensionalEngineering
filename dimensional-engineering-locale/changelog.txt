@@ -5,3 +5,5 @@ Date: 2026-12-13
     - 5Dim's mod is now called Dimensional Engineering. If you played with 5Dim's mod,
       your saves carry over: machines, items and research keep working under the
       new names.
+  Locale:
+    - Full Portuguese, Italian, Japanese, Polish and Ukrainian translations.
