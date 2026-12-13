@@ -1,46 +1,47 @@
-require("__5dim_core__.lib.equipment.generation-energy-shield-equipment")
+require("__dimensional-engineering-core__.lib.equipment.generation-personal-roboport-equipment")
 
-local CostConfig = require("__5dim_core__.lib.costs.config")
-local CostCalculator = require("__5dim_core__.lib.costs.calculator")
-local RecipeTemplates = require("__5dim_core__.lib.recipe-templates")
+local CostConfig = require("__dimensional-engineering-core__.lib.costs.config")
+local CostCalculator = require("__dimensional-engineering-core__.lib.costs.calculator")
+local RecipeTemplates = require("__dimensional-engineering-core__.lib.recipe-templates")
 
 -------------------------------------------------------------------------------
 -- CONFIGURATION
--- Explicit per-tier tuning keeps late shields usable without turning them into
--- infinite HP pools against the more aggressive 5dim_enemies roster.
 -------------------------------------------------------------------------------
 local config = {
-    baseTechCount = 200,
-    subgroup = "armor-shield"
+    baseTechCount = 150,
+    subgroup = "armor-roboport"
 }
 
-local energyShieldEquipmentSpaceAgeMaterials = {
-    [8] = { name = "holmium-plate", amount = 10, category = "electromagnetics" },
-    [9] = { name = "superconductor", amount = 6, category = "electromagnetics" },
-    [10] = { name = "lithium-plate", amount = 10, category = "cryogenics" }
+local personalRoboportEquipmentSpaceAgeMaterials = {
+    [7] = { name = "holmium-plate", amount = 8, category = "electromagnetics" },
+    [8] = { type = "fluid", name = "electrolyte", amount = 60, category = "electromagnetics" },
+    [9] = { name = "supercapacitor", amount = 4, category = "electromagnetics" },
+    [10] = { name = "quantum-processor", amount = 2, category = "cryogenics" }
 }
 
-local energyShieldEquipmentSpaceAgeSciencePacks = {
+local personalRoboportEquipmentSpaceAgeSciencePacks = {
+    [7] = { "space-science-pack", "electromagnetic-science-pack" },
     [8] = { "space-science-pack", "electromagnetic-science-pack" },
     [9] = { "space-science-pack", "electromagnetic-science-pack" },
     [10] = { "space-science-pack", "cryogenic-science-pack" }
 }
 
-local energyShieldEquipmentSpaceAgeDeltaPrerequisites = {
+local personalRoboportEquipmentSpaceAgeDeltaPrerequisites = {
+    [7] = "electromagnetic-plant",
     [8] = "electromagnetic-plant",
     [9] = "electromagnetic-plant",
-    [10] = "cryogenic-plant"
+    [10] = "quantum-processor"
 }
 
-local energyShieldEquipmentDeltaPrerequisites = {
+local personalRoboportEquipmentDeltaPrerequisites = {
     [3] = "advanced-electronics",
-    [4] = "advanced-electronics-2",
-    [5] = "low-density-structure",
-    [6] = "efficiency-module",
-    [7] = "speed-module-2",
-    [8] = "efficiency-module-2",
-    [9] = "speed-module-3",
-    [10] = "efficiency-module-3"
+    [4] = "electric-engine",
+    [5] = "advanced-electronics-2",
+    [6] = "low-density-structure",
+    [7] = "speed-module",
+    [8] = "speed-module-2",
+    [9] = "productivity-module-2",
+    [10] = "speed-module-3"
 }
 
 local function copyPrerequisites(values)
@@ -67,12 +68,12 @@ local function addPrerequisiteIfMissing(prerequisites, prerequisite)
     table.insert(prerequisites, prerequisite)
 end
 
-local function getEnergyShieldEquipmentDeltaPrerequisite(tier)
-    if CostConfig.shouldUseSpaceAgeMaterials() and energyShieldEquipmentSpaceAgeDeltaPrerequisites[tier] then
-        return energyShieldEquipmentSpaceAgeDeltaPrerequisites[tier]
+local function getPersonalRoboportEquipmentDeltaPrerequisite(tier)
+    if CostConfig.shouldUseSpaceAgeMaterials() and personalRoboportEquipmentSpaceAgeDeltaPrerequisites[tier] then
+        return personalRoboportEquipmentSpaceAgeDeltaPrerequisites[tier]
     end
 
-    return energyShieldEquipmentDeltaPrerequisites[tier]
+    return personalRoboportEquipmentDeltaPrerequisites[tier]
 end
 
 local techConfig = {
@@ -84,7 +85,7 @@ local techConfig = {
             { "chemical-science-pack", 1 },
             { "production-science-pack", 1 }
         },
-        prerequisites = { "energy-shield-mk2-equipment", "production-science-pack" }
+        prerequisites = { "personal-roboport-mk2-equipment", "production-science-pack" }
     },
     [4] = {
         number = 2,
@@ -94,7 +95,7 @@ local techConfig = {
             { "chemical-science-pack", 1 },
             { "production-science-pack", 1 }
         },
-        prerequisites = { "5d-energy-shield-equipment-1" }
+        prerequisites = { "dimensional-engineering-personal-roboport-equipment-1" }
     },
     [5] = {
         number = 3,
@@ -104,7 +105,7 @@ local techConfig = {
             { "chemical-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "5d-energy-shield-equipment-2", "utility-science-pack" }
+        prerequisites = { "dimensional-engineering-personal-roboport-equipment-2", "utility-science-pack" }
     },
     [6] = {
         number = 4,
@@ -114,7 +115,7 @@ local techConfig = {
             { "chemical-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "5d-energy-shield-equipment-3" }
+        prerequisites = { "dimensional-engineering-personal-roboport-equipment-3" }
     },
     [7] = {
         number = 5,
@@ -124,7 +125,7 @@ local techConfig = {
             { "chemical-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "5d-energy-shield-equipment-4" }
+        prerequisites = { "dimensional-engineering-personal-roboport-equipment-4" }
     },
     [8] = {
         number = 6,
@@ -134,7 +135,7 @@ local techConfig = {
             { "chemical-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "5d-energy-shield-equipment-5" }
+        prerequisites = { "dimensional-engineering-personal-roboport-equipment-5" }
     },
     [9] = {
         number = 7,
@@ -144,7 +145,7 @@ local techConfig = {
             { "chemical-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "5d-energy-shield-equipment-6" }
+        prerequisites = { "dimensional-engineering-personal-roboport-equipment-6" }
     },
     [10] = {
         number = 8,
@@ -154,7 +155,7 @@ local techConfig = {
             { "chemical-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "5d-energy-shield-equipment-7" }
+        prerequisites = { "dimensional-engineering-personal-roboport-equipment-7" }
     }
 }
 
@@ -163,22 +164,30 @@ local techConfig = {
 -------------------------------------------------------------------------------
 local tiers = {
     {
-        number = "01", new = false, order = "a", tech = nil,
-        shieldCapacity = 50,
-        bufferCapacity = 120,
-        inputFlow = 240
+        number = "01", new = false, order = "a",
+        capacity = 35,
+        inputFlow = 3500,
+        robotLimit = 10,
+        constructionRadius = 15,
+        charging = 1000,
+        tech = nil
     },
     {
-        number = "02", new = false, order = "b", tech = nil,
-        shieldCapacity = 300,
-        bufferCapacity = 360,
-        inputFlow = 720
+        number = "02", new = false, order = "b",
+        capacity = 35,
+        inputFlow = 22500,
+        robotLimit = 25,
+        constructionRadius = 20,
+        charging = 1000,
+        tech = nil
     },
     {
         number = "03", new = true, order = "c",
-        shieldCapacity = 975,
-        bufferCapacity = 2160,
-        inputFlow = 2160,
+        capacity = 45,
+        inputFlow = 25000,
+        robotLimit = 35,
+        constructionRadius = 22,
+        charging = 1500,
         tech = {
             number = 1,
             countMultiplier = 2,
@@ -186,17 +195,18 @@ local tiers = {
                 { "automation-science-pack", 1 },
                 { "logistic-science-pack", 1 },
                 { "chemical-science-pack", 1 },
-                { "military-science-pack", 1 },
                 { "utility-science-pack", 1 }
             },
-            prerequisites = { "energy-shield-mk2-equipment" }
+            prerequisites = { "personal-roboport-mk2-equipment" }
         }
     },
     {
         number = "04", new = true, order = "d",
-        shieldCapacity = 2100,
-        bufferCapacity = 4320,
-        inputFlow = 3600,
+        capacity = 55,
+        inputFlow = 28000,
+        robotLimit = 45,
+        constructionRadius = 24,
+        charging = 2000,
         tech = {
             number = 2,
             countMultiplier = 3,
@@ -204,17 +214,18 @@ local tiers = {
                 { "automation-science-pack", 1 },
                 { "logistic-science-pack", 1 },
                 { "chemical-science-pack", 1 },
-                { "military-science-pack", 1 },
                 { "utility-science-pack", 1 }
             },
-            prerequisites = { "5d-energy-shield-equipment-1" }
+            prerequisites = { "dimensional-engineering-personal-roboport-equipment-1" }
         }
     },
     {
         number = "05", new = true, order = "e",
-        shieldCapacity = 4125,
-        bufferCapacity = 8100,
-        inputFlow = 6000,
+        capacity = 70,
+        inputFlow = 32000,
+        robotLimit = 55,
+        constructionRadius = 26,
+        charging = 2500,
         tech = {
             number = 3,
             countMultiplier = 4,
@@ -222,17 +233,18 @@ local tiers = {
                 { "automation-science-pack", 1 },
                 { "logistic-science-pack", 1 },
                 { "chemical-science-pack", 1 },
-                { "military-science-pack", 1 },
                 { "utility-science-pack", 1 }
             },
-            prerequisites = { "5d-energy-shield-equipment-2" }
+            prerequisites = { "dimensional-engineering-personal-roboport-equipment-2" }
         }
     },
     {
         number = "06", new = true, order = "f",
-        shieldCapacity = 7500,
-        bufferCapacity = 13500,
-        inputFlow = 9000,
+        capacity = 85,
+        inputFlow = 36000,
+        robotLimit = 65,
+        constructionRadius = 28,
+        charging = 3000,
         tech = {
             number = 4,
             countMultiplier = 5,
@@ -240,18 +252,18 @@ local tiers = {
                 { "automation-science-pack", 1 },
                 { "logistic-science-pack", 1 },
                 { "chemical-science-pack", 1 },
-                { "military-science-pack", 1 },
-                { "utility-science-pack", 1 },
-                { "space-science-pack", 1 }
+                { "utility-science-pack", 1 }
             },
-            prerequisites = { "5d-energy-shield-equipment-3" }
+            prerequisites = { "dimensional-engineering-personal-roboport-equipment-3" }
         }
     },
     {
         number = "07", new = true, order = "g",
-        shieldCapacity = 12950,
-        bufferCapacity = 22050,
-        inputFlow = 13500,
+        capacity = 100,
+        inputFlow = 40000,
+        robotLimit = 75,
+        constructionRadius = 30,
+        charging = 3500,
         tech = {
             number = 5,
             countMultiplier = 6,
@@ -259,18 +271,18 @@ local tiers = {
                 { "automation-science-pack", 1 },
                 { "logistic-science-pack", 1 },
                 { "chemical-science-pack", 1 },
-                { "military-science-pack", 1 },
-                { "utility-science-pack", 1 },
-                { "space-science-pack", 1 }
+                { "utility-science-pack", 1 }
             },
-            prerequisites = { "5d-energy-shield-equipment-4" }
+            prerequisites = { "dimensional-engineering-personal-roboport-equipment-4" }
         }
     },
     {
         number = "08", new = true, order = "h",
-        shieldCapacity = 21600,
-        bufferCapacity = 36000,
-        inputFlow = 19500,
+        capacity = 120,
+        inputFlow = 45000,
+        robotLimit = 85,
+        constructionRadius = 32,
+        charging = 4000,
         tech = {
             number = 6,
             countMultiplier = 7,
@@ -278,18 +290,19 @@ local tiers = {
                 { "automation-science-pack", 1 },
                 { "logistic-science-pack", 1 },
                 { "chemical-science-pack", 1 },
-                { "military-science-pack", 1 },
                 { "utility-science-pack", 1 },
                 { "space-science-pack", 1 }
             },
-            prerequisites = { "5d-energy-shield-equipment-5" }
+            prerequisites = { "dimensional-engineering-personal-roboport-equipment-5" }
         }
     },
     {
         number = "09", new = true, order = "i",
-        shieldCapacity = 35100,
-        bufferCapacity = 56700,
-        inputFlow = 27000,
+        capacity = 145,
+        inputFlow = 50000,
+        robotLimit = 95,
+        constructionRadius = 34,
+        charging = 4500,
         tech = {
             number = 7,
             countMultiplier = 8,
@@ -297,18 +310,19 @@ local tiers = {
                 { "automation-science-pack", 1 },
                 { "logistic-science-pack", 1 },
                 { "chemical-science-pack", 1 },
-                { "military-science-pack", 1 },
                 { "utility-science-pack", 1 },
                 { "space-science-pack", 1 }
             },
-            prerequisites = { "5d-energy-shield-equipment-6" }
+            prerequisites = { "dimensional-engineering-personal-roboport-equipment-6" }
         }
     },
     {
         number = "10", new = true, order = "j",
-        shieldCapacity = 56000,
-        bufferCapacity = 90000,
-        inputFlow = 36000,
+        capacity = 170,
+        inputFlow = 56000,
+        robotLimit = 110,
+        constructionRadius = 36,
+        charging = 5000,
         tech = {
             number = 8,
             countMultiplier = 9,
@@ -316,16 +330,15 @@ local tiers = {
                 { "automation-science-pack", 1 },
                 { "logistic-science-pack", 1 },
                 { "chemical-science-pack", 1 },
-                { "military-science-pack", 1 },
                 { "utility-science-pack", 1 },
                 { "space-science-pack", 1 }
             },
-            prerequisites = { "5d-energy-shield-equipment-7" }
+            prerequisites = { "dimensional-engineering-personal-roboport-equipment-7" }
         }
     }
 }
 
-local function getEnergyShieldProgressionTier(tier)
+local function getPersonalRoboportProgressionTier(tier)
     if tier <= 2 then
         return 1
     end
@@ -337,12 +350,12 @@ end
 -- GENERATION LOOP
 -------------------------------------------------------------------------------
 for i, tier in ipairs(tiers) do
-    local progressionTier = getEnergyShieldProgressionTier(i)
-    local ingredients = CostCalculator.processIngredients(RecipeTemplates.energyShieldEquipment[i], i, {
+    local progressionTier = getPersonalRoboportProgressionTier(i)
+    local ingredients = CostCalculator.processIngredients(RecipeTemplates.personalRoboportEquipment[i], i, {
         skipTierScaling = true,
         applyMachineRecipeProgression = true,
         progressionTier = progressionTier,
-        spaceAgeMaterialOverrides = energyShieldEquipmentSpaceAgeMaterials,
+        spaceAgeMaterialOverrides = personalRoboportEquipmentSpaceAgeMaterials,
         replaceSpaceAgeDelta = true
     })
 
@@ -351,29 +364,31 @@ for i, tier in ipairs(tiers) do
     if tc then
         local prerequisites = copyPrerequisites(tc.prerequisites)
 
-        addPrerequisiteIfMissing(prerequisites, getEnergyShieldEquipmentDeltaPrerequisite(i))
+        addPrerequisiteIfMissing(prerequisites, getPersonalRoboportEquipmentDeltaPrerequisite(i))
 
         techData = {
             number = tc.number,
             count = CostCalculator.calculateMachineTechCount(config.baseTechCount, progressionTier),
             packs = CostCalculator.getTechPacks(tc.basePacks, i, {
-                spaceAgePackOverrides = energyShieldEquipmentSpaceAgeSciencePacks,
+                spaceAgePackOverrides = personalRoboportEquipmentSpaceAgeSciencePacks,
                 forceSpaceAgePackOverrides = CostConfig.shouldUseSpaceAgeMaterials()
             }),
             prerequisites = prerequisites
         }
     end
 
-    genEnergyShields {
+    genPersonalRoboports {
         number = tier.number,
         subgroup = config.subgroup,
-        capacity = i <= 2 and tier.bufferCapacity or CostCalculator.calculateMachineWorkValue(tiers[2].bufferCapacity, progressionTier, 9, 0),
-        shieldCapacity = i <= 2 and tier.shieldCapacity or CostCalculator.calculateMachineWorkValue(tiers[2].shieldCapacity, progressionTier, 9, 0),
+        capacity = i <= 2 and tier.capacity or CostCalculator.calculateMachineWorkValue(tiers[2].capacity, progressionTier, 9, 0),
         inputFlow = i <= 2 and tier.inputFlow or CostCalculator.calculateMachineWorkValue(tiers[2].inputFlow, progressionTier, 9, 0),
+        robotLimit = i <= 2 and tier.robotLimit or CostCalculator.calculateMachineWorkValue(tiers[2].robotLimit, progressionTier, 9, 0),
+        constructionRadius = i <= 2 and tier.constructionRadius or CostCalculator.calculateMachineWorkValue(tiers[2].constructionRadius, progressionTier, 9, 0),
+        charging = i <= 2 and tier.charging or CostCalculator.calculateMachineWorkValue(tiers[2].charging, progressionTier, 9, 0),
         new = tier.new,
         order = tier.order,
         ingredients = ingredients,
-        recipeCategory = CostCalculator.getSpaceAgeRecipeCategory(i, energyShieldEquipmentSpaceAgeMaterials),
+        recipeCategory = CostCalculator.getSpaceAgeRecipeCategory(i, personalRoboportEquipmentSpaceAgeMaterials),
         tech = techData
     }
 end

@@ -1,8 +1,8 @@
-require("__5dim_core__.lib.equipment.generation-personal-tesla-defense-equipment")
+require("__dimensional-engineering-core__.lib.equipment.generation-personal-tesla-defense-equipment")
 
-local CostConfig = require("__5dim_core__.lib.costs.config")
-local CostCalculator = require("__5dim_core__.lib.costs.calculator")
-local RecipeTemplates = require("__5dim_core__.lib.recipe-templates")
+local CostConfig = require("__dimensional-engineering-core__.lib.costs.config")
+local CostCalculator = require("__dimensional-engineering-core__.lib.costs.calculator")
+local RecipeTemplates = require("__dimensional-engineering-core__.lib.recipe-templates")
 
 -------------------------------------------------------------------------------
 -- CONFIGURATION
@@ -79,8 +79,8 @@ local function getPersonalTeslaDefenseDeltaPrerequisite(tier)
 end
 
 local function getPersonalTeslaDefenseBasePrerequisite(tier)
-    if mods["5dim_battlefield"] then
-        return "5d-tesla-turrets-" .. tier
+    if mods["dimensional-engineering-battlefield"] then
+        return "dimensional-engineering-tesla-turrets-" .. tier
     end
 
     return "laser-turret"
@@ -105,7 +105,7 @@ local techConfig = {
             { "chemical-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "5d-personal-tesla-defense-equipment-1" }
+        prerequisites = { "dimensional-engineering-personal-tesla-defense-equipment-1" }
     },
     [3] = {
         number = 3,
@@ -115,7 +115,7 @@ local techConfig = {
             { "chemical-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "5d-personal-tesla-defense-equipment-2" }
+        prerequisites = { "dimensional-engineering-personal-tesla-defense-equipment-2" }
     },
     [4] = {
         number = 4,
@@ -125,7 +125,7 @@ local techConfig = {
             { "chemical-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "5d-personal-tesla-defense-equipment-3" }
+        prerequisites = { "dimensional-engineering-personal-tesla-defense-equipment-3" }
     },
     [5] = {
         number = 5,
@@ -135,7 +135,7 @@ local techConfig = {
             { "chemical-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "5d-personal-tesla-defense-equipment-4" }
+        prerequisites = { "dimensional-engineering-personal-tesla-defense-equipment-4" }
     },
     [6] = {
         number = 6,
@@ -145,7 +145,7 @@ local techConfig = {
             { "chemical-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "5d-personal-tesla-defense-equipment-5" }
+        prerequisites = { "dimensional-engineering-personal-tesla-defense-equipment-5" }
     },
     [7] = {
         number = 7,
@@ -155,7 +155,7 @@ local techConfig = {
             { "chemical-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "5d-personal-tesla-defense-equipment-6" }
+        prerequisites = { "dimensional-engineering-personal-tesla-defense-equipment-6" }
     },
     [8] = {
         number = 8,
@@ -165,7 +165,7 @@ local techConfig = {
             { "chemical-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "5d-personal-tesla-defense-equipment-7" }
+        prerequisites = { "dimensional-engineering-personal-tesla-defense-equipment-7" }
     },
     [9] = {
         number = 9,
@@ -175,7 +175,7 @@ local techConfig = {
             { "chemical-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "5d-personal-tesla-defense-equipment-8" }
+        prerequisites = { "dimensional-engineering-personal-tesla-defense-equipment-8" }
     },
     [10] = {
         number = 10,
@@ -185,7 +185,7 @@ local techConfig = {
             { "chemical-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "5d-personal-tesla-defense-equipment-9" }
+        prerequisites = { "dimensional-engineering-personal-tesla-defense-equipment-9" }
     }
 }
 
@@ -227,7 +227,7 @@ local tiers = {
                 { "military-science-pack", 1 },
                 { "utility-science-pack", 1 }
             },
-            prerequisites = { "5d-personal-tesla-defense-equipment-1", "5d-personal-laser-defense-equipment-2", "utility-science-pack" }
+            prerequisites = { "dimensional-engineering-personal-tesla-defense-equipment-1", "dimensional-engineering-personal-laser-defense-equipment-2", "utility-science-pack" }
         }
     },
     {
@@ -246,7 +246,7 @@ local tiers = {
                 { "military-science-pack", 1 },
                 { "utility-science-pack", 1 }
             },
-            prerequisites = { "5d-personal-tesla-defense-equipment-2", "5d-personal-laser-defense-equipment-3" }
+            prerequisites = { "dimensional-engineering-personal-tesla-defense-equipment-2", "dimensional-engineering-personal-laser-defense-equipment-3" }
         }
     },
     {
@@ -266,7 +266,7 @@ local tiers = {
                 { "utility-science-pack", 1 },
                 { "space-science-pack", 1 }
             },
-            prerequisites = { "5d-personal-tesla-defense-equipment-3", "5d-personal-laser-defense-equipment-4", "space-science-pack" }
+            prerequisites = { "dimensional-engineering-personal-tesla-defense-equipment-3", "dimensional-engineering-personal-laser-defense-equipment-4", "space-science-pack" }
         }
     },
     {
@@ -286,7 +286,7 @@ local tiers = {
                 { "utility-science-pack", 1 },
                 { "space-science-pack", 1 }
             },
-            prerequisites = { "5d-personal-tesla-defense-equipment-4", "5d-personal-laser-defense-equipment-5" }
+            prerequisites = { "dimensional-engineering-personal-tesla-defense-equipment-4", "dimensional-engineering-personal-laser-defense-equipment-5" }
         }
     },
     {
@@ -306,7 +306,7 @@ local tiers = {
                 { "utility-science-pack", 1 },
                 { "space-science-pack", 1 }
             },
-            prerequisites = { "5d-personal-tesla-defense-equipment-5", "5d-personal-laser-defense-equipment-6" }
+            prerequisites = { "dimensional-engineering-personal-tesla-defense-equipment-5", "dimensional-engineering-personal-laser-defense-equipment-6" }
         }
     },
     {
@@ -326,7 +326,7 @@ local tiers = {
                 { "utility-science-pack", 1 },
                 { "space-science-pack", 1 }
             },
-            prerequisites = { "5d-personal-tesla-defense-equipment-6", "5d-personal-laser-defense-equipment-7" }
+            prerequisites = { "dimensional-engineering-personal-tesla-defense-equipment-6", "dimensional-engineering-personal-laser-defense-equipment-7" }
         }
     },
     {
@@ -346,7 +346,7 @@ local tiers = {
                 { "utility-science-pack", 1 },
                 { "space-science-pack", 1 }
             },
-            prerequisites = { "5d-personal-tesla-defense-equipment-7", "5d-personal-laser-defense-equipment-8" }
+            prerequisites = { "dimensional-engineering-personal-tesla-defense-equipment-7", "dimensional-engineering-personal-laser-defense-equipment-8" }
         }
     },
     {
@@ -366,7 +366,7 @@ local tiers = {
                 { "utility-science-pack", 1 },
                 { "space-science-pack", 1 }
             },
-            prerequisites = { "5d-personal-tesla-defense-equipment-8", "5d-personal-laser-defense-equipment-9" }
+            prerequisites = { "dimensional-engineering-personal-tesla-defense-equipment-8", "dimensional-engineering-personal-laser-defense-equipment-9" }
         }
     },
     {
@@ -386,7 +386,7 @@ local tiers = {
                 { "utility-science-pack", 1 },
                 { "space-science-pack", 1 }
             },
-            prerequisites = { "5d-personal-tesla-defense-equipment-9", "5d-personal-laser-defense-equipment-10" }
+            prerequisites = { "dimensional-engineering-personal-tesla-defense-equipment-9", "dimensional-engineering-personal-laser-defense-equipment-10" }
         }
     }
 }

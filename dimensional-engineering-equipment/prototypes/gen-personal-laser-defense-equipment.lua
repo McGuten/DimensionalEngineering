@@ -1,52 +1,46 @@
-require("__5dim_core__.lib.equipment.generation-fission-reactor-equipment")
+require("__dimensional-engineering-core__.lib.equipment.generation-personal-laser-defense-equipment")
 
-local CostConfig = require("__5dim_core__.lib.costs.config")
-local CostCalculator = require("__5dim_core__.lib.costs.calculator")
-local RecipeTemplates = require("__5dim_core__.lib.recipe-templates")
+local CostConfig = require("__dimensional-engineering-core__.lib.costs.config")
+local CostCalculator = require("__dimensional-engineering-core__.lib.costs.calculator")
+local RecipeTemplates = require("__dimensional-engineering-core__.lib.recipe-templates")
 
 -------------------------------------------------------------------------------
 -- CONFIGURATION
+-- Laser line: longer range, stronger single-target pressure, higher energy draw.
 -------------------------------------------------------------------------------
 local config = {
-    powerMultiplier = 1.45,
-    baseTechCount = 500,
-    subgroup = "armor-fission-reactor"
+    baseTechCount = 200,
+    subgroup = "armor-laser"
 }
 
-local fissionReactorEquipmentSpaceAgeMaterials = {
-    [6] = { name = "calcite", amount = 24, category = "metallurgy" },
-    [7] = { name = "tungsten-plate", amount = 20, category = "metallurgy" },
-    [8] = { name = "holmium-plate", amount = 16, category = "electromagnetics" },
-    [9] = { name = "superconductor", amount = 10, category = "electromagnetics" },
-    [10] = { name = "fusion-power-cell", amount = 4, category = "cryogenics" }
+local personalLaserDefenseSpaceAgeMaterials = {
+    [8] = { name = "holmium-plate", amount = 10, category = "electromagnetics" },
+    [9] = { name = "supercapacitor", amount = 6, category = "electromagnetics" },
+    [10] = { name = "quantum-processor", amount = 2, category = "cryogenics" }
 }
 
-local fissionReactorEquipmentSpaceAgeSciencePacks = {
-    [6] = { "space-science-pack", "metallurgic-science-pack" },
-    [7] = { "space-science-pack", "metallurgic-science-pack" },
+local personalLaserDefenseSpaceAgeSciencePacks = {
     [8] = { "space-science-pack", "electromagnetic-science-pack" },
     [9] = { "space-science-pack", "electromagnetic-science-pack" },
     [10] = { "space-science-pack", "cryogenic-science-pack" }
 }
 
-local fissionReactorEquipmentSpaceAgeDeltaPrerequisites = {
-    [6] = "foundry",
-    [7] = "tungsten-steel",
+local personalLaserDefenseSpaceAgeDeltaPrerequisites = {
     [8] = "electromagnetic-plant",
     [9] = "electromagnetic-plant",
-    [10] = "fusion-reactor"
+    [10] = "quantum-processor"
 }
 
-local fissionReactorEquipmentDeltaPrerequisites = {
+local personalLaserDefenseDeltaPrerequisites = {
     [2] = "battery",
     [3] = "advanced-electronics",
     [4] = "advanced-electronics-2",
     [5] = "low-density-structure",
-    [6] = "productivity-module-2",
+    [6] = "speed-module",
     [7] = "speed-module-2",
-    [8] = "speed-module-3",
-    [9] = "productivity-module-3",
-    [10] = "efficiency-module-3"
+    [8] = "productivity-module-2",
+    [9] = "speed-module-3",
+    [10] = "productivity-module-3"
 }
 
 local function copyPrerequisites(values)
@@ -73,12 +67,20 @@ local function addPrerequisiteIfMissing(prerequisites, prerequisite)
     table.insert(prerequisites, prerequisite)
 end
 
-local function getFissionReactorEquipmentDeltaPrerequisite(tier)
-    if CostConfig.shouldUseSpaceAgeMaterials() and fissionReactorEquipmentSpaceAgeDeltaPrerequisites[tier] then
-        return fissionReactorEquipmentSpaceAgeDeltaPrerequisites[tier]
+local function getPersonalLaserDefenseDeltaPrerequisite(tier)
+    if CostConfig.shouldUseSpaceAgeMaterials() and personalLaserDefenseSpaceAgeDeltaPrerequisites[tier] then
+        return personalLaserDefenseSpaceAgeDeltaPrerequisites[tier]
     end
 
-    return fissionReactorEquipmentDeltaPrerequisites[tier]
+    return personalLaserDefenseDeltaPrerequisites[tier]
+end
+
+local function getPersonalLaserDefenseBasePrerequisite(tier)
+    if mods["dimensional-engineering-battlefield"] then
+        return "dimensional-engineering-laser-turret-" .. tier
+    end
+
+    return "laser-turret"
 end
 
 local techConfig = {
@@ -87,27 +89,27 @@ local techConfig = {
             { "automation-science-pack", 1 },
             { "logistic-science-pack", 1 },
             { "chemical-science-pack", 1 },
-            { "production-science-pack", 1 }
+            { "utility-science-pack", 1 }
         },
-        prerequisites = { "fission-reactor-equipment", "production-science-pack" }
+        prerequisites = { "personal-laser-defense-equipment", "utility-science-pack" }
     },
     [3] = {
         basePacks = {
             { "automation-science-pack", 1 },
             { "logistic-science-pack", 1 },
             { "chemical-science-pack", 1 },
-            { "production-science-pack", 1 }
+            { "utility-science-pack", 1 }
         },
-        prerequisites = { "5d-fission-reactor-equipment-2" }
+        prerequisites = { "dimensional-engineering-personal-laser-defense-equipment-2" }
     },
     [4] = {
         basePacks = {
             { "automation-science-pack", 1 },
             { "logistic-science-pack", 1 },
             { "chemical-science-pack", 1 },
-            { "production-science-pack", 1 }
+            { "utility-science-pack", 1 }
         },
-        prerequisites = { "5d-fission-reactor-equipment-3" }
+        prerequisites = { "dimensional-engineering-personal-laser-defense-equipment-3" }
     },
     [5] = {
         basePacks = {
@@ -116,7 +118,7 @@ local techConfig = {
             { "chemical-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "5d-fission-reactor-equipment-4", "utility-science-pack" }
+        prerequisites = { "dimensional-engineering-personal-laser-defense-equipment-4" }
     },
     [6] = {
         basePacks = {
@@ -125,7 +127,7 @@ local techConfig = {
             { "chemical-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "5d-fission-reactor-equipment-5" }
+        prerequisites = { "dimensional-engineering-personal-laser-defense-equipment-5" }
     },
     [7] = {
         basePacks = {
@@ -134,7 +136,7 @@ local techConfig = {
             { "chemical-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "5d-fission-reactor-equipment-6" }
+        prerequisites = { "dimensional-engineering-personal-laser-defense-equipment-6" }
     },
     [8] = {
         basePacks = {
@@ -143,7 +145,7 @@ local techConfig = {
             { "chemical-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "5d-fission-reactor-equipment-7" }
+        prerequisites = { "dimensional-engineering-personal-laser-defense-equipment-7" }
     },
     [9] = {
         basePacks = {
@@ -152,7 +154,7 @@ local techConfig = {
             { "chemical-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "5d-fission-reactor-equipment-8" }
+        prerequisites = { "dimensional-engineering-personal-laser-defense-equipment-8" }
     },
     [10] = {
         basePacks = {
@@ -161,7 +163,7 @@ local techConfig = {
             { "chemical-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "5d-fission-reactor-equipment-9" }
+        prerequisites = { "dimensional-engineering-personal-laser-defense-equipment-9" }
     }
 }
 
@@ -169,10 +171,20 @@ local techConfig = {
 -- TIER DEFINITIONS
 -------------------------------------------------------------------------------
 local tiers = {
-    { number = "01", new = false, order = "a", power = 1500, tech = nil },
+    {
+        number = "01", new = false, order = "a",
+        energyConsumption = 50,
+        cooldown = 40,
+        range = 15,
+        damage = 3.0,
+        tech = nil
+    },
     {
         number = "02", new = true, order = "b",
-        power = 2500,
+        energyConsumption = 70,
+        cooldown = 38,
+        range = 18,
+        damage = 4.5,
         tech = {
             number = 2,
             countMultiplier = 2,
@@ -180,14 +192,17 @@ local tiers = {
                 { "automation-science-pack", 1 },
                 { "logistic-science-pack", 1 },
                 { "chemical-science-pack", 1 },
-                { "utility-science-pack", 1 }
+                { "military-science-pack", 1 }
             },
-            prerequisites = { "fission-reactor-equipment" }
+            prerequisites = { "personal-laser-defense-equipment" }
         }
     },
     {
         number = "03", new = true, order = "c",
-        power = 4000,
+        energyConsumption = 90,
+        cooldown = 36,
+        range = 21,
+        damage = 6.0,
         tech = {
             number = 3,
             countMultiplier = 3,
@@ -195,14 +210,17 @@ local tiers = {
                 { "automation-science-pack", 1 },
                 { "logistic-science-pack", 1 },
                 { "chemical-science-pack", 1 },
-                { "utility-science-pack", 1 }
+                { "military-science-pack", 1 }
             },
-            prerequisites = { "5d-fission-reactor-equipment-2" }
+            prerequisites = { "dimensional-engineering-personal-laser-defense-equipment-2" }
         }
     },
     {
         number = "04", new = true, order = "d",
-        power = 6000,
+        energyConsumption = 110,
+        cooldown = 34,
+        range = 24,
+        damage = 7.5,
         tech = {
             number = 4,
             countMultiplier = 4,
@@ -210,14 +228,18 @@ local tiers = {
                 { "automation-science-pack", 1 },
                 { "logistic-science-pack", 1 },
                 { "chemical-science-pack", 1 },
+                { "military-science-pack", 1 },
                 { "utility-science-pack", 1 }
             },
-            prerequisites = { "5d-fission-reactor-equipment-3" }
+            prerequisites = { "dimensional-engineering-personal-laser-defense-equipment-3", "utility-science-pack" }
         }
     },
     {
         number = "05", new = true, order = "e",
-        power = 9000,
+        energyConsumption = 130,
+        cooldown = 32,
+        range = 28,
+        damage = 9.5,
         tech = {
             number = 5,
             countMultiplier = 5,
@@ -225,14 +247,18 @@ local tiers = {
                 { "automation-science-pack", 1 },
                 { "logistic-science-pack", 1 },
                 { "chemical-science-pack", 1 },
+                { "military-science-pack", 1 },
                 { "utility-science-pack", 1 }
             },
-            prerequisites = { "5d-fission-reactor-equipment-4" }
+            prerequisites = { "dimensional-engineering-personal-laser-defense-equipment-4" }
         }
     },
     {
         number = "06", new = true, order = "f",
-        power = 12500,
+        energyConsumption = 150,
+        cooldown = 30,
+        range = 32,
+        damage = 11.5,
         tech = {
             number = 6,
             countMultiplier = 6,
@@ -240,14 +266,19 @@ local tiers = {
                 { "automation-science-pack", 1 },
                 { "logistic-science-pack", 1 },
                 { "chemical-science-pack", 1 },
-                { "utility-science-pack", 1 }
+                { "military-science-pack", 1 },
+                { "utility-science-pack", 1 },
+                { "space-science-pack", 1 }
             },
-            prerequisites = { "5d-fission-reactor-equipment-5" }
+            prerequisites = { "dimensional-engineering-personal-laser-defense-equipment-5", "space-science-pack" }
         }
     },
     {
         number = "07", new = true, order = "g",
-        power = 16500,
+        energyConsumption = 170,
+        cooldown = 28,
+        range = 36,
+        damage = 13.5,
         tech = {
             number = 7,
             countMultiplier = 7,
@@ -255,14 +286,19 @@ local tiers = {
                 { "automation-science-pack", 1 },
                 { "logistic-science-pack", 1 },
                 { "chemical-science-pack", 1 },
-                { "utility-science-pack", 1 }
+                { "military-science-pack", 1 },
+                { "utility-science-pack", 1 },
+                { "space-science-pack", 1 }
             },
-            prerequisites = { "5d-fission-reactor-equipment-6" }
+            prerequisites = { "dimensional-engineering-personal-laser-defense-equipment-6" }
         }
     },
     {
         number = "08", new = true, order = "h",
-        power = 21000,
+        energyConsumption = 190,
+        cooldown = 26,
+        range = 40,
+        damage = 15.5,
         tech = {
             number = 8,
             countMultiplier = 8,
@@ -270,15 +306,19 @@ local tiers = {
                 { "automation-science-pack", 1 },
                 { "logistic-science-pack", 1 },
                 { "chemical-science-pack", 1 },
+                { "military-science-pack", 1 },
                 { "utility-science-pack", 1 },
                 { "space-science-pack", 1 }
             },
-            prerequisites = { "5d-fission-reactor-equipment-7" }
+            prerequisites = { "dimensional-engineering-personal-laser-defense-equipment-7" }
         }
     },
     {
         number = "09", new = true, order = "i",
-        power = 26000,
+        energyConsumption = 210,
+        cooldown = 24,
+        range = 44,
+        damage = 17.5,
         tech = {
             number = 9,
             countMultiplier = 9,
@@ -286,15 +326,19 @@ local tiers = {
                 { "automation-science-pack", 1 },
                 { "logistic-science-pack", 1 },
                 { "chemical-science-pack", 1 },
+                { "military-science-pack", 1 },
                 { "utility-science-pack", 1 },
                 { "space-science-pack", 1 }
             },
-            prerequisites = { "5d-fission-reactor-equipment-8" }
+            prerequisites = { "dimensional-engineering-personal-laser-defense-equipment-8" }
         }
     },
     {
         number = "10", new = true, order = "j",
-        power = 32000,
+        energyConsumption = 230,
+        cooldown = 22,
+        range = 48,
+        damage = 20.0,
         tech = {
             number = 10,
             countMultiplier = 10,
@@ -302,22 +346,27 @@ local tiers = {
                 { "automation-science-pack", 1 },
                 { "logistic-science-pack", 1 },
                 { "chemical-science-pack", 1 },
+                { "military-science-pack", 1 },
                 { "utility-science-pack", 1 },
                 { "space-science-pack", 1 }
             },
-            prerequisites = { "5d-fission-reactor-equipment-9" }
+            prerequisites = { "dimensional-engineering-personal-laser-defense-equipment-9" }
         }
     }
 }
+
+local function calculateCooldown(baseCooldown, tier)
+    return math.max(1, math.floor((baseCooldown / CostCalculator.getMachineWorkMultiplier(tier)) + 0.5))
+end
 
 -------------------------------------------------------------------------------
 -- GENERATION LOOP
 -------------------------------------------------------------------------------
 for i, tier in ipairs(tiers) do
-    local ingredients = CostCalculator.processIngredients(RecipeTemplates.fissionReactorEquipment[i], i, {
+    local ingredients = CostCalculator.processIngredients(RecipeTemplates.personalLaserDefenseEquipment[i], i, {
         skipTierScaling = true,
         applyMachineRecipeProgression = true,
-        spaceAgeMaterialOverrides = fissionReactorEquipmentSpaceAgeMaterials,
+        spaceAgeMaterialOverrides = personalLaserDefenseSpaceAgeMaterials,
         replaceSpaceAgeDelta = true
     })
 
@@ -326,27 +375,31 @@ for i, tier in ipairs(tiers) do
     if tc then
         local prerequisites = copyPrerequisites(tc.prerequisites)
 
-        addPrerequisiteIfMissing(prerequisites, getFissionReactorEquipmentDeltaPrerequisite(i))
+        addPrerequisiteIfMissing(prerequisites, getPersonalLaserDefenseBasePrerequisite(i))
+        addPrerequisiteIfMissing(prerequisites, getPersonalLaserDefenseDeltaPrerequisite(i))
 
         techData = {
             number = i,
             count = CostCalculator.calculateMachineTechCount(config.baseTechCount, i),
             packs = CostCalculator.getTechPacks(tc.basePacks, i, {
-                spaceAgePackOverrides = fissionReactorEquipmentSpaceAgeSciencePacks,
+                spaceAgePackOverrides = personalLaserDefenseSpaceAgeSciencePacks,
                 forceSpaceAgePackOverrides = CostConfig.shouldUseSpaceAgeMaterials()
             }),
             prerequisites = prerequisites
         }
     end
 
-    genFissionReactors {
+    genPersonalLaserDefenses {
         number = tier.number,
         subgroup = config.subgroup,
-        power = CostCalculator.calculateMachineWorkValue(tiers[1].power, i, 10, 0),
+        energyConsumption = CostCalculator.scaleMachineEnergy(tiers[1].energyConsumption, i),
+        cooldown = calculateCooldown(tiers[1].cooldown, i),
+        range = CostCalculator.calculateMachineWorkValue(tiers[1].range, i, 10, 0),
+        damage = CostCalculator.calculateMachineWorkValue(tiers[1].damage, i, 10, 2),
         new = tier.new,
         order = tier.order,
         ingredients = ingredients,
-        recipeCategory = CostCalculator.getSpaceAgeRecipeCategory(i, fissionReactorEquipmentSpaceAgeMaterials),
+        recipeCategory = CostCalculator.getSpaceAgeRecipeCategory(i, personalLaserDefenseSpaceAgeMaterials),
         tech = techData
     }
 end

@@ -1,7 +1,7 @@
-local TierBadgeIcons = require("__5dim_core__.lib.icon-tier-badge")
+local TierBadgeIcons = require("__dimensional-engineering-core__.lib.icon-tier-badge")
 
-local CostConfig = require("__5dim_core__.lib.costs.config")
-local CostCalculator = require("__5dim_core__.lib.costs.calculator")
+local CostConfig = require("__dimensional-engineering-core__.lib.costs.config")
+local CostCalculator = require("__dimensional-engineering-core__.lib.costs.calculator")
 
 local config = {
     baseTechCount = 100,
@@ -44,35 +44,35 @@ local baseIngredients = {
         { type = "item", name = "electronic-circuit", amount = 10 }
     },
     [3] = {
-        { type = "item", name = "5d-night-vision-equipment-02", amount = 1 },
+        { type = "item", name = "dimensional-engineering-night-vision-equipment-02", amount = 1 },
         { type = "item", name = "advanced-circuit", amount = 8 }
     },
     [4] = {
-        { type = "item", name = "5d-night-vision-equipment-03", amount = 1 },
+        { type = "item", name = "dimensional-engineering-night-vision-equipment-03", amount = 1 },
         { type = "item", name = "battery", amount = 10 }
     },
     [5] = {
-        { type = "item", name = "5d-night-vision-equipment-04", amount = 1 },
+        { type = "item", name = "dimensional-engineering-night-vision-equipment-04", amount = 1 },
         { type = "item", name = "processing-unit", amount = 8 }
     },
     [6] = {
-        { type = "item", name = "5d-night-vision-equipment-05", amount = 1 },
+        { type = "item", name = "dimensional-engineering-night-vision-equipment-05", amount = 1 },
         { type = "item", name = "low-density-structure", amount = 4 }
     },
     [7] = {
-        { type = "item", name = "5d-night-vision-equipment-06", amount = 1 },
+        { type = "item", name = "dimensional-engineering-night-vision-equipment-06", amount = 1 },
         { type = "item", name = "speed-module", amount = 2 }
     },
     [8] = {
-        { type = "item", name = "5d-night-vision-equipment-07", amount = 1 },
+        { type = "item", name = "dimensional-engineering-night-vision-equipment-07", amount = 1 },
         { type = "item", name = "speed-module-2", amount = 2 }
     },
     [9] = {
-        { type = "item", name = "5d-night-vision-equipment-08", amount = 1 },
+        { type = "item", name = "dimensional-engineering-night-vision-equipment-08", amount = 1 },
         { type = "item", name = "speed-module-3", amount = 2 }
     },
     [10] = {
-        { type = "item", name = "5d-night-vision-equipment-09", amount = 1 },
+        { type = "item", name = "dimensional-engineering-night-vision-equipment-09", amount = 1 },
         { type = "item", name = "efficiency-module-3", amount = 2 }
     }
 }
@@ -94,7 +94,7 @@ local techConfig = {
             { "chemical-science-pack", 1 },
             { "production-science-pack", 1 }
         },
-        prerequisites = { "5d-night-vision-equipment-2" }
+        prerequisites = { "dimensional-engineering-night-vision-equipment-2" }
     },
     [4] = {
         basePacks = {
@@ -211,7 +211,7 @@ local function setPrototypeIcons(prototype, tier)
     prototype.icons = TierBadgeIcons.buildTieredIcons("__base__/graphics/icons/night-vision-equipment.png", tier, 64)
 end
 
--- Night vision only needs one meaningful 5Dim upgrade. Higher tiers added no
+-- Night vision only needs one meaningful Dimensional Engineering upgrade. Higher tiers added no
 -- new viewing benefit, so MK2 is the cap and tiers 3-10 are no longer emitted.
 for i = 2, 2 do
     local tier = tiers[i]
@@ -219,7 +219,7 @@ for i = 2, 2 do
     local recipe = table.deepcopy(data.raw.recipe["night-vision-equipment"])
     local equipment = table.deepcopy(data.raw["night-vision-equipment"]["night-vision-equipment"])
     local tech = table.deepcopy(data.raw.technology["night-vision-equipment"])
-    local itemName = "5d-night-vision-equipment-" .. tier.number
+    local itemName = "dimensional-engineering-night-vision-equipment-" .. tier.number
 
     setPrototypeIcons(item, i)
     item.name = itemName
@@ -244,8 +244,8 @@ for i = 2, 2 do
     equipment.name = item.name
     equipment.take_result = item.name
     equipment.energy_input = tier.energyInput .. "kW"
-    equipment.sprite.filename = "__5dim_equipment__/graphics/equipment/night-vision/night-vision-equipment-02.png"
-    -- 5Dim sprite is 64x64; match it (vanilla copy declared 128x128 @ scale 0.5).
+    equipment.sprite.filename = "__dimensional-engineering-equipment__/graphics/equipment/night-vision/night-vision-equipment-02.png"
+    -- Dimensional Engineering sprite is 64x64; match it (vanilla copy declared 128x128 @ scale 0.5).
     equipment.sprite.width = 64
     equipment.sprite.height = 64
     equipment.sprite.size = nil
@@ -258,7 +258,7 @@ for i = 2, 2 do
     local prerequisites = copyPrerequisites(tc.prerequisites)
     addPrerequisiteIfMissing(prerequisites, getNightVisionDeltaPrerequisite(i))
 
-    tech.name = "5d-night-vision-equipment-" .. i
+    tech.name = "dimensional-engineering-night-vision-equipment-" .. i
     tech.unit.count = CostCalculator.calculateMachineTechCount(config.baseTechCount, i)
     tech.unit.ingredients = CostCalculator.getTechPacks(tc.basePacks, i, {
         spaceAgePackOverrides = nightVisionSpaceAgeSciencePacks,

@@ -1,8 +1,8 @@
-# 5Dim's Mod - Equipment
+# Dimensional Engineering Mod - Equipment
 
 Upgrade your armor with stronger personal power, mobility and combat tools.
 
-5Dim Equipment extends personal equipment progression with stronger batteries, movement, shields, reactors and combat systems for better late-game loadouts.
+Dimensional Engineering Equipment extends personal equipment progression with stronger batteries, movement, shields, reactors and combat systems for better late-game loadouts.
 
 ## What This Mod Adds
 
@@ -21,11 +21,11 @@ Upgrade your armor with stronger personal power, mobility and combat tools.
 
 ## Requirements
 
-- Requires 5dim_core.
+- Requires dimensional-engineering-core.
 
 ## Notes
 
 - A great companion module for Vehicles, Battlefield and Space Age saves.
 - Especially useful for players who spend a lot of time fighting or building in person.
 
-Part of the 5Dim mod collection for Factorio.
+Part of the Dimensional Engineering mod collection for Factorio.

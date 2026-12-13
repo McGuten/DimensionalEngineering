@@ -1,27 +1,26 @@
-require("__5dim_core__.lib.equipment.generation-power-armor")
+require("__dimensional-engineering-core__.lib.equipment.generation-exoskeleton-equipment")
 
-local CostConfig = require("__5dim_core__.lib.costs.config")
-local CostCalculator = require("__5dim_core__.lib.costs.calculator")
-local GridProgression = require("__5dim_core__.lib.equipment.grid-progression")
-local RecipeTemplates = require("__5dim_core__.lib.recipe-templates")
+local CostConfig = require("__dimensional-engineering-core__.lib.costs.config")
+local CostCalculator = require("__dimensional-engineering-core__.lib.costs.calculator")
+local RecipeTemplates = require("__dimensional-engineering-core__.lib.recipe-templates")
 
 -------------------------------------------------------------------------------
 -- CONFIGURATION
 -------------------------------------------------------------------------------
 local config = {
     baseTechCount = 250,
-    subgroup = "armor-power-armor"
+    subgroup = "armor-exoskeleton"
 }
 
-local powerArmorSpaceAgeMaterials = {
+local exoskeletonSpaceAgeMaterials = {
     [6] = { name = "calcite", amount = 20, category = "metallurgy" },
     [7] = { name = "tungsten-plate", amount = 16, category = "metallurgy" },
     [8] = { name = "carbon-fiber", amount = 12 },
-    [9] = { name = "carbon", amount = 8 },
-    [10] = { name = "quantum-processor", amount = 2, category = "cryogenics" }
+    [9] = { name = "metallic-asteroid-chunk", amount = 8 },
+    [10] = { name = "lithium-plate", amount = 10, category = "cryogenics" }
 }
 
-local powerArmorSpaceAgeSciencePacks = {
+local exoskeletonSpaceAgeSciencePacks = {
     [6] = { "space-science-pack", "metallurgic-science-pack" },
     [7] = { "space-science-pack", "metallurgic-science-pack" },
     [8] = { "space-science-pack", "agricultural-science-pack" },
@@ -29,21 +28,22 @@ local powerArmorSpaceAgeSciencePacks = {
     [10] = { "space-science-pack", "cryogenic-science-pack" }
 }
 
-local powerArmorSpaceAgeDeltaPrerequisites = {
+local exoskeletonSpaceAgeDeltaPrerequisites = {
     [6] = "foundry",
     [7] = "tungsten-steel",
     [8] = "carbon-fiber",
     [9] = "space-platform",
-    [10] = "quantum-processor"
+    [10] = "cryogenic-plant"
 }
 
-local powerArmorDeltaPrerequisites = {
-    [3] = "steel-processing",
-    [4] = "battery",
-    [5] = "advanced-electronics-2",
+local exoskeletonDeltaPrerequisites = {
+    [2] = "steel-processing",
+    [3] = "battery",
+    [4] = "engine",
+    [5] = "electric-engine",
     [6] = "low-density-structure",
-    [7] = "speed-module-2",
-    [8] = "productivity-module-2",
+    [7] = "speed-module",
+    [8] = "speed-module-2",
     [9] = "speed-module-3",
     [10] = "productivity-module-3"
 }
@@ -72,94 +72,101 @@ local function addPrerequisiteIfMissing(prerequisites, prerequisite)
     table.insert(prerequisites, prerequisite)
 end
 
-local function getPowerArmorDeltaPrerequisite(tier)
-    if CostConfig.shouldUseSpaceAgeMaterials() and powerArmorSpaceAgeDeltaPrerequisites[tier] then
-        return powerArmorSpaceAgeDeltaPrerequisites[tier]
+local function getExoskeletonDeltaPrerequisite(tier)
+    if CostConfig.shouldUseSpaceAgeMaterials() and exoskeletonSpaceAgeDeltaPrerequisites[tier] then
+        return exoskeletonSpaceAgeDeltaPrerequisites[tier]
     end
 
-    return powerArmorDeltaPrerequisites[tier]
+    return exoskeletonDeltaPrerequisites[tier]
 end
 
 local techConfig = {
-    [3] = {
-        number = 1,
+    [2] = {
         basePacks = {
             { "automation-science-pack", 1 },
             { "logistic-science-pack", 1 },
             { "chemical-science-pack", 1 },
             { "production-science-pack", 1 }
         },
-        prerequisites = { "power-armor-mk2", "production-science-pack" }
+        prerequisites = { "exoskeleton-equipment", "production-science-pack" }
+    },
+    [3] = {
+        basePacks = {
+            { "automation-science-pack", 1 },
+            { "logistic-science-pack", 1 },
+            { "chemical-science-pack", 1 },
+            { "production-science-pack", 1 }
+        },
+        prerequisites = { "dimensional-engineering-exoskeleton-equipment-2" }
     },
     [4] = {
-        number = 2,
         basePacks = {
             { "automation-science-pack", 1 },
             { "logistic-science-pack", 1 },
             { "chemical-science-pack", 1 },
             { "production-science-pack", 1 }
         },
-        prerequisites = { "5d-power-armor-1" }
+        prerequisites = { "dimensional-engineering-exoskeleton-equipment-3" }
     },
     [5] = {
-        number = 3,
         basePacks = {
             { "automation-science-pack", 1 },
             { "logistic-science-pack", 1 },
             { "chemical-science-pack", 1 },
+            { "production-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "5d-power-armor-2", "utility-science-pack" }
+        prerequisites = { "dimensional-engineering-exoskeleton-equipment-4", "utility-science-pack" }
     },
     [6] = {
-        number = 4,
         basePacks = {
             { "automation-science-pack", 1 },
             { "logistic-science-pack", 1 },
             { "chemical-science-pack", 1 },
+            { "production-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "5d-power-armor-3" }
+        prerequisites = { "dimensional-engineering-exoskeleton-equipment-5" }
     },
     [7] = {
-        number = 5,
         basePacks = {
             { "automation-science-pack", 1 },
             { "logistic-science-pack", 1 },
             { "chemical-science-pack", 1 },
+            { "production-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "5d-power-armor-4" }
+        prerequisites = { "dimensional-engineering-exoskeleton-equipment-6" }
     },
     [8] = {
-        number = 6,
         basePacks = {
             { "automation-science-pack", 1 },
             { "logistic-science-pack", 1 },
             { "chemical-science-pack", 1 },
+            { "production-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "5d-power-armor-5" }
+        prerequisites = { "dimensional-engineering-exoskeleton-equipment-7" }
     },
     [9] = {
-        number = 7,
         basePacks = {
             { "automation-science-pack", 1 },
             { "logistic-science-pack", 1 },
             { "chemical-science-pack", 1 },
+            { "production-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "5d-power-armor-6" }
+        prerequisites = { "dimensional-engineering-exoskeleton-equipment-8" }
     },
     [10] = {
-        number = 8,
         basePacks = {
             { "automation-science-pack", 1 },
             { "logistic-science-pack", 1 },
             { "chemical-science-pack", 1 },
+            { "production-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "5d-power-armor-7" }
+        prerequisites = { "dimensional-engineering-exoskeleton-equipment-9" }
     }
 }
 
@@ -169,49 +176,44 @@ local techConfig = {
 local tiers = {
     {
         number = "01", new = false, order = "a",
-        inventoryBonus = 20,
+        energyConsumption = 200,
+        movementSpeed = 0.3,
         tech = nil
     },
     {
-        number = "02", new = false, order = "b",
-        inventoryBonus = 30,
-        tech = nil
-    },
-    {
-        number = "03", new = true, order = "c",
-        inventoryBonus = 40,
+        number = "02", new = true, order = "b",
+        energyConsumption = 275,
+        movementSpeed = 0.4,
         tech = {
-            number = 1,
+            number = 2,
             countMultiplier = 2,
             packs = {
                 { "automation-science-pack", 1 },
-                { "logistic-science-pack", 1 },
-                { "chemical-science-pack", 1 },
-                { "utility-science-pack", 1 }
+                { "logistic-science-pack", 1 }
             },
-            prerequisites = { "power-armor-mk2" }
+            prerequisites = { "exoskeleton-equipment" }
+        }
+    },
+    {
+        number = "03", new = true, order = "c",
+        energyConsumption = 350,
+        movementSpeed = 0.5,
+        tech = {
+            number = 3,
+            countMultiplier = 3,
+            packs = {
+                { "automation-science-pack", 1 },
+                { "logistic-science-pack", 1 }
+            },
+            prerequisites = { "dimensional-engineering-exoskeleton-equipment-2" }
         }
     },
     {
         number = "04", new = true, order = "d",
-        inventoryBonus = 50,
+        energyConsumption = 425,
+        movementSpeed = 0.6,
         tech = {
-            number = 2,
-            countMultiplier = 3,
-            packs = {
-                { "automation-science-pack", 1 },
-                { "logistic-science-pack", 1 },
-                { "chemical-science-pack", 1 },
-                { "utility-science-pack", 1 }
-            },
-            prerequisites = { "5d-power-armor-1" }
-        }
-    },
-    {
-        number = "05", new = true, order = "e",
-        inventoryBonus = 60,
-        tech = {
-            number = 3,
+            number = 4,
             countMultiplier = 4,
             packs = {
                 { "automation-science-pack", 1 },
@@ -219,62 +221,63 @@ local tiers = {
                 { "chemical-science-pack", 1 },
                 { "utility-science-pack", 1 }
             },
-            prerequisites = { "5d-power-armor-2" }
+            prerequisites = { "dimensional-engineering-exoskeleton-equipment-3" }
         }
     },
     {
-        number = "06", new = true, order = "f",
-        inventoryBonus = 70,
+        number = "05", new = true, order = "e",
+        energyConsumption = 500,
+        movementSpeed = 0.75,
         tech = {
-            number = 4,
+            number = 5,
             countMultiplier = 5,
             packs = {
                 { "automation-science-pack", 1 },
                 { "logistic-science-pack", 1 },
                 { "chemical-science-pack", 1 },
-                { "utility-science-pack", 1 },
-                { "space-science-pack", 1 }
+                { "utility-science-pack", 1 }
             },
-            prerequisites = { "5d-power-armor-3", "space-science-pack" }
+            prerequisites = { "dimensional-engineering-exoskeleton-equipment-4" }
         }
     },
     {
-        number = "07", new = true, order = "g",
-        inventoryBonus = 80,
+        number = "06", new = true, order = "f",
+        energyConsumption = 575,
+        movementSpeed = 0.9,
         tech = {
-            number = 5,
+            number = 6,
             countMultiplier = 6,
             packs = {
                 { "automation-science-pack", 1 },
                 { "logistic-science-pack", 1 },
                 { "chemical-science-pack", 1 },
-                { "utility-science-pack", 1 },
-                { "space-science-pack", 1 }
+                { "utility-science-pack", 1 }
             },
-            prerequisites = { "5d-power-armor-4" }
+            prerequisites = { "dimensional-engineering-exoskeleton-equipment-5" }
         }
     },
     {
-        number = "08", new = true, order = "h",
-        inventoryBonus = 90,
+        number = "07", new = true, order = "g",
+        energyConsumption = 650,
+        movementSpeed = 1.05,
         tech = {
-            number = 6,
+            number = 7,
             countMultiplier = 7,
             packs = {
                 { "automation-science-pack", 1 },
                 { "logistic-science-pack", 1 },
                 { "chemical-science-pack", 1 },
-                { "utility-science-pack", 1 },
-                { "space-science-pack", 1 }
+                { "utility-science-pack", 1 }
             },
-            prerequisites = { "5d-power-armor-5" }
+            prerequisites = { "dimensional-engineering-exoskeleton-equipment-6" }
         }
     },
     {
-        number = "09", new = true, order = "i",
-        inventoryBonus = 100,
+        number = "08", new = true, order = "h",
+        energyConsumption = 725,
+        movementSpeed = 1.2,
         tech = {
-            number = 7,
+            number = 8,
             countMultiplier = 8,
             packs = {
                 { "automation-science-pack", 1 },
@@ -283,14 +286,15 @@ local tiers = {
                 { "utility-science-pack", 1 },
                 { "space-science-pack", 1 }
             },
-            prerequisites = { "5d-power-armor-6" }
+            prerequisites = { "dimensional-engineering-exoskeleton-equipment-7" }
         }
     },
     {
-        number = "10", new = true, order = "j",
-        inventoryBonus = 110,
+        number = "09", new = true, order = "i",
+        energyConsumption = 800,
+        movementSpeed = 1.35,
         tech = {
-            number = 8,
+            number = 9,
             countMultiplier = 9,
             packs = {
                 { "automation-science-pack", 1 },
@@ -299,38 +303,40 @@ local tiers = {
                 { "utility-science-pack", 1 },
                 { "space-science-pack", 1 }
             },
-            prerequisites = { "5d-power-armor-7" }
+            prerequisites = { "dimensional-engineering-exoskeleton-equipment-8" }
+        }
+    },
+    {
+        number = "10", new = true, order = "j",
+        energyConsumption = 875,
+        movementSpeed = 1.5,
+        tech = {
+            number = 10,
+            countMultiplier = 10,
+            packs = {
+                { "automation-science-pack", 1 },
+                { "logistic-science-pack", 1 },
+                { "chemical-science-pack", 1 },
+                { "utility-science-pack", 1 },
+                { "space-science-pack", 1 }
+            },
+            prerequisites = { "dimensional-engineering-exoskeleton-equipment-9" }
         }
     }
 }
 
-local function getPowerArmorProgressionTier(tier)
-    if tier <= 2 then
-        return 1
-    end
-
-    return tier - 1
-end
-
-local function getPowerArmorGridSize(tier)
-    if tier <= 2 then
-        return nil
-    end
-
-    return GridProgression.sizeFromBase(10, 10, tier - 2)
+local function calculateCooldown(baseCooldown, tier)
+    return math.max(1, math.floor((baseCooldown / CostCalculator.getMachineWorkMultiplier(tier)) + 0.5))
 end
 
 -------------------------------------------------------------------------------
 -- GENERATION LOOP
 -------------------------------------------------------------------------------
 for i, tier in ipairs(tiers) do
-    local progressionTier = getPowerArmorProgressionTier(i)
-    local gridSize = getPowerArmorGridSize(i)
-    local ingredients = CostCalculator.processIngredients(RecipeTemplates.powerArmor[i], i, {
+    local ingredients = CostCalculator.processIngredients(RecipeTemplates.exoskeletonEquipment[i], i, {
         skipTierScaling = true,
         applyMachineRecipeProgression = true,
-        progressionTier = progressionTier,
-        spaceAgeMaterialOverrides = powerArmorSpaceAgeMaterials,
+        spaceAgeMaterialOverrides = exoskeletonSpaceAgeMaterials,
         replaceSpaceAgeDelta = true
     })
 
@@ -339,29 +345,28 @@ for i, tier in ipairs(tiers) do
     if tc then
         local prerequisites = copyPrerequisites(tc.prerequisites)
 
-        addPrerequisiteIfMissing(prerequisites, getPowerArmorDeltaPrerequisite(i))
+        addPrerequisiteIfMissing(prerequisites, getExoskeletonDeltaPrerequisite(i))
 
         techData = {
-            number = tc.number,
-            count = CostCalculator.calculateMachineTechCount(config.baseTechCount, progressionTier),
+            number = i,
+            count = CostCalculator.calculateMachineTechCount(config.baseTechCount, i),
             packs = CostCalculator.getTechPacks(tc.basePacks, i, {
-                spaceAgePackOverrides = powerArmorSpaceAgeSciencePacks,
+                spaceAgePackOverrides = exoskeletonSpaceAgeSciencePacks,
                 forceSpaceAgePackOverrides = CostConfig.shouldUseSpaceAgeMaterials()
             }),
             prerequisites = prerequisites
         }
     end
 
-    genPowerArmors {
+    genExoskeletons {
         number = tier.number,
         subgroup = config.subgroup,
-        inventoryBonus = i <= 2 and tier.inventoryBonus or CostCalculator.calculateMachineWorkValue(tiers[2].inventoryBonus, progressionTier, 9, 0),
-        width = gridSize and gridSize.width or nil,
-        height = gridSize and gridSize.height or nil,
+        energyConsumption = CostCalculator.scaleMachineEnergy(tiers[1].energyConsumption, i),
+        movementSpeed = CostCalculator.calculateMachineWorkValue(tiers[1].movementSpeed, i, 10, 2),
         new = tier.new,
         order = tier.order,
         ingredients = ingredients,
-        recipeCategory = CostCalculator.getSpaceAgeRecipeCategory(i, powerArmorSpaceAgeMaterials),
+        recipeCategory = CostCalculator.getSpaceAgeRecipeCategory(i, exoskeletonSpaceAgeMaterials),
         tech = techData
     }
 end

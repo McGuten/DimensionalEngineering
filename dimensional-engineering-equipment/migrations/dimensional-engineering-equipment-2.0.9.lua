@@ -1,17 +1,17 @@
--- Migration for 5dim_equipment 2.0.9
--- Converts 5d-battery-equipment-03 to battery-mk3-equipment when Space Age is active
+-- Migration for dimensional-engineering-equipment 2.0.9
+-- Converts dimensional-engineering-battery-equipment-03 to battery-mk3-equipment when Space Age is active
 -- This handles the case where tier 3 battery is now the vanilla Space Age item
 
 -- Only run if Space Age is active
 if script.active_mods["space-age"] then
     -- Map old item names to new item names
     local item_migrations = {
-        ["5d-battery-equipment-03"] = "battery-mk3-equipment"
+        ["dimensional-engineering-battery-equipment-03"] = "battery-mk3-equipment"
     }
     
     -- Map old technology names to new technology names
     local technology_migrations = {
-        ["5d-battery-equipment-1"] = "battery-mk3-equipment"
+        ["dimensional-engineering-battery-equipment-1"] = "battery-mk3-equipment"
     }
     
     -- Migrate items in player inventories, equipment grids, etc.

@@ -1,40 +1,42 @@
-require("__5dim_core__.lib.equipment.generation-battery-equipment")
+require("__dimensional-engineering-core__.lib.equipment.generation-energy-shield-equipment")
 
-local CostConfig = require("__5dim_core__.lib.costs.config")
-local CostCalculator = require("__5dim_core__.lib.costs.calculator")
-local RecipeTemplates = require("__5dim_core__.lib.recipe-templates")
+local CostConfig = require("__dimensional-engineering-core__.lib.costs.config")
+local CostCalculator = require("__dimensional-engineering-core__.lib.costs.calculator")
+local RecipeTemplates = require("__dimensional-engineering-core__.lib.recipe-templates")
 
 -------------------------------------------------------------------------------
 -- CONFIGURATION
+-- Explicit per-tier tuning keeps late shields usable without turning them into
+-- infinite HP pools against the more aggressive dimensional-engineering-enemies roster.
 -------------------------------------------------------------------------------
 local config = {
-    baseTechCount = 150,
-    subgroup = "armor-battery"
+    baseTechCount = 200,
+    subgroup = "armor-shield"
 }
 
-local batteryEquipmentSpaceAgeMaterials = {
+local energyShieldEquipmentSpaceAgeMaterials = {
     [8] = { name = "holmium-plate", amount = 10, category = "electromagnetics" },
-    [9] = { name = "supercapacitor", amount = 6, category = "electromagnetics" },
-    [10] = { name = "fusion-power-cell", amount = 2, category = "cryogenics" }
+    [9] = { name = "superconductor", amount = 6, category = "electromagnetics" },
+    [10] = { name = "lithium-plate", amount = 10, category = "cryogenics" }
 }
 
-local batteryEquipmentSpaceAgeSciencePacks = {
+local energyShieldEquipmentSpaceAgeSciencePacks = {
     [8] = { "space-science-pack", "electromagnetic-science-pack" },
     [9] = { "space-science-pack", "electromagnetic-science-pack" },
     [10] = { "space-science-pack", "cryogenic-science-pack" }
 }
 
-local batteryEquipmentSpaceAgeDeltaPrerequisites = {
+local energyShieldEquipmentSpaceAgeDeltaPrerequisites = {
     [8] = "electromagnetic-plant",
     [9] = "electromagnetic-plant",
-    [10] = "fusion-reactor"
+    [10] = "cryogenic-plant"
 }
 
-local batteryEquipmentDeltaPrerequisites = {
+local energyShieldEquipmentDeltaPrerequisites = {
     [3] = "advanced-electronics",
     [4] = "advanced-electronics-2",
     [5] = "low-density-structure",
-    [6] = "speed-module",
+    [6] = "efficiency-module",
     [7] = "speed-module-2",
     [8] = "efficiency-module-2",
     [9] = "speed-module-3",
@@ -65,12 +67,12 @@ local function addPrerequisiteIfMissing(prerequisites, prerequisite)
     table.insert(prerequisites, prerequisite)
 end
 
-local function getBatteryEquipmentDeltaPrerequisite(tier)
-    if CostConfig.shouldUseSpaceAgeMaterials() and batteryEquipmentSpaceAgeDeltaPrerequisites[tier] then
-        return batteryEquipmentSpaceAgeDeltaPrerequisites[tier]
+local function getEnergyShieldEquipmentDeltaPrerequisite(tier)
+    if CostConfig.shouldUseSpaceAgeMaterials() and energyShieldEquipmentSpaceAgeDeltaPrerequisites[tier] then
+        return energyShieldEquipmentSpaceAgeDeltaPrerequisites[tier]
     end
 
-    return batteryEquipmentDeltaPrerequisites[tier]
+    return energyShieldEquipmentDeltaPrerequisites[tier]
 end
 
 local techConfig = {
@@ -82,7 +84,7 @@ local techConfig = {
             { "chemical-science-pack", 1 },
             { "production-science-pack", 1 }
         },
-        prerequisites = { "battery-mk2-equipment", "production-science-pack" }
+        prerequisites = { "energy-shield-mk2-equipment", "production-science-pack" }
     },
     [4] = {
         number = 2,
@@ -92,7 +94,7 @@ local techConfig = {
             { "chemical-science-pack", 1 },
             { "production-science-pack", 1 }
         },
-        prerequisites = mods["space-age"] and { "battery-mk3-equipment", "production-science-pack" } or { "5d-battery-equipment-1" }
+        prerequisites = { "dimensional-engineering-energy-shield-equipment-1" }
     },
     [5] = {
         number = 3,
@@ -102,7 +104,7 @@ local techConfig = {
             { "chemical-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "5d-battery-equipment-2", "utility-science-pack" }
+        prerequisites = { "dimensional-engineering-energy-shield-equipment-2", "utility-science-pack" }
     },
     [6] = {
         number = 4,
@@ -112,7 +114,7 @@ local techConfig = {
             { "chemical-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "5d-battery-equipment-3" }
+        prerequisites = { "dimensional-engineering-energy-shield-equipment-3" }
     },
     [7] = {
         number = 5,
@@ -122,7 +124,7 @@ local techConfig = {
             { "chemical-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "5d-battery-equipment-4" }
+        prerequisites = { "dimensional-engineering-energy-shield-equipment-4" }
     },
     [8] = {
         number = 6,
@@ -132,7 +134,7 @@ local techConfig = {
             { "chemical-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "5d-battery-equipment-5" }
+        prerequisites = { "dimensional-engineering-energy-shield-equipment-5" }
     },
     [9] = {
         number = 7,
@@ -142,7 +144,7 @@ local techConfig = {
             { "chemical-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "5d-battery-equipment-6" }
+        prerequisites = { "dimensional-engineering-energy-shield-equipment-6" }
     },
     [10] = {
         number = 8,
@@ -152,47 +154,49 @@ local techConfig = {
             { "chemical-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "5d-battery-equipment-7" }
+        prerequisites = { "dimensional-engineering-energy-shield-equipment-7" }
     }
 }
 
 -------------------------------------------------------------------------------
 -- TIER DEFINITIONS
 -------------------------------------------------------------------------------
-
--- Tier 03 special handling for Space Age battery-mk3
-local tier03Config
-if mods["space-age"] then
-    -- When Space Age is active, tier 03 uses battery-mk3-equipment as vanilla
-    tier03Config = { 
-        number = "03", new = false, order = "c",
-        capacity = 250,
-        tech = nil -- battery-mk3-equipment tech already exists in Space Age
-    }
-else
-    -- Without Space Age, tier 03 is a new item
-    tier03Config = {
+local tiers = {
+    {
+        number = "01", new = false, order = "a", tech = nil,
+        shieldCapacity = 50,
+        bufferCapacity = 120,
+        inputFlow = 240
+    },
+    {
+        number = "02", new = false, order = "b", tech = nil,
+        shieldCapacity = 300,
+        bufferCapacity = 360,
+        inputFlow = 720
+    },
+    {
         number = "03", new = true, order = "c",
-        capacity = 250,
+        shieldCapacity = 975,
+        bufferCapacity = 2160,
+        inputFlow = 2160,
         tech = {
             number = 1,
             countMultiplier = 2,
             packs = {
                 { "automation-science-pack", 1 },
-                { "logistic-science-pack", 1 }
+                { "logistic-science-pack", 1 },
+                { "chemical-science-pack", 1 },
+                { "military-science-pack", 1 },
+                { "utility-science-pack", 1 }
             },
-            prerequisites = { "battery-mk2-equipment" }
+            prerequisites = { "energy-shield-mk2-equipment" }
         }
-    }
-end
-
-local tiers = {
-    { number = "01", new = false, order = "a", capacity = 20, tech = nil },
-    { number = "02", new = false, order = "b", capacity = 100, tech = nil },
-    tier03Config,
+    },
     {
         number = "04", new = true, order = "d",
-        capacity = 400,
+        shieldCapacity = 2100,
+        bufferCapacity = 4320,
+        inputFlow = 3600,
         tech = {
             number = 2,
             countMultiplier = 3,
@@ -200,14 +204,17 @@ local tiers = {
                 { "automation-science-pack", 1 },
                 { "logistic-science-pack", 1 },
                 { "chemical-science-pack", 1 },
+                { "military-science-pack", 1 },
                 { "utility-science-pack", 1 }
             },
-            prerequisites = mods["space-age"] and { "battery-mk3-equipment" } or { "5d-battery-equipment-1" }
+            prerequisites = { "dimensional-engineering-energy-shield-equipment-1" }
         }
     },
     {
         number = "05", new = true, order = "e",
-        capacity = 600,
+        shieldCapacity = 4125,
+        bufferCapacity = 8100,
+        inputFlow = 6000,
         tech = {
             number = 3,
             countMultiplier = 4,
@@ -215,14 +222,17 @@ local tiers = {
                 { "automation-science-pack", 1 },
                 { "logistic-science-pack", 1 },
                 { "chemical-science-pack", 1 },
+                { "military-science-pack", 1 },
                 { "utility-science-pack", 1 }
             },
-            prerequisites = { "5d-battery-equipment-2" }
+            prerequisites = { "dimensional-engineering-energy-shield-equipment-2" }
         }
     },
     {
         number = "06", new = true, order = "f",
-        capacity = 850,
+        shieldCapacity = 7500,
+        bufferCapacity = 13500,
+        inputFlow = 9000,
         tech = {
             number = 4,
             countMultiplier = 5,
@@ -230,14 +240,18 @@ local tiers = {
                 { "automation-science-pack", 1 },
                 { "logistic-science-pack", 1 },
                 { "chemical-science-pack", 1 },
-                { "utility-science-pack", 1 }
+                { "military-science-pack", 1 },
+                { "utility-science-pack", 1 },
+                { "space-science-pack", 1 }
             },
-            prerequisites = { "5d-battery-equipment-3" }
+            prerequisites = { "dimensional-engineering-energy-shield-equipment-3" }
         }
     },
     {
         number = "07", new = true, order = "g",
-        capacity = 1150,
+        shieldCapacity = 12950,
+        bufferCapacity = 22050,
+        inputFlow = 13500,
         tech = {
             number = 5,
             countMultiplier = 6,
@@ -245,14 +259,18 @@ local tiers = {
                 { "automation-science-pack", 1 },
                 { "logistic-science-pack", 1 },
                 { "chemical-science-pack", 1 },
-                { "utility-science-pack", 1 }
+                { "military-science-pack", 1 },
+                { "utility-science-pack", 1 },
+                { "space-science-pack", 1 }
             },
-            prerequisites = { "5d-battery-equipment-4" }
+            prerequisites = { "dimensional-engineering-energy-shield-equipment-4" }
         }
     },
     {
         number = "08", new = true, order = "h",
-        capacity = 1500,
+        shieldCapacity = 21600,
+        bufferCapacity = 36000,
+        inputFlow = 19500,
         tech = {
             number = 6,
             countMultiplier = 7,
@@ -260,15 +278,18 @@ local tiers = {
                 { "automation-science-pack", 1 },
                 { "logistic-science-pack", 1 },
                 { "chemical-science-pack", 1 },
+                { "military-science-pack", 1 },
                 { "utility-science-pack", 1 },
                 { "space-science-pack", 1 }
             },
-            prerequisites = { "5d-battery-equipment-5" }
+            prerequisites = { "dimensional-engineering-energy-shield-equipment-5" }
         }
     },
     {
         number = "09", new = true, order = "i",
-        capacity = 1900,
+        shieldCapacity = 35100,
+        bufferCapacity = 56700,
+        inputFlow = 27000,
         tech = {
             number = 7,
             countMultiplier = 8,
@@ -276,15 +297,18 @@ local tiers = {
                 { "automation-science-pack", 1 },
                 { "logistic-science-pack", 1 },
                 { "chemical-science-pack", 1 },
+                { "military-science-pack", 1 },
                 { "utility-science-pack", 1 },
                 { "space-science-pack", 1 }
             },
-            prerequisites = { "5d-battery-equipment-6" }
+            prerequisites = { "dimensional-engineering-energy-shield-equipment-6" }
         }
     },
     {
         number = "10", new = true, order = "j",
-        capacity = 2400,
+        shieldCapacity = 56000,
+        bufferCapacity = 90000,
+        inputFlow = 36000,
         tech = {
             number = 8,
             countMultiplier = 9,
@@ -292,50 +316,33 @@ local tiers = {
                 { "automation-science-pack", 1 },
                 { "logistic-science-pack", 1 },
                 { "chemical-science-pack", 1 },
+                { "military-science-pack", 1 },
                 { "utility-science-pack", 1 },
                 { "space-science-pack", 1 }
             },
-            prerequisites = { "5d-battery-equipment-7" }
+            prerequisites = { "dimensional-engineering-energy-shield-equipment-7" }
         }
     }
 }
 
-local function getBatteryLastVanillaTier()
-    if mods["space-age"] then
-        return 3
-    end
-
-    return 2
-end
-
-local function getBatteryProgressionTier(tier)
-    local lastVanillaTier = getBatteryLastVanillaTier()
-
-    if tier <= lastVanillaTier then
+local function getEnergyShieldProgressionTier(tier)
+    if tier <= 2 then
         return 1
     end
 
-    return (tier - lastVanillaTier) + 1
-end
-
-local function getBatteryProgressionTotalTiers()
-    return 10 - getBatteryLastVanillaTier() + 1
-end
-
-local function getBatteryBaselineCapacity()
-    return tiers[getBatteryLastVanillaTier()].capacity
+    return tier - 1
 end
 
 -------------------------------------------------------------------------------
 -- GENERATION LOOP
 -------------------------------------------------------------------------------
 for i, tier in ipairs(tiers) do
-    local progressionTier = getBatteryProgressionTier(i)
-    local ingredients = CostCalculator.processIngredients(RecipeTemplates.batteryEquipment[i], i, {
+    local progressionTier = getEnergyShieldProgressionTier(i)
+    local ingredients = CostCalculator.processIngredients(RecipeTemplates.energyShieldEquipment[i], i, {
         skipTierScaling = true,
         applyMachineRecipeProgression = true,
         progressionTier = progressionTier,
-        spaceAgeMaterialOverrides = batteryEquipmentSpaceAgeMaterials,
+        spaceAgeMaterialOverrides = energyShieldEquipmentSpaceAgeMaterials,
         replaceSpaceAgeDelta = true
     })
 
@@ -344,29 +351,29 @@ for i, tier in ipairs(tiers) do
     if tc then
         local prerequisites = copyPrerequisites(tc.prerequisites)
 
-        addPrerequisiteIfMissing(prerequisites, getBatteryEquipmentDeltaPrerequisite(i))
+        addPrerequisiteIfMissing(prerequisites, getEnergyShieldEquipmentDeltaPrerequisite(i))
 
         techData = {
             number = tc.number,
             count = CostCalculator.calculateMachineTechCount(config.baseTechCount, progressionTier),
             packs = CostCalculator.getTechPacks(tc.basePacks, i, {
-                spaceAgePackOverrides = batteryEquipmentSpaceAgeSciencePacks,
+                spaceAgePackOverrides = energyShieldEquipmentSpaceAgeSciencePacks,
                 forceSpaceAgePackOverrides = CostConfig.shouldUseSpaceAgeMaterials()
             }),
             prerequisites = prerequisites
         }
     end
 
-    genBatterys {
+    genEnergyShields {
         number = tier.number,
         subgroup = config.subgroup,
-        capacity = i <= getBatteryLastVanillaTier()
-            and tier.capacity
-            or CostCalculator.calculateMachineWorkValue(getBatteryBaselineCapacity(), progressionTier, getBatteryProgressionTotalTiers(), 0),
+        capacity = i <= 2 and tier.bufferCapacity or CostCalculator.calculateMachineWorkValue(tiers[2].bufferCapacity, progressionTier, 9, 0),
+        shieldCapacity = i <= 2 and tier.shieldCapacity or CostCalculator.calculateMachineWorkValue(tiers[2].shieldCapacity, progressionTier, 9, 0),
+        inputFlow = i <= 2 and tier.inputFlow or CostCalculator.calculateMachineWorkValue(tiers[2].inputFlow, progressionTier, 9, 0),
         new = tier.new,
         order = tier.order,
         ingredients = ingredients,
-        recipeCategory = CostCalculator.getSpaceAgeRecipeCategory(i, batteryEquipmentSpaceAgeMaterials),
+        recipeCategory = CostCalculator.getSpaceAgeRecipeCategory(i, energyShieldEquipmentSpaceAgeMaterials),
         tech = techData
     }
 end
