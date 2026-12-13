@@ -1,32 +1,24 @@
 # Dimensional Engineering - Energy
 
-![Dimensional Engineering - Energy](thumbnail.png)
+<p align="center"><img src="../docs/images/modules/energy.jpg" alt="Dimensional Engineering - Energy" width="512"></p>
 
-Expand your power grid from early boilers to late-game megabases.
+Grow your power grid from the first boiler to a megabase.
 
-Dimensional Engineering Energy adds more tiers of generation, storage and power distribution, helping your factory stay supplied as demand keeps climbing.
+Energy continues every part of the power grid past vanilla: generation, storage, poles and lamps.
 
 ## What This Mod Adds
 
-- 10 tiers of boilers and steam engines.
-- 10 tiers of solar panels and accumulators.
-- 10 tiers of medium poles, big poles and substations.
-- 10 tiers of lamps.
-- More headroom for growing factories with heavier power demand.
-
-## Good Fit If You Want
-
-- Fewer power bottlenecks as your base grows.
-- Better tools for large electrical networks.
-- More progression in power infrastructure beyond vanilla.
+- Boilers and steam engines up to tier 10.
+- Solar panels and accumulators up to tier 10.
+- Medium poles, big poles and substations up to tier 10.
+- Lamps up to tier 10.
 
 ## Requirements
 
 - Requires dimensional-engineering-core.
 
-## Notes
+## Works Well With
 
-- Pairs very well with Dimensional Engineering Automation, Nuclear and Space Age.
-- Useful in both compact bases and large distributed power grids.
+- Nuclear, Automation, Space Age.
 
-Part of the Dimensional Engineering mod collection for Factorio.
+Part of the Dimensional Engineering mod collection for Factorio. Formerly 5Dim's mod.
