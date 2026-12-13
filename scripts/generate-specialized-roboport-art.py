@@ -8,9 +8,9 @@ from PIL import Image, ImageDraw, ImageEnhance
 
 
 ROOT = Path(__file__).resolve().parents[1]
-ICON_SOURCE = ROOT / "5dim_logistic" / "graphics" / "icons" / "roboport"
-BASE_SOURCE = ROOT / "5dim_logistic" / "graphics" / "entities" / "roboport" / "roboport-base"
-PATCH_SOURCE = ROOT / "5dim_logistic" / "graphics" / "entities" / "roboport" / "roboport-base-patch"
+ICON_SOURCE = ROOT / "dimensional-engineering-logistics" / "graphics" / "icons" / "roboport"
+BASE_SOURCE = ROOT / "dimensional-engineering-logistics" / "graphics" / "entities" / "roboport" / "roboport-base"
+PATCH_SOURCE = ROOT / "dimensional-engineering-logistics" / "graphics" / "entities" / "roboport" / "roboport-base-patch"
 
 
 FAMILIES = {
@@ -232,19 +232,19 @@ def main() -> None:
     for family_name, family in FAMILIES.items():
         process_family_asset(
             ICON_SOURCE,
-            ROOT / "5dim_logistic" / "graphics" / "icons" / f"roboport-{family_name}",
+            ROOT / "dimensional-engineering-logistics" / "graphics" / "icons" / f"roboport-{family_name}",
             family,
             "roboport-icon",
         )
         process_family_asset(
             BASE_SOURCE,
-            ROOT / "5dim_logistic" / "graphics" / "entities" / "roboport" / f"roboport-base-{family_name}",
+            ROOT / "dimensional-engineering-logistics" / "graphics" / "entities" / "roboport" / f"roboport-base-{family_name}",
             family,
             "roboport-base",
         )
         process_family_asset(
             PATCH_SOURCE,
-            ROOT / "5dim_logistic" / "graphics" / "entities" / "roboport" / f"roboport-base-patch-{family_name}",
+            ROOT / "dimensional-engineering-logistics" / "graphics" / "entities" / "roboport" / f"roboport-base-patch-{family_name}",
             family,
             "roboport-base-patch",
         )

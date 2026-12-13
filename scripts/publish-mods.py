@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Publish the 5dim_* mods to the Factorio Mod Portal (mods.factorio.com).
+"""Publish the dimensional-engineering-* mods to the Factorio Mod Portal (mods.factorio.com).
 
 Dry-run by default: it queries the portal, compares versions and prints what it
 would do, without uploading anything. It only uploads with --publish.
@@ -12,9 +12,9 @@ https://factorio.com/profile with permissions:
 The key file is never read unless --publish is passed, and is gitignored.
 
 Examples:
-    ./scripts/publish-5dim-mods.py
-    ./scripts/publish-5dim-mods.py --keep-zips /tmp/zips
-    ./scripts/publish-5dim-mods.py --publish --mods 5dim_core,5dim_mining
+    ./scripts/publish-mods.py
+    ./scripts/publish-mods.py --keep-zips /tmp/zips
+    ./scripts/publish-mods.py --publish --mods dimensional-engineering-core,dimensional-engineering-mining
 
 Exit codes: 0 all good, 1 some upload failed.
 """
@@ -41,7 +41,7 @@ UPLOAD_API = "https://mods.factorio.com/api/v2/mods"
 NEW_MOD_LICENSE = "default_mit"
 NEW_MOD_SOURCE_URL = "https://github.com/McGuten/Factorio5DimMods"
 
-ALWAYS_EXCLUDED_MODS = ("5dim_dev",)
+ALWAYS_EXCLUDED_MODS = ("dimensional-engineering-dev",)
 
 # Content that must never end up inside a published zip. '*.zip' matters: mod
 # folders accumulate old releases worth hundreds of MB, and without this filter
@@ -86,7 +86,7 @@ def discover_mods(
     mods_root: Path, only: list[str], excluded: set[str]
 ) -> list[LocalMod]:
     mods: list[LocalMod] = []
-    for info_path in sorted(mods_root.glob("5dim_*/info.json")):
+    for info_path in sorted(mods_root.glob("dimensional-engineering-*/info.json")):
         directory = info_path.parent
         if directory.name in excluded:
             continue
@@ -106,7 +106,7 @@ def discover_mods(
         mods = [m for m in mods if m.name in only or m.directory.name in only]
 
     if not mods:
-        raise SystemExit(f"No se ha encontrado ningun mod 5dim en {mods_root}.")
+        raise SystemExit(f"No se ha encontrado ningun mod Dimensional Engineering en {mods_root}.")
     return mods
 
 
@@ -361,7 +361,7 @@ def read_api_key(path: Path) -> str:
 
 def parse_arguments(argv: list[str] | None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="Publica los mods 5dim_* en el Factorio Mod Portal."
+        description="Publica los mods dimensional-engineering-* en el Factorio Mod Portal."
     )
     parser.add_argument("--mods-root", default=str(REPO_ROOT))
     parser.add_argument(
@@ -461,7 +461,7 @@ def main(argv: list[str] | None = None) -> int:
     uploaded: list[str] = []
     failed: list[str] = []
 
-    with tempfile.TemporaryDirectory(prefix="5dim-publish-") as temp_root:
+    with tempfile.TemporaryDirectory(prefix="dimensional-engineering-publish-") as temp_root:
         zip_root = Path(temp_root)
         for entry in to_zip:
             mod = entry.mod

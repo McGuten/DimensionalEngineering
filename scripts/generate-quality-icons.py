@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Generate 5Dim quality icons (recolour + pips, vanilla circle-cluster style).
+"""Generate Dimensional Engineering quality icons (recolour + pips, vanilla circle-cluster style).
 
 Each quality icon is a cluster of N circles (black outline, tier-coloured fill)
 rendered on a 64x64 transparent canvas, mirroring the vanilla quality look.
-Colours come from the 5Dim tier palette (see 5dim_core/lib/tier-colors.lua).
+Colours come from the Dimensional Engineering tier palette (see dimensional-engineering-core/lib/tier-colors.lua).
 
-Output: mods/5dim_quality/graphics/icons/quality-<id>.png
+Output: mods/dimensional-engineering-quality/graphics/icons/quality-<id>.png
 """
 
 from __future__ import annotations
@@ -17,13 +17,13 @@ from PIL import Image, ImageDraw
 
 
 ROOT = Path(__file__).resolve().parents[1]
-OUTPUT_DIR = ROOT / "5dim_quality" / "graphics" / "icons"
+OUTPUT_DIR = ROOT / "dimensional-engineering-quality" / "graphics" / "icons"
 
 CANVAS = 64
 SUPERSAMPLE = 4  # render larger then downscale for smooth edges
 OUTLINE = (0, 0, 0, 255)
 
-# 5Dim tier palette (tier-colors.lua), 0-255 RGB.
+# Dimensional Engineering tier palette (tier-colors.lua), 0-255 RGB.
 TIER_COLORS = {
     1: (255, 255, 0),    # yellow
     2: (255, 0, 0),      # red
@@ -48,11 +48,11 @@ QUALITIES = [
     {"name": "rare", "tier": 3, "pips": 3},
     {"name": "epic", "tier": 4, "pips": 4},
     {"name": "legendary", "tier": 5, "pips": 5},
-    {"name": "5d-mythic", "tier": 6, "pips": 6},
-    {"name": "5d-ascended", "tier": 7, "pips": 7},
-    {"name": "5d-divine", "tier": 8, "pips": 8},
-    {"name": "5d-cosmic", "tier": 9, "pips": 9},
-    {"name": "5d-eternal", "star": True},
+    {"name": "dimensional-engineering-mythic", "tier": 6, "pips": 6},
+    {"name": "dimensional-engineering-ascended", "tier": 7, "pips": 7},
+    {"name": "dimensional-engineering-divine", "tier": 8, "pips": 8},
+    {"name": "dimensional-engineering-cosmic", "tier": 9, "pips": 9},
+    {"name": "dimensional-engineering-eternal", "star": True},
 ]
 
 # Normalised circle-centre layouts (x, y in 0..1) per pip count, plus the

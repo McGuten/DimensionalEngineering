@@ -32,8 +32,8 @@ PASSTHROUGH=()
 
 # Mods que no se sincronizan como habilitados, los mismos que quedan fuera de las
 # suites de validate-factorio-profiles.py y del enlazado de WSL:
-#   - 5dim_compatibility solo actua sobre mods de terceros.
-DISABLED_MODS=(5dim_compatibility)
+#   - dimensional-engineering-compatibility solo actua sobre mods de terceros.
+DISABLED_MODS=(dimensional-engineering-compatibility)
 
 usage() {
     awk 'NR > 1 { if ($0 !~ /^#/) exit; sub(/^# ?/, ""); print }' "${BASH_SOURCE[0]}"
@@ -135,7 +135,7 @@ if [[ $SYNC -eq 1 ]]; then
     # Copiar a /mnt/<unidad> es lento (decenas de segundos en total): se muestra
     # el progreso por mod para que no parezca colgado, sobre todo cuando lo
     # lanza VS Code como preLaunchTask y no hay otra salida en pantalla.
-    infos=("$REPO_ROOT"/5dim_*/info.json)
+    infos=("$REPO_ROOT"/dimensional-engineering-*/info.json)
     [[ -e "${infos[0]}" ]] || infos=()
     total=${#infos[@]}
     synced=0
@@ -151,7 +151,7 @@ if [[ $SYNC -eq 1 ]]; then
     done
 
     if [[ $synced -eq 0 ]]; then
-        echo "No se ha encontrado ningun 5dim_*/info.json en $REPO_ROOT" >&2
+        echo "No se ha encontrado ningun dimensional-engineering-*/info.json en $REPO_ROOT" >&2
         exit 1
     fi
     log "Sincronizados $synced mods en $MODS_DIR en $((SECONDS - sync_start)) s"

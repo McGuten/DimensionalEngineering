@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run local Factorio load-validation profiles for the 5Dim mod suite.
+"""Run local Factorio load-validation profiles for the Dimensional Engineering mod suite.
 
 For every profile it builds a throwaway mod directory (symlinks to the repo),
 a throwaway ``mod-list.json`` and a throwaway ``config.ini`` outside the repo,
@@ -14,7 +14,7 @@ Examples:
     ./scripts/validate-factorio-profiles.py --list-profiles
     ./scripts/validate-factorio-profiles.py --test-set smoke
     ./scripts/validate-factorio-profiles.py --test-set module --jobs 4
-    ./scripts/validate-factorio-profiles.py --profiles suite-full,module-5dim_transport
+    ./scripts/validate-factorio-profiles.py --profiles suite-full,module-dimensional-engineering-transport
 
 Exit codes: 0 all good, 1 some profile failed, 2 some profile timed out.
 """
@@ -52,11 +52,11 @@ FALLBACK_OFFICIAL_MODS = {
 
 # Not part of the "full suite" profiles: compatibility only reacts to third
 # party mods.
-EXCLUDED_FROM_SUITE = {"5dim_compatibility"}
+EXCLUDED_FROM_SUITE = {"dimensional-engineering-compatibility"}
 
 # Modules that get `space-age` enabled in their individual profile even when
 # they do not declare it as a hard dependency.
-SPACE_AGE_MODULES = {"5dim_core", "5dim_module", "5dim_space_age", "5dim_transport"}
+SPACE_AGE_MODULES = {"dimensional-engineering-core", "dimensional-engineering-modules", "dimensional-engineering-space-age", "dimensional-engineering-transport"}
 
 # Baseline official surface for the per-module profiles.
 MODULE_BASE_OFFICIAL_MODS = ["base", "elevated-rails", "quality"]
@@ -64,10 +64,10 @@ MODULE_BASE_OFFICIAL_MODS = ["base", "elevated-rails", "quality"]
 WARNING_RE = re.compile(r"^\s*[\d.]+\s+Warning\b[:\s]*(?P<body>.*)$")
 ERROR_LINE_RE = re.compile(r"^\s*[\d.]+\s+(?:Error|Exception)\b[:\s]*(?P<body>.*)$")
 ERROR_BLOCK_RE = re.compile(r"^-+ Error -+$")
-# A warning/error is "ours" when it names a 5Dim prototype or mod.
-FIVEDIM_RE = re.compile(r"5d-|5dim", re.IGNORECASE)
+# A warning/error is "ours" when it names a Dimensional Engineering prototype or mod.
+OUR_MODS_RE = re.compile(r"dimensional-engineering", re.IGNORECASE)
 # Collapses per-tier prototype names so identical warnings group together.
-PROTOTYPE_NAME_RE = re.compile(r"5d-[A-Za-z0-9_-]+", re.IGNORECASE)
+PROTOTYPE_NAME_RE = re.compile(r"dimensional-engineering-[A-Za-z0-9_-]+", re.IGNORECASE)
 ZIP_NAME_RE = re.compile(r"^(?P<name>.+)_(?P<version>\d+\.\d+.*)\.zip$")
 
 # Distinct warning cases listed per profile in report.txt (summary.json has all).
@@ -248,7 +248,7 @@ def compatible_suite_modules(
             {
                 d
                 for d in deps
-                if d not in official and not d.startswith("5dim_") and d not in catalog
+                if d not in official and not d.startswith("dimensional-engineering-") and d not in catalog
             }
         )
         if missing_external:
@@ -311,24 +311,24 @@ def build_profiles(
     official: dict[str, list[str]],
 ) -> list[Profile]:
     profiles: list[Profile] = []
-    fivedim = [n for n in sorted(catalog) if n.startswith("5dim_")]
+    fivedim = [n for n in sorted(catalog) if n.startswith("dimensional-engineering-")]
     suite_candidates = [n for n in fivedim if n not in EXCLUDED_FROM_SUITE]
 
     if test_set in ("smoke", "all"):
         suite_specs = [
             (
                 "suite-no-dlc",
-                "Suite 5Dim completa sin ningun DLC oficial.",
+                "Suite Dimensional Engineering completa sin ningun DLC oficial.",
                 ["base"],
             ),
             (
                 "suite-no-space-age",
-                "Suite 5Dim con Quality y Elevated Rails, pero sin Space Age.",
+                "Suite Dimensional Engineering con Quality y Elevated Rails, pero sin Space Age.",
                 ["base", "elevated-rails", "quality"],
             ),
             (
                 "suite-full",
-                "Suite 5Dim con Space Age, Quality y Elevated Rails.",
+                "Suite Dimensional Engineering con Space Age, Quality y Elevated Rails.",
                 sorted(official),
             ),
         ]
@@ -349,15 +349,15 @@ def build_profiles(
             )
 
     if test_set in ("module", "all"):
-        core_official = recommended_official_for_module("5dim_core", catalog, official)
+        core_official = recommended_official_for_module("dimensional-engineering-core", catalog, official)
         core_mods, core_missing = resolve_mod_closure(
-            ["5dim_core"], set(core_official), catalog
+            ["dimensional-engineering-core"], set(core_official), catalog
         )
         profiles.append(
             Profile(
                 "module-core-only",
                 "module",
-                "5dim_core en solitario, con la superficie oficial maxima.",
+                "dimensional-engineering-core en solitario, con la superficie oficial maxima.",
                 core_official,
                 core_mods,
                 [f"faltan mods requeridos: {', '.join(core_missing)}"]
@@ -369,14 +369,14 @@ def build_profiles(
         targets = [
             n
             for n in fivedim
-            if n != "5dim_core" and n not in EXCLUDED_FROM_SUITE
+            if n != "dimensional-engineering-core" and n not in EXCLUDED_FROM_SUITE
         ]
         for module_name in targets:
             enabled_official = recommended_official_for_module(
                 module_name, catalog, official
             )
             mod_names, missing = resolve_mod_closure(
-                ["5dim_core", module_name], set(enabled_official), catalog
+                ["dimensional-engineering-core", module_name], set(enabled_official), catalog
             )
             notes = (
                 [f"faltan mods requeridos: {', '.join(missing)}"] if missing else []
@@ -385,7 +385,7 @@ def build_profiles(
                 Profile(
                     f"module-{module_name}",
                     "module",
-                    f"5dim_core mas {module_name} en solitario.",
+                    f"dimensional-engineering-core mas {module_name} en solitario.",
                     enabled_official,
                     mod_names,
                     notes,
@@ -520,7 +520,7 @@ def first_error(lines: list[str]) -> str | None:
 
 
 def classify_warnings(lines: list[str]) -> tuple[dict[str, int], int, int]:
-    """Group the 5Dim warnings by shape and count the vanilla ones.
+    """Group the Dimensional Engineering warnings by shape and count the vanilla ones.
 
     A tiered mod emits the same warning once per tier, so the raw list is
     hundreds of near-identical lines. Collapsing the prototype name turns that
@@ -534,11 +534,11 @@ def classify_warnings(lines: list[str]) -> tuple[dict[str, int], int, int]:
         if not match:
             continue
         body = match.group("body").strip()
-        if not FIVEDIM_RE.search(body):
+        if not OUR_MODS_RE.search(body):
             vanilla += 1
             continue
         ours += 1
-        shape = PROTOTYPE_NAME_RE.sub("<5d-*>", body)
+        shape = PROTOTYPE_NAME_RE.sub("<dimensional-engineering-*>", body)
         groups[shape] = groups.get(shape, 0) + 1
     return groups, ours, vanilla
 
@@ -557,7 +557,7 @@ class Result:
     duration_seconds: float
     official_mods: list[str]
     enabled_mods: list[str]
-    warnings_5dim: int
+    warnings_ours: int
     warnings_vanilla: int
     warning_groups: list[dict]
     summary: str
@@ -584,7 +584,7 @@ def run_profile(
             duration_seconds=0.0,
             official_mods=profile.official_mods,
             enabled_mods=profile.mod_names,
-            warnings_5dim=0,
+            warnings_ours=0,
             warnings_vanilla=0,
             warning_groups=[],
             summary=blocking,
@@ -664,7 +664,7 @@ def run_profile(
         duration_seconds=duration,
         official_mods=profile.official_mods,
         enabled_mods=profile.mod_names,
-        warnings_5dim=ours,
+        warnings_ours=ours,
         warnings_vanilla=vanilla,
         warning_groups=[
             {"count": count, "message": message}
@@ -699,7 +699,7 @@ def build_report(results: list[Result], run_root: Path) -> str:
         status: [r for r in results if r.status == status]
         for status in ("Pasado", "Fallido", "Omitido", "Timeout")
     }
-    warnings_5dim = sum(r.warnings_5dim for r in results)
+    warnings_ours = sum(r.warnings_ours for r in results)
     warnings_vanilla = sum(r.warnings_vanilla for r in results)
     total_duration = round(sum(r.duration_seconds for r in results), 2)
 
@@ -710,7 +710,7 @@ def build_report(results: list[Result], run_root: Path) -> str:
         f"- Fallidos: {len(by_status['Fallido'])}",
         f"- Omitidos: {len(by_status['Omitido'])}",
         f"- Timeout: {len(by_status['Timeout'])}",
-        f"- Warnings 5Dim: {warnings_5dim}",
+        f"- Warnings Dimensional Engineering: {warnings_ours}",
         f"- Warnings vanilla: {warnings_vanilla}",
         f"- Tiempo acumulado: {total_duration} s",
         f"- Artefactos: {run_root}",
@@ -731,7 +731,7 @@ def build_report(results: list[Result], run_root: Path) -> str:
     if by_status["Pasado"]:
         lines += ["", "Perfiles pasados:"]
         lines += [
-            f"- {r.name}: {r.duration_seconds} s, warnings 5dim={r.warnings_5dim}, vanilla={r.warnings_vanilla}"
+            f"- {r.name}: {r.duration_seconds} s, warnings Dimensional Engineering={r.warnings_ours}, vanilla={r.warnings_vanilla}"
             for r in sorted(by_status["Pasado"], key=lambda r: r.name)
         ]
 
@@ -739,11 +739,11 @@ def build_report(results: list[Result], run_root: Path) -> str:
     if flagged:
         lines += [
             "",
-            "Warnings sobre prototipos 5Dim (agrupados, el nombre por tier colapsado):",
+            "Warnings sobre prototipos Dimensional Engineering (agrupados, el nombre por tier colapsado):",
         ]
         for result in sorted(flagged, key=lambda r: r.name):
             lines.append(
-                f"- {result.name}: {result.warnings_5dim} warnings "
+                f"- {result.name}: {result.warnings_ours} warnings "
                 f"en {len(result.warning_groups)} casos distintos"
             )
             for group in result.warning_groups[:MAX_LISTED_WARNING_GROUPS]:
@@ -756,7 +756,7 @@ def build_report(results: list[Result], run_root: Path) -> str:
 
 
 def print_result_table(results: list[Result]) -> None:
-    header = f"{'Perfil':<32} {'Estado':<9} {'Seg':>7} {'W5d':>5} {'Wvan':>5}  Resumen"
+    header = f"{'Perfil':<32} {'Estado':<9} {'Seg':>7} {'Wde':>5} {'Wvan':>5}  Resumen"
     print(header)
     print("-" * len(header))
     for result in sorted(results, key=lambda r: r.name):
@@ -765,7 +765,7 @@ def print_result_table(results: list[Result]) -> None:
             summary = summary[:67] + "..."
         print(
             f"{result.name:<32} {result.status:<9} {result.duration_seconds:>7.2f} "
-            f"{result.warnings_5dim:>5} {result.warnings_vanilla:>5}  {summary}"
+            f"{result.warnings_ours:>5} {result.warnings_vanilla:>5}  {summary}"
         )
 
 
@@ -807,13 +807,13 @@ def resolve_binary(factorio_dir: Path, explicit: str | None) -> Path:
 
 def parse_arguments(argv: list[str] | None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="Ejecuta los perfiles de validacion de carga de los mods 5Dim.",
+        description="Ejecuta los perfiles de validacion de carga de los mods Dimensional Engineering.",
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
     parser.add_argument(
         "--mods-root",
         default=str(REPO_ROOT),
-        help="Carpeta con los mods 5Dim (por defecto la raiz del repo).",
+        help="Carpeta con los mods Dimensional Engineering (por defecto la raiz del repo).",
     )
     parser.add_argument(
         "--factorio-dir",
@@ -848,7 +848,7 @@ def parse_arguments(argv: list[str] | None) -> argparse.Namespace:
     )
     parser.add_argument(
         "--output-root",
-        default=str(Path(tempfile.gettempdir()) / "factorio-5dim-validation"),
+        default=str(Path(tempfile.gettempdir()) / "factorio-dimensional-engineering-validation"),
         help="Carpeta donde se escriben los artefactos temporales.",
     )
     parser.add_argument(

@@ -12,15 +12,15 @@ FAMILY_NAMES = {"charging", "logistic", "construction", "compact"}
 
 
 def get_icon_target(family: str) -> Path:
-    return ROOT / "5dim_logistic" / "graphics" / "icons" / f"roboport-{family}"
+    return ROOT / "dimensional-engineering-logistics" / "graphics" / "icons" / f"roboport-{family}"
 
 
 def get_base_target(family: str) -> Path:
-    return ROOT / "5dim_logistic" / "graphics" / "entities" / "roboport" / f"roboport-base-{family}"
+    return ROOT / "dimensional-engineering-logistics" / "graphics" / "entities" / "roboport" / f"roboport-base-{family}"
 
 
 def get_base_patch_target(family: str) -> Path:
-    return ROOT / "5dim_logistic" / "graphics" / "entities" / "roboport" / f"roboport-base-patch-{family}"
+    return ROOT / "dimensional-engineering-logistics" / "graphics" / "entities" / "roboport" / f"roboport-base-patch-{family}"
 
 
 def ensure_dirs(family: str) -> tuple[Path, Path, Path]:

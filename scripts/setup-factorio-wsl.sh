@@ -205,7 +205,7 @@ done
 # Los mods externos (dependencias duras como bobinserters) viven fuera del repo.
 mkdir -p "$EXTERNAL_MODS_DIR"
 
-"$REPO_ROOT/scripts/link-5dim-mods.sh" \
+"$REPO_ROOT/scripts/link-mods.sh" \
     --factorio-dir "$FACTORIO_DIR" \
     --external-mods "$EXTERNAL_MODS_DIR"
 

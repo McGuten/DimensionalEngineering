@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Compara cada mod local con la version publicada en el Mod Portal.
 
-Responde a la pregunta que `publish-5dim-mods.py` no puede contestar solo: no
+Responde a la pregunta que `publish-mods.py` no puede contestar solo: no
 "que version pone el portal", sino **que hay dentro** de la release publicada y
 en que se diferencia del arbol local.
 
@@ -23,7 +23,7 @@ Ese fichero nunca se versiona.
 
 Uso:
     ./scripts/diff-portal-releases.py                     # todos los mods
-    ./scripts/diff-portal-releases.py --mods 5dim_core    # solo uno
+    ./scripts/diff-portal-releases.py --mods dimensional-engineering-core    # solo uno
     ./scripts/diff-portal-releases.py --detail            # lista los ficheros
 """
 
@@ -43,9 +43,9 @@ from pathlib import Path, PurePosixPath
 REPO_ROOT = Path(__file__).resolve().parents[1]
 PORTAL_API = "https://mods.factorio.com/api/mods"
 
-# Mismos criterios que publish-5dim-mods.py, para comparar lo que de verdad viaja
+# Mismos criterios que publish-mods.py, para comparar lo que de verdad viaja
 # en el zip y no el arbol de trabajo entero.
-NEVER_PUBLISHED = ("5dim_dev",)
+NEVER_PUBLISHED = ("dimensional-engineering-dev",)
 EXCLUDED_NAMES = ("*.zip", ".git*", ".vscode", ".DS_Store")
 
 
@@ -150,14 +150,14 @@ def main() -> int:
 
     wanted = {m.strip() for m in arguments.mods.split(",")} if arguments.mods else None
     cache = Path(arguments.cache).expanduser() if arguments.cache \
-        else Path(os.environ.get("TMPDIR", "/tmp")) / "5dim-portal-releases"
+        else Path(os.environ.get("TMPDIR", "/tmp")) / "dimensional-engineering-portal-releases"
     credentials = resolve_credentials(arguments.factorio_dir)
 
     print(f"{'Mod':<26} {'Portal':<10} {'Local':<10} Veredicto")
     print("-" * 78)
 
     differing = []
-    for info_path in sorted(REPO_ROOT.glob("5dim_*/info.json")):
+    for info_path in sorted(REPO_ROOT.glob("dimensional-engineering-*/info.json")):
         mod_dir = info_path.parent
         info = json.loads(info_path.read_text(encoding="utf-8-sig"))
         name, version = info["name"], info["version"]

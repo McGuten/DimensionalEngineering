@@ -56,7 +56,7 @@ if [[ ! -x "$FACTORIO_BIN" ]]; then
 fi
 
 if [[ $LINK -eq 1 ]]; then
-    "$REPO_ROOT/scripts/link-5dim-mods.sh" --factorio-dir "$FACTORIO_DIR" --quiet
+    "$REPO_ROOT/scripts/link-mods.sh" --factorio-dir "$FACTORIO_DIR" --quiet
 fi
 
 if [[ -z "${DISPLAY:-}" && -z "${WAYLAND_DISPLAY:-}" ]]; then

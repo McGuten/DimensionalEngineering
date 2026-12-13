@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate locale coverage and locale hygiene across the 5Dim mods.
+"""Validate locale coverage and locale hygiene across the Dimensional Engineering mods.
 
 Three read-only checks, none of which ever writes a file:
 
@@ -8,14 +8,14 @@ Three read-only checks, none of which ever writes a file:
    ``localised_name = nil`` is allowed: it resets a vanilla name so Factorio
    falls back to the locale lookup.
 2. DESYNC - a module's ``locale/en`` must match its aggregated file in
-   ``5dim_locale/locale/en``, and ``en`` must match ``en.example``. Compared
+   ``dimensional-engineering-locale/locale/en``, and ``en`` must match ``en.example``. Compared
    key by key inside each section, so ordering and comments do not matter.
 3. FALTANTE - prototypes declared in .lua with no entry in any English .cfg.
 
 Examples:
     ./scripts/validate-locales.py
     ./scripts/validate-locales.py --mods-root ~/factorioMods
-    ./scripts/validate-locales.py --exclude 5dim_dev
+    ./scripts/validate-locales.py --exclude dimensional-engineering-dev
 
 Exit codes: 0 clean, 1 inline localised_* or desynchronised locales.
 Missing keys are reported but do not fail the run.
@@ -30,20 +30,20 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 
-DEFAULT_EXCLUDED = ("5dim_dev", "5dim_locale")
+DEFAULT_EXCLUDED = ("dimensional-engineering-dev", "dimensional-engineering-locale")
 
-AGGREGATE_MOD = "5dim_locale"
+AGGREGATE_MOD = "dimensional-engineering-locale"
 AGGREGATE_EN = Path("locale") / "en"
 AGGREGATE_EXAMPLE = Path("locale") / "en.example"
 
-# Module -> file name inside 5dim_locale/locale/en. Derived from the mod name
-# minus the 5dim_ prefix, except where the aggregated file was named otherwise.
-AGGREGATE_NAME_OVERRIDES = {"5dim_logistic": "logistics"}
+# Module -> file name inside dimensional-engineering-locale/locale/en. Derived from the mod name
+# minus the dimensional-engineering- prefix, except where the aggregated file was named otherwise.
+AGGREGATE_NAME_OVERRIDES = {"dimensional-engineering-logistics": "logistics"}
 
 # Modules with no aggregated file on purpose (no player-facing text to ship).
-NO_AGGREGATE = {"5dim_dev", "5dim_modpack"}
+NO_AGGREGATE = {"dimensional-engineering-dev", "dimensional-engineering-modpack"}
 
-# Prototype type -> locale section. Only the subset 5Dim actually declares.
+# Prototype type -> locale section. Only the subset Dimensional Engineering actually declares.
 TYPE_TO_SECTION = {
     "item": "item-name",
     "item-with-entity-data": "item-name",
@@ -151,7 +151,7 @@ def lua_files(mod_path: Path) -> list[Path]:
 
 def aggregate_file_name(mod_name: str) -> str:
     override = AGGREGATE_NAME_OVERRIDES.get(mod_name)
-    return override or mod_name.removeprefix("5dim_")
+    return override or mod_name.removeprefix("dimensional-engineering-")
 
 
 def check_inline_localised(mod_path: Path, files: list[Path], root: Path) -> list[str]:
@@ -201,7 +201,7 @@ def check_missing_keys(
             section = TYPE_TO_SECTION.get(prototype_type)
             if section is None:
                 continue
-            # `"5d-tank-" .. tier` style prefixes are not real prototype names.
+            # `"dimensional-engineering-tank-" .. tier` style prefixes are not real prototype names.
             if name.endswith("-"):
                 continue
             tail = content[match.end() : match.end() + 120]
@@ -215,12 +215,12 @@ def check_missing_keys(
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        description="Revisa la cobertura y la coherencia de locales de los mods 5Dim."
+        description="Revisa la cobertura y la coherencia de locales de los mods Dimensional Engineering."
     )
     parser.add_argument(
         "--mods-root",
         default=str(REPO_ROOT),
-        help="Carpeta con los mods 5Dim (por defecto la raiz del repo).",
+        help="Carpeta con los mods Dimensional Engineering (por defecto la raiz del repo).",
     )
     parser.add_argument(
         "--exclude",
@@ -269,7 +269,7 @@ def main(argv: list[str] | None = None) -> int:
 
     mods = sorted(
         path
-        for path in root.glob("5dim_*")
+        for path in root.glob("dimensional-engineering-*")
         if path.is_dir() and path.name not in excluded
     )
 
@@ -288,7 +288,7 @@ def main(argv: list[str] | None = None) -> int:
 
         module_en = merge_cfg_dir(mod_path / "locale" / "en")
 
-        # --- sync with the aggregated pool in 5dim_locale ---
+        # --- sync with the aggregated pool in dimensional-engineering-locale ---
         if mod_name not in NO_AGGREGATE:
             aggregate_path = (
                 aggregate_root / AGGREGATE_EN / f"{aggregate_file_name(mod_name)}.cfg"
@@ -304,7 +304,7 @@ def main(argv: list[str] | None = None) -> int:
                     aggregate_path.name,
                 )
                 if desync:
-                    print(f"  [DESYNC] {len(desync)} diferencias con 5dim_locale:")
+                    print(f"  [DESYNC] {len(desync)} diferencias con dimensional-engineering-locale:")
                     report(desync)
                     total_desync += len(desync)
 

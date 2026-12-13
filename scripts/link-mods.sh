@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 #
-# Enlaza los mods 5dim_* de este repo dentro de la carpeta mods/ del Factorio de
+# Enlaza los mods dimensional-engineering-* de este repo dentro de la carpeta mods/ del Factorio de
 # pruebas de WSL, junto con los zips de mods externos. No copia nada: crea un
 # symlink por mod, asi que cualquier edicion en el repo se ve al reiniciar.
 #
 # Uso:
-#   ./scripts/link-5dim-mods.sh [--factorio-dir DIR] [--external-mods DIR]
+#   ./scripts/link-mods.sh [--factorio-dir DIR] [--external-mods DIR]
 #                               [--no-external] [--no-prune] [--quiet]
 #
 # Destino: $FACTORIO_DIR (por defecto $HOME/factorio).
@@ -74,8 +74,8 @@ mkdir -p "$MODS_DIR"
 
 # Mods que no se enlazan al Factorio de pruebas, los mismos que quedan fuera de
 # las suites de validate-factorio-profiles.py:
-#   - 5dim_compatibility solo actua sobre mods de terceros que aqui no estan.
-EXCLUDED_MODS="5dim_compatibility"
+#   - dimensional-engineering-compatibility solo actua sobre mods de terceros que aqui no estan.
+EXCLUDED_MODS="dimensional-engineering-compatibility"
 
 # Cada mod se declara en su info.json; el nombre de la carpeta destino tiene que
 # ser el "name" del mod, que no siempre coincide con el de la carpeta del repo.
@@ -87,7 +87,7 @@ import sys
 
 repo = pathlib.Path(sys.argv[1])
 excluded = set(sys.argv[2].split())
-for info_path in sorted(repo.glob("5dim_*/info.json")):
+for info_path in sorted(repo.glob("dimensional-engineering-*/info.json")):
     if info_path.parent.name in excluded:
         continue
     try:
@@ -104,7 +104,7 @@ PY
 )
 
 if [[ ${#MOD_ENTRIES[@]} -eq 0 ]]; then
-    echo "No se ha encontrado ningun 5dim_*/info.json en $REPO_ROOT" >&2
+    echo "No se ha encontrado ningun dimensional-engineering-*/info.json en $REPO_ROOT" >&2
     exit 1
 fi
 
@@ -152,7 +152,7 @@ for entry in "${MOD_ENTRIES[@]}"; do
 done
 
 # Mods externos (dependencias duras como bobinserters): viven fuera del repo,
-# como zips ya empaquetados, y se enlazan igual que los 5dim_*.
+# como zips ya empaquetados, y se enlazan igual que los dimensional-engineering-*.
 if [[ $LINK_EXTERNAL -eq 1 && -d "$EXTERNAL_MODS_DIR" ]]; then
     shopt -s nullglob
     for external in "$EXTERNAL_MODS_DIR"/*.zip; do

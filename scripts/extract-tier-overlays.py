@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Extract per-tier recolour overlays for 5dim_space_age.
+"""Extract per-tier recolour overlays for dimensional-engineering-space-age.
 
-The tier art in ``5dim_space_age/graphics/entity`` is the vanilla art with one
+The tier art in ``dimensional-engineering-space-age/graphics/entity`` is the vanilla art with one
 hand-selected region recoloured per tier.  Shipping ten full copies of every
 spritesheet costs ~994 MB, which is well over the mod portal's 262 MB limit.
 
@@ -17,14 +17,14 @@ Each sheet becomes two prototype layers::
 
 Sheets fall in two groups:
 
-``A``  The 5Dim frame size matches the current vanilla frame, so the region
+``A``  The Dimensional Engineering frame size matches the current vanilla frame, so the region
        transfers straight across.
 
-``B``  Wube re-rendered the art after the 5Dim copies were made (Dec 2024).
+``B``  Wube re-rendered the art after the Dimensional Engineering copies were made (Dec 2024).
        The region has to be rebuilt on top of the current vanilla sheet.
 
-Output: 5dim_space_age/graphics/tier-overlay/<entity>/<stem>-NN.png
-        5dim_space_age/graphics/tier-overlay/manifest.lua
+Output: dimensional-engineering-space-age/graphics/tier-overlay/<entity>/<stem>-NN.png
+        dimensional-engineering-space-age/graphics/tier-overlay/manifest.lua
 
 Needs the vanilla art of an installed Factorio. It is located automatically
 (``$FACTORIO_DIR``, the Windows workspace next to the repo, or ``~/factorio``)
@@ -50,8 +50,8 @@ ROOT = Path(__file__).resolve().parents[1]
 # Vanilla data directory of the installed Factorio. Resolved in main(), because
 # it depends on the environment: see resolve_vanilla_data().
 VANILLA = Path()
-SOURCE = ROOT / "5dim_space_age" / "graphics" / "entity"
-OUTPUT = ROOT / "5dim_space_age" / "graphics" / "tier-overlay"
+SOURCE = ROOT / "dimensional-engineering-space-age" / "graphics" / "entity"
+OUTPUT = ROOT / "dimensional-engineering-space-age" / "graphics" / "tier-overlay"
 
 TIERS = range(1, 11)
 
@@ -65,7 +65,7 @@ DRIFT_LIMIT = 35.0
 
 @dataclass
 class Sheet:
-    """One 5Dim spritesheet family (`<stem>-01.png` .. `<stem>-10.png`)."""
+    """One Dimensional Engineering spritesheet family (`<stem>-01.png` .. `<stem>-10.png`)."""
 
     entity: str
     stem: str
@@ -76,7 +76,7 @@ class Sheet:
     grid: tuple[int, int] | None = None
     #: mod-relative path of the vanilla leaf that owns this sheet.  A single
     #: `util.sprite_load` leaf can span several PNGs (`filenames`), so more than
-    #: one 5Dim sheet can belong to the same prototype layer.
+    #: one Dimensional Engineering sheet can belong to the same prototype layer.
     leaf: str = ""
     #: position of this sheet inside that leaf's `filenames` list (1-based).
     leaf_index: int = 1
@@ -102,7 +102,7 @@ SHEETS = [
         notes="biochamber-frozen.png shares these dimensions; the plain file is the body",
     ),
     # --- Phase 0 pilot B: re-rendered by Wube, structure preserved --------
-    # 5Dim ships 2 files of 8x8 frames (376x398); vanilla is 2 files of 8x8
+    # Dimensional Engineering ships 2 files of 8x8 frames (376x398); vanilla is 2 files of 8x8
     # frames (338x354) via foundry-anim.lua filenames/lines_per_file.
     Sheet(
         entity="foundry",
@@ -279,7 +279,7 @@ SHEETS = [
     # wraps them in one.
     #
     # These sheets happen to have the same dimensions as the `*-frozen` variants,
-    # which made it look like the 5Dim art had been built on the wrong file.  It
+    # which made it look like the Dimensional Engineering art had been built on the wrong file.  It
     # was not: frozen is a sparse frost layer (21.8% silhouette overlap), while
     # the plain sheet is the same render, re-done slightly larger -- the body box
     # grew from 592x597 to 603x606.  So it is an ordinary group B sheet.
@@ -384,7 +384,7 @@ def drift(a: np.ndarray, b: np.ndarray, where: np.ndarray) -> float:
 
 
 # ---------------------------------------------------------------------------
-# Group A: the 5Dim sheet and the vanilla sheet are the same render
+# Group A: the Dimensional Engineering sheet and the vanilla sheet are the same render
 # ---------------------------------------------------------------------------
 
 def process_group_a(sheet: Sheet, verify: bool) -> dict:
@@ -401,7 +401,7 @@ def process_group_a(sheet: Sheet, verify: bool) -> dict:
     if van.shape != tiers[1].shape:
         raise ValueError(
             f"{sheet.key}: vanilla {van.shape[1]}x{van.shape[0]} != "
-            f"5dim {tiers[1].shape[1]}x{tiers[1].shape[0]} -- this is a group B sheet"
+            f"Dimensional Engineering {tiers[1].shape[1]}x{tiers[1].shape[0]} -- this is a group B sheet"
         )
 
     van_solid = van[:, :, 3] > 8
@@ -419,7 +419,7 @@ def process_group_a(sheet: Sheet, verify: bool) -> dict:
     if not (d < DRIFT_LIMIT):
         raise ValueError(
             f"{sheet.key}: RGB drift outside the region is {d:.2f} (limit {DRIFT_LIMIT}); "
-            "the 5Dim art is not the same render as current vanilla -- reclassify as group B"
+            "the Dimensional Engineering art is not the same render as current vanilla -- reclassify as group B"
         )
 
     stats = {
@@ -728,7 +728,7 @@ def write_manifest(sheets: list[Sheet]) -> Path:
             lines.append(f'            match = "{leaf}",')
             lines.append("            overlays = {")
             for sheet in group:
-                rel = f"__5dim_space_age__/graphics/tier-overlay/{sheet.entity}/{sheet.stem}-"
+                rel = f"__dimensional-engineering-space-age__/graphics/tier-overlay/{sheet.entity}/{sheet.stem}-"
                 lines.append(f'                "{rel}",')
             lines.append("            },")
             lines.append("        },")
