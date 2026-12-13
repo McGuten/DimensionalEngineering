@@ -1,32 +1,24 @@
 # Dimensional Engineering - Resources
 
-![Dimensional Engineering - Resources](thumbnail.png)
+<p align="center"><img src="../docs/images/modules/resources.jpg" alt="Dimensional Engineering - Resources" width="512"></p>
 
-Process ore faster and get more value out of every mining patch.
+More out of every ore, on every planet.
 
-Dimensional Engineering Resources expands smelting and ore processing with stronger furnaces, mashers and dust chains that reward larger industrial builds.
+Resources adds a crushing step between ore and plates: mashers turn ore into dust, and dust smelts into more product. It also continues the electric furnace.
 
 ## What This Mod Adds
 
-- 10 tiers of electric furnaces.
-- 10 tiers of mashers for ore grinding.
-- Dust processing chains for improved material yield.
-- Industrial furnace-style processing for larger smelting setups.
-- More progression in the step between raw ore and finished plates.
-
-## Good Fit If You Want
-
-- Stronger smelting throughput.
-- Extra depth in ore processing.
-- More rewarding late-game production chains around metals and intermediates.
+- Electric furnaces up to tier 10 and an industrial furnace.
+- Mashers, tiers 1 to 10, that grind ore into dust.
+- Iron, copper, stone, coal and uranium dust, and refined coal.
+- With Space Age: tungsten, calcite and holmium dust, asteroid dusts, compacted scrap, and new recipes on each planet, such as molten iron and copper from lava on Vulcanus.
 
 ## Requirements
 
 - Requires dimensional-engineering-core.
 
-## Notes
+## Works Well With
 
-- Especially useful if your base is bottlenecked by smelting and plate production.
-- Works very well with Dimensional Engineering Mining, Transport and Automation.
+- Mining, Automation, Modules.
 
-Part of the Dimensional Engineering mod collection for Factorio.
+Part of the Dimensional Engineering mod collection for Factorio. Formerly 5Dim's mod.
