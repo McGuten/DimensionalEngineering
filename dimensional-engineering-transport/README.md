@@ -1,35 +1,30 @@
 # Dimensional Engineering - Transport
 
-![Dimensional Engineering - Transport](thumbnail.png)
+<p align="center"><img src="../docs/images/modules/transport.jpg" alt="Dimensional Engineering - Transport" width="512"></p>
 
 Push more items and fluids through your factory.
 
-Dimensional Engineering Transport expands belts, inserters, loaders, pumps and pipe options so high-throughput factories can keep scaling without hitting vanilla transport limits too early.
+Transport continues belts, inserters, loaders and pipes past vanilla, so throughput keeps up with the rest of the factory.
 
 ## What This Mod Adds
 
-- 10 tiers of transport belts.
-- 10 tiers of underground belts, including long-range variants.
-- 10 tiers of splitters.
-- Multiple loader tiers.
-- 10 tiers of inserters across the main inserter families.
-- 10 tiers of pumps and longer underground pipe options.
-
-## Good Fit If You Want
-
-- More throughput without replacing belts with bots too early.
-- Stronger bus bases and high-volume factories.
-- More room to scale liquids and item movement into the late game.
+- Transport belts, underground belts and splitters up to tier 10.
+- Long underground belts that reach 30 and 50 tiles.
+- Loaders and compact 1x1 loaders up to tier 10.
+- Inserters and bulk inserters up to tier 10.
+- Stack inserters up to tier 10 (Space Age).
+- Pumps up to tier 10, and longer underground pipes.
 
 ## Requirements
 
 - Requires dimensional-engineering-core.
-- Requires Bob's Inserters.
-- Space Age integration is available when the DLC is installed.
 
 ## Notes
 
-- Bob's Inserters is a hard requirement for this module.
-- One of the best companion modules for Automation, Mining, Storage and Trains.
+- **Recommended:** [Bob's Inserters](https://mods.factorio.com/mod/bobinserters), to choose where each inserter picks up and drops off. It works with all the inserters of this module.
 
-Part of the Dimensional Engineering mod collection for Factorio.
+## Works Well With
+
+- Logistics, Storage, Trains, Mining.
+
+Part of the Dimensional Engineering mod collection for Factorio. Formerly 5Dim's mod.
