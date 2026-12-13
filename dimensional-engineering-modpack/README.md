@@ -1,4 +1,6 @@
-# Dimensional Engineering Mod - Modpack
+# Dimensional Engineering - Modpack
+
+![Dimensional Engineering - Modpack](thumbnail.png)
 
 Enable the complete Dimensional Engineering suite in a single install.
 
