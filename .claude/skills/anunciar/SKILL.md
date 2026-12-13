@@ -1,7 +1,6 @@
 ---
 name: anunciar
-description: Redacta un anuncio en #announcements del Discord de 5Dim con lo publicado desde el ultimo anuncio, a partir de los changelogs. Solo envia tras el OK explicito del usuario con el texto exacto. Usar cuando el usuario pida anunciar una version o novedades.
-disable-model-invocation: true
+description: Redacta un anuncio en #announcements del Discord de 5Dim con lo publicado desde el ultimo anuncio, a partir de los changelogs. Solo envia tras el OK explicito del usuario con el texto exacto. Usar cuando el usuario pida anunciar una version o novedades. Si la lanzas por iniciativa propia (por ejemplo tras publicar), pregunta antes al usuario si quiere el anuncio.
 ---
 
 # Anunciar novedades en Discord
