@@ -4,7 +4,7 @@
 
 Dimensional Engineering is a modular expansion for Factorio. Each module continues one part of the game past vanilla, up to tier 10: machines, belts, power, robots, trains, defenses, armor and the Space Age buildings. Install only the modules you want, or the whole suite.
 
-Formerly 5Dim's mod. Saves from 5Dim's mod carry over: machines, items, research and settings keep working under the new names.
+Formerly 5Dim's mod. Saves from 5Dim's mod carry over: machines, items and research keep working under the new names.
 
 - [Mod Portal](https://mods.factorio.com/user/McGuten)
 - [Discord](https://discord.gg/CTEMFd9)
