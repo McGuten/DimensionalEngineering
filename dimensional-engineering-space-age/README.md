@@ -1,4 +1,6 @@
-# Dimensional Engineering Mod - Space Age
+# Dimensional Engineering - Space Age
+
+![Dimensional Engineering - Space Age](thumbnail.png)
 
 Upgrade the full Space Age production chain, planet by planet.
 
