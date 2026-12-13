@@ -1,11 +1,12 @@
+local groupIcons = require("prototypes.item-group-icons")
+
 data:extend(
     {
         {
             type = "item-group",
             name = "logistic",
             order = "ge",
-            icon = "__dimensional-engineering-core__/graphics/icon/logistic.png",
-            icon_size = 64
+            icons = groupIcons("roboport", "logistic-robot", "construction-robot")
         },
         {
             type = "item-subgroup",

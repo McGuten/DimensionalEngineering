@@ -1,11 +1,12 @@
+local groupIcons = require("prototypes.item-group-icons")
+
 data:extend(
     {
         {
             type = "item-group",
             name = "intermediate",
             order = "gac",
-            icon = "__dimensional-engineering-core__/graphics/icon/intermediate.png",
-            icon_size = 64
+            icons = groupIcons("automation-science-pack", "electronic-circuit", "iron-gear-wheel")
         },
         {
             type = "item-subgroup",

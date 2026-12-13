@@ -1,11 +1,12 @@
+local groupIcons = require("prototypes.item-group-icons")
+
 data:extend(
     {
         {
             type = "item-group",
             name = "mining",
             order = "ga",
-            icon = "__dimensional-engineering-core__/graphics/icon/mining.png",
-            icon_size = 64
+            icons = groupIcons("assembling-machine-3", "electric-mining-drill", "electric-furnace")
         },
         {
             type = "item-subgroup",

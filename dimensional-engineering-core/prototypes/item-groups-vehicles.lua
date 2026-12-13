@@ -1,11 +1,12 @@
+local groupIcons = require("prototypes.item-group-icons")
+
 data:extend(
     {
         {
             type = "item-group",
             name = "vehicles",
             order = "gy",
-            icon = "__dimensional-engineering-core__/graphics/icon/vehicles.png",
-            icon_size = 64
+            icons = groupIcons("tank", "car", "spidertron")
         },
         {
             type = "item-subgroup",

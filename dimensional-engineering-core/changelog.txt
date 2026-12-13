@@ -6,3 +6,5 @@ Date: 2026-12-13
       your saves carry over: machines, items and research keep working under the
       new names.
     - Mod settings go back to their default values.
+  Graphics:
+    - New crafting tab icons, made from the game's own items.

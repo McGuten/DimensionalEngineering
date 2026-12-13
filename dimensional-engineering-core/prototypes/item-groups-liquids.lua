@@ -1,11 +1,12 @@
+local groupIcons = require("prototypes.item-group-icons")
+
 data:extend(
     {
         {
             type = "item-group",
             name = "liquid",
             order = "gaa",
-            icon = "__dimensional-engineering-core__/graphics/icon/liquids.png",
-            icon_size = 64
+            icons = groupIcons("oil-refinery", "fluid/crude-oil", "pipe")
         },
         {
             type = "item-subgroup",

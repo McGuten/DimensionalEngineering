@@ -11,7 +11,7 @@ Core holds the shared parts of the suite: item groups, tier colours, the scaling
 - Dimensional Engineering crafting tabs that keep tiered machines, belts and turrets tidy.
 - Tier markers on icons and on placed buildings, so you can tell tiers apart at a glance (both optional).
 - The tier progression shared by every module: each tier is faster, stronger or bigger than the one before.
-- Your saves from 5Dim's mod carry over: machines, items, research and settings keep working under the new names.
+- Your saves from 5Dim's mod carry over: machines, items and research keep working under the new names.
 
 ## Settings
 

@@ -1,11 +1,12 @@
+local groupIcons = require("prototypes.item-group-icons")
+
 data:extend(
     {
         {
             type = "item-group",
             name = "defense",
             order = "gv",
-            icon = "__dimensional-engineering-core__/graphics/icon/defense.png",
-            icon_size = 64
+            icons = groupIcons("gun-turret", "laser-turret", "wall")
         },
         -- AMMUNITION FIRST
         {

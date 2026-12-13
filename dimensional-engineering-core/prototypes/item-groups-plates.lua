@@ -1,11 +1,12 @@
+local groupIcons = require("prototypes.item-group-icons")
+
 data:extend(
     {
         {
             type = "item-group",
             name = "plates",
             order = "gab",
-            icon = "__dimensional-engineering-core__/graphics/icon/plates.png",
-            icon_size = 64
+            icons = groupIcons("iron-plate", "iron-ore", "copper-plate")
         },
         {
             type = "item-subgroup",

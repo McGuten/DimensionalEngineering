@@ -1,11 +1,12 @@
+local groupIcons = require("prototypes.item-group-icons")
+
 data:extend(
     {
         {
             type = "item-group",
             name = "armor",
             order = "gw",
-            icon = "__dimensional-engineering-core__/graphics/icon/armor.png",
-            icon_size = 64
+            icons = groupIcons("power-armor-mk2", "exoskeleton-equipment", "energy-shield-equipment")
         },
         {
             type = "item-subgroup",
