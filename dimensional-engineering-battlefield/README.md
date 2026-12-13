@@ -1,37 +1,35 @@
 # Dimensional Engineering - Battlefield
 
-![Dimensional Engineering - Battlefield](thumbnail.png)
+<p align="center"><img src="../docs/images/modules/battlefield.jpg" alt="Dimensional Engineering - Battlefield" width="512"></p>
 
-Build defenses that keep up with a more dangerous world.
+Defenses that keep up with a more dangerous world.
 
-Dimensional Engineering Battlefield expands your military options with more tiers of turrets, walls, gates and radar support, giving your base a longer defensive progression than vanilla.
+Battlefield extends every part of base defense: turrets, walls, mines, radars, grenades, combat robots and artillery, plus new weapons and ammo.
 
 ## What This Mod Adds
 
-- 10 tiers of gun turrets.
-- 10 tiers of laser turrets.
-- Sniper variants for both ballistic and laser defense.
-- 10 tiers of tesla turrets and flamethrower turrets.
-- 10 tiers of mortar turrets and artillery (artillery wagons need dimensional-engineering-trains).
-- 10 tiers of walls, gates and radars.
-- Land mines for area denial.
-- A deeper defensive progression for longer saves.
+- Gun, laser, flamethrower and artillery turrets up to tier 10.
+- Long-range sniper versions of gun and laser turrets, tiers 1 to 10.
+- Tesla turrets and slow turrets, tiers 1 to 10.
+- Walls, gates, land mines and radars up to tier 10.
+- Grenades, cluster grenades, poison and slowdown capsules up to tier 10.
+- Defender, distractor and destroyer capsules up to tier 10.
+- A sniper rifle with normal, piercing and uranium magazines, and uranium shotgun shells.
+- Tungsten rifle and shotgun ammo and tungsten sniper magazines (Space Age).
+- Eight special artillery shells: acid, armor piercing, cluster, fragmentation, incendiary, nuclear, poison and shockwave.
 
-## Good Fit If You Want
+## Settings
 
-- Stronger perimeter defenses.
-- More military progression through the mid and late game.
-- Better tools to hold large bases against heavy attacks.
+- **Special turrets** (off by default): poison, acid, mortar, flare and robot deployer turrets.
+- **Special mines** (off by default): poison and acid mines.
 
 ## Requirements
 
 - Requires dimensional-engineering-core.
-- dimensional-engineering-trains is optional and enables the artillery wagon.
+- Optional: dimensional-engineering-trains adds artillery wagons.
 
-## Notes
+## Works Well With
 
-- Mod settings let you toggle the special mines and special turrets.
-- Pairs especially well with Dimensional Engineering Enemies if you want a tougher combat experience.
-- Ideal for players who enjoy fortified bases and long defensive lines.
+- Enemies, Equipment, Vehicles.
 
-Part of the Dimensional Engineering mod collection for Factorio.
+Part of the Dimensional Engineering mod collection for Factorio. Formerly 5Dim's mod.
