@@ -39,7 +39,7 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 PORTAL_API = "https://mods.factorio.com/api/mods"
 UPLOAD_API = "https://mods.factorio.com/api/v2/mods"
 NEW_MOD_LICENSE = "default_mit"
-NEW_MOD_SOURCE_URL = "https://github.com/McGuten/Factorio5DimMods"
+NEW_MOD_SOURCE_URL = "https://github.com/McGuten/DimensionalEngineering"
 
 ALWAYS_EXCLUDED_MODS = ("dimensional-engineering-dev",)
 
