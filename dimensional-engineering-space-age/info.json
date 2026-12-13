@@ -1,0 +1,15 @@
+{
+    "name": "dimensional-engineering-space-age",
+    "version": "2.1.0",
+    "factorio_version": "2.1",
+    "title": "Dimensional Engineering - Space Age",
+    "author": "5Dim",
+    "contact": "https://github.com/McGuten/Factorio5DimMods/issues",
+    "homepage": "https://mods.factorio.com/user/McGuten",
+    "description": "Upgrade the full Space Age production chain.\n\rAdds more tiers of planetary and orbital machinery across Vulcanus, Gleba, Fulgora, Aquilo and space platforms.\n\rRequires Space Age, Quality and dimensional-engineering-core.\n\rFormerly 5Dim's mod.",
+    "dependencies": [
+        "dimensional-engineering-core >= 2.1.0",
+        "space-age >= 2.0.0",
+        "quality >= 2.0.0"
+    ]
+}
