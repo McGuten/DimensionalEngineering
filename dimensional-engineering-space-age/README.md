@@ -1,75 +1,52 @@
 # Dimensional Engineering - Space Age
 
-![Dimensional Engineering - Space Age](thumbnail.png)
+<p align="center"><img src="../docs/images/modules/space-age.jpg" alt="Dimensional Engineering - Space Age" width="512"></p>
 
-Upgrade the full Space Age production chain, planet by planet.
+Upgrade the Space Age buildings, planet by planet.
 
-Dimensional Engineering Space Age extends planetary and orbital machinery across every Space Age location, so DLC progression keeps growing into the late game. Each planet gets more tiers of its signature buildings, with stronger materials and higher throughput as you climb the tier ladder.
+Space Age continues the buildings of every planet and of space platforms up to tier 10.
 
-## What This Mod Adds, By Planet
+## What This Mod Adds
 
 ### Vulcanus
 
-The volcanic foundry world. Extra tiers for its metallurgy and heavy mining chain:
-
-- More tiers of foundries for molten metal casting.
-- More tiers of big mining drills for large-scale ore extraction.
+- Foundries and big mining drills.
 
 ### Gleba
 
-The organic, agricultural world. Extra tiers for its biological production chain:
-
-- More tiers of biochambers for organic processing.
-- More tiers of agricultural towers for crop farming.
-- More tiers of captive biter spawners for biological resources.
-- More tiers of biolabs for Gleba-based research.
+- Biochambers, agricultural towers, captive biter spawners and biolabs.
 
 ### Fulgora
 
-The ruined, lightning-powered world. Extra tiers for its electromagnetic and scrap chain:
-
-- More tiers of electromagnetic plants for advanced electronics.
-- More tiers of recyclers for scrap reprocessing.
-- More tiers of lightning rods and lightning collectors for storm power.
+- Electromagnetic plants, recyclers, lightning rods and lightning collectors.
 
 ### Aquilo
 
-The frozen, late-game world. Extra tiers for its cryogenic and heat chain:
+- Cryogenic plants, heating towers, fusion reactors and fusion generators.
 
-- More tiers of cryogenic plants for cold-temperature chemistry.
-- More tiers of heating towers for keeping machinery running.
+### Space platforms
 
-### Space platforms and orbit
+- Asteroid collectors, crushers, thrusters and cargo bays.
 
-The orbital logistics layer that connects every planet. Extra tiers for platform infrastructure:
+### Nauvis and logistics
 
-- More tiers of cargo bays and cargo landing pads for orbital storage and delivery.
-- More tiers of asteroid collectors and crushers for asteroid mining.
-- More tiers of thrusters for faster platform travel.
+- Rocket silos, cargo landing pads and their unloading bays.
 
-### Cross-planet endgame tech
+### Personal gear
 
-Late-game systems that span the whole Space Age progression:
+- Mech armor and portable fusion reactors.
 
-- More tiers of fusion reactor buildings and fusion generators.
-- More tiers of fusion equipment and mech armor for personal endgame loadouts.
+## Settings
 
-## Good Fit If You Want
-
-- A longer Space Age progression.
-- Stronger late-game planet and platform production.
-- More room to scale a full DLC factory beyond vanilla limits.
+- Spoilage time multiplier (in Core's settings).
 
 ## Requirements
 
 - Requires dimensional-engineering-core.
-- Requires the Space Age DLC.
-- Requires Quality support used by the module setup.
+- Space Age and Quality.
 
-## Notes
+## Works Well With
 
-- Adds a spoilage time multiplier setting (in dimensional-engineering-core) to tune how fast perishable items spoil.
-- Designed for players who are fully committed to a Space Age run.
-- One of the best late-game expansion modules in the Dimensional Engineering suite.
+- Quality, Yeters, Energy.
 
-Part of the Dimensional Engineering mod collection for Factorio.
+Part of the Dimensional Engineering mod collection for Factorio. Formerly 5Dim's mod.
