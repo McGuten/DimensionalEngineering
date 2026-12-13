@@ -138,7 +138,6 @@ local function generateBossWorm(wormType)
                 }
             }
         },
-        build_base_evolution_requirement = stats.evolution,
         autoplace = enemy_autoplace.enemy_worm_autoplace("enemy_autoplace_base(10, 8)"),
         call_for_help_radius = 100,
         spawn_decorations_on_expansion = true,

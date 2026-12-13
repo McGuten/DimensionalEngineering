@@ -179,7 +179,6 @@ local function generateTieredWorm(wormType, tier, typeName)
                 }
             }
         },
-        build_base_evolution_requirement = tierData.evolution,
         -- Use intelligent autoplace: distance_factor from type + tier offset
         -- This makes stronger worm types AND higher tiers spawn farther
         autoplace = enemy_autoplace.enemy_worm_autoplace(SpawnerConfig.buildAutoplaceExpression(typeName, "worm")),

@@ -1,4 +1,11 @@
 ---------------------------------------------------------------------------------------------------
+Version: 2.1.1
+Date: 2026-12-13
+  Changes:
+    - Worms no longer carry a setting that Factorio 2.1 dropped. Nothing
+      changes in your game: which worms expanding nests build is now
+      decided by the game itself.
+---------------------------------------------------------------------------------------------------
 Version: 2.1.0
 Date: 2026-07-06
   Major Features:

@@ -179,7 +179,6 @@ local function generateNormalWorm(tier)
                 }
             }
         },
-        build_base_evolution_requirement = tierData.evolution,
         autoplace = enemy_autoplace.enemy_worm_autoplace("enemy_autoplace_base(" .. tier .. ", " .. math.floor(tier / 2 + 1) .. ")"),
         call_for_help_radius = 40 + (tier * 4),
         spawn_decorations_on_expansion = true,
