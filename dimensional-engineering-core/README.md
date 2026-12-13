@@ -1,33 +1,33 @@
 # Dimensional Engineering - Core
 
-![Dimensional Engineering - Core](thumbnail.png)
+<p align="center"><img src="../docs/images/modules/core.jpg" alt="Dimensional Engineering - Core" width="512"></p>
 
-Start every Dimensional Engineering setup on a clean, organized foundation.
+The base every Dimensional Engineering module builds on.
 
-Dimensional Engineering Core is the required base for the whole suite, adding shared systems and cleaner item organization so every other Dimensional Engineering module fits together more smoothly.
+Core holds the shared parts of the suite: item groups, tier colours, the scaling rules every module follows and the game settings that tune them. On its own it adds almost nothing to build; install it together with the modules you want.
 
 ## What This Mod Adds
 
-- The required shared base for all Dimensional Engineering modules.
-- Cleaner item groups and subgroups across logistics, production, combat, power and transport.
-- A consistent tiered progression framework used by the rest of the suite.
-- Support for modern Dimensional Engineering setups, including optional Space Age integration.
+- Dimensional Engineering crafting tabs that keep tiered machines, belts and turrets tidy.
+- Tier markers on icons and on placed buildings, so you can tell tiers apart at a glance (both optional).
+- The tier progression shared by every module: each tier is faster, stronger or bigger than the one before.
+- Your saves from 5Dim's mod carry over: machines, items, research and settings keep working under the new names.
 
-## Good Fit If You Want
+## Settings
 
-- To use any other Dimensional Engineering module.
-- A cleaner and more organized crafting interface.
-- A modular way to expand Factorio without installing one giant overhaul.
+- **Progression:** how much work speed, energy use, recipe cost and research cost grow per tier, and whether tier 10 gets extra module slots.
+- **Costs:** global recipe cost and crafting time multipliers.
+- **Quality of life:** inventory size, stack sizes, reach, mining speed, light radius, infinite ores, smaller tree hitboxes, starting items and equipment, and starting with train or robot research.
+- **Player:** health and healing.
+- **Enemies:** health, healing and spawner health multipliers.
+- **Space Age:** spoilage time multiplier and how much Space Age materials and science are used in recipes.
 
 ## Requirements
 
-- Required by all other Dimensional Engineering mods.
-- Uses base Factorio.
-- Space Age support is available when the DLC is installed.
+- Base Factorio. Space Age is supported when installed.
 
 ## Notes
 
-- Install this first if you are building a Dimensional Engineering mod list.
-- Most player-facing content comes from companion modules such as Automation, Transport, Energy or Battlefield.
+- Every other Dimensional Engineering module needs Core. The [Modpack](../dimensional-engineering-modpack/) installs the whole suite in one step.
 
-Part of the Dimensional Engineering mod collection for Factorio.
+Part of the Dimensional Engineering mod collection for Factorio. Formerly 5Dim's mod.
