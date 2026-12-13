@@ -1,4 +1,11 @@
 ---------------------------------------------------------------------------------------------------
+Version: 2.1.4
+Date: 2026-12-13
+  Changes:
+    - Removed a leftover setting from the Aquilo ammoniacal solution
+      separation recipe that Factorio 2.1 no longer uses. No change in
+      your game.
+---------------------------------------------------------------------------------------------------
 Version: 2.1.3
 Date: 2026-12-09
   Changes:
