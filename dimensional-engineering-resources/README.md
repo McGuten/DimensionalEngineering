@@ -1,4 +1,6 @@
-# Dimensional Engineering Mod - Resources
+# Dimensional Engineering - Resources
+
+![Dimensional Engineering - Resources](thumbnail.png)
 
 Process ore faster and get more value out of every mining patch.
 
