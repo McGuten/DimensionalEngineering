@@ -1,0 +1,13 @@
+{
+    "name": "dimensional-engineering-resources",
+    "version": "2.1.0",
+    "factorio_version": "2.1",
+    "title": "Dimensional Engineering - Resources",
+    "author": "5Dim",
+    "contact": "https://github.com/McGuten/Factorio5DimMods/issues",
+    "homepage": "https://mods.factorio.com/user/McGuten",
+    "description": "Process ore faster and get more value out of every patch.\n\rAdds stronger furnaces, mashers and dust chains for deeper ore processing and higher industrial throughput.\n\rRequires dimensional-engineering-core.\n\rFormerly 5Dim's mod.",
+    "dependencies": [
+        "dimensional-engineering-core >= 2.1.0"
+    ]
+}
