@@ -1,0 +1,13 @@
+{
+    "name": "dimensional-engineering-enemies",
+    "version": "2.1.0",
+    "factorio_version": "2.1",
+    "title": "Dimensional Engineering - Enemies",
+    "author": "5Dim",
+    "contact": "https://github.com/McGuten/Factorio5DimMods/issues",
+    "homepage": "https://mods.factorio.com/user/McGuten",
+    "description": "Turn biters into a real long-term threat.\n\rAdds stronger enemy variants and heavier combat pressure across the whole game.\n\rRecommended for experienced players.\n\rFormerly 5Dim's mod.",
+    "dependencies": [
+        "dimensional-engineering-core >= 2.1.0"
+    ]
+}
