@@ -4,7 +4,7 @@ data:extend({
     {
         type = "item",
         name = "dimensional-engineering-copper-dust",
-        icons = DustCommon.make_dust_icons("__base__/graphics/icons/copper-ore.png", DustCommon.tints.copper),
+        icons = DustCommon.make_dust_pile_icons(DustCommon.tints.copper),
         subgroup = "plates-dust",
         order = "b",
         stack_size = 200
@@ -33,7 +33,7 @@ data:extend({
         categories = { "mashering" },
         energy_required = 3.2,
         allow_productivity = true,
-        icons = DustCommon.make_dust_icons("__base__/graphics/icons/copper-ore.png", DustCommon.tints.copper),
+        icons = DustCommon.make_dust_pile_icons(DustCommon.tints.copper),
         ingredients = {
             { type = "item", name = "copper-ore", amount = 1 }
         },

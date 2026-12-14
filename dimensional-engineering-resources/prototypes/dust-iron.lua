@@ -4,7 +4,7 @@ data:extend({
     {
         type = "item",
         name = "dimensional-engineering-iron-dust",
-        icons = DustCommon.make_dust_icons("__base__/graphics/icons/iron-ore.png", DustCommon.tints.iron),
+        icons = DustCommon.make_dust_pile_icons(DustCommon.tints.iron),
         subgroup = "plates-dust",
         order = "a",
         stack_size = 200
@@ -33,7 +33,7 @@ data:extend({
         categories = { "mashering" },
         energy_required = 3.2,
         allow_productivity = true,
-        icons = DustCommon.make_dust_icons("__base__/graphics/icons/iron-ore.png", DustCommon.tints.iron),
+        icons = DustCommon.make_dust_pile_icons(DustCommon.tints.iron),
         ingredients = {
             { type = "item", name = "iron-ore", amount = 1 }
         },

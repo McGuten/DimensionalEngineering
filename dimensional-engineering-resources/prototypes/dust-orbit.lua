@@ -40,7 +40,7 @@ data:extend({
     {
         type = "item",
         name = "dimensional-engineering-metallic-asteroid-dust",
-        icons = DustCommon.make_dust_icons("__space-age__/graphics/icons/metallic-asteroid-chunk.png", asteroidTints.metallic),
+        icons = DustCommon.make_dust_pile_icons(asteroidTints.metallic),
         subgroup = "orbit-resources",
         order = "a[metallic-asteroid-dust]",
         stack_size = 200
@@ -48,7 +48,7 @@ data:extend({
     {
         type = "item",
         name = "dimensional-engineering-carbonic-asteroid-dust",
-        icons = DustCommon.make_dust_icons("__space-age__/graphics/icons/carbonic-asteroid-chunk.png", asteroidTints.carbonic),
+        icons = DustCommon.make_dust_pile_icons(asteroidTints.carbonic),
         subgroup = "orbit-resources",
         order = "b[carbonic-asteroid-dust]",
         stack_size = 200
@@ -56,7 +56,7 @@ data:extend({
     {
         type = "item",
         name = "dimensional-engineering-oxide-asteroid-dust",
-        icons = DustCommon.make_dust_icons("__space-age__/graphics/icons/oxide-asteroid-chunk.png", asteroidTints.oxide),
+        icons = DustCommon.make_dust_pile_icons(asteroidTints.oxide),
         subgroup = "orbit-resources",
         order = "c[oxide-asteroid-dust]",
         stack_size = 200

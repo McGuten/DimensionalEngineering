@@ -8,7 +8,7 @@ data:extend({
     {
         type = "item",
         name = "dimensional-engineering-tungsten-dust",
-        icons = DustCommon.make_dust_icons("__space-age__/graphics/icons/tungsten-ore.png", DustCommon.tints.tungsten),
+        icons = DustCommon.make_dust_pile_icons(DustCommon.tints.tungsten),
         subgroup = "plates-dust",
         order = "k",
         stack_size = 200
@@ -19,7 +19,7 @@ data:extend({
         enabled = false,
         subgroup = "vulcanus-metallurgy-tungsten",
         order = "c[tungsten]-b[dimensional-engineering-tungsten-dust]",
-        icons = DustCommon.make_dust_icons("__space-age__/graphics/icons/tungsten-ore.png", DustCommon.tints.tungsten),
+        icons = DustCommon.make_dust_pile_icons(DustCommon.tints.tungsten),
         categories = { "mashering" },
         energy_required = 3.2,
         allow_productivity = true,

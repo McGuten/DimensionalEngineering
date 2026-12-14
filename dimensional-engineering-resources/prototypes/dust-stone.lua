@@ -4,7 +4,7 @@ data:extend({
     {
         type = "item",
         name = "dimensional-engineering-stone-dust",
-        icons = DustCommon.make_dust_icons("__base__/graphics/icons/stone.png", DustCommon.tints.stone),
+        icons = DustCommon.make_dust_pile_icons(DustCommon.tints.stone),
         subgroup = "plates-dust",
         order = "c",
         stack_size = 200
@@ -18,7 +18,7 @@ data:extend({
         order = "a-a[stone-brick]-a[dimensional-engineering-stone-dust]",
         energy_required = 3.2,
         allow_productivity = true,
-        icons = DustCommon.make_dust_icons("__base__/graphics/icons/stone.png", DustCommon.tints.stone),
+        icons = DustCommon.make_dust_pile_icons(DustCommon.tints.stone),
         ingredients = {
             { type = "item", name = "stone", amount = 1 }
         },

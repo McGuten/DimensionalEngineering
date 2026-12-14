@@ -8,7 +8,7 @@ data:extend({
     {
         type = "item",
         name = "dimensional-engineering-calcite-dust",
-        icons = DustCommon.make_dust_icons("__space-age__/graphics/icons/calcite.png", DustCommon.tints.calcite),
+        icons = DustCommon.make_dust_pile_icons(DustCommon.tints.calcite),
         subgroup = "plates-dust",
         order = "n",
         stack_size = 200
@@ -19,7 +19,7 @@ data:extend({
         enabled = false,
         subgroup = "vulcanus-metallurgy-tungsten",
         order = "a[melting]-b[dimensional-engineering-calcite-dust]",
-        icons = DustCommon.make_dust_icons("__space-age__/graphics/icons/calcite.png", DustCommon.tints.calcite),
+        icons = DustCommon.make_dust_pile_icons(DustCommon.tints.calcite),
         categories = { "mashering" },
         energy_required = 3.2,
         allow_productivity = true,

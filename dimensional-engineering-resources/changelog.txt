@@ -1,4 +1,14 @@
 ---------------------------------------------------------------------------------------------------
+Version: 2.1.1
+Date: 2026-12-14
+  Graphics:
+    - Mashers have a new look: you can see the rollers turning in the hopper and a
+      status light blinking while they work. Each tier keeps its own colour on the
+      panels.
+    - New masher icons to match.
+    - Dusts now look like a pile of dust in the colour of their material, instead of
+      the ore with a small grey pile on top.
+---------------------------------------------------------------------------------------------------
 Version: 2.1.0
 Date: 2026-12-14
   Info:

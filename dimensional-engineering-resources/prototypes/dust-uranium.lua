@@ -4,7 +4,7 @@ data:extend({
     {
         type = "item",
         name = "dimensional-engineering-uranium-dust",
-        icons = DustCommon.make_dust_icons("__base__/graphics/icons/uranium-ore.png", DustCommon.tints.uranium),
+        icons = DustCommon.make_dust_pile_icons(DustCommon.tints.uranium),
         subgroup = "plates-dust",
         order = "e",
         stack_size = 200
@@ -18,7 +18,7 @@ data:extend({
         order = "a[uranium-processing]-a[dimensional-engineering-uranium-dust]",
         energy_required = 3.2,
         allow_productivity = true,
-        icons = DustCommon.make_dust_icons("__base__/graphics/icons/uranium-ore.png", DustCommon.tints.uranium),
+        icons = DustCommon.make_dust_pile_icons(DustCommon.tints.uranium),
         ingredients = {
             { type = "item", name = "uranium-ore", amount = 1 }
         },

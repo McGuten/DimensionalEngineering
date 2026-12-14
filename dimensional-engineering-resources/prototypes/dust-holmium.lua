@@ -8,7 +8,7 @@ data:extend({
     {
         type = "item",
         name = "dimensional-engineering-holmium-dust",
-        icons = DustCommon.make_dust_icons("__space-age__/graphics/icons/holmium-ore.png", DustCommon.tints.holmium),
+        icons = DustCommon.make_dust_pile_icons(DustCommon.tints.holmium),
         subgroup = "plates-dust",
         order = "m",
         stack_size = 200
@@ -19,7 +19,7 @@ data:extend({
         enabled = false,
         subgroup = "fulgora-resources",
         order = "b[holmium]-b[dimensional-engineering-holmium-dust]",
-        icons = DustCommon.make_dust_icons("__space-age__/graphics/icons/holmium-ore.png", DustCommon.tints.holmium),
+        icons = DustCommon.make_dust_pile_icons(DustCommon.tints.holmium),
         categories = { "mashering" },
         energy_required = 3.2,
         allow_productivity = true,

@@ -4,7 +4,7 @@ data:extend({
     {
         type = "item",
         name = "dimensional-engineering-coal-dust",
-        icons = DustCommon.make_dust_icons("__base__/graphics/icons/coal.png", DustCommon.tints.coal),
+        icons = DustCommon.make_dust_pile_icons(DustCommon.tints.coal),
         subgroup = "plates-dust",
         order = "d",
         stack_size = 200
@@ -32,7 +32,7 @@ data:extend({
         order = "b[coal]-a[dimensional-engineering-coal-dust]",
         energy_required = 3.2,
         allow_productivity = true,
-        icons = DustCommon.make_dust_icons("__base__/graphics/icons/coal.png", DustCommon.tints.coal),
+        icons = DustCommon.make_dust_pile_icons(DustCommon.tints.coal),
         ingredients = {
             { type = "item", name = "coal", amount = 1 }
         },
