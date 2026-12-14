@@ -41,6 +41,16 @@ function genAccumulators(inputs)
     entity.energy_source.output_flow_limit = inputs.energyUsage .. "kW"
     entity.fast_replaceable_group = "accumulator"
 
+    -- Otros mods (Bob's Power) cambian el dibujo del acumulador vanilla por uno
+    -- de otro tamano. Nuestros PNG siguen las medidas vanilla, asi que los
+    -- graficos se rehacen con las funciones de base en vez de heredarlos; y el
+    -- nombre que ese mod le pone al vanilla tampoco es el nuestro.
+    entity.localised_name = nil
+    entity.localised_description = nil
+    entity.chargable_graphics.picture = accumulator_picture()
+    entity.chargable_graphics.charge_animation = accumulator_charge()
+    entity.chargable_graphics.discharge_animation = accumulator_discharge()
+
     -- Base
     entity.chargable_graphics.picture.layers[1].filename =
         "__dimensional-engineering-energy__/graphics/entities/accumulator/accumulator-" .. inputs.number .. ".png"
