@@ -1,3 +1,16 @@
+-- Our belt sheets (transport-belt-XX.png) are 32 frames per row with one arrow
+-- per tile, laid out like the express belt and without turbo's alternate frames.
+-- The entity we copy may come with another animation (the basic loader-1x1 and
+-- splitter use 16 frames): keeping its frame_count would play only half the arrow
+-- travel, so on some directions the arrow never shows outside the structure.
+local function useTierBeltSheet(beltAnimationSet, number)
+    local animationSet = beltAnimationSet.animation_set
+    animationSet.filename =
+        "__dimensional-engineering-transport__/graphics/entities/transport-belt/transport-belt-" .. number .. ".png"
+    animationSet.frame_count = 32
+    beltAnimationSet.alternate = false
+end
+
 function genTransportBelts(inputs)
     local recipeCategory = inputs.recipeCategory
     if not recipeCategory and inputs.liquids then
@@ -73,11 +86,7 @@ function genTransportBelts(inputs)
     end
 
     if inputs.number ~= "01" then
-        entityTransportBelt.belt_animation_set.animation_set.filename =
-            "__dimensional-engineering-transport__/graphics/entities/transport-belt/transport-belt-" .. inputs.number .. ".png"
-        if inputs.number == "04" and mods["space-age"] then
-            entityTransportBelt.belt_animation_set.alternate = false
-        end
+        useTierBeltSheet(entityTransportBelt.belt_animation_set, inputs.number)
     end
 
     data:extend({ entityTransportBelt, recipeTransportBelt, itemTransportBelt })
@@ -122,8 +131,7 @@ function genTransportBelts(inputs)
     entityUndergroundBelt.max_distance = 3 + tonumber(inputs.number) * 2
 
     if inputs.number ~= "01" then
-        entityUndergroundBelt.belt_animation_set.animation_set.filename =
-            "__dimensional-engineering-transport__/graphics/entities/transport-belt/transport-belt-" .. inputs.number .. ".png"
+        useTierBeltSheet(entityUndergroundBelt.belt_animation_set, inputs.number)
     end
 
     entityUndergroundBelt.structure.direction_in.sheet.filename =
@@ -179,8 +187,7 @@ function genTransportBelts(inputs)
     entityUndergroundBelt30.speed = inputs.speed
 
     if inputs.number ~= "01" then
-        entityUndergroundBelt30.belt_animation_set.animation_set.filename =
-            "__dimensional-engineering-transport__/graphics/entities/transport-belt/transport-belt-" .. inputs.number .. ".png"
+        useTierBeltSheet(entityUndergroundBelt30.belt_animation_set, inputs.number)
     end
 
     entityUndergroundBelt30.structure.direction_in.sheet.filename =
@@ -235,8 +242,7 @@ function genTransportBelts(inputs)
     entityUndergroundBelt50.speed = inputs.speed
 
     if inputs.number ~= "01" then
-        entityUndergroundBelt50.belt_animation_set.animation_set.filename =
-            "__dimensional-engineering-transport__/graphics/entities/transport-belt/transport-belt-" .. inputs.number .. ".png"
+        useTierBeltSheet(entityUndergroundBelt50.belt_animation_set, inputs.number)
     end
 
     entityUndergroundBelt50.structure.direction_in.sheet.filename =
@@ -287,8 +293,10 @@ function genTransportBelts(inputs)
     entitySplitter.minable.result = itemSplitter.name
     entitySplitter.speed = inputs.speed
 
-    entitySplitter.belt_animation_set.animation_set.filename =
-        "__dimensional-engineering-transport__/graphics/entities/transport-belt/transport-belt-" .. inputs.number .. ".png"
+    -- Tier 01 keeps the vanilla belt (two arrows per tile), like the belt itself.
+    if inputs.number ~= "01" then
+        useTierBeltSheet(entitySplitter.belt_animation_set, inputs.number)
+    end
 
     entitySplitter.structure.north.filename =
         "__dimensional-engineering-transport__/graphics/entities/splitter/splitter-north/splitter-north-" .. inputs.number .. ".png"
@@ -356,8 +364,7 @@ function genTransportBelts(inputs)
     entityLoader.hidden = false
 
     if inputs.number ~= "01" then
-        entityLoader.belt_animation_set.animation_set.filename =
-            "__dimensional-engineering-transport__/graphics/entities/transport-belt/transport-belt-" .. inputs.number .. ".png"
+        useTierBeltSheet(entityLoader.belt_animation_set, inputs.number)
     end
     if not mods["aai-loaders"] and not mods['vanilla-loaders-hd'] then
         entityLoader.structure.direction_in.sheet.filename =
@@ -415,8 +422,10 @@ function genTransportBelts(inputs)
         entityLoader1.circuit_wire_max_distance = circuitLoader.circuit_wire_max_distance
     end
 
-    entityLoader1.belt_animation_set.animation_set.filename =
-        "__dimensional-engineering-transport__/graphics/entities/transport-belt/transport-belt-" .. inputs.number .. ".png"
+    -- Tier 01 keeps the vanilla belt (two arrows per tile), like the belt itself.
+    if inputs.number ~= "01" then
+        useTierBeltSheet(entityLoader1.belt_animation_set, inputs.number)
+    end
 
     entityLoader1.structure.direction_in.sheet.filename =
         "__dimensional-engineering-transport__/graphics/entities/loader/loader-" .. inputs.number .. ".png"
