@@ -1,6 +1,6 @@
 {
     "name": "dimensional-engineering-compatibility",
-    "version": "2.1.3",
+    "version": "2.1.4",
     "factorio_version": "2.1",
     "title": "Dimensional Engineering - Compatibility",
     "author": "5Dim",
@@ -48,6 +48,7 @@
         "? Transport_Drones",
         "? Orbital Ion Cannon",
         "? modmash",
+        "? better_recycling",
         "(?) omnimatter_fluid",
         "(?) EditorExtensions",
         "(?) angelspetrochem",

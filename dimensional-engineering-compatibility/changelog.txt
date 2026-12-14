@@ -1,4 +1,10 @@
 ---------------------------------------------------------------------------------------------------
+Version: 2.1.4
+Date: 2026-12-14
+  Bugfixes:
+    - The game loads again with Better Recycling: the improved recyclers no longer try to give
+      back more than one power armor MK2 when recycling a tier 7 spidertron.
+---------------------------------------------------------------------------------------------------
 Version: 2.1.3
 Date: 2026-12-14
   Bugfixes:

@@ -158,3 +158,7 @@ end
 -- Ultima pasada: quita los enlaces de mejora hacia un tier Dimensional Engineering que
 -- otros mods heredan al copiar entidades y que Factorio rechazaria
 require("prototypes.upgrade-chain-guard")
+
+-- Recetas de reciclaje (better_recycling) que devolverian mas de un objeto que no
+-- se apila: Factorio no las acepta
+require("prototypes.non-stackable-results")
