@@ -78,7 +78,7 @@ If a module was added to an existing save and some recipes you already researche
 
 ## License
 
-Dimensional Engineering is licensed under [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/): you can share the mods as they are, with credit, but not sell them or publish modified copies. Translations and fixes are welcome as pull requests to this repository. Autofill is based on [Automated Fuel & Ammo](https://mods.factorio.com/mod/folk-fill) by folk, under CC BY-NC 4.0. Full text in [LICENSE](LICENSE).
+Dimensional Engineering is licensed under [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/): you can share the mods as they are, with credit, but not sell them or publish modified copies. Translations and fixes are welcome as pull requests to this repository. Autofill is based on [Automated Fuel & Ammo](https://mods.factorio.com/mod/folk-fill) by folk, under CC BY-NC 4.0. Full text in [LICENSE](LICENSE), copyright in [NOTICE](NOTICE).
 
 ## Play 5Dim
 
