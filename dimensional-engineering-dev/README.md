@@ -1,5 +1,7 @@
 # Dimensional Engineering Mod - Development Tools
 
+<p align="center"><img src="../docs/images/modules/dev.jpg" alt="Dimensional Engineering - Development Tools" width="512"></p>
+
 Internal testing tools for Dimensional Engineering development.
 
 Dimensional Engineering Development Tools is a development-only module for testing, debugging and inspecting Dimensional Engineering content while working on the suite.
