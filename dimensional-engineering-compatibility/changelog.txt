@@ -1,4 +1,12 @@
 ---------------------------------------------------------------------------------------------------
+Version: 2.1.1
+Date: 2026-12-14
+  Bugfixes:
+    - The game loads again with Bob's Power: Bob's electric poles no longer clash with the
+      Dimensional Engineering poles.
+    - The game loads again with Spidertron Enhancements and the Dimensional Engineering
+      spidertrons.
+---------------------------------------------------------------------------------------------------
 Version: 2.1.0
 Date: 2026-12-14
   Info:

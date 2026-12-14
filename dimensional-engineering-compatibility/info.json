@@ -1,6 +1,6 @@
 {
     "name": "dimensional-engineering-compatibility",
-    "version": "2.1.0",
+    "version": "2.1.1",
     "factorio_version": "2.1",
     "title": "Dimensional Engineering - Compatibility",
     "author": "5Dim",
@@ -30,6 +30,8 @@
         "? dimensional-engineering-modules",
         "? dimensional-engineering-nuclear",
         "? dimensional-engineering-transport",
+        "? dimensional-engineering-vehicles",
+        "? SpidertronEnhancements",
         "? omnilibrary",
         "? aai-industry",
         "? cargo-ships",

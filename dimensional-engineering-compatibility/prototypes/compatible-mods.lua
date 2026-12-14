@@ -90,9 +90,28 @@ if mods["bobpower"] and mods["dimensional-engineering-nuclear"] then
     follow_vanilla_group("boiler", "heat-exchanger")
 end
 if mods["bobpower"] and mods["dimensional-engineering-energy"] then
+    local bobPoles = {}
+    for name, _ in pairs(data.raw["electric-pole"]) do
+        if string.sub(name, 1, 4) == "bob-" then
+            table.insert(bobPoles, name)
+        end
+    end
+    drop_inherited_dimensional_upgrade("electric-pole", bobPoles)
     follow_vanilla_group("electric-pole", "medium-electric-pole")
     follow_vanilla_group("electric-pole", "big-electric-pole")
     follow_vanilla_group("electric-pole", "substation")
+end
+
+-- SpidertronEnhancements copia cada spidertron en una entidad "dummy" con otra
+-- caja de colision, y la copia conserva el next_upgrade hacia nuestro tier
+-- siguiente. Factorio exige la misma caja en toda la cadena: la copia no se
+-- coloca ni se mejora, asi que pierde el enlace.
+if mods["SpidertronEnhancements"] and mods["dimensional-engineering-vehicles"] then
+    for name, spider in pairs(data.raw["spider-vehicle"] or {}) do
+        if string.sub(name, 1, 30) == "spidertron-enhancements-dummy-" and spider.next_upgrade then
+            spider.next_upgrade = nil
+        end
+    end
 end
 if mods["bobtech"] and mods["dimensional-engineering-automation"] then
     local inputLab = "bob-advanced-logistic-science-pack"

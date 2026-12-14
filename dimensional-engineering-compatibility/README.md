@@ -12,6 +12,7 @@ Compatibility fits other popular mods into the Dimensional Engineering tabs and 
 - Needed with Bob's mods: without it, some modules don't load next to Bob's Power or Bob's Logistics.
 - With Space Exploration or Krastorio 2 (including Spaced Out), the higher tiers of furnaces, assemblers, labs, mining drills and beacons accept the same recipes, science packs and placement rules those mods add to the vanilla machine.
 - With Krastorio 2 and Nuclear, higher-tier reactors, heat exchangers and heat pipes scale from Krastorio 2's versions.
+- With Spidertron Enhancements and Vehicles, the game loads with both mods' spidertrons.
 
 ## Requirements
 
