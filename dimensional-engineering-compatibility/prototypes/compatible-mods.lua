@@ -113,6 +113,20 @@ if mods["SpidertronEnhancements"] and mods["dimensional-engineering-vehicles"] t
         end
     end
 end
+-- Creative Mod clona entidades vanilla (el propulsor de Space Age, por ejemplo)
+-- con su propio fast_replaceable_group, y el clon conserva el next_upgrade hacia
+-- nuestro tier 2. Factorio exige el mismo grupo en toda la cadena: las entidades
+-- creativas no se mejoran, asi que pierden el enlace.
+if mods["creative-mod"] then
+    for _, prototypes in pairs(data.raw) do
+        for name, entity in pairs(prototypes) do
+            if string.sub(name, 1, 13) == "creative-mod_" and type(entity.next_upgrade) == "string"
+                and string.sub(entity.next_upgrade, 1, 24) == "dimensional-engineering-" then
+                entity.next_upgrade = nil
+            end
+        end
+    end
+end
 if mods["bobtech"] and mods["dimensional-engineering-automation"] then
     local inputLab = "bob-advanced-logistic-science-pack"
     if data.raw.item[inputLab] then

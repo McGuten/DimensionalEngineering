@@ -13,6 +13,7 @@ Compatibility fits other popular mods into the Dimensional Engineering tabs and 
 - With Space Exploration or Krastorio 2 (including Spaced Out), the higher tiers of furnaces, assemblers, labs, mining drills and beacons accept the same recipes, science packs and placement rules those mods add to the vanilla machine.
 - With Krastorio 2 and Nuclear, higher-tier reactors, heat exchangers and heat pipes scale from Krastorio 2's versions.
 - With Spidertron Enhancements and Vehicles, the game loads with both mods' spidertrons.
+- With Creative Mod, the game loads with Space Age and the Dimensional Engineering thrusters.
 
 ## Requirements
 
