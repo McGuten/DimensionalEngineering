@@ -6,6 +6,7 @@ require("prototypes.pipe-ground-1-50")
 
 -- Transport belt
 require("prototypes.gen-transport-belt")
+require("prototypes.loader-graphics")
 
 -- Inserters
 require("prototypes.gen-inserter")

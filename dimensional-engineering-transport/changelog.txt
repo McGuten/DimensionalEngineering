@@ -1,4 +1,11 @@
 ---------------------------------------------------------------------------------------------------
+Version: 2.1.1
+Date: 2026-12-14
+  Graphics:
+    - New high resolution art for every loader.
+    - The 1x1 loader has its own one-tile look instead of a cut-down 2-tile loader.
+    - New icons for every loader; the 1x1 loader has its own.
+---------------------------------------------------------------------------------------------------
 Version: 2.1.0
 Date: 2026-12-14
   Info:
