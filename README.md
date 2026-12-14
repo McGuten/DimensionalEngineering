@@ -76,6 +76,10 @@ If a module was added to an existing save and some recipes you already researche
 2. Translate it into your language.
 3. Send it as a [pull request](https://github.com/McGuten/DimensionalEngineering/pulls).
 
+## License
+
+Dimensional Engineering is licensed under [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/): you can share the mods as they are, with credit, but not sell them or publish modified copies. Translations and fixes are welcome as pull requests to this repository. Autofill is based on [Automated Fuel & Ammo](https://mods.factorio.com/mod/folk-fill) by folk, under CC BY-NC 4.0. Full text in [LICENSE](LICENSE).
+
 ## Play 5Dim
 
 From the author of Dimensional Engineering: [5Dim](https://play5dim.com/c/mods-factorio) is a free massively multiplayer space strategy game for your browser and Android. Colonize planets, design your own ships and fight other players' fleets. No pay-to-win.
