@@ -1,3 +1,58 @@
+-- Arte propio del masher (no hereda nada del horno electrico). Los tamanos y
+-- shift salen de scripts/build-masher-sprites.py: si se regenera el arte, se
+-- copian de lo que imprime.
+local masherPath = "__dimensional-engineering-resources__/graphics/entities/masher/"
+
+local function masherAnimation(file, width, height, shift, extra)
+    local anim = {
+        filename = masherPath .. file,
+        priority = "high",
+        width = width,
+        height = height,
+        frame_count = 16,
+        line_length = 8,
+        animation_speed = 0.5,
+        shift = shift,
+        scale = 0.5,
+    }
+    for k, v in pairs(extra or {}) do anim[k] = v end
+    return anim
+end
+
+local function masherGraphics(number)
+    return {
+        animation = {
+            layers = {
+                {
+                    filename = masherPath .. "masher-" .. number .. ".png",
+                    priority = "high",
+                    width = 200,
+                    height = 221,
+                    shift = {0.0016, -0.1328},
+                    scale = 0.5,
+                },
+                {
+                    filename = masherPath .. "masher-shadow.png",
+                    priority = "high",
+                    width = 268,
+                    height = 221,
+                    shift = {0.5328, -0.1328},
+                    draw_as_shadow = true,
+                    scale = 0.5,
+                },
+            },
+        },
+        working_visualisations = {
+            { animation = masherAnimation("masher-rollers.png", 64, 34, {-0.0016, -1.0781}) },
+            {
+                fadeout = true,
+                animation = masherAnimation("masher-light.png", 29, 29, {0.6109, 0.2328},
+                    { draw_as_glow = true, blend_mode = "additive" }),
+            },
+        },
+    }
+end
+
 function genMasher(inputs)
     -- Copy electric furnace
     local item = table.deepcopy(data.raw.item["electric-furnace"])
@@ -31,12 +86,7 @@ function genMasher(inputs)
     entity.crafting_speed = inputs.craftingSpeed
     entity.module_slots = inputs.moduleSlots
     entity.energy_usage = inputs.energyUsage .. "kW"
-    entity.graphics_set.animation.layers[1].filename =
-        "__dimensional-engineering-resources__/graphics/entities/masher/masher-" .. inputs.number .. ".png"
-    entity.graphics_set.animation.layers[1].width = 160
-    entity.graphics_set.animation.layers[1].height = 160
-    entity.graphics_set.animation.layers[1].shift = {0, -0.421875}
-    entity.graphics_set.animation.layers[1].scale = 1
+    entity.graphics_set = masherGraphics(inputs.number)
     entity.crafting_categories = {"mashering"}
     -- The masher is a deepcopy of the electric furnace, which allows quality.
     -- Mashing only re-shapes raw ore into dust, so quality here is just noise and
