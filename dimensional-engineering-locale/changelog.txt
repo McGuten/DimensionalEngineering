@@ -7,3 +7,4 @@ Date: 2026-12-13
       new names.
   Locale:
     - Full Portuguese, Italian, Japanese, Polish and Ukrainian translations.
+    - French names on the planet Yeters now read naturally.
