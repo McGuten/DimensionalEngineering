@@ -1,4 +1,9 @@
 ---------------------------------------------------------------------------------------------------
+Version: 2.1.1
+Date: 2026-12-14
+  Bugfixes:
+    - The game loads again with Bob's Power: the accumulators no longer fail to load their graphics.
+---------------------------------------------------------------------------------------------------
 Version: 2.1.0
 Date: 2026-12-14
   Info:
