@@ -1,4 +1,10 @@
 ---------------------------------------------------------------------------------------------------
+Version: 2.1.1
+Date: 2026-12-14
+  Locale:
+    - The Quality module now shows the same name as the other modules in German, French,
+      Korean, Russian, Spanish and Chinese.
+---------------------------------------------------------------------------------------------------
 Version: 2.1.0
 Date: 2026-12-14
   Info:
