@@ -1,4 +1,11 @@
 ---------------------------------------------------------------------------------------------------
+Version: 2.1.3
+Date: 2026-12-14
+  Bugfixes:
+    - The game loads again with Editor Extensions, Omnimatter Fluid and other mods that copy
+      vanilla machines: their copies no longer try to upgrade into Dimensional Engineering tiers
+      that don't fit them.
+---------------------------------------------------------------------------------------------------
 Version: 2.1.2
 Date: 2026-12-14
   Bugfixes:

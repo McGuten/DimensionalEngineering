@@ -154,3 +154,7 @@ if mods["deadlock-beltboxes-loaders"] then
         require("prototypes.sort-deadlock-integrations")
     end
 end
+
+-- Ultima pasada: quita los enlaces de mejora hacia un tier Dimensional Engineering que
+-- otros mods heredan al copiar entidades y que Factorio rechazaria
+require("prototypes.upgrade-chain-guard")
