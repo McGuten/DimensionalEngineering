@@ -11,6 +11,11 @@ Locales carries the translations for the whole suite: items, buildings, research
 - Translations for every Dimensional Engineering module in one package.
 - Coverage depends on each language: untranslated text shows in English.
 
+## Languages
+
+- **Fully translated:** English, Spanish (es-ES), German, French, Italian, Portuguese (pt-PT), Polish, Ukrainian, Russian, Simplified Chinese, Japanese and Korean.
+- **Partly translated:** Hungarian (8%). Afrikaans, Arabic, Catalan, Czech, Danish, Dutch, Finnish, Greek, Hebrew, Norwegian, Romanian, Serbian, Swedish, Turkish and Vietnamese (2%, mostly settings).
+
 ## Requirements
 
 - Requires dimensional-engineering-core.
