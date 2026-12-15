@@ -93,6 +93,9 @@ function genRocketSilo(inputs)
         tech.icon = item.icon
         tech.icons = nil
         tech.icon_size = 64
+        -- Algunos mods (Muluna) cambian la tech vanilla a research_trigger y
+        -- borran `unit`; los tiers siempre se investigan con packs.
+        tech.unit = tech.unit or { time = 60 }
         tech.unit.count = inputs.tech.count
         tech.unit.ingredients = inputs.tech.packs
         tech.prerequisites = inputs.tech.prerequisites

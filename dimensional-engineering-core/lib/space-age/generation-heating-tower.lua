@@ -4,9 +4,13 @@ function genHeatingTower(inputs)
     local tierNumber = tonumber(inputs.number) or 1
     local tieredIcons = TierBadgeIcons.buildTieredIcons("__space-age__/graphics/icons/heating-tower.png", tierNumber, 64)
 
+    -- En el tier 1 (la torre vanilla) se conservan `icon` e `icon_size`:
+    -- con `icons` Factorio los ignora, pero otros mods (Muluna) leen su `.icon`.
     local function setPrototypeIcons(prototype)
-        prototype.icon = nil
-        prototype.icon_size = nil
+        if inputs.new then
+            prototype.icon = nil
+            prototype.icon_size = nil
+        end
         prototype.icons = table.deepcopy(tieredIcons)
     end
 
