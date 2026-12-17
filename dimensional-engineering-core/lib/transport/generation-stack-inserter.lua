@@ -1,7 +1,8 @@
 require("__dimensional-engineering-core__.lib.transport.generation-inserter")
 
 function genStackInserters(inputs)
-    if mods['space-age'] then
+    -- El insertador de pila vanilla lo trae Space Age o, sin el DLC, el mod stack-inserters.
+    if data.raw["inserter"][inputs.copyName] then
         local item = table.deepcopy(data.raw.item[inputs.copyName])
         local recipe = table.deepcopy(data.raw.recipe[inputs.copyName])
         local entity = table.deepcopy(data.raw["inserter"][inputs.copyName])
