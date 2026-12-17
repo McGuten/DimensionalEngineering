@@ -14,6 +14,7 @@ Compatibility fits other popular mods into the Dimensional Engineering tabs and 
 - With Krastorio 2 and Nuclear, higher-tier reactors, heat exchangers and heat pipes scale from Krastorio 2's versions.
 - With Spidertron Enhancements and Vehicles, the game loads with both mods' spidertrons.
 - With Creative Mod, the game loads with Space Age and the Dimensional Engineering thrusters.
+- With Disco Science, the higher-tier labs light up like the vanilla lab.
 
 ## Requirements
 

@@ -1,4 +1,10 @@
 ---------------------------------------------------------------------------------------------------
+Version: 2.1.5
+Date: 2026-12-17
+  Features:
+    - With Disco Science, Dimensional Engineering labs light up in the colours of
+      the science being researched, like the vanilla lab.
+---------------------------------------------------------------------------------------------------
 Version: 2.1.4
 Date: 2026-12-14
   Bugfixes:
