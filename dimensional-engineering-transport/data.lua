@@ -17,8 +17,8 @@ require("prototypes.gen-pump")
 --Changes
 require("prototypes.changes")
 
--- Stack inserters (Space Age only: the vanilla "stack-inserter" prototype this
--- generator extends does not exist without the DLC)
-if mods["space-age"] then
+-- Insertadores de pila: solo si existe el "stack-inserter" vanilla que amplia el
+-- generador. Lo trae Space Age o, sin el DLC, el mod stack-inserters.
+if data.raw["inserter"]["stack-inserter"] then
     require("prototypes.gen-stack-inserter")
 end

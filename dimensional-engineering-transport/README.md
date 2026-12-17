@@ -12,7 +12,7 @@ Transport continues belts, inserters, loaders and pipes past vanilla, so through
 - Long underground belts that reach 30 and 50 tiles.
 - Loaders and compact 1x1 loaders up to tier 10.
 - Inserters and bulk inserters up to tier 10.
-- Stack inserters up to tier 10 (Space Age).
+- Stack inserters up to tier 10 (Space Age, or the [Stack Inserters](https://mods.factorio.com/mod/stack-inserters) mod without Space Age).
 - Pumps up to tier 10, and longer underground pipes.
 
 ## Requirements
