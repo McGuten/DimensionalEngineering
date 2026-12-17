@@ -4,6 +4,9 @@ Date: 2026-12-17
   Changes:
     - Vanilla speed, efficiency, productivity and quality modules (levels 1 to 3)
       use their normal base game recipes again.
+  Bugfixes:
+    - Quality modules were ten times stronger than intended. They now go from 0.8%
+      at level 1 to 5.4% at level 10, with level 3 matching the base game.
 ---------------------------------------------------------------------------------------------------
 Version: 2.1.0
 Date: 2026-12-14
