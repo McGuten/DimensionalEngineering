@@ -143,10 +143,31 @@ if settings.startup["dimensional-engineering-long-reach"].value then
 end
 
 --Light
-if settings.startup["dimensional-engineering-light-radius"].value then
-    data.raw.character["character"].light = {
-        { minimum_darkness = 0.3, intensity = 0.9, size = settings.startup["dimensional-engineering-light-radius"].value }
-    }
+-- Solo se cambia la luz circular alrededor del personaje. El cono de la
+-- linterna (la luz "oriented") se conserva: sustituir la lista entera lo borraba.
+do
+    local character = data.raw.character["character"]
+    local radius = settings.startup["dimensional-engineering-light-radius"].value
+    local lights = character.light
+    if lights == nil then
+        lights = {}
+    elseif lights.type or lights.size or lights.picture then
+        lights = { lights }
+    end
+    local round = nil
+    for _, light in ipairs(lights) do
+        if light.type ~= "oriented" then
+            round = light
+            break
+        end
+    end
+    if not round then
+        round = { minimum_darkness = 0.3 }
+        table.insert(lights, 1, round)
+    end
+    round.intensity = 0.9
+    round.size = radius
+    character.light = lights
 end
 
 --Health

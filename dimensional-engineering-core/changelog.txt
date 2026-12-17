@@ -1,4 +1,10 @@
 ---------------------------------------------------------------------------------------------------
+Version: 2.1.4
+Date: 2026-12-17
+  Bugfixes:
+    - Your character's flashlight is back. The light radius setting now only changes
+      the glow around you and no longer removes the flashlight.
+---------------------------------------------------------------------------------------------------
 Version: 2.1.3
 Date: 2026-12-15
   Bugfixes:
