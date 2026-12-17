@@ -47,3 +47,34 @@ for _, pipe_type in pairs(PIPE_TYPES) do
         end
     end
 end
+
+-- Arrastrar cinta con el subterraneo largo (ajuste de inicio, apagado por defecto).
+--
+-- Factorio coloca al arrastrar el subterraneo que la cinta tiene en
+-- related_underground_belt. Con el ajuste, cada cinta vanilla o Dimensional
+-- Engineering pasa a usar el subterraneo de 50 casillas de su misma velocidad.
+if settings.startup["dimensional-engineering-belt-drag-long-underground"].value then
+    local LONG_PATTERN = "^dimensional%-engineering%-.*underground%-belt%-50%-%d%d$"
+    local VANILLA_BELTS = {
+        ["transport-belt"] = true,
+        ["fast-transport-belt"] = true,
+        ["express-transport-belt"] = true,
+        ["turbo-transport-belt"] = true
+    }
+    local longBySpeed = {}
+    for name, underground in pairs(data.raw["underground-belt"] or {}) do
+        if string.match(name, LONG_PATTERN) and underground.speed then
+            table.insert(longBySpeed, { speed = underground.speed, name = name })
+        end
+    end
+    for name, belt in pairs(data.raw["transport-belt"] or {}) do
+        if (VANILLA_BELTS[name] or string.sub(name, 1, 24) == "dimensional-engineering-") and belt.speed then
+            for _, long in ipairs(longBySpeed) do
+                if math.abs(long.speed - belt.speed) < 1e-6 then
+                    belt.related_underground_belt = long.name
+                    break
+                end
+            end
+        end
+    end
+end

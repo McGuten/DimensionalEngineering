@@ -4,6 +4,9 @@ Date: 2026-12-17
   Features:
     - With the Stack Inserters mod and no Space Age, you get the stack inserter
       tiers MK2 to MK10.
+    - New startup setting "Drag belts with long underground belts": when you drag
+      a belt across an obstacle, it places the 50-tile underground belt of the same
+      tier instead of the normal one. Off by default.
 ---------------------------------------------------------------------------------------------------
 Version: 2.1.2
 Date: 2026-12-14

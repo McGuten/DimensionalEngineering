@@ -15,6 +15,10 @@ Transport continues belts, inserters, loaders and pipes past vanilla, so through
 - Stack inserters up to tier 10 (Space Age, or the [Stack Inserters](https://mods.factorio.com/mod/stack-inserters) mod without Space Age).
 - Pumps up to tier 10, and longer underground pipes.
 
+## Settings
+
+- **Drag belts with long underground belts** (startup, off by default): dragging a belt across an obstacle places the 50-tile underground belt of the same tier.
+
 ## Requirements
 
 - Requires dimensional-engineering-core.
