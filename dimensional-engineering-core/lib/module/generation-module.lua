@@ -86,7 +86,11 @@ function genModules(inputs)
     recipeSpeed.ingredients = inputs.ingredients.speed
     recipeSpeed.energy_required = inputs.timeCraft
 
-    data:extend({ recipeSpeed, itemSpeed })
+    -- Los modulos vanilla (tiers 1-3) conservan su receta: solo se registra la propia.
+    if inputs.new then
+        data:extend({ recipeSpeed })
+    end
+    data:extend({ itemSpeed })
 
     -- Technology
     if inputs.new then
@@ -142,7 +146,11 @@ function genModules(inputs)
     recipeEffectivity.ingredients = inputs.ingredients.effectivity
     recipeEffectivity.energy_required = inputs.timeCraft
 
-    data:extend({ recipeEffectivity, itemEffectivity })
+    -- Los modulos vanilla (tiers 1-3) conservan su receta: solo se registra la propia.
+    if inputs.new then
+        data:extend({ recipeEffectivity })
+    end
+    data:extend({ itemEffectivity })
 
     -- Technology
     if inputs.new then
@@ -198,7 +206,11 @@ function genModules(inputs)
     recipeProductivity.ingredients = inputs.ingredients.productivity
     recipeProductivity.energy_required = inputs.timeCraft
 
-    data:extend({ recipeProductivity, itemProductivity })
+    -- Los modulos vanilla (tiers 1-3) conservan su receta: solo se registra la propia.
+    if inputs.new then
+        data:extend({ recipeProductivity })
+    end
+    data:extend({ itemProductivity })
 
     -- Technology
     if inputs.new then
@@ -255,7 +267,11 @@ function genModules(inputs)
         recipeQuality.ingredients = inputs.ingredients.quality
         recipeQuality.energy_required = inputs.timeCraft
 
-        data:extend({ recipeQuality, itemQuality })
+        -- Los modulos vanilla (tiers 1-3) conservan su receta: solo se registra la propia.
+        if inputs.new then
+            data:extend({ recipeQuality })
+        end
+        data:extend({ itemQuality })
 
         if inputs.new then
             -- Technology
