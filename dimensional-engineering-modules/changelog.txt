@@ -1,4 +1,10 @@
 ---------------------------------------------------------------------------------------------------
+Version: 2.1.1
+Date: 2026-12-17
+  Changes:
+    - Vanilla speed, efficiency, productivity and quality modules (levels 1 to 3)
+      use their normal base game recipes again.
+---------------------------------------------------------------------------------------------------
 Version: 2.1.0
 Date: 2026-12-14
   Info:
