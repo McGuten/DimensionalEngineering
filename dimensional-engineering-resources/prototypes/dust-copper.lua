@@ -11,6 +11,7 @@ data:extend({
     },
     {
         type = "recipe",
+        auto_recycle = false,
         name = "dimensional-engineering-copper-plate",
         icon = "__base__/graphics/icons/copper-plate.png",
         icon_size = 64,
@@ -28,6 +29,7 @@ data:extend({
     },
     {
         type = "recipe",
+        auto_recycle = false,
         name = "dimensional-engineering-copper-dust",
         enabled = false,
         categories = { "mashering" },

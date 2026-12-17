@@ -25,6 +25,7 @@ data:extend({
     },
     {
         type = "recipe",
+        auto_recycle = false,
         name = "dimensional-engineering-coal-dust",
         enabled = false,
         categories = { "mashering" },
@@ -42,6 +43,7 @@ data:extend({
     },
     {
         type = "recipe",
+        auto_recycle = false,
         name = "dimensional-engineering-refined-coal",
         enabled = false,
         categories = { "chemistry" },

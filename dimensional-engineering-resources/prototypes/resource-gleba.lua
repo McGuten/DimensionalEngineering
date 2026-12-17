@@ -5,6 +5,7 @@ end
 data:extend({
     {
         type = "recipe",
+        auto_recycle = false,
         name = "dimensional-engineering-yumako-processing",
         allow_quality = false,
         icon = "__space-age__/graphics/icons/yumako-processing.png",
@@ -25,6 +26,7 @@ data:extend({
     },
     {
         type = "recipe",
+        auto_recycle = false,
         name = "dimensional-engineering-jellynut-processing",
         allow_quality = false,
         icon = "__space-age__/graphics/icons/jellynut-processing.png",

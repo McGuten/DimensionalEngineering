@@ -24,6 +24,7 @@ data:extend({
     },
     {
         type = "recipe",
+        auto_recycle = false,
         name = "dimensional-engineering-scrap-compact",
         enabled = false,
         subgroup = "fulgora-resources",

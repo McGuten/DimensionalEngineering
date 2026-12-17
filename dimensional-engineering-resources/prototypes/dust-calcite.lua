@@ -15,6 +15,7 @@ data:extend({
     },
     {
         type = "recipe",
+        auto_recycle = false,
         name = "dimensional-engineering-calcite-dust",
         enabled = false,
         subgroup = "vulcanus-metallurgy-tungsten",

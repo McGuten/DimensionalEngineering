@@ -11,6 +11,7 @@ data:extend({
     },
     {
         type = "recipe",
+        auto_recycle = false,
         name = "dimensional-engineering-uranium-dust",
         enabled = false,
         categories = { "mashering" },

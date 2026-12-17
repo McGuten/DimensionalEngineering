@@ -11,6 +11,7 @@ data:extend({
     },
     {
         type = "recipe",
+        auto_recycle = false,
         name = "dimensional-engineering-iron-plate",
         icon = "__base__/graphics/icons/iron-plate.png",
         icon_size = 64,
@@ -28,6 +29,7 @@ data:extend({
     },
     {
         type = "recipe",
+        auto_recycle = false,
         name = "dimensional-engineering-iron-dust",
         enabled = false,
         categories = { "mashering" },

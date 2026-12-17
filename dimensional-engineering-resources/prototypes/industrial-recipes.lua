@@ -2,6 +2,7 @@ data:extend(
     {
         {
             type = "recipe",
+            auto_recycle = false,
             name = "dimensional-engineering-iron-plate-industrial-dust",
             icon = "__base__/graphics/icons/iron-plate.png",
             icon_size = 64,
@@ -19,6 +20,7 @@ data:extend(
         },
         {
             type = "recipe",
+            auto_recycle = false,
             name = "dimensional-engineering-iron-plate-industrial",
             icon = "__base__/graphics/icons/iron-plate.png",
             icon_size = 64,
@@ -36,6 +38,7 @@ data:extend(
         },
         {
             type = "recipe",
+            auto_recycle = false,
             name = "dimensional-engineering-copper-plate-industrial-dust",
             icon = "__base__/graphics/icons/copper-plate.png",
             icon_size = 64,
@@ -53,6 +56,7 @@ data:extend(
         },
         {
             type = "recipe",
+            auto_recycle = false,
             name = "dimensional-engineering-copper-plate-industrial",
             icon = "__base__/graphics/icons/copper-plate.png",
             icon_size = 64,
@@ -70,6 +74,7 @@ data:extend(
         },
         {
             type = "recipe",
+            auto_recycle = false,
             name = "dimensional-engineering-steel-plate-industrial",
             icon = "__base__/graphics/icons/steel-plate.png",
             icon_size = 64,

@@ -15,6 +15,7 @@ data:extend({
     },
     {
         type = "recipe",
+        auto_recycle = false,
         name = "dimensional-engineering-tungsten-dust",
         enabled = false,
         subgroup = "vulcanus-metallurgy-tungsten",
@@ -32,6 +33,7 @@ data:extend({
     },
     {
         type = "recipe",
+        auto_recycle = false,
         name = "dimensional-engineering-tungsten-plate",
         icon = "__space-age__/graphics/icons/tungsten-plate.png",
         icon_size = 64,

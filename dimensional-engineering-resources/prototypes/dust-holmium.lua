@@ -15,6 +15,7 @@ data:extend({
     },
     {
         type = "recipe",
+        auto_recycle = false,
         name = "dimensional-engineering-holmium-dust",
         enabled = false,
         subgroup = "fulgora-resources",
@@ -32,6 +33,7 @@ data:extend({
     },
     {
         type = "recipe",
+        auto_recycle = false,
         name = "dimensional-engineering-holmium-solution",
         allow_quality = false,
         icon = "__space-age__/graphics/icons/fluid/holmium-solution.png",

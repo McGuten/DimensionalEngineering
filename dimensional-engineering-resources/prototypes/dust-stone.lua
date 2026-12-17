@@ -11,6 +11,7 @@ data:extend({
     },
     {
         type = "recipe",
+        auto_recycle = false,
         name = "dimensional-engineering-stone-dust",
         enabled = false,
         categories = { "mashering" },
@@ -28,6 +29,7 @@ data:extend({
     },
     {
         type = "recipe",
+        auto_recycle = false,
         name = "dimensional-engineering-stone-brick",
         icon = "__base__/graphics/icons/stone-brick.png",
         icon_size = 64,

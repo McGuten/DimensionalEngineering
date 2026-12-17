@@ -63,6 +63,7 @@ data:extend({
     },
     {
         type = "recipe",
+        auto_recycle = false,
         name = "dimensional-engineering-metallic-asteroid-mashing",
         enabled = false,
         categories = { "mashering" },
@@ -81,6 +82,7 @@ data:extend({
     },
     {
         type = "recipe",
+        auto_recycle = false,
         name = "dimensional-engineering-carbonic-asteroid-mashing",
         enabled = false,
         categories = { "mashering" },
@@ -99,6 +101,7 @@ data:extend({
     },
     {
         type = "recipe",
+        auto_recycle = false,
         name = "dimensional-engineering-oxide-asteroid-mashing",
         enabled = false,
         categories = { "mashering" },

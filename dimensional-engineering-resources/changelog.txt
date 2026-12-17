@@ -1,4 +1,11 @@
 ---------------------------------------------------------------------------------------------------
+Version: 2.1.2
+Date: 2026-12-17
+  Bugfixes:
+    - Recyclers no longer turn plates, steel, bricks and dusts back into dust or ore.
+      They now behave like in the base game: the item is recycled into itself.
+    - Compacted scrap recycles into its random loot again instead of plain scrap.
+---------------------------------------------------------------------------------------------------
 Version: 2.1.1
 Date: 2026-12-14
   Graphics:
