@@ -83,6 +83,10 @@ function genTransportBelts(inputs)
     entityTransportBelt.speed = inputs.speed
     if inputs.new then
         entityTransportBelt.related_underground_belt = "dimensional-engineering-underground-belt-" .. inputs.number
+    else
+        -- La turbo con Space Age se clona de la express (por el arte) y heredaria
+        -- el subterraneo express al arrastrar la cinta: cada tier usa el suyo.
+        entityTransportBelt.related_underground_belt = undergroundName
     end
 
     if inputs.number ~= "01" then

@@ -4,6 +4,8 @@ Date: 2026-12-17
   Bugfixes:
     - Your character's flashlight is back. The light radius setting now only changes
       the glow around you and no longer removes the flashlight.
+    - With Space Age, dragging a turbo belt across an obstacle places a turbo
+      underground belt again instead of an express one.
 ---------------------------------------------------------------------------------------------------
 Version: 2.1.3
 Date: 2026-12-15
