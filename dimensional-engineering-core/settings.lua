@@ -42,6 +42,13 @@ data:extend({
     },
     {
         type = "bool-setting",
+        name = "dimensional-engineering-vanilla-tier-icons",
+        order = "a-ac-a",
+        setting_type = "startup",
+        default_value = false
+    },
+    {
+        type = "bool-setting",
         name = "dimensional-engineering-icon-tier-overlay-black-background",
         order = "a-ad",
         setting_type = "startup",

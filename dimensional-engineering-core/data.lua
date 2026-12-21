@@ -11,6 +11,10 @@ end
 --Item group
 require("prototypes.vanilla-sort-snapshot")
 
+if settings.startup["dimensional-engineering-vanilla-tier-icons"].value then
+    require("prototypes.vanilla-icons-snapshot")
+end
+
 require("prototypes.item-groups-energy")
 require("prototypes.item-groups-logistic")
 require("prototypes.item-groups-mining")

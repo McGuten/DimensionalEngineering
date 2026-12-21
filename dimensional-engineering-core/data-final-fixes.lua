@@ -227,3 +227,9 @@ end
 if vanillaCraftingTabs then
     require("prototypes.vanilla-crafting-tabs")
 end
+
+-- Base game icons plus the tier badge instead of the recolored tier icons
+-- (startup setting, off by default)
+if settings.startup["dimensional-engineering-vanilla-tier-icons"].value then
+    require("prototypes.vanilla-tier-icons")
+end
