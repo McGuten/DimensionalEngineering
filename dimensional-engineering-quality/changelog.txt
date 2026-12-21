@@ -1,4 +1,15 @@
 ---------------------------------------------------------------------------------------------------
+Version: 2.1.1
+Date: 2026-12-21
+  Bugfixes:
+    - Mythic and higher quality big mining drills now use up the ore patch more
+      slowly than legendary ones, instead of as fast as normal ones. Each level
+      halves the ore used again.
+    - Mythic and higher quality beacons now use less power than legendary ones.
+    - Mythic and higher quality locomotives, wagons and biolabs now keep improving
+      past legendary: more locomotive power, higher top speed and fewer science
+      packs used.
+---------------------------------------------------------------------------------------------------
 Version: 2.1.0
 Date: 2026-12-14
   Info:

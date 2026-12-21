@@ -15,7 +15,12 @@
 --
 -- Vanilla qualities are only recoloured and re-iconed for visual consistency;
 -- their ids and levels are preserved. The new qualities use Factorio's default
--- effect multipliers (no manual overrides).
+-- effect multipliers, except the ones whose default would fall below legendary:
+--   * mining drill resource drain and beacon power usage keep halving per level
+--     from legendary's 1/6 (vanilla's linear 1/6 step would hit 0). Beacon power
+--     stops at cosmic's 1/96: eternal's 1/192 is under the engine's 0.01 minimum.
+--   * locomotive power, rolling stock speed and biolab science drain follow the
+--     vanilla per-level step (+0.2, +0.03 and -0.01 per level).
 -------------------------------------------------------------------------------
 
 local tierColors = require("__dimensional-engineering-core__.lib.tier-colors")
@@ -73,8 +78,17 @@ local newQualities = {
     { name = "dimensional-engineering-eternal",  level = 10, order = "j", color = { r = 1.0, g = 0.65, b = 0.0, a = 1 } },
 }
 
+-- Legendary sets drain and beacon power to 1/6; each new level halves the
+-- previous one. Beacon power stops at cosmic (index 4).
+local LEGENDARY_REDUCTION = 1 / 6
+local function halvedFromLegendary(index)
+    return LEGENDARY_REDUCTION / (2 ^ index)
+end
+local MIN_BEACON_POWER_MULTIPLIER = halvedFromLegendary(4)
+
 local qualityPrototypes = {}
-for _, entry in ipairs(newQualities) do
+for index, entry in ipairs(newQualities) do
+    local reduction = halvedFromLegendary(index)
     local color = entry.color or tierColors[entry.tier]
     qualityPrototypes[#qualityPrototypes + 1] = {
         type = "quality",
@@ -87,6 +101,11 @@ for _, entry in ipairs(newQualities) do
         icon_size = ICON_SIZE,
         next = entry.next,
         next_probability = entry.next and NEXT_PROBABILITY or nil,
+        mining_drill_resource_drain_multiplier = reduction,
+        beacon_power_usage_multiplier = math.max(reduction, MIN_BEACON_POWER_MULTIPLIER),
+        locomotive_power_multiplier = 1 + 0.2 * entry.level,
+        rolling_stock_max_speed_multiplier = 1 + 0.03 * entry.level,
+        science_pack_drain_multiplier = 1 - 0.01 * entry.level,
     }
 end
 
