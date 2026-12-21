@@ -1,4 +1,12 @@
 ---------------------------------------------------------------------------------------------------
+Version: 2.1.6
+Date: 2026-12-21
+  Bugfixes:
+    - With Warp Drive Machine, higher-tier oil refineries and chemical plants can be built on the
+      ship's black floor, and higher-tier centrifuges on the yellow floor, like the vanilla ones.
+      With Space Age, higher-tier foundries go on the orange floor and higher-tier rocket silos
+      follow the same rules as the vanilla silo.
+---------------------------------------------------------------------------------------------------
 Version: 2.1.5
 Date: 2026-12-17
   Features:

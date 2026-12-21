@@ -1,6 +1,6 @@
 {
     "name": "dimensional-engineering-compatibility",
-    "version": "2.1.5",
+    "version": "2.1.6",
     "factorio_version": "2.1",
     "title": "Dimensional Engineering - Compatibility",
     "author": "5Dim",
@@ -50,6 +50,7 @@
         "? modmash",
         "? better_recycling",
         "? DiscoScience",
+        "? Warp-Drive-Machine",
         "(?) omnimatter_fluid",
         "(?) EditorExtensions",
         "(?) angelspetrochem",

@@ -20,5 +20,41 @@ local function register_disco_science_labs()
     end
 end
 
-script.on_init(register_disco_science_labs)
-script.on_configuration_changed(register_disco_science_labs)
+-- Warp Drive Machine: cada suelo de la nave admite una lista de nombres o tipos
+-- de maquina, y lo que no conoce lo manda al suelo de los ensambladores (cian).
+-- Nuestros tiers son del mismo tipo que la maquina vanilla pero con otro nombre,
+-- asi que se registran en el suelo de su maquina base. WDM rehace sus listas al
+-- cambiar la configuracion; la dependencia opcional hace que esto corra despues.
+
+local WDM_PREFIX = "dimensional-engineering-"
+local WDM_TILE_COLOR_BY_BASE = {
+    ["oil-refinery"] = "black",
+    ["chemical-plant"] = "black",
+    ["centrifuge"] = "yellow",
+    ["foundry"] = "orange",
+    ["rocket-silo"] = "brown",
+}
+
+local function register_warp_drive_machine_buildings()
+    local interface = remote.interfaces["WDM"]
+    if not (interface and interface.add_building_to_tile_color) then
+        return
+    end
+    for name, _ in pairs(prototypes.entity) do
+        if string.sub(name, 1, #WDM_PREFIX) == WDM_PREFIX then
+            local base = string.match(string.sub(name, #WDM_PREFIX + 1), "^(.-)%-%d+$")
+            local color = base and WDM_TILE_COLOR_BY_BASE[base]
+            if color then
+                remote.call("WDM", "add_building_to_tile_color", color, name)
+            end
+        end
+    end
+end
+
+local function on_setup()
+    register_disco_science_labs()
+    register_warp_drive_machine_buildings()
+end
+
+script.on_init(on_setup)
+script.on_configuration_changed(on_setup)
