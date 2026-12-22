@@ -1,3 +1,7 @@
+-- The industrial furnace is built from two T10 electric furnaces, so it costs
+-- the same science packs as the T10 technology and a bit more research.
+local previousUnit = data.raw.technology["dimensional-engineering-advanced-material-processing-11"].unit
+
 data:extend(
     {
         {
@@ -26,14 +30,8 @@ data:extend(
                 "utility-science-pack"
             },
             unit = {
-                count = 1500,
-                ingredients = {
-                    {"automation-science-pack", 1},
-                    {"logistic-science-pack", 1},
-                    {"chemical-science-pack", 1},
-                    {"production-science-pack", 1},
-                    {"utility-science-pack", 1}
-                },
+                count = math.ceil(previousUnit.count * 1.3 / 10) * 10,
+                ingredients = table.deepcopy(previousUnit.ingredients),
                 time = 30
             },
             order = "c-c-b"

@@ -1,4 +1,11 @@
 ---------------------------------------------------------------------------------------------------
+Version: 2.1.3
+Date: 2026-12-22
+  Changes:
+    - The industrial furnace technology costs 3450 and uses the same science packs as
+      the level 10 electric furnace before it. It used to be cheaper than the step
+      before.
+---------------------------------------------------------------------------------------------------
 Version: 2.1.2
 Date: 2026-12-17
   Bugfixes:
