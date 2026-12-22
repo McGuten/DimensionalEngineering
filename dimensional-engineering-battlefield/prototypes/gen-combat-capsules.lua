@@ -351,8 +351,8 @@ local poisonBaseRadius = 11
 local poisonRadiusIncrement = 1          -- 11 → 20
 local poisonBaseDuration = 20 * 60       -- in ticks
 local poisonDurationIncrement = 5 * 60   -- 20s → 65s
-local poisonBaseRange = 15
-local poisonRangeIncrement = 2           -- 15 → 33
+local poisonBaseRange = 25               -- vanilla
+local poisonRangeIncrement = 1           -- 25 → 34
 
 local sounds = require("__base__.prototypes.entity.sounds")
 
@@ -426,17 +426,17 @@ end
 -------------------------------------------------------------------------------
 -- SLOWDOWN CAPSULES T2-T10
 -- Vanilla: radius 9, sticker lasts 30s, movement reduced to 25%
--- Scale: 50%→25% speed, larger radius and duration
+-- Scale: 25%→7% speed, larger radius and duration
 -------------------------------------------------------------------------------
 
 local slowdownBaseRadius = 9
 local slowdownRadiusIncrement = 2        -- 9 → 27 (x3 radius)
 local slowdownBaseDuration = 30 * 60     -- in ticks
 local slowdownDurationIncrement = 10 * 60 -- 30s → 120s (x4 duration)
-local slowdownBaseModifier = 0.50        -- 50% of normal speed (T1)
-local slowdownModifierDecrement = 0.028  -- 50% → 25% at T10
-local slowdownBaseRange = 15
-local slowdownRangeIncrement = 3         -- 15 → 42
+local slowdownBaseModifier = 0.25        -- 25% of normal speed (vanilla)
+local slowdownModifierDecrement = 0.02   -- 25% → 7% at T10
+local slowdownBaseRange = 25             -- vanilla
+local slowdownRangeIncrement = 2         -- 25 → 43
 
 for tier, config in pairs(tierConfig) do
     if not config.isVanilla then

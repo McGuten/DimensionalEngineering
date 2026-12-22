@@ -354,18 +354,18 @@ end
 
 -------------------------------------------------------------------------------
 -- DISTRACTOR T2-T10
--- Vanilla: 90 HP, 12 damage (electric), 3 robots per capsule, 25s life
--- Scale: x10 damage (12 → 120), x6 HP
+-- Vanilla: 180 HP, 15 range, 90s life, 3 robots per capsule
+-- Scale: x10 damage, x3 HP, x2.2 range
 -------------------------------------------------------------------------------
 
-local distractorBaseHealth = 90
-local distractorHealthIncrement = 50      -- 90 → 540 (x6)
+local distractorBaseHealth = 180
+local distractorHealthIncrement = 40      -- 180 → 540 (x3)
 local distractorBaseDamage = 12
 local distractorDamageIncrement = 12      -- 12 → 120 (x10)
-local distractorBaseRange = 12
+local distractorBaseRange = 15
 local distractorRangeIncrement = 2
-local distractorBaseLife = 25 * 60
-local distractorLifeIncrement = 10 * 60
+local distractorBaseLife = 90 * 60
+local distractorLifeIncrement = 3 * 60    -- 90s → 117s
 
 for tier, config in pairs(tierConfig) do
     if not config.isVanilla then
@@ -383,6 +383,8 @@ for tier, config in pairs(tierConfig) do
         robot.max_health = health
         robot.time_to_live = lifeTime
         robot.attack_parameters.range = range
+        -- The beam does fixed damage, so tiers scale through the modifier
+        robot.attack_parameters.damage_modifier = (robot.attack_parameters.damage_modifier or 1) * damage / distractorBaseDamage
         robot.attack_parameters.ammo_type = {
             type = "beam",
             action = {

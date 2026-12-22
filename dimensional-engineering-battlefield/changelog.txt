@@ -1,4 +1,15 @@
 ---------------------------------------------------------------------------------------------------
+Version: 2.1.1
+Date: 2026-12-21
+  Changes:
+    - Distractors from tier 2 up have more health and last longer than the base game
+      one. Lower tiers used to be worse than it.
+    - Poison and slowdown capsules from tier 2 up reach further than the base game
+      ones, and slowdown capsules slow enemies down more with every tier. The top
+      poison capsule range goes from 33 to 34 and the slowdown one from 42 to 43.
+  Bugfixes:
+    - Distractor damage now goes up with every tier. All tiers did the same damage.
+---------------------------------------------------------------------------------------------------
 Version: 2.1.0
 Date: 2026-12-14
   Info:
