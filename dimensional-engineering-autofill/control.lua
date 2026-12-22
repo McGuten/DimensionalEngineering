@@ -137,7 +137,7 @@ do
                 return 20
             end
             local p = prototypes.item[item]
-            if type(p) == "table" then
+            if p then
                 local max = type(p.stack_size) ~= "nil" and tonumber(p.stack_size) or 50
                 if max > 1 then
                     local percent
@@ -644,11 +644,20 @@ do
     end
 
     typeHandlers.locomotive = insertFuel
+
+    -- By type so every boiler tier is filled. Heat exchangers are also of type
+    -- "boiler" but have no fuel inventory.
+    typeHandlers.boiler = function(entity, player)
+        local invFuel = entity.get_fuel_inventory()
+        if invFuel and invFuel.valid and invFuel.is_empty() then
+            insertFuel(entity, player, invFuel)
+        end
+    end
+
     nameHandlers["stone-furnace"] = insertFuel
     nameHandlers["steel-furnace"] = insertFuel
     nameHandlers["burner-inserter"] = insertFuel
     nameHandlers["burner-mining-drill"] = insertFuel
-    nameHandlers.boiler = insertFuel
 
     -- entity: LuaEntity (changed from created_entity in Factorio 2.0)
     -- player_index: int

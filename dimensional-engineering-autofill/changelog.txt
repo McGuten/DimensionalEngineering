@@ -1,4 +1,16 @@
 ---------------------------------------------------------------------------------------------------
+Version: 2.1.1
+Date: 2026-12-21
+  Changes:
+    - The default amounts are now 10% of a stack for ammo and 20% for fuel, which is
+      about what you were getting before. If you already played with the mod, the
+      game keeps your old setting (100% unless you changed it) and will insert full
+      stacks: lower it in the per player settings if that is too much.
+  Bugfixes:
+    - The ammo and fuel stack size settings work again. Autofill always inserted 10
+      items no matter what you chose.
+    - Boilers from tier 2 to 10 are filled when you place them by hand.
+---------------------------------------------------------------------------------------------------
 Version: 2.1.0
 Date: 2026-12-14
   Info:

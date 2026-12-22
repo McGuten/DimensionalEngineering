@@ -4,7 +4,7 @@ _G.data:extend(
             type = "int-setting",
             name = "dimensional-engineering-autofill-ammo-stack-size",
             setting_type = "runtime-per-user",
-            default_value = 100,
+            default_value = 10,
             maximum_value = 100,
             minimum_value = 5
         },
@@ -12,7 +12,7 @@ _G.data:extend(
             type = "int-setting",
             name = "dimensional-engineering-autofill-fuel-stack-size",
             setting_type = "runtime-per-user",
-            default_value = 100,
+            default_value = 20,
             maximum_value = 100,
             minimum_value = 5
         },
