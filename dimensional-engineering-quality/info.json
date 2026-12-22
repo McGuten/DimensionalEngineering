@@ -1,6 +1,6 @@
 {
     "name": "dimensional-engineering-quality",
-    "version": "2.1.1",
+    "version": "2.1.2",
     "factorio_version": "2.1",
     "title": "Dimensional Engineering - Quality",
     "author": "5Dim",
@@ -10,6 +10,7 @@
     "dependencies": [
         "dimensional-engineering-core >= 2.1.0",
         "quality >= 2.0.0",
-        "? space-age"
+        "? space-age",
+        "? dimensional-engineering-yeters"
     ]
 }

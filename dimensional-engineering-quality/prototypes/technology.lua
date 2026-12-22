@@ -7,8 +7,9 @@
 
 local ICON_PATH = "__dimensional-engineering-quality__/graphics/icons/"
 local ICON_SIZE = 64
-local hasCryogenicScience = data.raw["tool"] and data.raw["tool"]["cryogenic-science-pack"]
-local hasPromethiumScience = data.raw["tool"] and data.raw["tool"]["promethium-science-pack"]
+-- In Factorio 2.1 science packs are plain items (the "tool" type is gone)
+local hasCryogenicScience = data.raw["item"]["cryogenic-science-pack"]
+local hasPromethiumScience = data.raw["item"]["promethium-science-pack"]
 local hasYetersDiscovery = data.raw["technology"] and data.raw["technology"]["dimensional-engineering-yeters-discovery"]
 
 local aquiloScienceIngredients = {
