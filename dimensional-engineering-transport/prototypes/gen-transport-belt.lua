@@ -150,6 +150,20 @@ local function getTransportBeltBaselineSpeed()
     return transportBeltSpeed * 3
 end
 
+-- Belt speeds are rounded to multiples of the yellow belt (15 items/s). The engine only
+-- moves belts in steps of 1/256 tile per tick (1.875 items/s), so any other value would
+-- show a throughput the belt does not reach. With a low progression factor each tier
+-- still gains at least one step over the previous one.
+local function roundTransportBeltSpeed(speed, previousSpeed)
+    local rounded = transportBeltSpeed * math.floor(speed / transportBeltSpeed + 0.5)
+
+    if CostConfig.getMachineWorkFactor() > 1 then
+        rounded = math.max(rounded, previousSpeed + transportBeltSpeed)
+    end
+
+    return rounded
+end
+
 local function getTransportBeltDeltaPrerequisite(tier)
     if CostConfig.shouldUseSpaceAgeMaterials() and transportBeltSpaceAgeDeltaPrerequisites[tier] then
         return transportBeltSpaceAgeDeltaPrerequisites[tier]
@@ -749,6 +763,8 @@ end
 -- GENERATION LOOP
 -------------------------------------------------------------------------------
 
+local previousSpeed = 0
+
 for tier = 1, 10 do
     local config = getTierConfig(tier)
     local tierNum = string.format("%02d", tier)
@@ -758,11 +774,13 @@ for tier = 1, 10 do
         config = {
             copy = config.copy,
             name = config.name,
-            speed = CostCalculator.calculateMachineWorkValue(
-                getTransportBeltBaselineSpeed(),
-                progressionTier,
-                getTransportBeltProgressionTotalTiers(),
-                6
+            speed = roundTransportBeltSpeed(
+                CostCalculator.calculateMachineWorkValue(
+                    getTransportBeltBaselineSpeed(),
+                    progressionTier,
+                    getTransportBeltProgressionTotalTiers()
+                ),
+                previousSpeed
             ),
             new = config.new,
             liquids = config.liquids,
@@ -770,6 +788,8 @@ for tier = 1, 10 do
             isVanilla = config.isVanilla
         }
     end
+
+    previousSpeed = config.speed
     
     genTransportBelts {
         copy = config.copy,

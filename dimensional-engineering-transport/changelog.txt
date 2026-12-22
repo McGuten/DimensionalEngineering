@@ -1,4 +1,11 @@
 ---------------------------------------------------------------------------------------------------
+Version: 2.1.5
+Date: 2026-12-22
+  Changes:
+    - Belt speeds are now multiples of 15 items per second. With Space Age, MK5 to MK10
+      are 90, 120, 180, 270, 390 and 810. Without it, MK4 to MK10 are 60, 90, 135, 195,
+      285, 420 and 885. Undergrounds, splitters and loaders match their belt.
+---------------------------------------------------------------------------------------------------
 Version: 2.1.4
 Date: 2026-12-21
   Features:
