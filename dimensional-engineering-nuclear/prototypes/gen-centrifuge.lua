@@ -209,20 +209,17 @@ for tier = 1, 10 do
     local energy = CostCalculator.scaleMachineEnergy(baseEnergy, tier)
     local emissions = CostCalculator.scalePollution(baseEmissions, baseCraftingSpeed, craftingSpeed)
     
-    -- Module slots: base + 1 every 2 tiers
-    local moduleSlots = baseModuleSlots + math.floor((tier - 1) / 2)
-    -- Odd tiers >= 3 get an extra slot
-    if tier >= 3 and tier % 2 == 1 then
-        moduleSlots = moduleSlots + 1
+    -- Module slots never go down from one tier to the next:
+    -- 2, 2, 4, 4, 5, 5, 6, 6, 7 and T10 adds the capstone bonus to T9
+    local function getModuleSlots(forTier)
+        if forTier < 3 then
+            return baseModuleSlots
+        end
+        return baseModuleSlots + math.floor((forTier - 1) / 2) + 1
     end
 
-    local previousModuleSlots = nil
-    if tier > 1 then
-        previousModuleSlots = baseModuleSlots + math.floor((tier - 2) / 2)
-        if tier >= 4 and (tier - 1) % 2 == 1 then
-            previousModuleSlots = previousModuleSlots + 1
-        end
-    end
+    local moduleSlots = getModuleSlots(tier)
+    local previousModuleSlots = tier > 1 and getModuleSlots(tier - 1) or nil
 
     moduleSlots = CostCalculator.applyT10CapstoneModuleBonus(moduleSlots, tier, 10, previousModuleSlots)
     
