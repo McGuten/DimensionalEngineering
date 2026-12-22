@@ -3,8 +3,8 @@
 --
 -- There is no native per-surface property to stop spoilage in Factorio, so this
 -- script keeps the remaining spoil time of every spoilable item stack on Yeters
--- constant. Every INTERVAL ticks each affected stack has its spoil_tick pushed
--- forward by INTERVAL, matching the elapsed game time so the freshness percent
+-- constant. Every scan cycle each affected stack has its spoil_tick pushed
+-- forward by the time elapsed since the previous one, so the freshness percent
 -- does not advance. Partial spoil progress is preserved (the items are paused,
 -- not reset to fresh).
 --
@@ -13,9 +13,14 @@
 -- are intentionally not covered to keep the per-tick cost bounded.
 
 -- Maximum entities processed per tick. The surface is scanned in bounded
--- batches across consecutive ticks instead of all at once every INTERVAL ticks,
+-- batches across consecutive ticks instead of all at once,
 -- so the per-tick cost stays flat even on a large Yeters base.
 local ENTITIES_PER_TICK = 64
+
+-- Minimum ticks between two searches of the surface. The search looks at every
+-- entity on it, so on a small base (one batch or less) it would otherwise run
+-- every single tick.
+local MIN_CYCLE_TICKS = 30
 
 local SURFACE_NAME = "yeters"
 
@@ -29,7 +34,9 @@ local TARGET_TYPES = {
     "car",
     "spider-vehicle",
     "cargo-wagon",
-    "agricultural-tower"
+    "cargo-landing-pad",
+    "agricultural-tower",
+    "lab"
 }
 
 -- Inventory indices scanned per entity. Covers main/fuel/input/output style
@@ -52,6 +59,10 @@ for _, index in ipairs({
     defines.inventory.car_trunk,
     defines.inventory.spider_trunk,
     defines.inventory.cargo_wagon,
+    defines.inventory.cargo_landing_pad_main,
+    defines.inventory.cargo_landing_pad_trash,
+    defines.inventory.lab_input,
+    defines.inventory.lab_trash,
     defines.inventory.logistic_container_trash
 }) do
     if not seenIndices[index] then
@@ -105,6 +116,9 @@ script.on_event(defines.events.on_tick, function(event)
     -- the time since it was last touched regardless of how many entities live
     -- on the surface.
     if not state.entities or state.cursor > #state.entities then
+        if state.entities and state.cycle_start and event.tick - state.cycle_start < MIN_CYCLE_TICKS then
+            return
+        end
         state.push = state.cycle_start and (event.tick - state.cycle_start) or 0
         state.cycle_start = event.tick
         state.entities = surface.find_entities_filtered({ type = TARGET_TYPES })

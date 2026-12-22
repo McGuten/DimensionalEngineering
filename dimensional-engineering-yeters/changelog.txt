@@ -1,4 +1,11 @@
 ---------------------------------------------------------------------------------------------------
+Version: 2.1.2
+Date: 2026-12-22
+  Bugfixes:
+    - Science packs inside labs and biolabs on Yeters no longer spoil.
+    - Items in a cargo landing pad on Yeters no longer spoil.
+    - A small base on Yeters uses less CPU.
+---------------------------------------------------------------------------------------------------
 Version: 2.1.1
 Date: 2026-12-21
   Bugfixes:
