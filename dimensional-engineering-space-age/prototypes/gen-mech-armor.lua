@@ -16,6 +16,21 @@ local RecipeTemplates = require("__dimensional-engineering-core__.lib.recipe-tem
 local baseGridWidth = 10
 local baseGridHeight = 12
 local baseInventoryBonus = 50  -- Base game mech armor has 50
+-- Same progression as the power armor of the tier (gen-power-armor.lua, T2 = 30).
+-- The mech armor is made from it, so it always carries 20 slots more, the same
+-- gap the base game leaves between power armor MK2 and mech armor.
+local powerArmorT2InventoryBonus = 30
+local mechArmorExtraSlots = 20
+
+local function getInventoryBonus(tier)
+    local linearBonus = baseInventoryBonus + (tier - 1) * 10
+    if tier <= 2 then
+        return linearBonus
+    end
+
+    local powerArmorBonus = CostCalculator.calculateMachineWorkValue(powerArmorT2InventoryBonus, tier - 1, 9, 0)
+    return math.max(linearBonus, powerArmorBonus + mechArmorExtraSlots)
+end
 local baseTechCount = 500
 
 local mechArmorBasePacks = {
@@ -139,8 +154,6 @@ local techConfig = {
 -- GENERATION LOOP
 -------------------------------------------------------------------------------
 
-local currentInventoryBonus = baseInventoryBonus
-
 for tier = 1, 10 do
     local config = tierConfig[tier]
     local number = string.format("%02d", tier)
@@ -171,7 +184,7 @@ for tier = 1, 10 do
         new = not config.isVanilla,
         gridWidth = gridSize and gridSize.width or nil,
         gridHeight = gridSize and gridSize.height or nil,
-        inventoryBonus = currentInventoryBonus,
+        inventoryBonus = getInventoryBonus(tier),
         ingredients = CostCalculator.processIngredients(RecipeTemplates.mechArmor[tier], tier, {
             skipTierScaling = true,
             skipSpaceAgeMaterials = true
@@ -180,7 +193,4 @@ for tier = 1, 10 do
         recipeCategory = tier > 1 and "crafting-with-fluid" or nil,
         tech = techData
     })
-    
-    -- Increase inventory bonus
-    currentInventoryBonus = currentInventoryBonus + 10
 end
