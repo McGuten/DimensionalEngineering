@@ -134,20 +134,14 @@ local function getTransportBeltProgressionTier(tier)
     return tier - 2
 end
 
-local function getTransportBeltProgressionTotalTiers()
-    if mods["space-age"] then
-        return 7
-    end
+-- Belt speed follows one curve with and without Space Age: T4 is the turbo belt speed
+-- (vanilla with Space Age, ours without it) and T5-T10 grow from there. Only the recipe
+-- and technology costs depend on which vanilla tiers exist.
+local transportBeltSpeedBaseTier = 4
+local transportBeltSpeedTotalTiers = 10 - transportBeltSpeedBaseTier + 1
 
-    return 8
-end
-
-local function getTransportBeltBaselineSpeed()
-    if mods["space-age"] then
-        return transportBeltSpeed * 4
-    end
-
-    return transportBeltSpeed * 3
+local function getTransportBeltSpeedTier(tier)
+    return math.max(1, tier - transportBeltSpeedBaseTier + 1)
 end
 
 -- Belt speeds are rounded to multiples of the yellow belt (15 items/s). The engine only
@@ -768,7 +762,6 @@ local previousSpeed = 0
 for tier = 1, 10 do
     local config = getTierConfig(tier)
     local tierNum = string.format("%02d", tier)
-    local progressionTier = getTransportBeltProgressionTier(tier)
 
     if config.new then
         config = {
@@ -776,9 +769,9 @@ for tier = 1, 10 do
             name = config.name,
             speed = roundTransportBeltSpeed(
                 CostCalculator.calculateMachineWorkValue(
-                    getTransportBeltBaselineSpeed(),
-                    progressionTier,
-                    getTransportBeltProgressionTotalTiers()
+                    transportBeltSpeed * transportBeltSpeedBaseTier,
+                    getTransportBeltSpeedTier(tier),
+                    transportBeltSpeedTotalTiers
                 ),
                 previousSpeed
             ),

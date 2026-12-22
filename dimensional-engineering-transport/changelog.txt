@@ -1,4 +1,10 @@
 ---------------------------------------------------------------------------------------------------
+Version: 2.1.6
+Date: 2026-12-22
+  Changes:
+    - Belts now have the same speeds with and without Space Age. Without it, MK6 to MK10
+      are now 120, 180, 270, 390 and 810 items per second.
+---------------------------------------------------------------------------------------------------
 Version: 2.1.5
 Date: 2026-12-22
   Changes:
