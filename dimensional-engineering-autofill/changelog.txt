@@ -1,4 +1,11 @@
 ---------------------------------------------------------------------------------------------------
+Version: 2.1.2
+Date: 2026-12-22
+  Bugfixes:
+    - Rocket turrets and vehicles are no longer filled with atomic bombs or capture
+      rockets. You load those by hand.
+    - Biter eggs, fruit and anything else that spoils are no longer used as fuel.
+---------------------------------------------------------------------------------------------------
 Version: 2.1.1
 Date: 2026-12-21
   Changes:

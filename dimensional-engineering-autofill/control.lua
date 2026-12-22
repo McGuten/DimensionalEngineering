@@ -119,6 +119,12 @@ do
     )
 end
 
+-- Municion de uso deliberado: nunca se carga sola en torretas ni vehiculos.
+local MANUAL_ONLY_AMMO = {
+    ["atomic-bomb"] = true,
+    ["capture-robot-rocket"] = true
+}
+
 -------------------------------------------------------------------------------
 -- CACHE BUILDERS
 --
@@ -223,7 +229,10 @@ do
             -- hacen quemables) no se usa como combustible: el jugador lo quiere
             -- para construir.
             if item.fuel_value and item.fuel_value > 0
-                and not item.place_result and not item.place_as_tile_result then
+                and not item.place_result and not item.place_as_tile_result
+                -- Lo que caduca (huevos, frutas) tampoco: se estropea o
+                -- eclosiona dentro de la maquina.
+                and item.get_spoil_ticks() == 0 then
                 -- Dang these values are crazy, up in the trillions
                 local realScore = (item.stack_size * item.fuel_value) / 10000000
                 fuelValues[name] = realScore
@@ -255,7 +264,7 @@ do
             -- Factorio 2.0: the category is on item.ammo_category (a
             -- LuaAmmoCategoryPrototype), not via the removed get_ammo_type().
             local ammoCat = item.ammo_category
-            if ammoCat then
+            if ammoCat and not MANUAL_ONLY_AMMO[name] then
                 local c = ammoCat.name
                 if not ammoCategories[c] then
                     ammoCategories[c] = {}
