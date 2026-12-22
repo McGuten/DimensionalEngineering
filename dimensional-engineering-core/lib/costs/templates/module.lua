@@ -138,6 +138,11 @@ Templates.modulePreviousTierAmount = {
     merged = 2
 }
 
+-- Space Age removes the satellite, so T10 falls back to nuclear fuel there. It is
+-- only visible with the planetary materials setting off: with it on, this delta is
+-- replaced by the planetary one.
+local hasSpaceAge = mods and mods["space-age"]
+
 local standardModuleVisibleDeltas = {
     [2] = {
         { type = "item", name = "advanced-circuit", amount = 4 }
@@ -164,7 +169,8 @@ local standardModuleVisibleDeltas = {
         { type = "item", name = "nuclear-fuel", amount = 2 }
     },
     [10] = {
-        { type = "item", name = "satellite", amount = 1 }
+        hasSpaceAge and { type = "item", name = "nuclear-fuel", amount = 4 }
+            or { type = "item", name = "satellite", amount = 1 }
     }
 }
 

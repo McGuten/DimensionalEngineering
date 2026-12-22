@@ -1,4 +1,19 @@
 ---------------------------------------------------------------------------------------------------
+Version: 2.1.6
+Date: 2026-12-21
+  Changes:
+    - Your character has 80 inventory slots and a reach of 10 by default, like in the
+      base game. It used to be 60 and 6. If you already played with the mod, the
+      game keeps your old values: change them in the startup settings.
+    - Technologies now come after the science packs they need, so the tree no longer
+      offers research you can't pay for yet.
+  Bugfixes:
+    - Tier numbers now show up on buildings placed on space platforms.
+    - Fixed the game failing to load with Space Age when the planetary materials
+      setting was turned off.
+    - Fixed the game failing to load with the machine work or recipe settings close to
+      their maximum.
+---------------------------------------------------------------------------------------------------
 Version: 2.1.5
 Date: 2026-12-21
   Features:

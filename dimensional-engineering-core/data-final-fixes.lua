@@ -1,3 +1,44 @@
+-- Factorio stores slot counts and item amounts in 16 bits. With the machine work or
+-- recipe factor near their maximum the last tiers (armor, wagons, roboports, turret
+-- recipes...) go over it and the game would not load.
+local SLOT_FIELDS = {
+    "inventory_size", "inventory_size_bonus", "trash_inventory_size",
+    "robot_slots_count", "material_slots_count"
+}
+local MAX_UINT16 = 65535
+for _, prototypes in pairs(data.raw) do
+    for name, prototype in pairs(prototypes) do
+        if string.sub(name, 1, 24) == "dimensional-engineering-" then
+            for _, field in ipairs(SLOT_FIELDS) do
+                if type(prototype[field]) == "number" and prototype[field] > MAX_UINT16 then
+                    prototype[field] = MAX_UINT16
+                end
+            end
+        end
+    end
+end
+
+for name, recipe in pairs(data.raw.recipe) do
+    if string.sub(name, 1, 24) == "dimensional-engineering-" then
+        for _, list in ipairs({ recipe.ingredients or {}, recipe.results or {} }) do
+            for _, entry in pairs(list) do
+                if entry.type == "item" and entry.amount and entry.amount > MAX_UINT16 then
+                    entry.amount = MAX_UINT16
+                end
+            end
+        end
+    end
+end
+
+-- The memory an agricultural tower needs grows with the square of its radius: at the
+-- maximum work factor T10 alone used up all the RAM. The default T10 is about 120.
+local MAX_AGRICULTURAL_RADIUS = 1000
+for name, tower in pairs(data.raw["agricultural-tower"] or {}) do
+    if string.sub(name, 1, 24) == "dimensional-engineering-" and tower.radius > MAX_AGRICULTURAL_RADIUS then
+        tower.radius = MAX_AGRICULTURAL_RADIUS
+    end
+end
+
 -- Order sort (skipped when the player keeps the vanilla crafting tabs)
 local vanillaCraftingTabs = settings.startup["dimensional-engineering-vanilla-crafting-tabs"].value
 if not vanillaCraftingTabs then
@@ -82,6 +123,9 @@ for technologyName, technology in pairs(data.raw.technology) do
         technology.prerequisites = normalizedPrerequisites
     end
 end
+
+-- Science packs a technology asks for must be reachable through its prerequisites
+require("prototypes.science-pack-prerequisites")
 
 --Stack changes
 if settings.startup["dimensional-engineering-change-stack"].value then

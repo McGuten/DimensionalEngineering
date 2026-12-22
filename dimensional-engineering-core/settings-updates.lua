@@ -5,7 +5,7 @@ data:extend(
             name = "dimensional-engineering-change-inventory",
             order = "aa",
             setting_type = "startup",
-            default_value = 60,
+            default_value = 80,
             minimum_value = 1,
             maximum_value = 1000
         },
@@ -23,7 +23,7 @@ data:extend(
             name = "dimensional-engineering-long-reach",
             order = "ba",
             setting_type = "startup",
-            default_value = 6,
+            default_value = 10,
             minimum_value = 1,
             maximum_value = 1000
         },

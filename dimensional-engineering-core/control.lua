@@ -396,6 +396,19 @@ script.set_event_filter(defines.events.on_robot_built_entity, tierOverlayTypeFil
 script.on_event(defines.events.script_raised_built, onTierOverlayEntityBuilt)
 script.set_event_filter(defines.events.script_raised_built, tierOverlayTypeFilters)
 
+script.on_event(defines.events.script_raised_revive, onTierOverlayEntityBuilt)
+script.set_event_filter(defines.events.script_raised_revive, tierOverlayTypeFilters)
+
+script.on_event(defines.events.on_space_platform_built_entity, onTierOverlayEntityBuilt)
+script.set_event_filter(defines.events.on_space_platform_built_entity, tierOverlayTypeFilters)
+
+-- Clones report the new entity as "destination"
+script.on_event(defines.events.on_entity_cloned, function(event)
+    ensureTierOverlaySchemaVersion()
+    createEntityTierOverlay(event.destination)
+end)
+script.set_event_filter(defines.events.on_entity_cloned, tierOverlayTypeFilters)
+
 local setStartItems
 
 script.on_event(
