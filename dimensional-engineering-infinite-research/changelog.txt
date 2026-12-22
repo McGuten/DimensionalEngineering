@@ -1,4 +1,10 @@
 ---------------------------------------------------------------------------------------------------
+Version: 2.1.1
+Date: 2026-12-22
+  Changes:
+    - The first infinite levels of weapon shooting speed and laser shooting speed now
+      cost 750 and 600. They used to cost 450, no more than the level before.
+---------------------------------------------------------------------------------------------------
 Version: 2.1.0
 Date: 2026-12-14
   Info:

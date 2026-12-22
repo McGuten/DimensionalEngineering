@@ -29,7 +29,7 @@ data:extend(
             },
             prerequisites = {"weapon-shooting-speed-6"},
             unit = {
-                count_formula = "150*(L-4)",
+                count_formula = "150*(L-2)",
                 ingredients = {
                     {"automation-science-pack", 1},
                     {"logistic-science-pack", 1},

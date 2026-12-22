@@ -14,7 +14,7 @@ data:extend(
             },
             prerequisites = {"laser-shooting-speed-7"},
             unit = {
-                count_formula = "150*(L-5)",
+                count_formula = "150*(L-4)",
                 ingredients = {
                     {"automation-science-pack", 1},
                     {"logistic-science-pack", 1},
