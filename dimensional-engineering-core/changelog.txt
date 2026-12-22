@@ -1,4 +1,13 @@
 ---------------------------------------------------------------------------------------------------
+Version: 2.1.7
+Date: 2026-12-22
+  Bugfixes:
+    - Speed, efficiency, productivity and quality modules from level 4 to 10 now need
+      4 modules of the previous level. The amount used to grow with every level, up to
+      30 for level 10.
+    - Merged modules from level 2 to 10 now need 2 merged modules of the previous level
+      and one speed, efficiency and productivity module of their own level.
+---------------------------------------------------------------------------------------------------
 Version: 2.1.6
 Date: 2026-12-21
   Changes:

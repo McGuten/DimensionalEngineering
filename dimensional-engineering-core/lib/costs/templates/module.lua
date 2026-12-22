@@ -205,63 +205,63 @@ local mergedPremiumDelta = {
 
 Templates.moduleMerged = {
     [1] = {
-        { type = "item", name = "speed-module", amount = 1 },
-        { type = "item", name = "efficiency-module", amount = 1 },
-        { type = "item", name = "productivity-module", amount = 1 }
+        { type = "item", name = "speed-module", amount = 1, fixedAmount = true },
+        { type = "item", name = "efficiency-module", amount = 1, fixedAmount = true },
+        { type = "item", name = "productivity-module", amount = 1, fixedAmount = true }
     },
     [2] = {
-        { type = "item", name = "dimensional-engineering-merged-module-01", amount = 2 },
-        { type = "item", name = "speed-module-2", amount = 1 },
-        { type = "item", name = "efficiency-module-2", amount = 1 },
-        { type = "item", name = "productivity-module-2", amount = 1 }
+        { type = "item", name = "dimensional-engineering-merged-module-01", amount = 2, fixedAmount = true },
+        { type = "item", name = "speed-module-2", amount = 1, fixedAmount = true },
+        { type = "item", name = "efficiency-module-2", amount = 1, fixedAmount = true },
+        { type = "item", name = "productivity-module-2", amount = 1, fixedAmount = true }
     },
     [3] = {
-        { type = "item", name = "dimensional-engineering-merged-module-02", amount = 2 },
-        { type = "item", name = "speed-module-3", amount = 1 },
-        { type = "item", name = "efficiency-module-3", amount = 1 },
-        { type = "item", name = "productivity-module-3", amount = 1 }
+        { type = "item", name = "dimensional-engineering-merged-module-02", amount = 2, fixedAmount = true },
+        { type = "item", name = "speed-module-3", amount = 1, fixedAmount = true },
+        { type = "item", name = "efficiency-module-3", amount = 1, fixedAmount = true },
+        { type = "item", name = "productivity-module-3", amount = 1, fixedAmount = true }
     },
     [4] = {
-        { type = "item", name = "dimensional-engineering-merged-module-03", amount = 2 },
-        { type = "item", name = "dimensional-engineering-speed-module-04", amount = 1 },
-        { type = "item", name = "dimensional-engineering-efficiency-module-04", amount = 1 },
-        { type = "item", name = "dimensional-engineering-productivity-module-04", amount = 1 }
+        { type = "item", name = "dimensional-engineering-merged-module-03", amount = 2, fixedAmount = true },
+        { type = "item", name = "dimensional-engineering-speed-module-04", amount = 1, fixedAmount = true },
+        { type = "item", name = "dimensional-engineering-efficiency-module-04", amount = 1, fixedAmount = true },
+        { type = "item", name = "dimensional-engineering-productivity-module-04", amount = 1, fixedAmount = true }
     },
     [5] = {
-        { type = "item", name = "dimensional-engineering-merged-module-04", amount = 2 },
-        { type = "item", name = "dimensional-engineering-speed-module-05", amount = 1 },
-        { type = "item", name = "dimensional-engineering-efficiency-module-05", amount = 1 },
-        { type = "item", name = "dimensional-engineering-productivity-module-05", amount = 1 }
+        { type = "item", name = "dimensional-engineering-merged-module-04", amount = 2, fixedAmount = true },
+        { type = "item", name = "dimensional-engineering-speed-module-05", amount = 1, fixedAmount = true },
+        { type = "item", name = "dimensional-engineering-efficiency-module-05", amount = 1, fixedAmount = true },
+        { type = "item", name = "dimensional-engineering-productivity-module-05", amount = 1, fixedAmount = true }
     },
     [6] = {
-        { type = "item", name = "dimensional-engineering-merged-module-05", amount = 2 },
-        { type = "item", name = "dimensional-engineering-speed-module-06", amount = 1 },
-        { type = "item", name = "dimensional-engineering-efficiency-module-06", amount = 1 },
-        { type = "item", name = "dimensional-engineering-productivity-module-06", amount = 1 }
+        { type = "item", name = "dimensional-engineering-merged-module-05", amount = 2, fixedAmount = true },
+        { type = "item", name = "dimensional-engineering-speed-module-06", amount = 1, fixedAmount = true },
+        { type = "item", name = "dimensional-engineering-efficiency-module-06", amount = 1, fixedAmount = true },
+        { type = "item", name = "dimensional-engineering-productivity-module-06", amount = 1, fixedAmount = true }
     },
     [7] = {
-        { type = "item", name = "dimensional-engineering-merged-module-06", amount = 2 },
-        { type = "item", name = "dimensional-engineering-speed-module-07", amount = 1 },
-        { type = "item", name = "dimensional-engineering-efficiency-module-07", amount = 1 },
-        { type = "item", name = "dimensional-engineering-productivity-module-07", amount = 1 }
+        { type = "item", name = "dimensional-engineering-merged-module-06", amount = 2, fixedAmount = true },
+        { type = "item", name = "dimensional-engineering-speed-module-07", amount = 1, fixedAmount = true },
+        { type = "item", name = "dimensional-engineering-efficiency-module-07", amount = 1, fixedAmount = true },
+        { type = "item", name = "dimensional-engineering-productivity-module-07", amount = 1, fixedAmount = true }
     },
     [8] = {
-        { type = "item", name = "dimensional-engineering-merged-module-07", amount = 2 },
-        { type = "item", name = "dimensional-engineering-speed-module-08", amount = 1 },
-        { type = "item", name = "dimensional-engineering-efficiency-module-08", amount = 1 },
-        { type = "item", name = "dimensional-engineering-productivity-module-08", amount = 1 }
+        { type = "item", name = "dimensional-engineering-merged-module-07", amount = 2, fixedAmount = true },
+        { type = "item", name = "dimensional-engineering-speed-module-08", amount = 1, fixedAmount = true },
+        { type = "item", name = "dimensional-engineering-efficiency-module-08", amount = 1, fixedAmount = true },
+        { type = "item", name = "dimensional-engineering-productivity-module-08", amount = 1, fixedAmount = true }
     },
     [9] = {
-        { type = "item", name = "dimensional-engineering-merged-module-08", amount = 2 },
-        { type = "item", name = "dimensional-engineering-speed-module-09", amount = 1 },
-        { type = "item", name = "dimensional-engineering-efficiency-module-09", amount = 1 },
-        { type = "item", name = "dimensional-engineering-productivity-module-09", amount = 1 }
+        { type = "item", name = "dimensional-engineering-merged-module-08", amount = 2, fixedAmount = true },
+        { type = "item", name = "dimensional-engineering-speed-module-09", amount = 1, fixedAmount = true },
+        { type = "item", name = "dimensional-engineering-efficiency-module-09", amount = 1, fixedAmount = true },
+        { type = "item", name = "dimensional-engineering-productivity-module-09", amount = 1, fixedAmount = true }
     },
     [10] = {
-        { type = "item", name = "dimensional-engineering-merged-module-09", amount = 2 },
-        { type = "item", name = "dimensional-engineering-speed-module-10", amount = 1 },
-        { type = "item", name = "dimensional-engineering-efficiency-module-10", amount = 1 },
-        { type = "item", name = "dimensional-engineering-productivity-module-10", amount = 1 }
+        { type = "item", name = "dimensional-engineering-merged-module-09", amount = 2, fixedAmount = true },
+        { type = "item", name = "dimensional-engineering-speed-module-10", amount = 1, fixedAmount = true },
+        { type = "item", name = "dimensional-engineering-efficiency-module-10", amount = 1, fixedAmount = true },
+        { type = "item", name = "dimensional-engineering-productivity-module-10", amount = 1, fixedAmount = true }
     }
 }
 
@@ -278,6 +278,8 @@ end
 -------------------------------------------------------------------------------
 
 -- Helper function to get module ingredients for a specific type and tier
+-- Module counts are fixed (4 of the previous tier): scaling them per tier compounds
+-- along the chain and made a single T10 cost billions of T1 modules.
 function Templates.getModuleIngredients(moduleType, tier)
     local ingredients = {}
     
@@ -287,7 +289,8 @@ function Templates.getModuleIngredients(moduleType, tier)
         table.insert(ingredients, {
             type = "item",
             name = prevModule[tier],
-            amount = Templates.modulePreviousTierAmount[moduleType] or 4
+            amount = Templates.modulePreviousTierAmount[moduleType] or 4,
+            fixedAmount = true
         })
     end
 
@@ -323,7 +326,8 @@ function Templates.getMergedModuleIngredients(tier)
         table.insert(ingredients, {
             type = ing.type,
             name = ing.name,
-            amount = ing.amount
+            amount = ing.amount,
+            fixedAmount = ing.fixedAmount
         })
     end
 
