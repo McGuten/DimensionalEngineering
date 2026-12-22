@@ -1,6 +1,8 @@
 -- Every Dimensional Engineering technology must have, somewhere up its
--- prerequisite chain, the technology that unlocks each science pack it costs.
--- Otherwise the tree shows it as available long before it can be researched.
+-- prerequisite chain, the technology that unlocks each science pack it costs
+-- and each ingredient of the recipes it unlocks. Otherwise the tree shows it as
+-- available long before it can be researched, or unlocks something that cannot be
+-- built yet.
 -- Only the missing links are added, so later tiers inherit them from earlier
 -- ones. Technologies of the base game and other mods are left alone.
 
@@ -41,18 +43,56 @@ for _, name in ipairs(technologyNames) do
     end
 end
 
--- science pack -> technologies that unlock it (false when it needs none)
-local packTechnologies = {}
+-- Ingredients that can be had without a recipe need no technology: whatever is
+-- mined, harvested, pumped, caught in space or left behind by a spoiled item.
+local isGathered = {}
+local function addGathered(minable)
+    if not minable then
+        return
+    end
+    if minable.result then
+        isGathered[minable.result] = true
+    end
+    for _, result in pairs(minable.results or {}) do
+        isGathered[result.name or result[1]] = true
+    end
+end
+for _, prototypeType in ipairs({ "resource", "tree", "plant", "simple-entity", "fish", "asteroid-chunk" }) do
+    for _, prototype in pairs(data.raw[prototypeType] or {}) do
+        addGathered(prototype.minable)
+    end
+end
+for _, tile in pairs(data.raw.tile) do
+    if tile.fluid then
+        isGathered[tile.fluid] = true
+    end
+end
+for _, prototypeType in ipairs({ "item", "capsule", "ammo", "module" }) do
+    for _, item in pairs(data.raw[prototypeType] or {}) do
+        if item.spoil_result then
+            isGathered[item.spoil_result] = true
+        end
+    end
+end
+
+-- item, fluid or science pack -> technologies that unlock it (false when it needs none)
+local itemTechnologies = {}
+-- item or fluid -> the technology that unlocks the recipe named after it, the
+-- natural one to ask for when several would do
+local mainTechnology = {}
 for recipeName, recipe in pairs(data.raw.recipe) do
     for _, result in pairs(recipe.results or {}) do
         local item = result.name
-        if item and isSciencePack[item] and not string.find(recipeName, "recycling", 1, true) then
+        if item and (isSciencePack[item] or not isGathered[item]) and not string.find(recipeName, "recycling", 1, true) then
             if recipe.enabled ~= false then
-                packTechnologies[item] = false
-            elseif packTechnologies[item] ~= false then
-                packTechnologies[item] = packTechnologies[item] or {}
+                itemTechnologies[item] = false
+            elseif itemTechnologies[item] ~= false then
+                itemTechnologies[item] = itemTechnologies[item] or {}
                 for _, name in ipairs(unlockedBy[recipeName] or {}) do
-                    packTechnologies[item][name] = true
+                    itemTechnologies[item][name] = true
+                    if recipeName == item and not mainTechnology[item] then
+                        mainTechnology[item] = name
+                    end
                 end
             end
         end
@@ -78,6 +118,39 @@ local function isAncestor(candidate, name)
     return false
 end
 
+-- The one the others build on (uranium processing before Kovarex)
+local function earliest(names)
+    local chosen = names[1]
+    for _, name in ipairs(names) do
+        if name ~= chosen and isAncestor(name, chosen) then
+            chosen = name
+        end
+    end
+    return chosen
+end
+
+-- Science packs first, then the ingredients of what it unlocks
+local function neededBy(technology)
+    local needed, seen = {}, {}
+    local function add(item)
+        if not seen[item] then
+            seen[item] = true
+            needed[#needed + 1] = item
+        end
+    end
+
+    for _, ingredient in ipairs(technology.unit.ingredients or {}) do
+        add(ingredient[1] or ingredient.name)
+    end
+    for _, effect in ipairs(technology.effects or {}) do
+        local recipe = effect.type == "unlock-recipe" and data.raw.recipe[effect.recipe]
+        for _, ingredient in ipairs(recipe and recipe.ingredients or {}) do
+            add(ingredient.name)
+        end
+    end
+    return needed
+end
+
 local done = {}
 local function complete(name)
     if done[name] or not technologies[name] then
@@ -96,9 +169,8 @@ local function complete(name)
     end
 
     local missing = {}
-    for _, ingredient in ipairs(technology.unit.ingredients or {}) do
-        local pack = ingredient[1] or ingredient.name
-        local candidates = packTechnologies[pack]
+    for _, item in ipairs(neededBy(technology)) do
+        local candidates = itemTechnologies[item]
         if candidates and next(candidates) then
             local names = sortedKeys(candidates)
             local covered = false
@@ -106,7 +178,7 @@ local function complete(name)
                 covered = covered or isAncestor(candidate, name)
             end
             if not covered then
-                local chosen = candidates[pack] and pack or names[1]
+                local chosen = candidates[item] and item or mainTechnology[item] or earliest(names)
                 -- Never close a loop in the tree
                 if not isAncestor(name, chosen) then
                     missing[#missing + 1] = chosen

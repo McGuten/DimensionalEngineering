@@ -37,6 +37,9 @@ function genFusionGenerator(inputs)
     entity.minable.result = item.name
     -- Fusion generator uses output_flow_limit in energy_source for power output
     entity.energy_source.output_flow_limit = inputs.power .. "MW"
+    -- The plasma it can burn has to grow with the power, or the higher tiers
+    -- never get past the vanilla 50 MW (base: 2 plasma/second for 50 MW)
+    entity.max_fluid_usage = (inputs.power * 2 / 50) / 60
     entity.fast_replaceable_group = "fusion-generator"
 
     -- Overlay de recolor del tier sobre el arte vanilla. El tier 1 tambien lo

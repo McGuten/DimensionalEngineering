@@ -1,4 +1,26 @@
 ---------------------------------------------------------------------------------------------------
+Version: 2.1.8
+Date: 2026-12-22
+  Changes:
+    - The enemy health and healing multipliers in the startup settings now also apply
+      to worms, pentapods and demolishers. If you had changed them, those enemies will
+      be tougher or weaker than before.
+    - The level 4 1x1 loader takes 10 seconds to craft, like the levels around it. It
+      used to take 20 with Space Age.
+  Bugfixes:
+    - Technologies now ask for whatever you need to build what they unlock. Before,
+      you could research things like high level tanks, spidertrons, sniper turrets,
+      biolabs or rocket silos without being able to craft them.
+    - Fusion generators from level 2 to 10 now give the power they say. With plasma at
+      1 million degrees they were all stuck at 50 MW.
+    - The "Huge amount" starting items no longer give fewer belts, rails and mining
+      drills than "Big amount".
+    - Starting with robot technologies now includes lubricant and the oil technologies
+      before it, so you can make the electric engines.
+    - Starting with train technologies now includes fluid handling.
+    - Adding the mod to a game you already started no longer risks giving you the
+      starting items later on.
+---------------------------------------------------------------------------------------------------
 Version: 2.1.7
 Date: 2026-12-22
   Bugfixes:

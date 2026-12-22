@@ -406,6 +406,8 @@ function genTransportBelts(inputs)
     recipeLoader1.subgroup = "transport-loader-1x1"
     recipeLoader1.icon_size = 64
     recipeLoader1.hidden = false
+    -- The turbo loader it is copied from takes 20 s; every other tier from 3 up takes 10
+    recipeLoader1.energy_required = math.min(recipeLoader1.energy_required or 0.5, 10)
     if recipeCategory then recipeLoader1.categories = { recipeCategory } end
     recipeLoader1.results = { { type = "item", name = itemLoader1.name, amount = 1 } }
     recipeLoader1.ingredients = inputs.ingredients.loader1

@@ -124,8 +124,8 @@ for technologyName, technology in pairs(data.raw.technology) do
     end
 end
 
--- Science packs a technology asks for must be reachable through its prerequisites
-require("prototypes.science-pack-prerequisites")
+-- What a technology asks for and unlocks must be reachable through its prerequisites
+require("prototypes.reachable-prerequisites")
 
 --Stack changes
 if settings.startup["dimensional-engineering-change-stack"].value then
@@ -246,22 +246,19 @@ if not mods["Rampant"] then
         end
     end
 
-    -- Enemies health
-    if settings.startup["dimensional-engineering-bicho-hp"].value then
-        for _, item in pairs(data.raw.unit) do
-            if item.max_health then
-                item.max_health = item.max_health * settings.startup["dimensional-engineering-bicho-hp"].value
-            end
-        end
-    end
+    -- Units, worms, pentapods and demolishers. Demolisher segments repeat the
+    -- health of the whole body, so they are scaled along with it.
+    local enemyTypes = { "unit", "turret", "spider-unit", "segmented-unit", "segment" }
+    local healthMultiplier = settings.startup["dimensional-engineering-bicho-hp"].value
+    local healingMultiplier = settings.startup["dimensional-engineering-bicho-healing"].value
 
-    -- Enemies healing per tick
-    if settings.startup["dimensional-engineering-bicho-healing"].value then
-        for _, item in pairs(data.raw.unit) do
-            if item.healing_per_tick then
-                item.healing_per_tick = item.healing_per_tick * settings.startup["dimensional-engineering-bicho-healing"].value
-            else
-                item.healing_per_tick = 0.01 * settings.startup["dimensional-engineering-bicho-healing"].value
+    for _, enemyType in ipairs(enemyTypes) do
+        for _, item in pairs(data.raw[enemyType] or {}) do
+            if healthMultiplier and item.max_health then
+                item.max_health = item.max_health * healthMultiplier
+            end
+            if healingMultiplier and item.healing_per_tick then
+                item.healing_per_tick = item.healing_per_tick * healingMultiplier
             end
         end
     end

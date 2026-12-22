@@ -369,12 +369,23 @@ local function onTierOverlayEntityDestroyed(event)
     storage.entity_tier_overlays[unitNumber] = nil
 end
 
+local function markExistingPlayers()
+    storage.start_items_given = storage.start_items_given or {}
+    for _, player in pairs(game.players) do
+        storage.start_items_given[player.index] = true
+    end
+end
+
 script.on_init(function()
+    -- Players already in the save when the mod is added are not new: a later
+    -- cutscene must not hand them the starting items.
+    markExistingPlayers()
     rebuildEntityTierOverlays()
     storage.tier_overlay_schema_version = TIER_OVERLAY_SCHEMA_VERSION
 end)
 
 script.on_configuration_changed(function()
+    markExistingPlayers()
     rebuildEntityTierOverlays()
     storage.tier_overlay_schema_version = TIER_OVERLAY_SCHEMA_VERSION
 end)
@@ -512,17 +523,17 @@ setStartItems = function(event)
         }
     elseif settings.startup["dimensional-engineering-item-start"].value == "Huge amount" then
         atStart["items"] = {
-            { "transport-belt",         600 },
+            { "transport-belt",         1000 },
             { "inserter",               300 },
             { "splitter",               100 },
             { "underground-belt",       100 },
             { "medium-electric-pole",   100 },
             { "big-electric-pole",      50 },
-            { "rail",                   500 },
+            { "rail",                   1000 },
             { "locomotive",             5 },
             { "cargo-wagon",            10 },
             { "fluid-wagon",            10 },
-            { "electric-mining-drill",  100 },
+            { "electric-mining-drill",  150 },
             { "roboport",               10 },
             { "passive-provider-chest", 50 },
             { "active-provider-chest",  50 },
@@ -554,9 +565,9 @@ setStartItems = function(event)
             { "logistics-2" },
             { "steel-processing" },
             { "engine" },
+            { "fluid-handling" },
             { "railway" },
             { "automated-rail-transportation" },
-            { "rail-signals" },
             { "fluid-wagon" }
         }
     end
@@ -572,7 +583,11 @@ setStartItems = function(event)
     atStart["tech"] = {}
     if settings.startup["dimensional-engineering-robot-tech"].value then
         atStart["tech"] = {
+            { "fluid-handling" },
+            { "oil-gathering" },
             { "oil-processing" },
+            { "advanced-oil-processing" },
+            { "lubricant" },
             { "plastics" },
                 { "advanced-circuit" },
             { "sulfur-processing" },
