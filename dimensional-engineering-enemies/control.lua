@@ -17,7 +17,7 @@ local DEV_MODE = script.active_mods["dimensional-engineering-dev"] ~= nil
 -- =============================================================================
 local GUI_NAME = "dimensional-engineering-enemies-info-gui"
 local BUTTON_NAME = "dimensional-engineering-enemies-toggle-button"
-local SPITTER_EVOLUTION_OFFSET = 0.02
+local SPITTER_EVOLUTION_OFFSET = Tiers.SPITTER_EVOLUTION_OFFSET
 
 -- Category display names
 local CategoryDisplay = {
@@ -87,73 +87,10 @@ remote.add_interface("dimensional-engineering-enemies", {
 -- SPAWN PROBABILITY CALCULATIONS
 -- =============================================================================
 
-local TIER_COUNT = 10
-
--- Base evolution thresholds for each tier
-local BASE_EVOLUTION = {
-    [1] = 0.00, [2] = 0.08, [3] = 0.16, [4] = 0.24, [5] = 0.32,
-    [6] = 0.40, [7] = 0.48, [8] = 0.56, [9] = 0.64, [10] = 0.72
-}
-
--- Calculate evolution thresholds for a type/category
-local function calculateEvolution(typeName, category)
-    local TypeMultipliers = SharedConfig.TypeMultipliers or {}
-    local mult = TypeMultipliers[typeName] or {evolution_min = 0, evolution_max = 1}
-    local evoMin = mult.evolution_min or 0
-    local evoMax = mult.evolution_max or 1
-    local evoRange = evoMax - evoMin
-    
-    -- Apply spitter offset
-    local offset = (category == "spitter") and SPITTER_EVOLUTION_OFFSET or 0
-    
-    local evolution = {}
-    for tier = 1, TIER_COUNT do
-        local baseEvo = BASE_EVOLUTION[tier]
-        local scaledEvo = evoMin + (baseEvo * evoRange / 0.72)
-        evolution[tier] = math.min(1.0, scaledEvo + offset)
-    end
-    -- Boss at 80% of type's evolution range
-    evolution[11] = math.min(1.0, evoMin + (evoRange * 0.8) + offset)
-    
-    return evolution
-end
-
--- Generate spawn curve for a tier
-local function getSpawnCurve(typeName, tier, category)
-    local evolution = calculateEvolution(typeName, category)
-    local tierEvo = evolution[tier]
-    
-    if tier == 11 then
-        -- Boss: only at very high evolution
-        return {{0.80, 0.0}, {0.85, 0.05}, {1.0, 0.1}}
-    end
-    
-    local curve = {}
-    local peakEvo = tierEvo + 0.08
-    local endEvo = tierEvo + 0.24
-    
-    -- T10 stays relevant
-    if tier == TIER_COUNT then
-        return {{tierEvo, 0.0}, {math.min(0.98, tierEvo + 0.02), 0.3}, {1.0, 0.4}}
-    end
-    
-    -- T9 fades slightly
-    if tier == 9 then
-        return {{tierEvo, 0.0}, {tierEvo + 0.05, 0.3}, {1.0, 0.2}}
-    end
-    
-    -- T8 fades at max
-    if tier == 8 then
-        return {{tierEvo, 0.0}, {tierEvo + 0.10, 0.3}, {1.0, 0.1}}
-    end
-    
-    -- Regular tiers fade out
-    table.insert(curve, {tierEvo, 0.0})
-    table.insert(curve, {math.min(1.0, peakEvo), 0.3})
-    table.insert(curve, {math.min(1.0, endEvo), 0.0})
-    
-    return curve
-end
+-- Thresholds and curves come from the same functions that build the spawners, so
+-- the panel always shows what really spawns.
+local calculateEvolution = Tiers.calculateEvolution
+local getSpawnCurve = Tiers.getSpawnCurve
 
 -- Calculate spawn probability at current evolution
 local function calculateSpawnProbability(currentEvolution, curve)
