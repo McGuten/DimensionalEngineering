@@ -402,7 +402,7 @@ local function create_gui(player)
         type = "frame",
         name = GUI_NAME,
         direction = "vertical",
-        caption = "Dimensional Engineering Enemies Info"
+        caption = {"enemy-info-ui.title"}
     }
     frame.auto_center = true
     frame.style.minimal_width = 980
@@ -411,7 +411,7 @@ local function create_gui(player)
     -- Header with close button
     local header = frame.add{type = "flow", direction = "horizontal"}
     header.drag_target = frame
-    header.add{type = "label", caption = "Enemy Types & Stats", style = "heading_2_label"}
+    header.add{type = "label", caption = {"enemy-info-ui.header"}, style = "heading_2_label"}
     local spacer = header.add{type = "empty-widget"}
     spacer.style.horizontally_stretchable = true
     header.add{
@@ -419,7 +419,7 @@ local function create_gui(player)
         name = "dimensional-engineering-enemies-close",
         sprite = "utility/close",
         style = "frame_action_button",
-        tooltip = "Close"
+        tooltip = {"enemy-info-ui.close"}
     }
 
     local content = frame.add{
@@ -444,7 +444,7 @@ local function create_gui(player)
     -- Main evolution display
     local evo_header = evo_frame.add{type = "flow", direction = "horizontal"}
     evo_header.style.vertical_align = "center"
-    evo_header.add{type = "label", caption = "Total Evolution: ", style = "heading_2_label"}
+    evo_header.add{type = "label", caption = {"enemy-info-ui.total-evolution"}, style = "heading_2_label"}
     evo_header.add{type = "label", caption = string.format("[color=red]%.2f%%[/color]", evolution * 100)}
     
     local evo_bar = evo_frame.add{type = "progressbar", value = evolution}
@@ -458,7 +458,7 @@ local function create_gui(player)
     evo_table.style.cell_padding = 2
     
     -- Time evolution
-    evo_table.add{type = "label", caption = "[color=cyan]Time:[/color]"}
+    evo_table.add{type = "label", caption = {"", "[color=cyan]", {"enemy-info-ui.evolution-time"}, "[/color]"}}
     evo_table.add{type = "label", caption = string.format("%.2f%%", evo_time * 100)}
     local bar_time = evo_table.add{type = "progressbar", value = evo_time}
     bar_time.style.width = 120
@@ -466,7 +466,7 @@ local function create_gui(player)
     bar_time.style.color = {r = 0.3, g = 0.8, b = 1}
     
     -- Pollution evolution
-    evo_table.add{type = "label", caption = "[color=green]Pollution:[/color]"}
+    evo_table.add{type = "label", caption = {"", "[color=green]", {"enemy-info-ui.evolution-pollution"}, "[/color]"}}
     evo_table.add{type = "label", caption = string.format("%.2f%%", evo_pollution * 100)}
     local bar_poll = evo_table.add{type = "progressbar", value = evo_pollution}
     bar_poll.style.width = 120
@@ -474,7 +474,7 @@ local function create_gui(player)
     bar_poll.style.color = {r = 0.3, g = 1, b = 0.3}
     
     -- Spawner kills evolution
-    evo_table.add{type = "label", caption = "[color=orange]Spawner Kills:[/color]"}
+    evo_table.add{type = "label", caption = {"", "[color=orange]", {"enemy-info-ui.evolution-kills"}, "[/color]"}}
     evo_table.add{type = "label", caption = string.format("%.2f%%", evo_kills * 100)}
     local bar_kills = evo_table.add{type = "progressbar", value = evo_kills}
     bar_kills.style.width = 120
@@ -484,12 +484,12 @@ local function create_gui(player)
     -- Type selector frame
     local selector_frame = content.add{type = "frame", direction = "vertical", style = "inside_shallow_frame_with_padding"}
     selector_frame.style.bottom_margin = 8
-    selector_frame.add{type = "label", caption = "Enemy Type Selection", style = "heading_2_label"}
+    selector_frame.add{type = "label", caption = {"enemy-info-ui.type-selection"}, style = "heading_2_label"}
     
     -- Type dropdown
     local type_flow = selector_frame.add{type = "flow", direction = "horizontal"}
     type_flow.style.vertical_align = "center"
-    type_flow.add{type = "label", caption = "Type: "}
+    type_flow.add{type = "label", caption = {"enemy-info-ui.type"}}
     
     local typeItems = {}
     local typeIndex = 1
@@ -499,7 +499,7 @@ local function create_gui(player)
     for i, typeName in ipairs(TypeOrder) do
         local display = TypeDisplay[typeName]
         if display then
-                table.insert(typeItems, display.name or typeName)
+                table.insert(typeItems, {"enemy-info-type." .. typeName})
             if typeName == selectedType then typeIndex = i end
         end
     end
@@ -513,7 +513,7 @@ local function create_gui(player)
     type_dropdown.style.width = 150
     
     -- Category dropdown
-    type_flow.add{type = "label", caption = "  Category: "}
+    type_flow.add{type = "label", caption = {"", "  ", {"enemy-info-ui.category"}}}
     
     local categoryItems = {}
     local categoryIndex = 1
@@ -523,7 +523,7 @@ local function create_gui(player)
     for j, cat in ipairs(availableCategories) do
         local display = CategoryDisplay[cat]
         if display then
-                table.insert(categoryItems, display.name)
+                table.insert(categoryItems, {"enemy-info-category." .. cat})
             if cat == selectedCategory then categoryIndex = j end
         end
     end
@@ -548,11 +548,11 @@ local function create_gui(player)
     local evoMaxDisplay = math.min(1.0, (mult.evolution_max or 1) + evoOffset) * 100
     
     -- Type stats
-    local typeDisplayName = TypeDisplay[selectedType] and TypeDisplay[selectedType].name or selectedType
+    local typeDisplayName = {"enemy-info-type." .. selectedType}
     local typeColor = TypeDisplay[selectedType] and TypeDisplay[selectedType].color or "white"
-    local catDisplayName = CategoryDisplay[selectedCategory] and CategoryDisplay[selectedCategory].name or selectedCategory
+    local catDisplayName = {"enemy-info-category." .. selectedCategory}
     
-    info_frame.add{type = "label", caption = string.format("[color=%s][font=default-bold]%s[/font][/color]", typeColor, typeDisplayName)}
+    info_frame.add{type = "label", caption = {"", "[color=" .. typeColor .. "][font=default-bold]", typeDisplayName, "[/font][/color]"}}
     local description_label = info_frame.add{type = "label", caption = {"enemy-info-description." .. selectedType}}
     description_label.style.maximal_width = 860
     description_label.style.top_margin = 4
@@ -561,7 +561,7 @@ local function create_gui(player)
     local overview_table = info_frame.add{type = "table", column_count = 2}
     overview_table.style.cell_padding = 2
     overview_table.add{type = "label", caption = {"enemy-info-ui.category"}}
-    overview_table.add{type = "label", caption = string.format("[color=%s]%s[/color]", CategoryDisplay[selectedCategory] and CategoryDisplay[selectedCategory].color or "white", catDisplayName)}
+    overview_table.add{type = "label", caption = {"", "[color=" .. (CategoryDisplay[selectedCategory] and CategoryDisplay[selectedCategory].color or "white") .. "]", catDisplayName, "[/color]"}}
     overview_table.add{type = "label", caption = {"enemy-info-ui.data-source"}}
     overview_table.add{type = "label", caption = {"enemy-info-ui.data-source-runtime"}}
     
@@ -569,29 +569,29 @@ local function create_gui(player)
     stats_table.style.cell_padding = 2
     stats_table.style.top_margin = 6
     
-    stats_table.add{type = "label", caption = "Health Multiplier:"}
+    stats_table.add{type = "label", caption = {"enemy-info-ui.health-multiplier"}}
     stats_table.add{type = "label", caption = string.format("[color=green]%.2fx[/color]", mult.health or 1)}
     
-    stats_table.add{type = "label", caption = "Damage Multiplier:"}
+    stats_table.add{type = "label", caption = {"enemy-info-ui.damage-multiplier"}}
     stats_table.add{type = "label", caption = string.format("[color=red]%.2fx[/color]", mult.damage or 1)}
     
-    stats_table.add{type = "label", caption = "Speed Multiplier:"}
+    stats_table.add{type = "label", caption = {"enemy-info-ui.speed-multiplier"}}
     stats_table.add{type = "label", caption = string.format("[color=yellow]%.2fx[/color]", mult.speed or 1)}
     
-    stats_table.add{type = "label", caption = "Healing Multiplier:"}
+    stats_table.add{type = "label", caption = {"enemy-info-ui.healing-multiplier"}}
     stats_table.add{type = "label", caption = string.format("[color=cyan]%.2fx[/color]", mult.healing or 1)}
     
-    stats_table.add{type = "label", caption = "Evolution Range:"}
+    stats_table.add{type = "label", caption = {"enemy-info-ui.evolution-range"}}
     stats_table.add{type = "label", caption = string.format("[color=orange]%.0f%% - %.0f%%[/color]", evoMinDisplay, evoMaxDisplay)}
     
     -- Spawner modifiers (only if type has spawner modifications)
     local spawnerCooldown = mult.spawner_cooldown or 1.0
     local spawnerMaxCount = mult.spawner_max_count or 1.0
     if spawnerCooldown ~= 1.0 or spawnerMaxCount ~= 1.0 then
-        stats_table.add{type = "label", caption = "Spawner Cooldown:"}
-        stats_table.add{type = "label", caption = string.format("[color=purple]%.2fx (%.0f%% speed)[/color]", spawnerCooldown, (1 / spawnerCooldown) * 100)}
+        stats_table.add{type = "label", caption = {"enemy-info-ui.spawner-cooldown"}}
+        stats_table.add{type = "label", caption = {"", "[color=purple]", {"enemy-info-ui.spawner-cooldown-value", string.format("%.2f", spawnerCooldown), string.format("%.0f", (1 / spawnerCooldown) * 100)}, "[/color]"}}
         
-        stats_table.add{type = "label", caption = "Spawner Max Units:"}
+        stats_table.add{type = "label", caption = {"enemy-info-ui.spawner-max-units"}}
         stats_table.add{type = "label", caption = string.format("[color=purple]%.2fx[/color]", spawnerMaxCount)}
     end
     
@@ -599,10 +599,10 @@ local function create_gui(player)
     local TypeDefinitions = SharedConfig.TypeDefinitions or {}
     local typeDef = TypeDefinitions[selectedType]
     if typeDef and typeDef.distance_factor then
-        stats_table.add{type = "label", caption = "Distance Factor:"}
-        local distDesc = typeDef.distance_factor == 0 and "Near spawn" or 
-                         typeDef.distance_factor == 1 and "Moderate" or "Far from spawn"
-        stats_table.add{type = "label", caption = string.format("[color=white]%d (%s)[/color]", typeDef.distance_factor, distDesc)}
+        stats_table.add{type = "label", caption = {"enemy-info-ui.distance-factor"}}
+        local distDesc = typeDef.distance_factor == 0 and "distance-near" or 
+                         typeDef.distance_factor == 1 and "distance-moderate" or "distance-far"
+        stats_table.add{type = "label", caption = {"", string.format("[color=white]%d (", typeDef.distance_factor), {"enemy-info-ui." .. distDesc}, ")[/color]"}}
     end
     
     -- ==========================================================================
@@ -649,16 +649,16 @@ local function create_gui(player)
     local spawn_table = spawn_frame.add{type = "table", column_count = showRangeColumn and 8 or 7}
     spawn_table.style.cell_padding = 2
     
-    spawn_table.add{type = "label", caption = "[font=default-bold]Tier[/font]"}
-    spawn_table.add{type = "label", caption = "[font=default-bold]Evo[/font]"}
-    spawn_table.add{type = "label", caption = "[font=default-bold]Health[/font]"}
-    spawn_table.add{type = "label", caption = "[font=default-bold]Damage[/font]"}
+    spawn_table.add{type = "label", caption = {"", "[font=default-bold]", {"enemy-info-ui.tier"}, "[/font]"}}
+    spawn_table.add{type = "label", caption = {"", "[font=default-bold]", {"enemy-info-ui.evo"}, "[/font]"}}
+    spawn_table.add{type = "label", caption = {"", "[font=default-bold]", {"enemy-info-ui.health"}, "[/font]"}}
+    spawn_table.add{type = "label", caption = {"", "[font=default-bold]", {"enemy-info-ui.damage"}, "[/font]"}}
     if showRangeColumn then
         spawn_table.add{type = "label", caption = {"", "[font=default-bold]", {"enemy-info-ui.range"}, "[/font]"}}
     end
-    spawn_table.add{type = "label", caption = "[font=default-bold]Speed[/font]"}
-    spawn_table.add{type = "label", caption = "[font=default-bold]Healing[/font]"}
-    spawn_table.add{type = "label", caption = "[font=default-bold]Spawn%[/font]"}
+    spawn_table.add{type = "label", caption = {"", "[font=default-bold]", {"enemy-info-ui.speed"}, "[/font]"}}
+    spawn_table.add{type = "label", caption = {"", "[font=default-bold]", {"enemy-info-ui.healing"}, "[/font]"}}
+    spawn_table.add{type = "label", caption = {"", "[font=default-bold]", {"enemy-info-ui.spawn-chance"}, "[/font]"}}
     
     local activeTiers = 0
     local visibleTiers = 0
@@ -676,18 +676,18 @@ local function create_gui(player)
             visibleTiers = visibleTiers + 1
 
             local tierColor = stats.prototype_loaded and (prob > 0.001 and (tier == 11 and "purple" or "white") or "gray") or "gray"
-            local tierText = tier == 11 and "BOSS" or ("T" .. tier)
+            local tierText = tier == 11 and {"enemy-info-ui.boss"} or ("T" .. tier)
             if prob > 0.001 then
-                tierText = "[font=default-bold]" .. tierText .. "[/font]"
+                tierText = {"", "[font=default-bold]", tierText, "[/font]"}
             end
             local tierLabel = spawn_table.add{
                 type = "label",
-                caption = string.format("[color=%s]%s[/color]", tierColor, tierText),
+                caption = {"", "[color=" .. tierColor .. "]", tierText, "[/color]"},
                 tooltip = stats.prototype_name
             }
 
             if not stats.prototype_loaded then
-                tierLabel.tooltip = stats.prototype_name .. " (prototype not loaded)"
+                tierLabel.tooltip = {"enemy-info-ui.not-loaded", stats.prototype_name}
             end
 
             local evoColor = prob > 0.001 and "orange" or "gray"
@@ -717,7 +717,7 @@ local function create_gui(player)
     end
     
     if visibleTiers == 0 or activeTiers == 0 then
-        spawn_frame.add{type = "label", caption = "[color=gray]No tiers active at this evolution[/color]"}
+        spawn_frame.add{type = "label", caption = {"", "[color=gray]", {"enemy-info-ui.no-active-tiers"}, "[/color]"}}
     end
     
     -- ==========================================================================
@@ -796,7 +796,7 @@ local function create_toggle_button(player)
         type = "sprite-button",
         name = BUTTON_NAME,
         sprite = "utility/enemy_force_icon",
-        tooltip = "Dimensional Engineering Enemies Info"
+        tooltip = {"enemy-info-ui.title"}
     }
 end
 
