@@ -34,9 +34,14 @@ local TARGET_TYPES = {
 
 -- Inventory indices scanned per entity. Covers main/fuel/input/output style
 -- inventories across the target types; get_inventory returns nil for indices
--- that do not apply to a given entity. Each index must appear only once so a
--- stack is never pushed forward more than once per pass.
-local INVENTORY_INDICES = {
+-- that do not apply to a given entity.
+--
+-- Many of these defines share the same number (fuel, chest, character_main and
+-- cargo_wagon are all 1), so the list is reduced to unique values: a repeated
+-- index would push the same stack forward several times per pass.
+local INVENTORY_INDICES = {}
+local seenIndices = {}
+for _, index in ipairs({
     defines.inventory.fuel,
     defines.inventory.chest,
     defines.inventory.crafter_input,
@@ -48,20 +53,30 @@ local INVENTORY_INDICES = {
     defines.inventory.spider_trunk,
     defines.inventory.cargo_wagon,
     defines.inventory.logistic_container_trash
-}
+}) do
+    if not seenIndices[index] then
+        seenIndices[index] = true
+        INVENTORY_INDICES[#INVENTORY_INDICES + 1] = index
+    end
+end
 
 -- Advance every spoilable stack in an inventory by `push` ticks, matching the
 -- real time elapsed since this entity was last touched so its freshness stays
 -- frozen. A push of 0 (first cycle, before an interval has been measured) is a
 -- harmless no-op.
-local function pause_inventory(inventory, push)
+--
+-- The game raises an error if a stack is given more time than a fresh one has.
+-- An item made in the middle of a cycle is younger than the push, so the result
+-- is capped at completely fresh.
+local function pause_inventory(inventory, push, tick)
     if not inventory or not inventory.valid then
         return
     end
     for i = 1, #inventory do
         local stack = inventory[i]
         if stack.valid_for_read and stack.spoil_tick ~= 0 then
-            stack.spoil_tick = stack.spoil_tick + push
+            local fresh = tick + stack.prototype.get_spoil_ticks(stack.quality)
+            stack.spoil_tick = math.min(stack.spoil_tick + push, fresh)
         end
     end
 end
@@ -110,7 +125,7 @@ script.on_event(defines.events.on_tick, function(event)
         local entity = entities[cursor]
         if entity and entity.valid then
             for _, index in pairs(INVENTORY_INDICES) do
-                pause_inventory(entity.get_inventory(index), push)
+                pause_inventory(entity.get_inventory(index), push, event.tick)
             end
         end
         cursor = cursor + 1
