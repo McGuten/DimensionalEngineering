@@ -19,7 +19,6 @@ local baseGun = baseEntity.gun and data.raw.gun[baseEntity.gun] or data.raw.gun[
 local baseAutomaticRange = baseGun.attack_parameters and baseGun.attack_parameters.range or (7 * 32)
 local automaticRangeScalePerTier = 0.05
 local baseAmmoSlots = baseEntity.inventory_size or 3
-local baseMaxSpeed = baseEntity.max_speed or 1.5
 local baseRotationSpeed = baseEntity.turret_rotation_speed or 0.001
 local baseManualRangeModifier = baseEntity.manual_range_modifier or 2.5
 local automatedAmmoCountPerSlot = (baseEntity.automated_ammo_count or baseAmmoSlots) / baseAmmoSlots
@@ -225,7 +224,6 @@ end
 -------------------------------------------------------------------------------
 
 local currentAmmoSlots = baseAmmoSlots
-local currentMaxSpeed = baseMaxSpeed
 local currentRotationSpeed = baseRotationSpeed
 
 for tier = 1, 10 do
@@ -258,7 +256,8 @@ for tier = 1, 10 do
         new = not config.isVanilla,
         automaticRange = currentAutomaticRange,
         ammoSlots = currentAmmoSlots,
-        maxSpeed = currentMaxSpeed,
+        -- No top speed, like the vanilla one: a train runs at the average of the
+        -- stock that has one, so setting it here only slowed the train down.
         automatedAmmoCount = math.max(1, math.floor((currentAmmoSlots * automatedAmmoCountPerSlot) + 0.5)),
         rotationSpeed = currentRotationSpeed,
         manualRangeModifier = baseManualRangeModifier,
@@ -272,7 +271,6 @@ for tier = 1, 10 do
         recipeCategory = CostCalculator.getSpaceAgeRecipeCategory(tier, artilleryWagonSpaceAgeMaterials)
     })
 
-    currentMaxSpeed = currentMaxSpeed * 1.08
     currentRotationSpeed = currentRotationSpeed * 1.1
     if tier % 2 == 0 and currentAmmoSlots < 6 then
         currentAmmoSlots = currentAmmoSlots + 1

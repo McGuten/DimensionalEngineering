@@ -71,16 +71,15 @@ local function getTechPacks(tier)
     end
 end
 
+-- Shared tail. Each family adds its own T2-T5 below. Robot frames and motors
+-- belong to the combat robots (gen-combat-robots.lua), not to thrown capsules.
 local combatSupportMaterials = {
-    [2] = { type = "item", name = "flying-robot-frame", amount = 1 },
-    [3] = { type = "item", name = "battery", amount = 2 },
-    [4] = { type = "item", name = "advanced-circuit", amount = 2 },
-    [5] = { type = "item", name = "electric-engine-unit", amount = 1 },
+    [5] = { type = "item", name = "advanced-circuit", amount = 2 },
     [6] = { type = "item", name = "processing-unit", amount = 1 },
     [7] = { type = "item", name = "low-density-structure", amount = 1 },
-    [8] = { type = "item", name = "speed-module-2", amount = 1 },
-    [9] = { type = "item", name = "productivity-module-2", amount = 1 },
-    [10] = { type = "item", name = "speed-module-3", amount = 1 }
+    [8] = { type = "item", name = "rocket-fuel", amount = 1 },
+    [9] = { type = "item", name = "uranium-238", amount = 2 },
+    [10] = { type = "item", name = "uranium-235", amount = 1 }
 }
 
 local combatSupportSpaceAgeMaterials = {
@@ -130,6 +129,30 @@ local grenadeRecipeOverrides = {
         [8] = "electromagnetic-plant",
         [9] = "carbon-fiber",
         [10] = "cryogenic-plant"
+    }
+}
+
+local clusterGrenadeRecipeOverrides = {
+    materials = {
+        [2] = { type = "item", name = "sulfur", amount = 2 },
+        [3] = { type = "item", name = "explosives", amount = 2 },
+        [4] = { type = "item", name = "plastic-bar", amount = 2 }
+    }
+}
+
+local poisonCapsuleRecipeOverrides = {
+    materials = {
+        [2] = { type = "item", name = "sulfur", amount = 2 },
+        [3] = { type = "item", name = "plastic-bar", amount = 2 },
+        [4] = { type = "item", name = "battery", amount = 2 }
+    }
+}
+
+local slowdownCapsuleRecipeOverrides = {
+    materials = {
+        [2] = { type = "item", name = "plastic-bar", amount = 2 },
+        [3] = { type = "item", name = "sulfur", amount = 2 },
+        [4] = { type = "item", name = "battery", amount = 2 }
     }
 }
 
@@ -310,7 +333,7 @@ for tier, config in pairs(tierConfig) do
             name = name,
             enabled = false,
             energy_required = 8,
-            ingredients = getCombatSupportIngredients(tier, "cluster-grenade", "dimensional-engineering-cluster-grenade-"),
+            ingredients = getCombatSupportIngredients(tier, "cluster-grenade", "dimensional-engineering-cluster-grenade-", clusterGrenadeRecipeOverrides),
             results = { { type = "item", name = name, amount = 1 } }
         }
         if getCombatSupportRecipeCategory(tier) then recipe.categories = { getCombatSupportRecipeCategory(tier) } end
@@ -323,7 +346,7 @@ for tier, config in pairs(tierConfig) do
             effects = {
                 { type = "unlock-recipe", recipe = name }
             },
-            prerequisites = getCombatSupportPrerequisites(tier, tier == 2 and { "military-3" } or { "dimensional-engineering-cluster-grenade-" .. (tier - 1) }),
+            prerequisites = getCombatSupportPrerequisites(tier, tier == 2 and { "military-3" } or { "dimensional-engineering-cluster-grenade-" .. (tier - 1) }, clusterGrenadeRecipeOverrides),
             unit = {
                 count = 150 * tier,
                 ingredients = CostCalculator.getTechPacks(getTechPacks(tier), tier, {
@@ -394,7 +417,7 @@ for tier, config in pairs(tierConfig) do
             name = capsuleName,
             enabled = false,
             energy_required = 8,
-            ingredients = getCombatSupportIngredients(tier, "poison-capsule", "dimensional-engineering-poison-capsule-"),
+            ingredients = getCombatSupportIngredients(tier, "poison-capsule", "dimensional-engineering-poison-capsule-", poisonCapsuleRecipeOverrides),
             results = { { type = "item", name = capsuleName, amount = 1 } }
         }
         if getCombatSupportRecipeCategory(tier) then recipe.categories = { getCombatSupportRecipeCategory(tier) } end
@@ -407,7 +430,7 @@ for tier, config in pairs(tierConfig) do
             effects = {
                 { type = "unlock-recipe", recipe = capsuleName }
             },
-            prerequisites = getCombatSupportPrerequisites(tier, tier == 2 and { "military-3" } or { "dimensional-engineering-poison-capsule-" .. (tier - 1) }),
+            prerequisites = getCombatSupportPrerequisites(tier, tier == 2 and { "military-3" } or { "dimensional-engineering-poison-capsule-" .. (tier - 1) }, poisonCapsuleRecipeOverrides),
             unit = {
                 count = 100 * tier,
                 ingredients = CostCalculator.getTechPacks(getTechPacks(tier), tier, {
@@ -476,7 +499,7 @@ for tier, config in pairs(tierConfig) do
             name = capsuleName,
             enabled = false,
             energy_required = 8,
-            ingredients = getCombatSupportIngredients(tier, "slowdown-capsule", "dimensional-engineering-slowdown-capsule-"),
+            ingredients = getCombatSupportIngredients(tier, "slowdown-capsule", "dimensional-engineering-slowdown-capsule-", slowdownCapsuleRecipeOverrides),
             results = { { type = "item", name = capsuleName, amount = 1 } }
         }
         if getCombatSupportRecipeCategory(tier) then recipe.categories = { getCombatSupportRecipeCategory(tier) } end
@@ -489,7 +512,7 @@ for tier, config in pairs(tierConfig) do
             effects = {
                 { type = "unlock-recipe", recipe = capsuleName }
             },
-            prerequisites = getCombatSupportPrerequisites(tier, tier == 2 and { "military-3" } or { "dimensional-engineering-slowdown-capsule-" .. (tier - 1) }),
+            prerequisites = getCombatSupportPrerequisites(tier, tier == 2 and { "military-3" } or { "dimensional-engineering-slowdown-capsule-" .. (tier - 1) }, slowdownCapsuleRecipeOverrides),
             unit = {
                 count = 100 * tier,
                 ingredients = CostCalculator.getTechPacks(getTechPacks(tier), tier, {
