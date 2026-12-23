@@ -1,4 +1,10 @@
 ---------------------------------------------------------------------------------------------------
+Version: 2.1.8
+Date: 2026-12-23
+  Bugfixes:
+    - About 150 technologies, such as radars, walls and assembling machines, show
+      their name again instead of "Unknown key" in every fully translated language.
+---------------------------------------------------------------------------------------------------
 Version: 2.1.7
 Date: 2026-12-23
   Bugfixes:
