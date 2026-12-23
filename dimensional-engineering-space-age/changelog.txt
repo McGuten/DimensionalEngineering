@@ -1,4 +1,10 @@
 ---------------------------------------------------------------------------------------------------
+Version: 2.1.3
+Date: 2026-12-23
+  Bugfixes:
+    - Rocket silo and personal fusion reactor technologies show their name again
+      instead of "Unknown key".
+---------------------------------------------------------------------------------------------------
 Version: 2.1.2
 Date: 2026-12-23
   Bugfixes:
