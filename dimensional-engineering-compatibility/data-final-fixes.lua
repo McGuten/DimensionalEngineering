@@ -6,6 +6,11 @@ if mods["space-exploration"] or mods["Krastorio2"] or mods["Krastorio2-spaced-ou
     require("prototypes.tier-sync")
 end
 
+if mods["space-exploration"] then
+    -- Packs de ciencia por nivel, sin tomar las tecnologias por teletransporte
+    require("prototypes.space-exploration-tech")
+end
+
 if (mods["Krastorio2"] or mods["Krastorio2-spaced-out"]) and mods["dimensional-engineering-nuclear"] then
     -- Reactor, intercambiador y tuberia de calor Dimensional Engineering escalan desde la base de K2
     require("prototypes.nuclear-rescale")

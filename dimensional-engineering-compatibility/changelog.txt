@@ -1,4 +1,11 @@
 ---------------------------------------------------------------------------------------------------
+Version: 2.1.7
+Date: 2026-12-23
+  Bugfixes:
+    - With Space Exploration, Dimensional Engineering technologies no longer need the
+      teleportation technology and its science packs. Low levels can be researched early
+      again, and high levels still ask for the advanced space science packs.
+---------------------------------------------------------------------------------------------------
 Version: 2.1.6
 Date: 2026-12-21
   Bugfixes:
