@@ -43,6 +43,8 @@ function genElectricFurnaces(inputs)
     if inputs.tech then
         -- Technology
         tech.name = "dimensional-engineering-advanced-material-processing-" .. inputs.tech.number
+        -- The tech number is not the MK level: use the exact name, not "<name> <number>"
+        tech.localised_name = { "technology-name." .. tech.name }
         tech.unit.count = inputs.tech.count
         tech.unit.ingredients = inputs.tech.packs
         tech.prerequisites = inputs.tech.prerequisites

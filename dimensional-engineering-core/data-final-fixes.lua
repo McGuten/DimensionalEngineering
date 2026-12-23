@@ -39,6 +39,15 @@ for name, tower in pairs(data.raw["agricultural-tower"] or {}) do
     end
 end
 
+-- Technologies with the same order are listed by name, and "-10" goes before "-2".
+-- Ending the order with a padded number keeps the levels in sequence.
+for name, tech in pairs(data.raw.technology) do
+    local family, level = string.match(name, "^(dimensional%-engineering%-.+)%-(%d+)$")
+    if family then
+        tech.order = string.format("%s-%03d", tech.order or family, tonumber(level))
+    end
+end
+
 -- Order sort (skipped when the player keeps the vanilla crafting tabs)
 local vanillaCraftingTabs = settings.startup["dimensional-engineering-vanilla-crafting-tabs"].value
 if not vanillaCraftingTabs then
