@@ -46,6 +46,8 @@ function genCentrifuges(inputs)
     -- Technology
     if inputs.tech then
         tech.name = "dimensional-engineering-centrifuge-" .. inputs.tech.number
+        -- The tech number is not the MK level: use the exact name, not "<name> <number>"
+        tech.localised_name = { "technology-name." .. tech.name }
         tech.icons = nil
         tech.icon = item.icon
         tech.icon_size = 64

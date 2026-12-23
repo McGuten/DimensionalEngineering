@@ -47,6 +47,8 @@ function genSubstations(inputs)
     -- Technology
     if inputs.tech then
         tech.name = "dimensional-engineering-substation-" .. inputs.tech.number
+        -- The tech number is not the MK level: use the exact name, not "<name> <number>"
+        tech.localised_name = { "technology-name." .. tech.name }
         tech.icon = item.icon
         tech.icon_size = 64
         tech.unit.count = inputs.tech.count

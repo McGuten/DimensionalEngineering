@@ -75,6 +75,8 @@ function genChemicalPlants(inputs)
     -- Technology
     if inputs.tech then
         tech.name = "dimensional-engineering-chemical-plant-" .. inputs.tech.number
+        -- The tech number is not the MK level: use the name of the item it unlocks
+        tech.localised_name = { "item-name." .. item.name }
         tech.icon = item.icon
         tech.icon_size = 64
         tech.unit.count = inputs.tech.count

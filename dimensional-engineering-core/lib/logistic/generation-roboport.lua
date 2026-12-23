@@ -235,6 +235,8 @@ function genRoboports(inputs)
             appendUnlockRecipe(inputs.tech.existingName, item.name)
         else
             tech.name = inputs.tech.name or ((inputs.techNamePrefix or "dimensional-engineering-roboport-") .. inputs.tech.number)
+            -- The tech number is not the MK level: use the name of the item it unlocks
+            tech.localised_name = { "item-name." .. item.name }
             setPrototypeIcons(tech, iconPath, tierNumber, inputs.iconTint)
             tech.unit.count = inputs.tech.count
             tech.unit.ingredients = inputs.tech.packs

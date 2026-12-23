@@ -1,4 +1,12 @@
 ---------------------------------------------------------------------------------------------------
+Version: 2.1.9
+Date: 2026-12-23
+  Bugfixes:
+    - Many technologies showed a number lower than the level they unlock, for
+      example "Battery 2" for the MK4 battery. They now use the real level ("Battery
+      MK4"). This affects power, nuclear, mining drills, pumps, labs, chemical
+      plants, refineries, robots, roboports and personal equipment.
+---------------------------------------------------------------------------------------------------
 Version: 2.1.8
 Date: 2026-12-22
   Changes:

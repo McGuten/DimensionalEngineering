@@ -61,6 +61,8 @@ function genNuclearReactors(inputs)
     -- Technology
     if inputs.tech then
         tech.name = "dimensional-engineering-nuclear-reactor-" .. inputs.tech.number
+        -- The tech number is not the MK level: use the exact name, not "<name> <number>"
+        tech.localised_name = { "technology-name." .. tech.name }
         setPrototypeIcons(tech)
         tech.unit.count = inputs.tech.count
         tech.unit.ingredients = inputs.tech.packs

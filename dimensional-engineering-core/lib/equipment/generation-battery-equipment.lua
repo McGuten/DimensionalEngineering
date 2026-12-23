@@ -63,6 +63,8 @@ function genBatterys(inputs)
     if inputs.tech then
         local tech = table.deepcopy(data.raw.technology["battery-mk2-equipment"])
         tech.name = "dimensional-engineering-battery-equipment-" .. inputs.tech.number
+        -- The tech number is not the MK level: use the exact name, not "<name> <number>"
+        tech.localised_name = { "technology-name." .. tech.name }
         if tech.icons and tech.icons[2] then
             tech.icons[1] = {
                 icon = baseIcon,

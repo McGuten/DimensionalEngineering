@@ -55,6 +55,8 @@ function genEnergyShields(inputs)
     -- Technology
     if inputs.tech then
         tech.name = "dimensional-engineering-energy-shield-equipment-" .. inputs.tech.number
+        -- The tech number is not the MK level: use the exact name, not "<name> <number>"
+        tech.localised_name = { "technology-name." .. tech.name }
         if tech.icons and tech.icons[2] then
             tech.icons[1] = {
                 icon = item.icon,
