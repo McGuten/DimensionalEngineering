@@ -1,4 +1,10 @@
 ---------------------------------------------------------------------------------------------------
+Version: 2.1.2
+Date: 2026-12-23
+  Bugfixes:
+    - Six technologies, such as research speed and braking force, show their name
+      again instead of "Unknown key".
+---------------------------------------------------------------------------------------------------
 Version: 2.1.1
 Date: 2026-12-22
   Changes:

@@ -210,7 +210,7 @@ data:extend(
             },
             max_level = "infinite",
             upgrade = true,
-            order = "c-k-f-a"
+            order = "c-k-f-f"
         }
     }
 )
