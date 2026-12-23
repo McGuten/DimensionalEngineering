@@ -33,11 +33,14 @@ data:extend(
                 count = math.ceil(previousUnit.count * 1.3 / 10) * 10,
                 ingredients = table.deepcopy(previousUnit.ingredients),
                 time = 30
-            },
-            order = "c-c-b"
+            }
         }
     }
 )
+
+-- Its number is not a level: use the exact name, not "<name> <number>"
+local tech = data.raw.technology["dimensional-engineering-advanced-material-processing-12"]
+tech.localised_name = { "technology-name." .. tech.name }
 
 local function add_unlocks(technology_name, recipe_names)
     local technology = data.raw.technology[technology_name]
