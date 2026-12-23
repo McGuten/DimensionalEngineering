@@ -1,4 +1,10 @@
 ---------------------------------------------------------------------------------------------------
+Version: 2.1.4
+Date: 2026-12-23
+  Bugfixes:
+    - Technologies for gun turrets, laser turrets, flamethrower turrets, walls, gates
+      and radars show their name again instead of "Unknown key".
+---------------------------------------------------------------------------------------------------
 Version: 2.1.3
 Date: 2026-12-23
   Bugfixes:
