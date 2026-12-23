@@ -1,4 +1,10 @@
 ---------------------------------------------------------------------------------------------------
+Version: 2.1.7
+Date: 2026-12-23
+  Bugfixes:
+    - Fixed technology names with two numbers in every language, for example
+      "Slowdown capsule 2" instead of "Slowdown capsule MK1 2".
+---------------------------------------------------------------------------------------------------
 Version: 2.1.6
 Date: 2026-12-22
   Changes:
