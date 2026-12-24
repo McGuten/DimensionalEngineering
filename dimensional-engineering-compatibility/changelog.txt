@@ -1,4 +1,13 @@
 ---------------------------------------------------------------------------------------------------
+Version: 2.1.8
+Date: 2026-12-24
+  Bugfixes:
+    - With Space Platform Start, MK2 to MK10 boilers can be built on space platforms, like the
+      vanilla boiler.
+  Changes:
+    - When another mod changes where a vanilla machine can be built, the higher tiers now follow
+      the same rule.
+---------------------------------------------------------------------------------------------------
 Version: 2.1.7
 Date: 2026-12-23
   Bugfixes:

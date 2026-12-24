@@ -16,6 +16,9 @@ if (mods["Krastorio2"] or mods["Krastorio2-spaced-out"]) and mods["dimensional-e
     require("prototypes.nuclear-rescale")
 end
 
+-- Los tiers se pueden construir en las mismas superficies que la maquina vanilla
+require("prototypes.surface-sync")
+
 if mods["Warehousing"] then
     -- Warehouse sort
     require("prototypes.sort-warehouse")
