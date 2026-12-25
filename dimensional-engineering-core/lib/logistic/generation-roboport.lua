@@ -110,6 +110,12 @@ local function clearVanillaRoboportAnimations(entity)
     entity.close_door_trigger_effect = nil
 end
 
+-- Chunks charted around a roboport: 2 at tier 1 (vanilla) up to 7 at tier 10.
+-- Without it the engine takes the largest work radius, 71 chunks at tier 10.
+local function getRadarRange(tier)
+    return math.floor(2 + (tier - 1) * 5 / 9 + 0.5)
+end
+
 local function appendUnlockRecipe(technologyName, recipeName)
     local technology = data.raw.technology[technologyName]
 
@@ -178,6 +184,9 @@ function genRoboports(inputs)
     entity.energy_source.input_flow_limit = inputs.inputFlowLimit .. "MW"
     entity.logistics_radius = inputs.logistics
     entity.construction_radius = inputs.construction
+    if inputs.new then
+        entity.radar_range = getRadarRange(tierNumber)
+    end
     entity.robot_slots_count = math.max(inputs.botSlots or entity.robot_slots_count or 1, 1)
     entity.material_slots_count = math.max(inputs.materialSlots or entity.material_slots_count or 1, 1)
     entity.recharge_minimum = rechargeMinimum .. "MJ"
