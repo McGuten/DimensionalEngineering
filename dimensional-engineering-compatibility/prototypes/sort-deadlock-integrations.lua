@@ -1,61 +1,35 @@
--- Loaders
-data.raw.item["dimensional-engineering-transport-belt-04-loader"].subgroup = "transport-dead-loader"
-data.raw.item["dimensional-engineering-transport-belt-04-loader"].order = "d"
-data.raw.item["dimensional-engineering-transport-belt-05-loader"].subgroup = "transport-dead-loader"
-data.raw.item["dimensional-engineering-transport-belt-05-loader"].order = "e"
-data.raw.item["dimensional-engineering-transport-belt-06-loader"].subgroup = "transport-dead-loader"
-data.raw.item["dimensional-engineering-transport-belt-06-loader"].order = "f"
-data.raw.item["dimensional-engineering-transport-belt-07-loader"].subgroup = "transport-dead-loader"
-data.raw.item["dimensional-engineering-transport-belt-07-loader"].order = "g"
-data.raw.item["dimensional-engineering-transport-belt-08-loader"].subgroup = "transport-dead-loader"
-data.raw.item["dimensional-engineering-transport-belt-08-loader"].order = "h"
-data.raw.item["dimensional-engineering-transport-belt-09-loader"].subgroup = "transport-dead-loader"
-data.raw.item["dimensional-engineering-transport-belt-09-loader"].order = "i"
-data.raw.item["dimensional-engineering-transport-belt-10-loader"].subgroup = "transport-dead-loader"
-data.raw.item["dimensional-engineering-transport-belt-10-loader"].order = "j"
+local sort = require("prototypes.sort-prototype")
 
-data.raw.recipe["dimensional-engineering-transport-belt-04-loader"].subgroup = "transport-dead-loader"
-data.raw.recipe["dimensional-engineering-transport-belt-04-loader"].order = "d"
-data.raw.recipe["dimensional-engineering-transport-belt-05-loader"].subgroup = "transport-dead-loader"
-data.raw.recipe["dimensional-engineering-transport-belt-05-loader"].order = "e"
-data.raw.recipe["dimensional-engineering-transport-belt-06-loader"].subgroup = "transport-dead-loader"
-data.raw.recipe["dimensional-engineering-transport-belt-06-loader"].order = "f"
-data.raw.recipe["dimensional-engineering-transport-belt-07-loader"].subgroup = "transport-dead-loader"
-data.raw.recipe["dimensional-engineering-transport-belt-07-loader"].order = "g"
-data.raw.recipe["dimensional-engineering-transport-belt-08-loader"].subgroup = "transport-dead-loader"
-data.raw.recipe["dimensional-engineering-transport-belt-08-loader"].order = "h"
-data.raw.recipe["dimensional-engineering-transport-belt-09-loader"].subgroup = "transport-dead-loader"
-data.raw.recipe["dimensional-engineering-transport-belt-09-loader"].order = "i"
-data.raw.recipe["dimensional-engineering-transport-belt-10-loader"].subgroup = "transport-dead-loader"
-data.raw.recipe["dimensional-engineering-transport-belt-10-loader"].order = "j"
+-- Loaders
+sort("item", "dimensional-engineering-transport-belt-04-loader", "transport-dead-loader", "d")
+sort("item", "dimensional-engineering-transport-belt-05-loader", "transport-dead-loader", "e")
+sort("item", "dimensional-engineering-transport-belt-06-loader", "transport-dead-loader", "f")
+sort("item", "dimensional-engineering-transport-belt-07-loader", "transport-dead-loader", "g")
+sort("item", "dimensional-engineering-transport-belt-08-loader", "transport-dead-loader", "h")
+sort("item", "dimensional-engineering-transport-belt-09-loader", "transport-dead-loader", "i")
+sort("item", "dimensional-engineering-transport-belt-10-loader", "transport-dead-loader", "j")
+
+sort("recipe", "dimensional-engineering-transport-belt-04-loader", "transport-dead-loader", "d")
+sort("recipe", "dimensional-engineering-transport-belt-05-loader", "transport-dead-loader", "e")
+sort("recipe", "dimensional-engineering-transport-belt-06-loader", "transport-dead-loader", "f")
+sort("recipe", "dimensional-engineering-transport-belt-07-loader", "transport-dead-loader", "g")
+sort("recipe", "dimensional-engineering-transport-belt-08-loader", "transport-dead-loader", "h")
+sort("recipe", "dimensional-engineering-transport-belt-09-loader", "transport-dead-loader", "i")
+sort("recipe", "dimensional-engineering-transport-belt-10-loader", "transport-dead-loader", "j")
 
 -- Beltbox
-data.raw.item["dimensional-engineering-transport-belt-04-beltbox"].subgroup = "transport-dead-beltbox"
-data.raw.item["dimensional-engineering-transport-belt-04-beltbox"].order = "d"
-data.raw.item["dimensional-engineering-transport-belt-05-beltbox"].subgroup = "transport-dead-beltbox"
-data.raw.item["dimensional-engineering-transport-belt-05-beltbox"].order = "e"
-data.raw.item["dimensional-engineering-transport-belt-06-beltbox"].subgroup = "transport-dead-beltbox"
-data.raw.item["dimensional-engineering-transport-belt-06-beltbox"].order = "f"
-data.raw.item["dimensional-engineering-transport-belt-07-beltbox"].subgroup = "transport-dead-beltbox"
-data.raw.item["dimensional-engineering-transport-belt-07-beltbox"].order = "g"
-data.raw.item["dimensional-engineering-transport-belt-08-beltbox"].subgroup = "transport-dead-beltbox"
-data.raw.item["dimensional-engineering-transport-belt-08-beltbox"].order = "h"
-data.raw.item["dimensional-engineering-transport-belt-09-beltbox"].subgroup = "transport-dead-beltbox"
-data.raw.item["dimensional-engineering-transport-belt-09-beltbox"].order = "i"
-data.raw.item["dimensional-engineering-transport-belt-10-beltbox"].subgroup = "transport-dead-beltbox"
-data.raw.item["dimensional-engineering-transport-belt-10-beltbox"].order = "j"
+sort("item", "dimensional-engineering-transport-belt-04-beltbox", "transport-dead-beltbox", "d")
+sort("item", "dimensional-engineering-transport-belt-05-beltbox", "transport-dead-beltbox", "e")
+sort("item", "dimensional-engineering-transport-belt-06-beltbox", "transport-dead-beltbox", "f")
+sort("item", "dimensional-engineering-transport-belt-07-beltbox", "transport-dead-beltbox", "g")
+sort("item", "dimensional-engineering-transport-belt-08-beltbox", "transport-dead-beltbox", "h")
+sort("item", "dimensional-engineering-transport-belt-09-beltbox", "transport-dead-beltbox", "i")
+sort("item", "dimensional-engineering-transport-belt-10-beltbox", "transport-dead-beltbox", "j")
 
-data.raw.recipe["dimensional-engineering-transport-belt-04-beltbox"].subgroup = "transport-dead-beltbox"
-data.raw.recipe["dimensional-engineering-transport-belt-04-beltbox"].order = "d"
-data.raw.recipe["dimensional-engineering-transport-belt-05-beltbox"].subgroup = "transport-dead-beltbox"
-data.raw.recipe["dimensional-engineering-transport-belt-05-beltbox"].order = "e"
-data.raw.recipe["dimensional-engineering-transport-belt-06-beltbox"].subgroup = "transport-dead-beltbox"
-data.raw.recipe["dimensional-engineering-transport-belt-06-beltbox"].order = "f"
-data.raw.recipe["dimensional-engineering-transport-belt-07-beltbox"].subgroup = "transport-dead-beltbox"
-data.raw.recipe["dimensional-engineering-transport-belt-07-beltbox"].order = "g"
-data.raw.recipe["dimensional-engineering-transport-belt-08-beltbox"].subgroup = "transport-dead-beltbox"
-data.raw.recipe["dimensional-engineering-transport-belt-08-beltbox"].order = "h"
-data.raw.recipe["dimensional-engineering-transport-belt-09-beltbox"].subgroup = "transport-dead-beltbox"
-data.raw.recipe["dimensional-engineering-transport-belt-09-beltbox"].order = "i"
-data.raw.recipe["dimensional-engineering-transport-belt-10-beltbox"].subgroup = "transport-dead-beltbox"
-data.raw.recipe["dimensional-engineering-transport-belt-10-beltbox"].order = "j"
+sort("recipe", "dimensional-engineering-transport-belt-04-beltbox", "transport-dead-beltbox", "d")
+sort("recipe", "dimensional-engineering-transport-belt-05-beltbox", "transport-dead-beltbox", "e")
+sort("recipe", "dimensional-engineering-transport-belt-06-beltbox", "transport-dead-beltbox", "f")
+sort("recipe", "dimensional-engineering-transport-belt-07-beltbox", "transport-dead-beltbox", "g")
+sort("recipe", "dimensional-engineering-transport-belt-08-beltbox", "transport-dead-beltbox", "h")
+sort("recipe", "dimensional-engineering-transport-belt-09-beltbox", "transport-dead-beltbox", "i")
+sort("recipe", "dimensional-engineering-transport-belt-10-beltbox", "transport-dead-beltbox", "j")

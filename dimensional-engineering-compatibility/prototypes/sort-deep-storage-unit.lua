@@ -1,3 +1,4 @@
+local sort = require("prototypes.sort-prototype")
+
 -- Memory Unit
-data.raw.item["memory-unit"].subgroup = "store-solid"
-data.raw.item["memory-unit"].order = "i"
+sort("item", "memory-unit", "store-solid", "i")
