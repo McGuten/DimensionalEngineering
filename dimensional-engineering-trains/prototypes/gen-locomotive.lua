@@ -8,15 +8,17 @@ require("__dimensional-engineering-core__.lib.trains.generation-locomotive")
 local CostConfig = require("__dimensional-engineering-core__.lib.costs.config")
 local CostCalculator = require("__dimensional-engineering-core__.lib.costs.calculator")
 local RecipeTemplates = require("__dimensional-engineering-core__.lib.recipe-templates")
+local VanillaStats = require("__dimensional-engineering-core__.lib.vanilla-stats")
 
 -------------------------------------------------------------------------------
 -- BASE CONFIGURATION
 -------------------------------------------------------------------------------
 
-local baseSpeed = 1.2
-local baseEnergy = 600
-local baseWeight = 2000
-local baseHealth = 1000
+local vanilla = VanillaStats.of("locomotive", "locomotive")
+local baseSpeed = vanilla("max_speed", 1.2)
+local baseEnergy = vanilla("max_power", 600, "kW")
+local baseWeight = vanilla("weight", 2000)
+local baseHealth = vanilla("max_health", 1000)
 local baseTechCount = 100
 
 local locomotiveSpaceAgeMaterials = {

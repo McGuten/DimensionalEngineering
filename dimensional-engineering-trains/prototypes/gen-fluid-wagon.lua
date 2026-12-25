@@ -8,14 +8,16 @@ require("__dimensional-engineering-core__.lib.trains.generation-fluid-wagon")
 local CostConfig = require("__dimensional-engineering-core__.lib.costs.config")
 local CostCalculator = require("__dimensional-engineering-core__.lib.costs.calculator")
 local RecipeTemplates = require("__dimensional-engineering-core__.lib.recipe-templates")
+local VanillaStats = require("__dimensional-engineering-core__.lib.vanilla-stats")
 
 -------------------------------------------------------------------------------
 -- BASE CONFIGURATION
 -------------------------------------------------------------------------------
 
-local baseSpeed = 1.5
-local baseCargo = 50000
-local baseWeight = 1000
+local vanilla = VanillaStats.of("fluid-wagon", "fluid-wagon")
+local baseSpeed = vanilla("max_speed", 1.5)
+local baseCargo = vanilla("capacity", 50000)
+local baseWeight = vanilla("weight", 1000)
 local baseTechCount = 100
 -- Vanilla wagons keep their own health; Dimensional Engineering tiers have always used a flat value.
 local tieredHealth = 1000
@@ -261,6 +263,7 @@ for tier = 1, 10 do
     genFluidWagons {
         number = tierNum,
         subgroup = "trains-liquids",
+        baseSpeed = baseSpeed,
         maxSpeed = speed,
         cargo = cargo,
         weight = weight,
