@@ -434,11 +434,17 @@ script.on_event(
         setStartItems(event)
     end
 )
+script.on_event(
+    defines.events.on_cutscene_finished,
+    function(event)
+        setStartItems(event)
+    end
+)
 
 setStartItems = function(event)
-    -- Both on_player_created and on_cutscene_cancelled call this, and with the
-    -- intro cutscene enabled both fire for the same player. Guard per player so
-    -- the starting items, tech and equipment are granted exactly once.
+    -- Called when a player is created and again when a cutscene ends, and with the
+    -- intro cutscene both fire for the same player. Guard per player so the
+    -- starting items, tech and equipment are granted exactly once.
     storage.start_items_given = storage.start_items_given or {}
     if storage.start_items_given[event.player_index] then
         return
@@ -450,6 +456,12 @@ setStartItems = function(event)
     atStart["equip"] = {}
     local player = game.get_player(event.player_index)
     if not player then
+        return
+    end
+
+    -- During the crash site cutscene the player has no character yet, so nothing
+    -- can be inserted. Wait for the cutscene to end instead of marking it done.
+    if player.controller_type == defines.controllers.cutscene then
         return
     end
 

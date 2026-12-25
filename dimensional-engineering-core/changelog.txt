@@ -1,4 +1,10 @@
 ---------------------------------------------------------------------------------------------------
+Version: 2.1.11
+Date: 2026-12-25
+  Bugfixes:
+    - The starting items and starting armor chosen in the startup settings now arrive
+      in a new game. You get them when the crash site intro ends or is skipped.
+---------------------------------------------------------------------------------------------------
 Version: 2.1.10
 Date: 2026-12-23
   Bugfixes:
