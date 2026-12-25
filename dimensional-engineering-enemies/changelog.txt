@@ -1,4 +1,13 @@
 ---------------------------------------------------------------------------------------------------
+Version: 2.1.3
+Date: 2026-12-25
+  Changes:
+    - Removed three settings that did nothing: death effects, death effect scale
+      and attack stickers.
+  Bugfixes:
+    - Fixed the enemies panel closing, or not opening at all, when a window from
+      another mod was closed.
+---------------------------------------------------------------------------------------------------
 Version: 2.1.2
 Date: 2026-12-22
   Changes:
