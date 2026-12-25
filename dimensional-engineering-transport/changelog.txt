@@ -1,4 +1,17 @@
 ---------------------------------------------------------------------------------------------------
+Version: 2.1.9
+Date: 2026-12-25
+  Changes:
+    - The basic inserter, fast inserter, stack inserter and pump work like in the
+      base game again. The fast inserter is faster, the stack inserter uses more
+      power, and the pump moves 1,200 fluid per second instead of 12,000.
+    - High level inserters use much less power.
+    - Smaller download: images the mod didn't use are gone.
+  Bugfixes:
+    - Every inserter, bulk inserter and stack inserter level is now faster than
+      the one before. The top levels used to work at the same speed. Level 10 is
+      as fast as before, but most middle levels are slower.
+---------------------------------------------------------------------------------------------------
 Version: 2.1.8
 Date: 2026-12-23
   Bugfixes:
