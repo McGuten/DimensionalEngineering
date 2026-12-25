@@ -19,6 +19,35 @@ local baseEnergy = 75
 local baseEmissions = 4
 local baseTechCount = 150
 
+-- Tiers 1-3 keep the base game stats, so the tiers after them must start above
+-- the vanilla assembling machine 3, whatever the machine work factor is.
+local lastVanillaTier = 3
+local lastVanillaSpeed = data.raw["assembling-machine"]["assembling-machine-3"].crafting_speed
+local lastVanillaEmissions = 2
+
+local function getCraftingSpeed(tier)
+    local speed = CostCalculator.calculateMachineWorkValue(baseCraftingSpeed, tier, 10, 2)
+
+    if tier <= lastVanillaTier then
+        return speed
+    end
+
+    -- With the default factor this floor stays below the curve and changes nothing
+    local floorGrowth = CostConfig.getMachineWorkFactor() ^ ((tier - lastVanillaTier) / 2)
+    return math.max(speed, math.floor(lastVanillaSpeed * floorGrowth * 100 + 0.5) / 100)
+end
+
+-- Pollution grows smoothly from the vanilla assembling machine 3 to T10
+local function getEmissions(tier)
+    if tier <= lastVanillaTier then
+        return baseEmissions
+    end
+
+    local progress = (tier - lastVanillaTier) / (10 - lastVanillaTier)
+    local emissions = lastVanillaEmissions * (baseEmissions / lastVanillaEmissions) ^ progress
+    return math.floor(emissions * 100 + 0.5) / 100
+end
+
 -------------------------------------------------------------------------------
 -- TIER DEFINITIONS
 -------------------------------------------------------------------------------
@@ -185,7 +214,7 @@ for tier = 1, 10 do
     local tierNum = string.format("%02d", tier)
     
     -- Calculate stats for this tier
-    local craftingSpeed = CostCalculator.calculateMachineWorkValue(baseCraftingSpeed, tier, 10, 2)
+    local craftingSpeed = getCraftingSpeed(tier)
     local moduleSlots = config.moduleSlots
     local previousModuleSlots = nil
 
@@ -195,7 +224,7 @@ for tier = 1, 10 do
 
     moduleSlots = CostCalculator.applyT10CapstoneModuleBonus(moduleSlots, tier, 10, previousModuleSlots)
     local energy = CostCalculator.scaleMachineEnergy(baseEnergy, tier)
-    local emissions = CostCalculator.scalePollution(baseEmissions, baseCraftingSpeed, craftingSpeed, 0.0)
+    local emissions = getEmissions(tier)
     
     -- Get ingredients from template and process them
     local baseIngredients = RecipeTemplates.assemblingMachine[tier]
