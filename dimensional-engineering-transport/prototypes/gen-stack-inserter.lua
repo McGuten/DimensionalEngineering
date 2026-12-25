@@ -13,10 +13,9 @@ local RecipeTemplates = require("__dimensional-engineering-core__.lib.recipe-tem
 -- BASE CONFIGURATION
 -------------------------------------------------------------------------------
 
-local baseEnergy = 5
-local baseDrain = 0.4
 local baseTechCount = 200
-local stackInserterSpeeds = fiveDimInserterTierSpeeds(data.raw["inserter"]["stack-inserter"], 10)
+local stackInserterBase = data.raw["inserter"]["stack-inserter"]
+local stackInserterSpeeds = fiveDimInserterTierSpeeds(stackInserterBase, 10)
 
 local stackInserterTechCounts = {
     [2] = 420,
@@ -223,8 +222,7 @@ for tier = 1, 10 do
     local config = tierConfig[tier]
     local tierNum = string.format("%02d", tier)
     
-    local energy = CostCalculator.scaleMachineEnergy(baseEnergy, tier)
-    local drain = CostCalculator.scaleMachineEnergy(baseDrain, tier, 3)
+    local energy = fiveDimInserterTierEnergy(stackInserterBase, tier, stackInserterSpeeds)
     
     -- Get ingredients from template
     local ingredients = CostCalculator.processIngredients(RecipeTemplates.stackInserter[tier], tier, {
@@ -267,9 +265,9 @@ for tier = 1, 10 do
         number = tierNum,
         extensionSpeed = stackInserterSpeeds[tier].extension,
         rotationSpeed = stackInserterSpeeds[tier].rotation,
-        energyMovement = energy,
-        energyRotation = energy,
-        energyDrain = drain,
+        energyMovement = energy.movement,
+        energyRotation = energy.rotation,
+        energyDrain = energy.drain,
         new = not config.isVanilla,
         order = config.order,
         ingredients = ingredients,

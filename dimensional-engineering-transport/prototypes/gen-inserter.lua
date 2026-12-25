@@ -13,8 +13,6 @@ local RecipeTemplates = require("__dimensional-engineering-core__.lib.recipe-tem
 -- BASE CONFIGURATION
 -------------------------------------------------------------------------------
 
-local baseEnergy = 5
-local baseDrain = 0.4
 local baseTechCount = 200
 
 local inserterTechCounts = {
@@ -122,14 +120,13 @@ local tierConfig = {
     [10] = { order = "j", copyName = "fast-inserter" }
 }
 
-local fastInserterEnergy = CostCalculator.scaleEnergy(baseEnergy, 2)
-local fastInserterDrain = baseDrain + 0.015
-
--- Los tiers vanilla conservan su velocidad. La curva propia arranca en el
+-- Los tiers vanilla conservan su velocidad y su consumo. La curva propia arranca en el
 -- insertador rapido (nivel 2) y en el bulk vanilla (nivel 1).
 local inserterBase = data.raw["inserter"]["inserter"]
-local inserterSpeeds = fiveDimInserterTierSpeeds(data.raw["inserter"]["fast-inserter"], 9)
-local bulkInserterSpeeds = fiveDimInserterTierSpeeds(data.raw["inserter"]["bulk-inserter"], 10)
+local fastInserterBase = data.raw["inserter"]["fast-inserter"]
+local bulkInserterBase = data.raw["inserter"]["bulk-inserter"]
+local inserterSpeeds = fiveDimInserterTierSpeeds(fastInserterBase, 9)
+local bulkInserterSpeeds = fiveDimInserterTierSpeeds(bulkInserterBase, 10)
 
 local function getInserterProgressionTier(tier)
     if tier <= 2 then
@@ -241,22 +238,17 @@ for tier = 1, 10 do
     
     local extension = inserterBase.extension_speed
     local rotation = inserterBase.rotation_speed
-    if tier > 1 then
+    local energy
+    if tier == 1 then
+        energy = fiveDimInserterTierEnergy(inserterBase, 1, { { rotation = rotation } })
+    else
         extension = inserterSpeeds[progressionTier].extension
         rotation = inserterSpeeds[progressionTier].rotation
+        energy = fiveDimInserterTierEnergy(fastInserterBase, progressionTier, inserterSpeeds)
     end
     local bulkExtension = bulkInserterSpeeds[tier].extension
     local bulkRotation = bulkInserterSpeeds[tier].rotation
-    local energy = CostCalculator.scaleEnergy(baseEnergy, tier)
-    local drain = baseDrain
-
-    if tier == 2 then
-        energy = fastInserterEnergy
-        drain = fastInserterDrain
-    elseif tier > 2 then
-        energy = CostCalculator.scaleMachineEnergy(fastInserterEnergy, progressionTier)
-        drain = CostCalculator.scaleMachineEnergy(fastInserterDrain, progressionTier, 3)
-    end
+    local bulkEnergy = fiveDimInserterTierEnergy(bulkInserterBase, tier, bulkInserterSpeeds)
 
     -- Get ingredients from templates
     local inserterIngredients = CostCalculator.processIngredients(RecipeTemplates.inserter[tier], tier, {
@@ -320,9 +312,12 @@ for tier = 1, 10 do
         rotationSpeed = rotation,
         bulkExtensionSpeed = bulkExtension,
         bulkRotationSpeed = bulkRotation,
-        energyMovement = energy,
-        energyRotation = energy,
-        energyDrain = drain,
+        energyMovement = energy.movement,
+        energyRotation = energy.rotation,
+        energyDrain = energy.drain,
+        bulkEnergyMovement = bulkEnergy.movement,
+        bulkEnergyRotation = bulkEnergy.rotation,
+        bulkEnergyDrain = bulkEnergy.drain,
         new = not config.isVanilla,
         order = config.order,
         ingredients = {
