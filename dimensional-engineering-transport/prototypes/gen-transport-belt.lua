@@ -15,7 +15,7 @@ local CostCalculator = require("__dimensional-engineering-core__.lib.costs.calcu
 -- BASE CONFIGURATION
 -------------------------------------------------------------------------------
 
-local transportBeltSpeed = 0.03125
+local transportBeltSpeed = data.raw["transport-belt"]["transport-belt"].speed
 local baseTechCount = 200
 
 local transportBeltTechCounts = {

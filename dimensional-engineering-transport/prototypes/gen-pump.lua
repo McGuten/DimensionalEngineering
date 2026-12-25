@@ -8,6 +8,7 @@ require("__dimensional-engineering-core__.lib.transport.generation-pump")
 local CostConfig = require("__dimensional-engineering-core__.lib.costs.config")
 local CostCalculator = require("__dimensional-engineering-core__.lib.costs.calculator")
 local RecipeTemplates = require("__dimensional-engineering-core__.lib.recipe-templates")
+local VanillaStats = require("__dimensional-engineering-core__.lib.vanilla-stats")
 
 -------------------------------------------------------------------------------
 -- BASE CONFIGURATION
@@ -18,7 +19,8 @@ local RecipeTemplates = require("__dimensional-engineering-core__.lib.recipe-tem
 local vanillaSpeed = data.raw["pump"]["pump"].pumping_speed
 local baseSpeed = 200
 local baseModules = 2
-local baseEnergy = 29
+local vanilla = VanillaStats.of("pump", "pump")
+local baseEnergy = vanilla("energy_usage", 29, "kW")
 local baseEmissions = 0
 local baseTechCount = 100
 
