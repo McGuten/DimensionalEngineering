@@ -1,4 +1,12 @@
 ---------------------------------------------------------------------------------------------------
+Version: 2.1.2
+Date: 2026-12-25
+  Changes:
+    - Assembling machines MK4 to MK9 pollute less.
+  Bugfixes:
+    - Assembling machine 2 and 3 are back to their base game speed, energy use and
+      pollution.
+---------------------------------------------------------------------------------------------------
 Version: 2.1.1
 Date: 2026-12-23
   Bugfixes:

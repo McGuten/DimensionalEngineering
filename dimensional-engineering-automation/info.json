@@ -1,6 +1,6 @@
 {
     "name": "dimensional-engineering-automation",
-    "version": "2.1.1",
+    "version": "2.1.2",
     "factorio_version": "2.1",
     "title": "Dimensional Engineering - Automation",
     "author": "5Dim",
@@ -8,6 +8,6 @@
     "homepage": "https://mods.factorio.com/user/McGuten",
     "description": "Scale production without outgrowing your machines.\n\rAdds 10 tiers of assemblers, chemical plants, refineries and labs for larger factories and heavier science demand.\n\rRequires dimensional-engineering-core.\n\rFormerly 5Dim's mod.\n\rFrom the author of this mod: 5Dim, a free massively multiplayer space strategy game for your browser and Android. Colonize planets, design your own ships and fight other players' fleets. No pay-to-win. https://play5dim.com/c/mods-factorio",
     "dependencies": [
-        "dimensional-engineering-core >= 2.1.0"
+        "dimensional-engineering-core >= 2.1.11"
     ]
 }
