@@ -8,15 +8,17 @@ require("__dimensional-engineering-core__.lib.resources.generation-electric-furn
 local CostConfig = require("__dimensional-engineering-core__.lib.costs.config")
 local CostCalculator = require("__dimensional-engineering-core__.lib.costs.calculator")
 local RecipeTemplates = require("__dimensional-engineering-core__.lib.recipe-templates")
+local VanillaStats = require("__dimensional-engineering-core__.lib.vanilla-stats")
 
 -------------------------------------------------------------------------------
 -- BASE CONFIGURATION
 -------------------------------------------------------------------------------
 
-local baseCraftingSpeed = 2
-local baseModuleSlots = 2
-local baseEnergy = 180
-local baseEmissions = 1
+local vanilla = VanillaStats.of("furnace", "electric-furnace")
+local baseCraftingSpeed = vanilla("crafting_speed", 2)
+local baseModuleSlots = vanilla("module_slots", 2)
+local baseEnergy = vanilla("energy_usage", 180, "kW")
+local baseEmissions = vanilla("energy_source.emissions_per_minute.pollution", 1)
 local baseTechCount = 250
 
 local electricFurnaceTechCounts = {
