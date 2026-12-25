@@ -7,13 +7,15 @@ require("__dimensional-engineering-core__.lib.space-age.generation-captive-biter
 
 local CostCalculator = require("__dimensional-engineering-core__.lib.costs.calculator")
 local RecipeTemplates = require("__dimensional-engineering-core__.lib.recipe-templates")
+local VanillaStats = require("__dimensional-engineering-core__.lib.vanilla-stats")
 
 -------------------------------------------------------------------------------
 -- BASE CONFIGURATION
 -------------------------------------------------------------------------------
 
-local baseCraftingSpeed = 1
-local baseEmissions = -1
+local vanilla = VanillaStats.of("assembling-machine", "captive-biter-spawner")
+local baseCraftingSpeed = vanilla("crafting_speed", 1)
+local baseEmissions = vanilla("energy_source.emissions_per_minute.pollution", -1)
 local baseTechCount = 500
 
 local captiveBiterSpawnerBasePacks = {

@@ -5,6 +5,12 @@ Date: 2026-12-25
     - The portable fusion reactor gives 2.5 MW again, as in Space Age, and MK2 to
       MK9 give more power than before. MK10 stays at 115 MW.
     - Smaller download: images the mod didn't use are gone.
+  Bugfixes:
+    - The electromagnetic plant uses 2 MW again, as in Space Age. MK2 to MK10 use a
+      third more power than before.
+    - The railgun turret turns at its normal speed again, and MK2 to MK10 turn 25%
+      faster.
+    - The base game crusher no longer pollutes.
 ---------------------------------------------------------------------------------------------------
 Version: 2.1.3
 Date: 2026-12-23

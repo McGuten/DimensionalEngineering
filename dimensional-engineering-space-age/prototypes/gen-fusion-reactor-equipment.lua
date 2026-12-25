@@ -7,6 +7,7 @@ require("__dimensional-engineering-core__.lib.equipment.generation-fusion-reacto
 
 local CostCalculator = require("__dimensional-engineering-core__.lib.costs.calculator")
 local RecipeTemplates = require("__dimensional-engineering-core__.lib.recipe-templates")
+local VanillaStats = require("__dimensional-engineering-core__.lib.vanilla-stats")
 
 -------------------------------------------------------------------------------
 -- BASE CONFIGURATION
@@ -14,7 +15,8 @@ local RecipeTemplates = require("__dimensional-engineering-core__.lib.recipe-tem
 
 -- Geometric curve from the vanilla portable fusion reactor to T10. With the default
 -- machine work factor it stays above the portable fission reactor of the same tier.
-local basePower = 2500
+local vanilla = VanillaStats.of("generator-equipment", "fusion-reactor-equipment")
+local basePower = vanilla("power", 2500, "kW")
 local finalPower = 115453
 local baseTechCount = 200
 

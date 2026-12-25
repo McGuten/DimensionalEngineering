@@ -7,12 +7,14 @@ require("__dimensional-engineering-core__.lib.space-age.generation-fusion-genera
 
 local CostCalculator = require("__dimensional-engineering-core__.lib.costs.calculator")
 local RecipeTemplates = require("__dimensional-engineering-core__.lib.recipe-templates")
+local VanillaStats = require("__dimensional-engineering-core__.lib.vanilla-stats")
 
 -------------------------------------------------------------------------------
 -- BASE CONFIGURATION
 -------------------------------------------------------------------------------
 
-local basePower = 50 -- MW output
+local vanilla = VanillaStats.of("fusion-generator", "fusion-generator")
+local basePower = vanilla("energy_source.output_flow_limit", 50, "MW") -- MW output
 local powerMultiplier = 1.5
 local baseModuleSlots = 4
 local baseTechCount = 500

@@ -9,6 +9,7 @@ require("__dimensional-engineering-core__.lib.space-age.generation-tesla-turret-
 local CostCalculator = require("__dimensional-engineering-core__.lib.costs.calculator")
 local RecipeTemplates = require("__dimensional-engineering-core__.lib.recipe-templates")
 local tierColors = require("__dimensional-engineering-core__.lib.tier-colors")
+local VanillaStats = require("__dimensional-engineering-core__.lib.vanilla-stats")
 local baseEntity = data.raw["electric-turret"] and data.raw["electric-turret"]["tesla-turret"] or {}
 
 -------------------------------------------------------------------------------
@@ -29,10 +30,11 @@ local teslaCooldownByTier = {
     [9] = 64,
     [10] = 60
 }
-local baseEnergyPerShot = 12000 -- kJ, matches vanilla tesla-turret
-local baseInputFlowLimit = 7000 -- kW
-local baseBufferCapacity = 15000 -- kJ
-local baseDrain = 1000 -- kW
+local vanilla = VanillaStats.of("electric-turret", "tesla-turret")
+local baseEnergyPerShot = vanilla("attack_parameters.ammo_type.energy_consumption", 12000, "kJ") -- kJ, matches vanilla tesla-turret
+local baseInputFlowLimit = vanilla("energy_source.input_flow_limit", 7000, "kW") -- kW
+local baseBufferCapacity = vanilla("energy_source.buffer_capacity", 15000, "kJ") -- kJ
+local baseDrain = vanilla("energy_source.drain", 1000, "kW") -- kW
 local baseHealth = baseEntity.max_health or 2000
 local healthIncrement = math.floor(((baseHealth * 4) / 9) + 0.5)
 local baseTechCount = 500

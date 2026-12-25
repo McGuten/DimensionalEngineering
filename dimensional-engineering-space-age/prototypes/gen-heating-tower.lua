@@ -8,12 +8,14 @@ require("__dimensional-engineering-core__.lib.space-age.generation-heating-tower
 local CostCalculator = require("__dimensional-engineering-core__.lib.costs.calculator")
 local CostConfig = require("__dimensional-engineering-core__.lib.costs.config")
 local RecipeTemplates = require("__dimensional-engineering-core__.lib.recipe-templates")
+local VanillaStats = require("__dimensional-engineering-core__.lib.vanilla-stats")
 
 -------------------------------------------------------------------------------
 -- BASE CONFIGURATION
 -------------------------------------------------------------------------------
 
-local baseConsumption = 40
+local vanilla = VanillaStats.of("reactor", "heating-tower")
+local baseConsumption = vanilla("consumption", 40, "MW")
 local baseTechCount = 500
 
 local heatingTowerBasePacks = {

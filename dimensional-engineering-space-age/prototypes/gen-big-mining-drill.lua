@@ -7,15 +7,17 @@ require("__dimensional-engineering-core__.lib.space-age.generation-big-mining-dr
 
 local CostCalculator = require("__dimensional-engineering-core__.lib.costs.calculator")
 local RecipeTemplates = require("__dimensional-engineering-core__.lib.recipe-templates")
+local VanillaStats = require("__dimensional-engineering-core__.lib.vanilla-stats")
 
 -------------------------------------------------------------------------------
 -- BASE CONFIGURATION
 -------------------------------------------------------------------------------
 
-local baseMiningSpeed = 2.5
-local baseModuleSlots = 4
-local baseEnergy = 300
-local baseEmissions = 40
+local vanilla = VanillaStats.of("mining-drill", "big-mining-drill")
+local baseMiningSpeed = vanilla("mining_speed", 2.5)
+local baseModuleSlots = vanilla("module_slots", 4)
+local baseEnergy = vanilla("energy_usage", 300, "kW")
+local baseEmissions = vanilla("energy_source.emissions_per_minute.pollution", 40)
 local baseTechCount = 500
 
 local bigMiningDrillSpaceAgeSciencePacks = {

@@ -7,12 +7,14 @@ require("__dimensional-engineering-core__.lib.space-age.generation-landing-pad-u
 
 local CostCalculator = require("__dimensional-engineering-core__.lib.costs.calculator")
 local RecipeTemplates = require("__dimensional-engineering-core__.lib.recipe-templates")
+local VanillaStats = require("__dimensional-engineering-core__.lib.vanilla-stats")
 
 -------------------------------------------------------------------------------
 -- BASE CONFIGURATION
 -------------------------------------------------------------------------------
 
-local baseInventoryBonus = 20
+local vanilla = VanillaStats.of("cargo-bay", "landing-pad-unloading-bay")
+local baseInventoryBonus = vanilla("inventory_size_bonus", 20)
 local baseTechCount = 500
 
 -- Extra unloading distance granted by each new tier technology (additive on top

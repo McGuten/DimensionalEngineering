@@ -7,15 +7,17 @@ require("__dimensional-engineering-core__.lib.space-age.generation-biolab")
 
 local CostCalculator = require("__dimensional-engineering-core__.lib.costs.calculator")
 local RecipeTemplates = require("__dimensional-engineering-core__.lib.recipe-templates")
+local VanillaStats = require("__dimensional-engineering-core__.lib.vanilla-stats")
 
 -------------------------------------------------------------------------------
 -- BASE CONFIGURATION
 -------------------------------------------------------------------------------
 
-local baseResearchSpeed = 2
-local baseModuleSlots = 4
-local baseEnergyUsage = 300
-local baseEmissions = 8
+local vanilla = VanillaStats.of("lab", "biolab")
+local baseResearchSpeed = vanilla("researching_speed", 2)
+local baseModuleSlots = vanilla("module_slots", 4)
+local baseEnergyUsage = vanilla("energy_usage", 300, "kW")
+local baseEmissions = vanilla("energy_source.emissions_per_minute.pollution", 8)
 local baseTechCount = 500
 
 local biolabSpaceAgeSciencePacks = {

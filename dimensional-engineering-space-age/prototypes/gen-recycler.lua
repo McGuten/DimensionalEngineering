@@ -7,15 +7,17 @@ require("__dimensional-engineering-core__.lib.space-age.generation-recycler")
 
 local CostCalculator = require("__dimensional-engineering-core__.lib.costs.calculator")
 local RecipeTemplates = require("__dimensional-engineering-core__.lib.recipe-templates")
+local VanillaStats = require("__dimensional-engineering-core__.lib.vanilla-stats")
 
 -------------------------------------------------------------------------------
 -- BASE CONFIGURATION
 -------------------------------------------------------------------------------
 
-local baseCraftingSpeed = 0.5
-local baseModuleSlots = 4
-local baseEnergy = 180
-local baseEmissions = 2
+local vanilla = VanillaStats.of("furnace", "recycler")
+local baseCraftingSpeed = vanilla("crafting_speed", 0.5)
+local baseModuleSlots = vanilla("module_slots", 4)
+local baseEnergy = vanilla("energy_usage", 180, "kW")
+local baseEmissions = vanilla("energy_source.emissions_per_minute.pollution", 2)
 local baseTechCount = 500
 
 local recyclerSpaceAgeSciencePacks = {

@@ -8,6 +8,7 @@ require("__dimensional-engineering-core__.lib.space-age.generation-mech-armor")
 local CostCalculator = require("__dimensional-engineering-core__.lib.costs.calculator")
 local GridProgression = require("__dimensional-engineering-core__.lib.equipment.grid-progression")
 local RecipeTemplates = require("__dimensional-engineering-core__.lib.recipe-templates")
+local VanillaStats = require("__dimensional-engineering-core__.lib.vanilla-stats")
 
 -------------------------------------------------------------------------------
 -- BASE CONFIGURATION
@@ -15,7 +16,8 @@ local RecipeTemplates = require("__dimensional-engineering-core__.lib.recipe-tem
 
 local baseGridWidth = 10
 local baseGridHeight = 12
-local baseInventoryBonus = 50  -- Base game mech armor has 50
+local vanilla = VanillaStats.of("armor", "mech-armor")
+local baseInventoryBonus = vanilla("inventory_size_bonus", 50) -- Base game mech armor has 50
 -- Same progression as the power armor of the tier (gen-power-armor.lua, T2 = 30).
 -- The mech armor is made from it, so it always carries 20 slots more, the same
 -- gap the base game leaves between power armor MK2 and mech armor.

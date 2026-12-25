@@ -7,13 +7,15 @@ require("__dimensional-engineering-core__.lib.space-age.generation-asteroid-coll
 
 local CostCalculator = require("__dimensional-engineering-core__.lib.costs.calculator")
 local RecipeTemplates = require("__dimensional-engineering-core__.lib.recipe-templates")
+local VanillaStats = require("__dimensional-engineering-core__.lib.vanilla-stats")
 
 -------------------------------------------------------------------------------
 -- BASE CONFIGURATION
 -------------------------------------------------------------------------------
 
-local baseArmSpeed = 0.2
-local baseInventorySize = 39
+local vanilla = VanillaStats.of("asteroid-collector", "asteroid-collector")
+local baseArmSpeed = vanilla("arm_speed_base", 0.2)
+local baseInventorySize = vanilla("inventory_size", 39)
 local baseTechCount = 500
 
 local zeroGravitySurfaceConditions = {

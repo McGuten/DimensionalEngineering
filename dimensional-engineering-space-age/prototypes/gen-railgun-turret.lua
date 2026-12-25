@@ -9,6 +9,7 @@ require("__dimensional-engineering-core__.lib.space-age.generation-railgun-turre
 local CostCalculator = require("__dimensional-engineering-core__.lib.costs.calculator")
 local RecipeTemplates = require("__dimensional-engineering-core__.lib.recipe-templates")
 local tierColors = require("__dimensional-engineering-core__.lib.tier-colors")
+local VanillaStats = require("__dimensional-engineering-core__.lib.vanilla-stats")
 local baseEntity = data.raw["ammo-turret"] and data.raw["ammo-turret"]["railgun-turret"] or {}
 
 -------------------------------------------------------------------------------
@@ -19,7 +20,8 @@ local baseRange = baseEntity.attack_parameters and baseEntity.attack_parameters.
 local rangeIncrement = 3
 local baseCooldown = baseEntity.attack_parameters and baseEntity.attack_parameters.cooldown or 170
 local cooldownReductionPerTier = 4
-local baseRotationSpeed = 0.004
+local vanilla = VanillaStats.of("ammo-turret", "railgun-turret")
+local baseRotationSpeed = vanilla("rotation_speed", 0.005)
 local baseHealth = baseEntity.max_health or 1000
 local healthIncrement = math.floor(((baseHealth * 4) / 9) + 0.5)
 local baseTechCount = 500

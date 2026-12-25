@@ -7,15 +7,17 @@ require("__dimensional-engineering-core__.lib.space-age.generation-crusher")
 
 local CostCalculator = require("__dimensional-engineering-core__.lib.costs.calculator")
 local RecipeTemplates = require("__dimensional-engineering-core__.lib.recipe-templates")
+local VanillaStats = require("__dimensional-engineering-core__.lib.vanilla-stats")
 
 -------------------------------------------------------------------------------
 -- BASE CONFIGURATION
 -------------------------------------------------------------------------------
 
-local baseCraftingSpeed = 1
-local baseModuleSlots = 2
-local baseEnergy = 540
-local baseEmissions = 1
+local vanilla = VanillaStats.of("assembling-machine", "crusher")
+local baseCraftingSpeed = vanilla("crafting_speed", 1)
+local baseModuleSlots = vanilla("module_slots", 2)
+local baseEnergy = vanilla("energy_usage", 540, "kW")
+local baseEmissions = vanilla("energy_source.emissions_per_minute.pollution", 1)
 local baseTechCount = 500
 
 local crusherSpaceAgeSciencePacks = {

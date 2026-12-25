@@ -7,12 +7,14 @@ require("__dimensional-engineering-core__.lib.space-age.generation-fusion-reacto
 
 local CostCalculator = require("__dimensional-engineering-core__.lib.costs.calculator")
 local RecipeTemplates = require("__dimensional-engineering-core__.lib.recipe-templates")
+local VanillaStats = require("__dimensional-engineering-core__.lib.vanilla-stats")
 
 -------------------------------------------------------------------------------
 -- BASE CONFIGURATION
 -------------------------------------------------------------------------------
 
-local basePower = 500 -- MW
+local vanilla = VanillaStats.of("fusion-reactor", "fusion-reactor")
+local basePower = 50 * vanilla("power_input", 10, "MW") -- MW
 local powerMultiplier = 1.5
 local baseModuleSlots = 4
 local baseTechCount = 500

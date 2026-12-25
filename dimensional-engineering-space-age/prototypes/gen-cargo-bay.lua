@@ -7,12 +7,14 @@ require("__dimensional-engineering-core__.lib.space-age.generation-cargo-bay")
 
 local CostCalculator = require("__dimensional-engineering-core__.lib.costs.calculator")
 local RecipeTemplates = require("__dimensional-engineering-core__.lib.recipe-templates")
+local VanillaStats = require("__dimensional-engineering-core__.lib.vanilla-stats")
 
 -------------------------------------------------------------------------------
 -- BASE CONFIGURATION
 -------------------------------------------------------------------------------
 
-local baseInventoryBonus = 20
+local vanilla = VanillaStats.of("cargo-bay", "cargo-bay")
+local baseInventoryBonus = vanilla("inventory_size_bonus", 20)
 local baseTechCount = 500
 
 local zeroGravitySurfaceConditions = {

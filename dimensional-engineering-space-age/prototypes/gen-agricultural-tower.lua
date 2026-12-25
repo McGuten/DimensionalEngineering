@@ -7,13 +7,15 @@ require("__dimensional-engineering-core__.lib.space-age.generation-agricultural-
 
 local CostCalculator = require("__dimensional-engineering-core__.lib.costs.calculator")
 local RecipeTemplates = require("__dimensional-engineering-core__.lib.recipe-templates")
+local VanillaStats = require("__dimensional-engineering-core__.lib.vanilla-stats")
 
 -------------------------------------------------------------------------------
 -- BASE CONFIGURATION
 -------------------------------------------------------------------------------
 
-local baseRadius = 3
-local baseEnergyUsage = 100
+local vanilla = VanillaStats.of("agricultural-tower", "agricultural-tower")
+local baseRadius = vanilla("radius", 3)
+local baseEnergyUsage = vanilla("energy_usage", 100, "kW")
 local baseTechCount = 500
 
 local agriculturalTowerSpaceAgeSciencePacks = {

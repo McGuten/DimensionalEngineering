@@ -7,15 +7,17 @@ require("__dimensional-engineering-core__.lib.space-age.generation-biochamber")
 
 local CostCalculator = require("__dimensional-engineering-core__.lib.costs.calculator")
 local RecipeTemplates = require("__dimensional-engineering-core__.lib.recipe-templates")
+local VanillaStats = require("__dimensional-engineering-core__.lib.vanilla-stats")
 
 -------------------------------------------------------------------------------
 -- BASE CONFIGURATION
 -------------------------------------------------------------------------------
 
-local baseCraftingSpeed = 2
-local baseModuleSlots = 4
-local baseEnergy = 500
-local baseEmissions = -1
+local vanilla = VanillaStats.of("assembling-machine", "biochamber")
+local baseCraftingSpeed = vanilla("crafting_speed", 2)
+local baseModuleSlots = vanilla("module_slots", 4)
+local baseEnergy = vanilla("energy_usage", 500, "kW")
+local baseEmissions = vanilla("energy_source.emissions_per_minute.pollution", -1)
 local baseTechCount = 400
 
 local biochamberSpaceAgeSciencePacks = {

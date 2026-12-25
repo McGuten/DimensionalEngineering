@@ -8,6 +8,7 @@ require("__dimensional-engineering-core__.lib.space-age.generation-lightning-rod
 local CostConfig = require("__dimensional-engineering-core__.lib.costs.config")
 local CostCalculator = require("__dimensional-engineering-core__.lib.costs.calculator")
 local RecipeTemplates = require("__dimensional-engineering-core__.lib.recipe-templates")
+local VanillaStats = require("__dimensional-engineering-core__.lib.vanilla-stats")
 
 -------------------------------------------------------------------------------
 -- BASE CONFIGURATION
@@ -19,10 +20,11 @@ local RecipeTemplates = require("__dimensional-engineering-core__.lib.recipe-tem
 -- drain = 2.5MJ
 -------------------------------------------------------------------------------
 
-local baseEfficiency = 0.2
-local baseRangeElongation = 15.0
-local baseBufferCapacity = 500       -- MJ
-local baseOutputFlowLimit = 500      -- MJ
+local vanilla = VanillaStats.of("lightning-attractor", "lightning-rod")
+local baseEfficiency = vanilla("efficiency", 0.2)
+local baseRangeElongation = vanilla("range_elongation", 15)
+local baseBufferCapacity = vanilla("energy_source.buffer_capacity", 500, "MJ") -- MJ
+local baseOutputFlowLimit = vanilla("energy_source.output_flow_limit", 500, "MJ") -- MJ
 local baseTechCount = 400
 
 local lightningRodSpaceAgeSciencePacks = {

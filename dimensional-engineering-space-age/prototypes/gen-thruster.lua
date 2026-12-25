@@ -7,12 +7,14 @@ require("__dimensional-engineering-core__.lib.space-age.generation-thruster")
 
 local CostCalculator = require("__dimensional-engineering-core__.lib.costs.calculator")
 local RecipeTemplates = require("__dimensional-engineering-core__.lib.recipe-templates")
+local VanillaStats = require("__dimensional-engineering-core__.lib.vanilla-stats")
 
 -------------------------------------------------------------------------------
 -- BASE CONFIGURATION
 -------------------------------------------------------------------------------
 
-local baseEffectivity = 0.51
+local vanilla = VanillaStats.of("thruster", "thruster")
+local baseEffectivity = vanilla("max_performance.effectivity", 0.51)
 local effectivityBonus = 0.1
 local baseTechCount = 500
 

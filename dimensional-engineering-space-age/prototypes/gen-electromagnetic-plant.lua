@@ -7,15 +7,17 @@ require("__dimensional-engineering-core__.lib.space-age.generation-electromagnet
 
 local CostCalculator = require("__dimensional-engineering-core__.lib.costs.calculator")
 local RecipeTemplates = require("__dimensional-engineering-core__.lib.recipe-templates")
+local VanillaStats = require("__dimensional-engineering-core__.lib.vanilla-stats")
 
 -------------------------------------------------------------------------------
 -- BASE CONFIGURATION
 -------------------------------------------------------------------------------
 
-local baseCraftingSpeed = 2
-local baseModuleSlots = 5
-local baseEnergy = 1500
-local baseEmissions = 4
+local vanilla = VanillaStats.of("assembling-machine", "electromagnetic-plant")
+local baseCraftingSpeed = vanilla("crafting_speed", 2)
+local baseModuleSlots = vanilla("module_slots", 5)
+local baseEnergy = vanilla("energy_usage", 2000, "kW")
+local baseEmissions = vanilla("energy_source.emissions_per_minute.pollution", 4)
 local baseTechCount = 500
 
 local electromagneticPlantSpaceAgeSciencePacks = {
