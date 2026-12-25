@@ -1,9 +1,28 @@
 ---------------------------------------------------------------------------------------------------
 Version: 2.1.11
 Date: 2026-12-25
+  Changes:
+    - Infinite ores: a typical patch now yields as much as normal ore. It used to
+      give about ten times more.
+    - Roboports reveal less of the map: from 2 chunks around at level 1 to 7 at
+      level 10. Level 10 used to reveal 71.
+    - Tier numbers on placed buildings now take about half the time to appear when
+      you build a lot at once, and they make save files smaller.
+    - Loading a save after changing mods or settings no longer redraws every tier
+      number when nothing about them has changed.
+    - Removed two vehicle grid settings that did nothing.
+    - Smaller download: images the mod didn't use are gone.
   Bugfixes:
     - The starting items and starting armor chosen in the startup settings now arrive
       in a new game. You get them when the crash site intro ends or is skipped.
+    - Vanilla assembling machines, electric mining drill, energy shields and
+      portable reactors keep their base game stats.
+    - Pumps, offshore pumps and water pumpjacks now move as much fluid as they say
+      at every level. Higher levels used to be stuck at the same flow.
+    - Global Recipe Cost Multiplier and Crafting Time Multiplier now affect every
+      Dimensional Engineering recipe.
+    - Inventory, reach, health and healing changes from other mods are kept unless
+      you change those settings.
 ---------------------------------------------------------------------------------------------------
 Version: 2.1.10
 Date: 2026-12-23
