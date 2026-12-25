@@ -8,7 +8,8 @@ local RecipeTemplates = require("__dimensional-engineering-core__.lib.recipe-tem
 -- CONFIGURATION
 -------------------------------------------------------------------------------
 local config = {
-    powerMultiplier = 1.45,
+    -- Start of the Dimensional Engineering curve (MK2+). MK1 is vanilla.
+    basePower = 1500,
     baseTechCount = 500,
     subgroup = "armor-fission-reactor"
 }
@@ -169,7 +170,7 @@ local techConfig = {
 -- TIER DEFINITIONS
 -------------------------------------------------------------------------------
 local tiers = {
-    { number = "01", new = false, order = "a", power = 1500, tech = nil },
+    { number = "01", new = false, order = "a", power = 750, tech = nil },
     {
         number = "02", new = true, order = "b",
         power = 2500,
@@ -342,7 +343,7 @@ for i, tier in ipairs(tiers) do
     genFissionReactors {
         number = tier.number,
         subgroup = config.subgroup,
-        power = CostCalculator.calculateMachineWorkValue(tiers[1].power, i, 10, 0),
+        power = i == 1 and tier.power or CostCalculator.calculateMachineWorkValue(config.basePower, i, 10, 0),
         new = tier.new,
         order = tier.order,
         ingredients = ingredients,

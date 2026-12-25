@@ -10,6 +10,10 @@ local RecipeTemplates = require("__dimensional-engineering-core__.lib.recipe-tem
 -- infinite HP pools against the more aggressive dimensional-engineering-enemies roster.
 -------------------------------------------------------------------------------
 local config = {
+    -- Start of the Dimensional Engineering curve (MK3+). MK1 and MK2 are vanilla.
+    baseShieldCapacity = 300,
+    baseBufferCapacity = 360,
+    baseInputFlow = 720,
     baseTechCount = 200,
     subgroup = "armor-shield"
 }
@@ -170,9 +174,9 @@ local tiers = {
     },
     {
         number = "02", new = false, order = "b", tech = nil,
-        shieldCapacity = 300,
-        bufferCapacity = 360,
-        inputFlow = 720
+        shieldCapacity = 150,
+        bufferCapacity = 180,
+        inputFlow = 360
     },
     {
         number = "03", new = true, order = "c",
@@ -367,9 +371,9 @@ for i, tier in ipairs(tiers) do
     genEnergyShields {
         number = tier.number,
         subgroup = config.subgroup,
-        capacity = i <= 2 and tier.bufferCapacity or CostCalculator.calculateMachineWorkValue(tiers[2].bufferCapacity, progressionTier, 9, 0),
-        shieldCapacity = i <= 2 and tier.shieldCapacity or CostCalculator.calculateMachineWorkValue(tiers[2].shieldCapacity, progressionTier, 9, 0),
-        inputFlow = i <= 2 and tier.inputFlow or CostCalculator.calculateMachineWorkValue(tiers[2].inputFlow, progressionTier, 9, 0),
+        capacity = i <= 2 and tier.bufferCapacity or CostCalculator.calculateMachineWorkValue(config.baseBufferCapacity, progressionTier, 9, 0),
+        shieldCapacity = i <= 2 and tier.shieldCapacity or CostCalculator.calculateMachineWorkValue(config.baseShieldCapacity, progressionTier, 9, 0),
+        inputFlow = i <= 2 and tier.inputFlow or CostCalculator.calculateMachineWorkValue(config.baseInputFlow, progressionTier, 9, 0),
         new = tier.new,
         order = tier.order,
         ingredients = ingredients,
