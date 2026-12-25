@@ -1,5 +1,6 @@
 local TierColors = require("__dimensional-engineering-core__.lib.tier-colors")
 local TierMarkerConfig = require("__dimensional-engineering-core__.lib.tier-marker-config")
+local InfiniteOres = require("__dimensional-engineering-core__.lib.infinite-ores")
 
 local TIER_OVERLAY_SCHEMA_VERSION = 3
 local ENTITY_TIER_OVERLAY_SCALE = 1.25
@@ -380,12 +381,14 @@ script.on_init(function()
     -- Players already in the save when the mod is added are not new: a later
     -- cutscene must not hand them the starting items.
     markExistingPlayers()
+    InfiniteOres.raisePoorTilesEverywhere()
     rebuildEntityTierOverlays()
     storage.tier_overlay_schema_version = TIER_OVERLAY_SCHEMA_VERSION
 end)
 
 script.on_configuration_changed(function()
     markExistingPlayers()
+    InfiniteOres.raisePoorTilesEverywhere()
     rebuildEntityTierOverlays()
     storage.tier_overlay_schema_version = TIER_OVERLAY_SCHEMA_VERSION
 end)
@@ -395,6 +398,11 @@ end)
 -- on_tick that unregisters itself): a joining client re-runs control.lua and
 -- ends up with a different handler set than the server, which Factorio
 -- rejects in multiplayer.
+
+-- With "Infinite ores", tiles generated below the minimum yield start at it.
+script.on_event(defines.events.on_chunk_generated, function(event)
+    InfiniteOres.raisePoorTiles(event.surface, event.area)
+end)
 
 script.on_event(defines.events.on_object_destroyed, onTierOverlayEntityDestroyed)
 
