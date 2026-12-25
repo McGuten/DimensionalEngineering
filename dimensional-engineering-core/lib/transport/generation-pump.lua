@@ -32,6 +32,9 @@ function genPumps(inputs)
     entity.icon = item.icon
     entity.minable.result = item.name
     entity.pumping_speed = inputs.craftingSpeed
+    -- Una bomba no mueve por tick mas de lo que le cabe dentro. Con cuatro veces su
+    -- velocidad da siempre lo que anuncia; las vanilla ya cumplen y no cambian.
+    entity.fluid_box.volume = math.max(entity.fluid_box.volume, math.ceil(inputs.craftingSpeed * 4))
     entity.energy_usage = inputs.energyUsage .. "kW"
     entity.energy_source.emissions_per_minute = inputs.pollution
     -- fast_replaceable_group se hereda de la bomba vanilla ("pipe" en vanilla):
