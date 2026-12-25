@@ -37,8 +37,8 @@ function genStackInserters(inputs)
         entity.minable.result = item.name
         entity.extension_speed = inputs.extensionSpeed
         entity.rotation_speed = inputs.rotationSpeed
-        entity.energy_per_movement = inputs.energyMovement * 4 .. "kJ"
-        entity.energy_per_rotation = inputs.energyRotation * 4 .. "kJ"
+        entity.energy_per_movement = inputs.energyMovement .. "kJ"
+        entity.energy_per_rotation = inputs.energyRotation .. "kJ"
         entity.pickup_position = { 0, -1 }
         entity.insert_position = { 0, 1.2 }
         entity.energy_source.drain = inputs.energyDrain .. "kW"

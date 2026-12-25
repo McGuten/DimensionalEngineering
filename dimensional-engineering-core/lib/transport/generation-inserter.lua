@@ -65,6 +65,27 @@ function fiveDimInserterTierSpeeds(base, totalTiers)
     return speeds
 end
 
+-- Consumo de un tier, en kJ por vuelta, kJ por casilla y kW en reposo. La potencia
+-- del brazo es energia por velocidad: se divide por lo que gana en velocidad para
+-- que la potencia suba por tier con el factor de energia, como en el resto de
+-- maquinas. La posicion 1 es el insertador vanilla, sin cambios.
+function fiveDimInserterTierEnergy(base, tier, speeds)
+    local speedRatio = speeds[tier].rotation / speeds[1].rotation
+    local function perTurn(energy)
+        local kilojoules = util.parse_energy(energy or "0kJ") / 1000
+        if tier == 1 then return kilojoules end
+        return CostCalculator.scaleEnergy(kilojoules / speedRatio, tier, true)
+    end
+
+    -- parse_energy da los vatios en julios por tick
+    local drain = util.parse_energy(base.energy_source.drain or "0kW") * 60 / 1000
+    return {
+        movement = perTurn(base.energy_per_movement),
+        rotation = perTurn(base.energy_per_rotation),
+        drain = CostCalculator.scaleMachineEnergy(drain, tier, 3)
+    }
+end
+
 function genInserters(inputs)
     -- Copy electric furnace
     local copyName = inputs.copyName
@@ -148,11 +169,11 @@ function genInserters(inputs)
     entity.minable.result = item.name
     entity.extension_speed = inputs.bulkExtensionSpeed or inputs.extensionSpeed
     entity.rotation_speed = inputs.bulkRotationSpeed or inputs.rotationSpeed
-    entity.energy_per_movement = inputs.energyMovement * 4 .. "kJ"
-    entity.energy_per_rotation = inputs.energyRotation * 4 .. "kJ"
+    entity.energy_per_movement = (inputs.bulkEnergyMovement or inputs.energyMovement * 4) .. "kJ"
+    entity.energy_per_rotation = (inputs.bulkEnergyRotation or inputs.energyRotation * 4) .. "kJ"
     entity.pickup_position = { 0, -1 }
     entity.insert_position = { 0, 1.2 }
-    entity.energy_source.drain = inputs.energyDrain .. "kW"
+    entity.energy_source.drain = (inputs.bulkEnergyDrain or inputs.energyDrain) .. "kW"
     entity.fast_replaceable_group = "inserter"
 
     entity.platform_picture = fiveDimInserterPlatform(inputs.number)
