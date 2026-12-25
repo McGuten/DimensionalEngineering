@@ -1,3 +1,5 @@
+local transfer = require("transfer")
+
 -------------------------------------------------------------------------------
 -- CONFIGURATION
 --
@@ -99,25 +101,6 @@ local slotCategories = {}
 local sortedFuels = nil
 -- key: ammo_category, value: sorted list of ammunition for that category
 local ammoCategories = nil
-
-local itemStackCache
-do
-    local cache = {}
-    itemStackCache =
-        setmetatable(
-        {},
-        {
-            __index = cache,
-            __newindex = function(_, key, value)
-                if cache[key] then
-                    cache[key].count = value
-                else
-                    cache[key] = {name = key, count = value}
-                end
-            end
-        }
-    )
-end
 
 -- Municion de uso deliberado: nunca se carga sola en torretas ni vehiculos.
 local MANUAL_ONLY_AMMO = {
@@ -347,36 +330,20 @@ local function insertCarAmmo(entity, player, invAmmo)
                         return
                     end
                 end
-                local count = fromInv.get_item_count(ammoItemName)
-                local toInsert = getStackSize(player, ammoItemName)
-
-                -- Enough on us for a full configured insert (quarter stack)?
-                if count >= toInsert then
-                    itemStackCache[ammoItemName] = toInsert
-                    if filter then
-                        invAmmo.set_filter(slot, ammoItemName)
+                -- A slot only holds one quality: use the first one we carry.
+                local stock = transfer.stock(fromInv, ammoItemName)[1]
+                if stock then
+                    local toInsert = getStackSize(player, ammoItemName)
+                    if stock.count < toInsert then
+                        -- Not enough for a full configured insert: take ceil(count/4)
+                        toInsert = math.ceil(stock.count / 4)
                     end
-                    local inserted = invAmmo.insert(itemStackCache[ammoItemName])
-                    if inserted and inserted > 0 then
+                    if filter then
+                        invAmmo.set_filter(slot, { name = ammoItemName, quality = stock.quality })
+                    end
+                    if transfer.move(fromInv, invAmmo, ammoItemName, stock.quality, toInsert) > 0 then
                         lastInsertedItem = ammoItemName
                         lastInsertedCategory = category
-                        itemStackCache[ammoItemName] = inserted
-                        fromInv.remove(itemStackCache[ammoItemName])
-                    end
-                    -- Get to next slot
-                    break
-                elseif count > 0 then
-                    -- Not enough for a full insert: take what we have (ceil count/4)
-                    if filter then
-                        invAmmo.set_filter(slot, ammoItemName)
-                    end
-                    itemStackCache[ammoItemName] = math.ceil(count / 4)
-                    local inserted = invAmmo.insert(itemStackCache[ammoItemName])
-                    if inserted and inserted > 0 then
-                        lastInsertedItem = ammoItemName
-                        lastInsertedCategory = category
-                        itemStackCache[ammoItemName] = inserted
-                        fromInv.remove(itemStackCache[ammoItemName])
                     end
                     -- Get to next slot
                     break
@@ -436,7 +403,9 @@ local function insertTurretAmmo(entity, player, invAmmo)
                         return
                     end
                 end
-                local count = fromInv.get_item_count(ammoItemName)
+                -- A slot only holds one quality: use the first one we carry.
+                local stock = transfer.stock(fromInv, ammoItemName)[1]
+                local count = stock and stock.count or 0
                 local toInsert = getStackSize(player, ammoItemName)
 
                 -- XXX THIS IS NOT TESTED BECAUSE I DONT HAVE A TURRET WITH MORE THAN ONE AMMO SLOT
@@ -462,24 +431,16 @@ local function insertTurretAmmo(entity, player, invAmmo)
                 if count >= toInsert then
                     -- We dont have enough, insert math.ceil(count/4) - minimum 1
                     -- unless this is the N-th slot with the same type, then just stop.
-                    itemStackCache[ammoItemName] = toInsert
-                    local inserted = invAmmo.insert(itemStackCache[ammoItemName])
-                    if inserted and inserted > 0 then
+                    if transfer.move(fromInv, invAmmo, ammoItemName, stock.quality, toInsert) > 0 then
                         lastInsertedItem = ammoItemName
                         lastInsertedCategory = category
-                        itemStackCache[ammoItemName] = inserted
-                        fromInv.remove(itemStackCache[ammoItemName])
                     end
                     -- Get to next slot
                     break
                 elseif count > 0 and not filter then
-                    itemStackCache[ammoItemName] = math.ceil(count / 4)
-                    local inserted = invAmmo.insert(itemStackCache[ammoItemName])
-                    if inserted and inserted > 0 then
+                    if transfer.move(fromInv, invAmmo, ammoItemName, stock.quality, math.ceil(count / 4)) > 0 then
                         lastInsertedItem = ammoItemName
                         lastInsertedCategory = category
-                        itemStackCache[ammoItemName] = inserted
-                        fromInv.remove(itemStackCache[ammoItemName])
                     end
                     -- Get to next slot
                     break
@@ -497,45 +458,29 @@ end
 -- FUEL INSERTERS FOR TRAINS/CARS
 --
 
-local insertFuel
-do
-    local function insert(fuel, to, from)
-        local inserted = to.insert(itemStackCache[fuel])
-        if inserted and inserted > 0 then -- Just in case this fuel type doesnt work or something
-            itemStackCache[fuel] = inserted
-            from.remove(itemStackCache[fuel])
-            return true
-        end
+local function insertFuel(entity, player, invFuel)
+    local fromInv = player.get_inventory(defines.inventory.character_main)
+    if not fromInv or not fromInv.valid or fromInv.is_empty() then
+        return
     end
-    insertFuel = function(entity, player, invFuel)
-        local fromInv = player.get_inventory(defines.inventory.character_main)
-        if not fromInv or not fromInv.valid or fromInv.is_empty() then
-            return
-        end
 
-        if not sortedFuels then
-            buildFuelTable()
-        end
-        -- Haxx; if we are not passed an invFuel argument, we set it to the entity
-        -- itself (which accepts .insert)
-        if not invFuel then
-            invFuel = entity
-        end -- .get_inventory(defines.inventory.fuel)
+    if not sortedFuels then
+        buildFuelTable()
+    end
+    -- Haxx; if we are not passed an invFuel argument, we set it to the entity
+    -- itself (which accepts .insert)
+    if not invFuel then
+        invFuel = entity
+    end -- .get_inventory(defines.inventory.fuel)
 
-        for _, fuel in next, sortedFuels do
-            local count = fromInv.get_item_count(fuel)
-            local should = getStackSize(player, fuel)
-
-            if count >= should then
-                itemStackCache[fuel] = should
-                if insert(fuel, invFuel, fromInv) then
-                    break
-                end
-            elseif count > 0 then
-                itemStackCache[fuel] = count
-                if insert(fuel, invFuel, fromInv) then
-                    break
-                end
+    for _, fuel in next, sortedFuels do
+        local should = getStackSize(player, fuel)
+        -- Try every quality we carry: a slot that already holds one of them
+        -- (fast replace) rejects the others.
+        for _, stock in ipairs(transfer.stock(fromInv, fuel)) do
+            -- Nothing inserted means this fuel type doesnt work or something
+            if transfer.move(fromInv, invFuel, fuel, stock.quality, math.min(should, stock.count)) > 0 then
+                return
             end
         end
     end
@@ -565,12 +510,9 @@ local function fillAmmoFromNetwork(invAmmo, network)
 
     for _, items in pairs(ammoCategories) do
         for _, ammoName in next, items do
-            local available = network.get_item_count(ammoName)
-            if available > 0 and invAmmo.can_insert(ammoName) then
-                local inserted = invAmmo.insert({ name = ammoName, count = math.min(quarterStack(ammoName), available) })
-                if inserted and inserted > 0 then
-                    network.remove_item({ name = ammoName, count = inserted })
-                end
+            local stock = transfer.stock(network, ammoName)[1]
+            if stock and invAmmo.can_insert(ammoName) then
+                transfer.move(network, invAmmo, ammoName, stock.quality, math.min(quarterStack(ammoName), stock.count))
                 return
             end
         end
@@ -587,12 +529,9 @@ local function fillFuelFromNetwork(entity, network)
     end
 
     for _, fuel in next, sortedFuels do
-        local available = network.get_item_count(fuel)
-        if available > 0 and invFuel.can_insert(fuel) then
-            local inserted = invFuel.insert({ name = fuel, count = math.min(quarterStack(fuel), available) })
-            if inserted and inserted > 0 then
-                network.remove_item({ name = fuel, count = inserted })
-            end
+        local stock = transfer.stock(network, fuel)[1]
+        if stock and invFuel.can_insert(fuel) then
+            transfer.move(network, invFuel, fuel, stock.quality, math.min(quarterStack(fuel), stock.count))
             return
         end
     end
