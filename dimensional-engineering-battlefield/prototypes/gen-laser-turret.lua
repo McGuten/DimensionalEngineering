@@ -9,17 +9,19 @@ local CostConfig = require("__dimensional-engineering-core__.lib.costs.config")
 local CostCalculator = require("__dimensional-engineering-core__.lib.costs.calculator")
 local RecipeTemplates = require("__dimensional-engineering-core__.lib.recipe-templates")
 local tierColors = require("__dimensional-engineering-core__.lib.tier-colors")
+local VanillaStats = require("__dimensional-engineering-core__.lib.vanilla-stats")
 
 -------------------------------------------------------------------------------
 -- BASE CONFIGURATION
 -- Scale: HP x5 (1000 → 5000), Damage +45% (20 → 29)
 -------------------------------------------------------------------------------
 
-local baseRange = 24
+local vanilla = VanillaStats.of("electric-turret", "laser-turret")
+local baseRange = vanilla("attack_parameters.range", 24)
 local baseDamage = 20
-local baseHealth = 1000
-local baseEnergyPerShot = 800
-local baseDrain = 24
+local baseHealth = vanilla("max_health", 1000)
+local baseEnergyPerShot = vanilla("attack_parameters.ammo_type.energy_consumption", 800, "kJ")
+local baseDrain = vanilla("energy_source.drain", 24, "kW")
 local rangeIncrement = 3               -- 24 -> 51
 local damageScalePerTier = 0.05
 local healthIncrement = 444               -- 1000 → 5000 (x5)

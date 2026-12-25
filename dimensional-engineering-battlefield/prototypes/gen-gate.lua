@@ -8,13 +8,15 @@ require("__dimensional-engineering-core__.lib.battlefield.generation-gate")
 local CostConfig = require("__dimensional-engineering-core__.lib.costs.config")
 local CostCalculator = require("__dimensional-engineering-core__.lib.costs.calculator")
 local RecipeTemplates = require("__dimensional-engineering-core__.lib.recipe-templates")
+local VanillaStats = require("__dimensional-engineering-core__.lib.vanilla-stats")
 
 -------------------------------------------------------------------------------
 -- BASE CONFIGURATION
 -- Scale: HP x5 (350 → 1750)
 -------------------------------------------------------------------------------
 
-local baseHealth = 350
+local vanilla = VanillaStats.of("gate", "gate")
+local baseHealth = vanilla("max_health", 350)
 local healthIncrement = 220               -- 350 → 2330 (~x6.7)
 local baseTechCount = 500
 

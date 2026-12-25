@@ -9,14 +9,16 @@ local CostConfig = require("__dimensional-engineering-core__.lib.costs.config")
 local CostCalculator = require("__dimensional-engineering-core__.lib.costs.calculator")
 local RecipeTemplates = require("__dimensional-engineering-core__.lib.recipe-templates")
 local tierColors = require("__dimensional-engineering-core__.lib.tier-colors")
+local VanillaStats = require("__dimensional-engineering-core__.lib.vanilla-stats")
 
 -------------------------------------------------------------------------------
 -- BASE CONFIGURATION
 -- Scale: HP x5 (1400 → 7000), Damage +45% by T10 via fluid modifiers
 -------------------------------------------------------------------------------
 
-local baseRange = 30
-local baseHealth = 1400
+local vanilla = VanillaStats.of("fluid-turret", "flamethrower-turret")
+local baseRange = vanilla("attack_parameters.range", 30)
+local baseHealth = vanilla("max_health", 1400)
 local rangeIncrement = 3
 local damageScalePerTier = 0.05
 local healthIncrement = 622               -- 1400 → 7000 (x5)

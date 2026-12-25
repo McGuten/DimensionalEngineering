@@ -8,14 +8,16 @@ require("__dimensional-engineering-core__.lib.battlefield.generation-radar")
 local CostConfig = require("__dimensional-engineering-core__.lib.costs.config")
 local CostCalculator = require("__dimensional-engineering-core__.lib.costs.calculator")
 local RecipeTemplates = require("__dimensional-engineering-core__.lib.recipe-templates")
+local VanillaStats = require("__dimensional-engineering-core__.lib.vanilla-stats")
 
 -------------------------------------------------------------------------------
 -- BASE CONFIGURATION
 -------------------------------------------------------------------------------
 
-local baseScan = 14
-local baseReveal = 3
-local baseEnergy = 300
+local vanilla = VanillaStats.of("radar", "radar")
+local baseScan = vanilla("max_distance_of_sector_revealed", 14)
+local baseReveal = vanilla("max_distance_of_nearby_sector_revealed", 3)
+local baseEnergy = vanilla("energy_usage", 300, "kW")
 local scanIncrement = 2
 local revealStepTiers = 2
 local energyIncrement = 300

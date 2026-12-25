@@ -9,13 +9,15 @@ local CostConfig = require("__dimensional-engineering-core__.lib.costs.config")
 local CostCalculator = require("__dimensional-engineering-core__.lib.costs.calculator")
 local RecipeTemplates = require("__dimensional-engineering-core__.lib.recipe-templates")
 local tierColors = require("__dimensional-engineering-core__.lib.tier-colors")
+local VanillaStats = require("__dimensional-engineering-core__.lib.vanilla-stats")
 
 -------------------------------------------------------------------------------
 -- BASE CONFIGURATION
 -- Scale: HP x5 (350 → 1750)
 -------------------------------------------------------------------------------
 
-local baseHealth = 350
+local vanilla = VanillaStats.of("wall", "stone-wall")
+local baseHealth = vanilla("max_health", 350)
 local healthIncrement = 200               -- 350 → 2150 (~x6.1)
 local lateTierHealthBonus = {
     [8] = 450,
