@@ -71,7 +71,10 @@ function genModules(inputs)
         "__dimensional-engineering-modules__/graphics/icons/speed-module/speed-module-" .. inputs.number .. ".png"
     itemSpeed.subgroup = "speed"
     itemSpeed.order = inputs.order
-    itemSpeed.effect = inputs.effects.speed
+    -- Vanilla tiers keep the base game stats
+    if inputs.new then
+        itemSpeed.effect = inputs.effects.speed
+    end
     itemSpeed.tier = inputs.tier
 
     --Recipe
@@ -131,7 +134,9 @@ function genModules(inputs)
         "__dimensional-engineering-modules__/graphics/icons/efficiency-module/efficiency-module-" .. inputs.number .. ".png"
     itemEffectivity.subgroup = "efficiency"
     itemEffectivity.order = inputs.order
-    itemEffectivity.effect = inputs.effects.effectivity
+    if inputs.new then
+        itemEffectivity.effect = inputs.effects.effectivity
+    end
     itemEffectivity.tier = inputs.tier
 
     --Recipe
@@ -191,7 +196,9 @@ function genModules(inputs)
         "__dimensional-engineering-modules__/graphics/icons/productivity-module/productivity-module-" .. inputs.number .. ".png"
     itemProductivity.subgroup = "productivity"
     itemProductivity.order = inputs.order
-    itemProductivity.effect = inputs.effects.productivity
+    if inputs.new then
+        itemProductivity.effect = inputs.effects.productivity
+    end
     itemProductivity.tier = inputs.tier
 
     --Recipe
@@ -251,7 +258,9 @@ function genModules(inputs)
             "__dimensional-engineering-modules__/graphics/icons/quality-module/quality-module-" .. inputs.number .. ".png"
         itemQuality.subgroup = "quality"
         itemQuality.order = inputs.order
-        itemQuality.effect = inputs.effects.quality
+        if inputs.new then
+            itemQuality.effect = inputs.effects.quality
+        end
         itemQuality.tier = inputs.tier
         itemQuality.localised_description = nil
 
@@ -319,11 +328,15 @@ function genModules(inputs)
         + (product.consumption or 0)
         + (consump.consumption or 0)
     local mergedPollution = product.pollution or 0
+    -- Sin restos de coma flotante de las sumas
+    local function round(value)
+        return tonumber(string.format("%.4f", value))
+    end
     itemMerged.effect = {
         productivity = product.productivity,
-        consumption = mergedConsumption,
+        consumption = round(mergedConsumption),
         pollution = mergedPollution,
-        speed = mergedSpeed,
+        speed = round(mergedSpeed),
     }
     itemMerged.tier = inputs.tier
     itemMerged.localised_description = nil

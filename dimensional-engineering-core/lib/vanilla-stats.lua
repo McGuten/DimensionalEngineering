@@ -1,9 +1,8 @@
 -------------------------------------------------------------------------------
 -- Valores vanilla leidos del propio juego
 --
--- Los objetos vanilla no se modifican (los modulos son la unica excepcion) y las
--- curvas de tiers arrancan del valor que tenga Factorio en ese momento. Asi un
--- parche que cambie una maquina arrastra tambien a sus tiers, en vez de quedar
+-- Los objetos vanilla no se modifican, tampoco los modulos 1-3, y las curvas de
+-- tiers arrancan del valor que tenga Factorio en ese momento. Asi un parche que cambie una maquina arrastra tambien a sus tiers, en vez de quedar
 -- pisado por un numero copiado aqui a mano.
 --
 --   local vanilla = VanillaStats.of("assembling-machine", "chemical-plant")
