@@ -8,14 +8,16 @@ require("__dimensional-engineering-core__.lib.nuclear.generation-heat-pipe")
 local CostConfig = require("__dimensional-engineering-core__.lib.costs.config")
 local CostCalculator = require("__dimensional-engineering-core__.lib.costs.calculator")
 local RecipeTemplates = require("__dimensional-engineering-core__.lib.recipe-templates")
+local VanillaStats = require("__dimensional-engineering-core__.lib.vanilla-stats")
 
 -------------------------------------------------------------------------------
 -- BASE CONFIGURATION
 -------------------------------------------------------------------------------
 
-local baseMaxTemperature = 1000  -- Max heat temperature (scales UP)
+local vanilla = VanillaStats.of("heat-pipe", "heat-pipe")
+local baseMaxTemperature = vanilla("heat_buffer.max_temperature", 1000) -- Max heat temperature (scales UP)
 local baseModuleSlots = 2
-local baseMaxTransfer = 1        -- Heat transfer in GW
+local baseMaxTransfer = vanilla("heat_buffer.max_transfer", 1, "GW") -- Heat transfer in GW
 local baseEmissions = 30         -- Pollution emissions
 local baseTechCount = 300
 

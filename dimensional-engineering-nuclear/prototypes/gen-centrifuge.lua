@@ -8,15 +8,17 @@ require("__dimensional-engineering-core__.lib.nuclear.generation-centrifuge")
 local CostConfig = require("__dimensional-engineering-core__.lib.costs.config")
 local CostCalculator = require("__dimensional-engineering-core__.lib.costs.calculator")
 local RecipeTemplates = require("__dimensional-engineering-core__.lib.recipe-templates")
+local VanillaStats = require("__dimensional-engineering-core__.lib.vanilla-stats")
 
 -------------------------------------------------------------------------------
 -- BASE CONFIGURATION
 -------------------------------------------------------------------------------
 
-local baseCraftingSpeed = 1
-local baseModuleSlots = 2
-local baseEnergy = 350
-local baseEmissions = 4
+local vanilla = VanillaStats.of("assembling-machine", "centrifuge")
+local baseCraftingSpeed = vanilla("crafting_speed", 1)
+local baseModuleSlots = vanilla("module_slots", 2)
+local baseEnergy = vanilla("energy_usage", 350, "kW")
+local baseEmissions = vanilla("energy_source.emissions_per_minute.pollution", 4)
 local baseTechCount = 250
 
 local centrifugeSpaceAgeMaterials = {

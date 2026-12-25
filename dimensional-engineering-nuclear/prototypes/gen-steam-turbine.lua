@@ -8,15 +8,17 @@ require("__dimensional-engineering-core__.lib.nuclear.generation-steam-turbine")
 local CostConfig = require("__dimensional-engineering-core__.lib.costs.config")
 local CostCalculator = require("__dimensional-engineering-core__.lib.costs.calculator")
 local RecipeTemplates = require("__dimensional-engineering-core__.lib.recipe-templates")
+local VanillaStats = require("__dimensional-engineering-core__.lib.vanilla-stats")
 
 -------------------------------------------------------------------------------
 -- BASE CONFIGURATION
 -------------------------------------------------------------------------------
 
-local baseCraftingSpeed = 1
+local vanilla = VanillaStats.of("generator", "steam-turbine")
+local baseCraftingSpeed = vanilla("effectivity", 1)
 local baseModuleSlots = 2
-local baseEnergy = 1
-local baseEmissions = 30
+local baseEnergy = vanilla("fluid_usage_per_tick", 1)
+local baseEmissions = vanilla("energy_source.emissions_per_minute.pollution", 30)
 local baseTechCount = 300
 
 local steamTurbineSpaceAgeMaterials = {

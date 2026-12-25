@@ -8,16 +8,18 @@ require("__dimensional-engineering-core__.lib.nuclear.generation-nuclear-reactor
 local CostConfig = require("__dimensional-engineering-core__.lib.costs.config")
 local CostCalculator = require("__dimensional-engineering-core__.lib.costs.calculator")
 local RecipeTemplates = require("__dimensional-engineering-core__.lib.recipe-templates")
+local VanillaStats = require("__dimensional-engineering-core__.lib.vanilla-stats")
 
 -------------------------------------------------------------------------------
 -- BASE CONFIGURATION
 -------------------------------------------------------------------------------
 
-local baseCraftingSpeed = 1
+local vanilla = VanillaStats.of("reactor", "nuclear-reactor")
+local baseCraftingSpeed = vanilla("energy_source.effectivity", 1)
 local baseModuleSlots = 2
-local baseEnergy = 40
-local baseEmissions = 10
-local baseMaxTemperature = 1000  -- Scales UP like heat exchangers (pipes always carry more)
+local baseEnergy = vanilla("consumption", 40, "MW")
+local baseEmissions = vanilla("energy_source.emissions_per_minute.pollution", 10)
+local baseMaxTemperature = vanilla("heat_buffer.max_temperature", 1000) -- Scales UP like heat exchangers (pipes always carry more)
 local baseTechCount = 300
 
 local nuclearReactorSpaceAgeMaterials = {

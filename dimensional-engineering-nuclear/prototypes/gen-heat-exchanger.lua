@@ -8,16 +8,18 @@ require("__dimensional-engineering-core__.lib.nuclear.generation-heat-exchanger"
 local CostConfig = require("__dimensional-engineering-core__.lib.costs.config")
 local CostCalculator = require("__dimensional-engineering-core__.lib.costs.calculator")
 local RecipeTemplates = require("__dimensional-engineering-core__.lib.recipe-templates")
+local VanillaStats = require("__dimensional-engineering-core__.lib.vanilla-stats")
 
 -------------------------------------------------------------------------------
 -- BASE CONFIGURATION
 -------------------------------------------------------------------------------
 
-local baseCraftingSpeed = 2
+local vanilla = VanillaStats.of("boiler", "heat-exchanger")
+local baseCraftingSpeed = vanilla("energy_source.max_transfer", 2, "GW")
 local baseModuleSlots = 2
-local baseEnergy = 10
-local baseMaxTemperature = 1000  -- Temperature scales UP (better = higher temp)
-local baseEmissions = 30         -- Actual pollution value for emissions
+local baseEnergy = vanilla("energy_consumption", 10, "MW")
+local baseMaxTemperature = vanilla("energy_source.max_temperature", 1000) -- Temperature scales UP (better = higher temp)
+local baseEmissions = vanilla("energy_source.emissions_per_minute.pollution", 30) -- Actual pollution value for emissions
 local baseTechCount = 300
 
 local heatExchangerSpaceAgeMaterials = {
