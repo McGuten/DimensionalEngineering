@@ -18,24 +18,74 @@ local baseTechCount = 50
 
 local moduleTypes = { "speed", "effectivity", "productivity", "quality", "merged" }
 
+-- Los modulos 1-3 son los de Factorio y no se tocan. Del 4 al 10 cada efecto sube
+-- en linea recta desde el valor vanilla del 3 hasta el tope del 10, redondeado hacia
+-- arriba a multiplos de `step`. El tope es lo que mantiene la curva contenida: los
+-- modulos se multiplican con los huecos y los faros.
+local lastVanillaTier = 3
+local vanillaModules = {
+    speed = "speed-module",
+    effectivity = "efficiency-module",
+    productivity = "productivity-module",
+    quality = "quality-module"
+}
+
+-- fallback: valor del modulo 3 si Factorio no lo define (sin Quality, por ejemplo)
 local moduleEffectCurves = {
     speed = {
-        speed = { 0.15, 0.30, 0.45, 0.60, 0.75, 0.90, 1.05, 1.20, 1.35, 1.50 },
-        consumption = { 0.25, 0.50, 0.75, 1.00, 1.25, 1.50, 1.75, 2.00, 2.25, 2.50 }
+        speed = { top = 1.50, step = 0.05, fallback = 0.50 },
+        consumption = { top = 2.50, step = 0.05, fallback = 0.70 }
     },
     effectivity = {
-        consumption = { -0.15, -0.30, -0.45, -0.60, -0.75, -0.90, -1.05, -1.20, -1.35, -1.50 }
+        consumption = { top = -1.50, step = 0.05, fallback = -0.50 }
     },
     productivity = {
-        productivity = { 0.02, 0.04, 0.06, 0.08, 0.10, 0.12, 0.14, 0.16, 0.18, 0.20 },
-        consumption = { 0.18, 0.36, 0.54, 0.72, 0.90, 1.08, 1.26, 1.44, 1.62, 1.80 },
-        pollution = { 0.02, 0.04, 0.06, 0.08, 0.10, 0.12, 0.14, 0.16, 0.18, 0.20 },
-        speed = { -0.03, -0.06, -0.09, -0.12, -0.15, -0.18, -0.21, -0.24, -0.27, -0.30 }
+        productivity = { top = 0.20, step = 0.005, fallback = 0.10 },
+        consumption = { top = 1.80, step = 0.05, fallback = 0.80 },
+        pollution = { top = 0.20, step = 0.005, fallback = 0.10 },
+        speed = { top = -0.30, step = 0.01, fallback = -0.15 }
     },
     quality = {
-        quality = { 0.008, 0.016, 0.025, 0.030, 0.034, 0.038, 0.042, 0.046, 0.050, 0.054 }
+        quality = { top = 0.054, step = 0.002, fallback = 0.025 }
     }
 }
+
+local function roundEffect(value)
+    -- Factorio guarda los efectos con cuatro decimales
+    return tonumber(string.format("%.4f", value))
+end
+
+local function getCurveValue(base, curve, tier)
+    local sign = curve.top < 0 and -1 or 1
+    local from = base * sign
+    -- Si Factorio llegara a superar el tope, la curva se queda en su valor
+    local top = math.max(curve.top * sign, from)
+    local value = from + (top - from) * (tier - lastVanillaTier) / (10 - lastVanillaTier)
+
+    return roundEffect(sign * math.min(math.ceil(value / curve.step - 1e-6) * curve.step, top))
+end
+
+local function getModuleEffects(tier)
+    local effects = {}
+
+    for moduleType, vanillaName in pairs(vanillaModules) do
+        local vanillaTier = math.min(tier, lastVanillaTier)
+        local name = vanillaTier == 1 and vanillaName or (vanillaName .. "-" .. vanillaTier)
+        local vanillaModule = data.raw.module[name]
+        local vanillaEffect = vanillaModule and vanillaModule.effect or {}
+
+        if tier <= lastVanillaTier then
+            effects[moduleType] = table.deepcopy(vanillaEffect)
+        else
+            effects[moduleType] = {}
+            for effect, curve in pairs(moduleEffectCurves[moduleType]) do
+                effects[moduleType][effect] = getCurveValue(vanillaEffect[effect] or curve.fallback, curve, tier)
+            end
+        end
+    end
+
+    return effects
+end
 
 local defaultModuleTechCounts = {
     [1] = 60,
@@ -525,24 +575,7 @@ for tier = 1, 10 do
     local ingredients = buildModuleIngredients(tier)
     
     -- Build effects based on tier
-    local effects = {
-        speed = {
-            speed = moduleEffectCurves.speed.speed[tier],
-            consumption = moduleEffectCurves.speed.consumption[tier]
-        },
-        effectivity = {
-            consumption = moduleEffectCurves.effectivity.consumption[tier]
-        },
-        productivity = {
-            productivity = moduleEffectCurves.productivity.productivity[tier],
-            consumption = moduleEffectCurves.productivity.consumption[tier],
-            pollution = moduleEffectCurves.productivity.pollution[tier],
-            speed = moduleEffectCurves.productivity.speed[tier]
-        },
-        quality = {
-            quality = moduleEffectCurves.quality.quality[tier]
-        }
-    }
+    local effects = getModuleEffects(tier)
     
     -- Build tech configuration
     local tech = {

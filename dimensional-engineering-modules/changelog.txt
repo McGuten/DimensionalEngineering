@@ -1,7 +1,13 @@
 ---------------------------------------------------------------------------------------------------
 Version: 2.1.3
-Date: 2026-12-25
+Date: 2026-12-26
   Changes:
+    - Speed, productivity, efficiency and quality modules of levels 1 to 3 are the
+      same as in the base game. Productivity module 3 gives 10% again instead of 6%.
+      Speed modules lower quality again, and quality modules lower speed.
+    - Speed, productivity and efficiency modules MK4 to MK9 are a bit stronger. MK10
+      doesn't change.
+    - Merged modules follow the new values. MK10 doesn't change.
     - Smaller download: images the mod didn't use are gone.
 ---------------------------------------------------------------------------------------------------
 Version: 2.1.2
