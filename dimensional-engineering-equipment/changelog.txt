@@ -1,4 +1,12 @@
 ---------------------------------------------------------------------------------------------------
+Version: 2.1.2
+Date: 2026-12-25
+  Changes:
+    - Smaller download: images the mod didn't use are gone.
+  Bugfixes:
+    - Energy shield MK2 and the portable fission reactor are back to their base
+      game values (150 shield and 750 kW). Higher levels don't change.
+---------------------------------------------------------------------------------------------------
 Version: 2.1.1
 Date: 2026-12-23
   Bugfixes:
