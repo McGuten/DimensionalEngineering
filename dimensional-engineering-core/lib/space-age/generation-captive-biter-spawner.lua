@@ -45,8 +45,11 @@ function genCaptiveBiterSpawner(inputs)
     entity.minable = { mining_time = 0.5, result = item.name }
     -- Remove flags that prevent deconstruction
     entity.flags = {"placeable-neutral", "placeable-player", "player-creation"}
-    entity.crafting_speed = inputs.craftingSpeed
-    entity.energy_source.emissions_per_minute = inputs.pollution
+    -- Vanilla tiers keep the base game stats
+    if inputs.new then
+        entity.crafting_speed = inputs.craftingSpeed
+        entity.energy_source.emissions_per_minute = inputs.pollution
+    end
     entity.fast_replaceable_group = "captive-biter-spawner"
 
     data:extend({ entity, recipe, item })

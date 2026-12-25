@@ -35,7 +35,10 @@ function genPowerArmors(inputs)
     item.subgroup = inputs.subgroup
     item.order = inputs.order
     item.equipment_grid = grid.name
-    item.inventory_size_bonus = inputs.inventoryBonus
+    -- Vanilla tiers keep the base game stats
+    if inputs.new then
+        item.inventory_size_bonus = inputs.inventoryBonus
+    end
 
     --Recipe
     recipe.name = item.name
@@ -44,9 +47,6 @@ function genPowerArmors(inputs)
     if inputs.new then
         recipe.results = { { type = "item", name = item.name, amount = 1 } }
         recipe.ingredients = inputs.ingredients
-    end
-    if not mods['aai-industry'] and not mods['space-age'] and inputs.number == "02" then
-        table.insert(recipe.ingredients, { type = "item", name = "power-armor", amount = 1 })
     end
     if inputs.recipeCategory then recipe.categories = { inputs.recipeCategory } end
     recipe.enabled = false

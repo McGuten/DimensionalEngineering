@@ -40,11 +40,14 @@ function genPersonalRoboports(inputs)
     -- Equipment
     equipment.name = item.name
     equipment.take_result = item.name
-    equipment.robot_limit = inputs.robotLimit
-    equipment.construction_radius = inputs.constructionRadius
-    equipment.energy_source.input_flow_limit = inputs.inputFlow .. "kW"
-    equipment.energy_source.buffer_capacity = inputs.capacity .. "MJ"
-    equipment.charging_energy = inputs.charging .. "kW"
+    -- Vanilla tiers keep the base game stats
+    if inputs.new then
+        equipment.robot_limit = inputs.robotLimit
+        equipment.construction_radius = inputs.constructionRadius
+        equipment.energy_source.input_flow_limit = inputs.inputFlow .. "kW"
+        equipment.energy_source.buffer_capacity = inputs.capacity .. "MJ"
+        equipment.charging_energy = inputs.charging .. "kW"
+    end
     equipment.sprite.filename =
         "__dimensional-engineering-equipment__/graphics/equipment/personal-roboport/personal-roboport-equipment-" .. inputs.number .. ".png"
     equipment.sprite.width = 64

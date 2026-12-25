@@ -35,13 +35,16 @@ function genStackInserters(inputs)
         entity.next_upgrade = inputs.nextUpdate
         entity.icon = item.icon
         entity.minable.result = item.name
-        entity.extension_speed = inputs.extensionSpeed
-        entity.rotation_speed = inputs.rotationSpeed
-        entity.energy_per_movement = inputs.energyMovement .. "kJ"
-        entity.energy_per_rotation = inputs.energyRotation .. "kJ"
-        entity.pickup_position = { 0, -1 }
-        entity.insert_position = { 0, 1.2 }
-        entity.energy_source.drain = inputs.energyDrain .. "kW"
+        -- Vanilla tiers keep the base game stats
+        if inputs.new then
+            entity.extension_speed = inputs.extensionSpeed
+            entity.rotation_speed = inputs.rotationSpeed
+            entity.energy_per_movement = inputs.energyMovement .. "kJ"
+            entity.energy_per_rotation = inputs.energyRotation .. "kJ"
+            entity.pickup_position = { 0, -1 }
+            entity.insert_position = { 0, 1.2 }
+            entity.energy_source.drain = inputs.energyDrain .. "kW"
+        end
         entity.fast_replaceable_group = "inserter"
 
         -- La mano base se queda la del stack inserter de Space Age.

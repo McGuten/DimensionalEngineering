@@ -28,7 +28,10 @@ function genSolarPanels(inputs)
     -- Equipment
     equipment.name = item.name
     equipment.take_result = item.name
-    equipment.power = inputs.power .. "kW"
+    -- Vanilla tiers keep the base game stats
+    if inputs.new then
+        equipment.power = inputs.power .. "kW"
+    end
     equipment.sprite.filename =
         "__dimensional-engineering-equipment__/graphics/equipment/solar-panel/solar-panel-equipment-" .. inputs.number .. ".png"
     -- The Dimensional Engineering sprites are 32x32; the vanilla copy declares 64x64 @ scale 0.5,

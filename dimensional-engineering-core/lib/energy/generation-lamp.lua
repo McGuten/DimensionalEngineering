@@ -30,8 +30,11 @@ function genLamps(inputs)
     entity.next_upgrade = inputs.nextUpdate or nil
     entity.icon = item.icon
     entity.minable.result = item.name
-    entity.energy_usage_per_tick = inputs.energyUsage .. "kW"
-    entity.light.size = inputs.lightSize
+    -- Vanilla tiers keep the base game stats
+    if inputs.new then
+        entity.energy_usage_per_tick = inputs.energyUsage .. "kW"
+        entity.light.size = inputs.lightSize
+    end
     entity.fast_replaceable_group = "lamp"
 
     -- Base

@@ -1,5 +1,5 @@
 function genRadars(inputs)
-    -- For vanilla tier (when new = false), modify existing prototypes
+    -- For vanilla tier (when new = false), only the art changes, the stats stay vanilla
     if not inputs.new then
         local item = data.raw.item["radar"]
         local entity = data.raw["radar"]["radar"]
@@ -13,11 +13,6 @@ function genRadars(inputs)
         
         -- Update texture
         entity.pictures.layers[1].filename = "__dimensional-engineering-battlefield__/graphics/entities/radar/radar-" .. inputs.number .. ".png"
-        
-        -- Update stats
-        entity.max_distance_of_sector_revealed = inputs.scan
-        entity.max_distance_of_nearby_sector_revealed = inputs.reveal
-        entity.energy_usage = inputs.energy .. "kW"
         
         return
     end

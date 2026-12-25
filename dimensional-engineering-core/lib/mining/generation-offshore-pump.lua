@@ -31,11 +31,14 @@ function genOffshorePumps(inputs)
     entity.next_upgrade = inputs.nextUpdate or nil
     entity.icon = item.icon
     entity.minable.result = item.name
-    entity.pumping_speed = inputs.craftingSpeed
-    -- Una bomba no mueve por tick mas de lo que le cabe dentro. Con cuatro veces su
-    -- velocidad da siempre lo que anuncia; las vanilla ya cumplen y no cambian.
-    entity.fluid_box.volume = math.max(entity.fluid_box.volume, math.ceil(inputs.craftingSpeed * 4))
-    entity.energy_source.emissions_per_minute = inputs.pollution
+    -- Vanilla tiers keep the base game stats
+    if inputs.new then
+        entity.pumping_speed = inputs.craftingSpeed
+        -- Una bomba no mueve por tick mas de lo que le cabe dentro. Con cuatro veces su
+        -- velocidad da siempre lo que anuncia; las vanilla ya cumplen y no cambian.
+        entity.fluid_box.volume = math.max(entity.fluid_box.volume, math.ceil(inputs.craftingSpeed * 4))
+        entity.energy_source.emissions_per_minute = inputs.pollution
+    end
     entity.fast_replaceable_group = "offshore-pump"
 
     -- North

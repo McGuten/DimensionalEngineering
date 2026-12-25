@@ -48,7 +48,10 @@ function genCargoLandingPad(inputs)
     entity.next_upgrade = inputs.nextUpdate or nil
     setPrototypeIcons(entity)
     entity.minable.result = item.name
-    entity.inventory_size = inputs.inventorySize
+    -- Vanilla tiers keep the base game stats
+    if inputs.new then
+        entity.inventory_size = inputs.inventorySize
+    end
     entity.fast_replaceable_group = "cargo-landing-pad"
 
     data:extend({ entity, recipe, item })

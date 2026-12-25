@@ -119,13 +119,16 @@ function genInserters(inputs)
     entity.next_upgrade = inputs.nextUpdate.inserter or nil
     entity.icon = item.icon
     entity.minable.result = item.name
-    entity.extension_speed = inputs.extensionSpeed
-    entity.rotation_speed = inputs.rotationSpeed
-    entity.energy_per_movement = inputs.energyMovement .. "kJ"
-    entity.energy_per_rotation = inputs.energyRotation .. "kJ"
-    entity.pickup_position = { 0, -1 }
-    entity.insert_position = { 0, 1.2 }
-    entity.energy_source.drain = inputs.energyDrain .. "kW"
+    -- Vanilla tiers keep the base game stats
+    if inputs.new then
+        entity.extension_speed = inputs.extensionSpeed
+        entity.rotation_speed = inputs.rotationSpeed
+        entity.energy_per_movement = inputs.energyMovement .. "kJ"
+        entity.energy_per_rotation = inputs.energyRotation .. "kJ"
+        entity.pickup_position = { 0, -1 }
+        entity.insert_position = { 0, 1.2 }
+        entity.energy_source.drain = inputs.energyDrain .. "kW"
+    end
     entity.fast_replaceable_group = "inserter"
 
     entity.platform_picture = fiveDimInserterPlatform(inputs.number)
@@ -167,13 +170,16 @@ function genInserters(inputs)
     entity.next_upgrade = inputs.nextUpdate.bulkInserter or nil
     entity.icon = item.icon
     entity.minable.result = item.name
-    entity.extension_speed = inputs.bulkExtensionSpeed or inputs.extensionSpeed
-    entity.rotation_speed = inputs.bulkRotationSpeed or inputs.rotationSpeed
-    entity.energy_per_movement = (inputs.bulkEnergyMovement or inputs.energyMovement * 4) .. "kJ"
-    entity.energy_per_rotation = (inputs.bulkEnergyRotation or inputs.energyRotation * 4) .. "kJ"
-    entity.pickup_position = { 0, -1 }
-    entity.insert_position = { 0, 1.2 }
-    entity.energy_source.drain = (inputs.bulkEnergyDrain or inputs.energyDrain) .. "kW"
+    -- Vanilla tiers keep the base game stats
+    if inputs.new or inputs.number ~= '01' then
+        entity.extension_speed = inputs.bulkExtensionSpeed or inputs.extensionSpeed
+        entity.rotation_speed = inputs.bulkRotationSpeed or inputs.rotationSpeed
+        entity.energy_per_movement = (inputs.bulkEnergyMovement or inputs.energyMovement * 4) .. "kJ"
+        entity.energy_per_rotation = (inputs.bulkEnergyRotation or inputs.energyRotation * 4) .. "kJ"
+        entity.pickup_position = { 0, -1 }
+        entity.insert_position = { 0, 1.2 }
+        entity.energy_source.drain = (inputs.bulkEnergyDrain or inputs.energyDrain) .. "kW"
+    end
     entity.fast_replaceable_group = "inserter"
 
     entity.platform_picture = fiveDimInserterPlatform(inputs.number)

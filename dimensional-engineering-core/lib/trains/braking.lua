@@ -21,13 +21,16 @@ end
 
 -- @param vanilla: the untouched vanilla prototype the tier was copied from
 -- @param entity: the tiered prototype, with weight and max_speed already set
-function Braking.scaleBrakingForce(vanilla, entity)
-    if not (vanilla.braking_force and vanilla.weight and vanilla.max_speed) then
+-- @param baseSpeed: speed the tier curve starts from, for wagons (vanilla ones have
+--   no max_speed of their own)
+function Braking.scaleBrakingForce(vanilla, entity, baseSpeed)
+    local vanillaSpeed = vanilla.max_speed or baseSpeed
+    if not (vanilla.braking_force and vanilla.weight and vanillaSpeed) then
         return
     end
 
     local weightRatio = entity.weight / vanilla.weight
-    local speedRatio = entity.max_speed / vanilla.max_speed
+    local speedRatio = entity.max_speed / vanillaSpeed
 
     entity.braking_force = roundToDecimals(vanilla.braking_force * weightRatio * speedRatio, 2)
 end

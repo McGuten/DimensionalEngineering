@@ -35,12 +35,18 @@ function genLocomotives(inputs)
     entity.icon = item.icon
     entity.minable.result = item.name
     local vanilla = data.raw["locomotive"]["locomotive"]
-    entity.max_speed = inputs.maxSpeed or entity.max_speed
-    if inputs.maxPower then entity.max_power = inputs.maxPower .. "kW" end
-    entity.weight = inputs.weight or entity.weight
-    entity.max_health = inputs.health or entity.max_health
+    -- Vanilla tiers keep the base game stats
+    if inputs.new then
+        entity.max_speed = inputs.maxSpeed or entity.max_speed
+        if inputs.maxPower then entity.max_power = inputs.maxPower .. "kW" end
+        entity.weight = inputs.weight or entity.weight
+        entity.max_health = inputs.health or entity.max_health
+    end
     if inputs.new then Braking.scaleBrakingForce(vanilla, entity) end
-    entity.repair_speed_modifier = inputs.repairSpeedModifier or RepairSpeedScaling.conservative(inputs.repairBaseHealth or 1000, entity.max_health)
+    -- Vanilla tiers keep the base game stats
+    if inputs.new then
+        entity.repair_speed_modifier = inputs.repairSpeedModifier or RepairSpeedScaling.conservative(inputs.repairBaseHealth or 1000, entity.max_health)
+    end
     entity.fast_replaceable_group = "locomotive"
     if mods["Krastorio2"] then
         entity.equipment_grid = "kr-locomotive-grid"

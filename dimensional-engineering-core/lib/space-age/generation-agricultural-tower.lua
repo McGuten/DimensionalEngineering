@@ -37,9 +37,12 @@ function genAgriculturalTower(inputs)
     entity.next_upgrade = inputs.nextUpdate or nil
     entity.icon = item.icon
     entity.minable.result = item.name
-    entity.radius = inputs.radius
-    entity.crane_energy_usage = inputs.energyUsage .. "kW"
-    entity.energy_usage = inputs.energyUsage .. "kW"
+    -- Vanilla tiers keep the base game stats
+    if inputs.new then
+        entity.radius = inputs.radius
+        entity.crane_energy_usage = inputs.energyUsage .. "kW"
+        entity.energy_usage = inputs.energyUsage .. "kW"
+    end
     entity.fast_replaceable_group = "agricultural-tower"
 
     -- Sin overlay propio: Wube movio la animacion a un sheet aparte y dejo el

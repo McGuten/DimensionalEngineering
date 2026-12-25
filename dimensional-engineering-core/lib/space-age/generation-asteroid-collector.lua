@@ -40,8 +40,11 @@ function genAsteroidCollector(inputs)
     entity.next_upgrade = inputs.nextUpdate or nil
     entity.icon = item.icon
     entity.minable.result = item.name
-    entity.arm_speed_base = inputs.armSpeed
-    entity.inventory_size = inputs.inventorySize
+    -- Vanilla tiers keep the base game stats
+    if inputs.new then
+        entity.arm_speed_base = inputs.armSpeed
+        entity.inventory_size = inputs.inventorySize
+    end
     entity.fast_replaceable_group = "asteroid-collector"
 
     -- Sin overlay propio: mismo cambio estructural que agricultural-tower, el

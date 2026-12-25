@@ -36,9 +36,12 @@ function genAccumulators(inputs)
     entity.next_upgrade = inputs.nextUpdate or nil
     entity.icon = item.icon
     entity.minable.result = item.name
-    entity.energy_source.buffer_capacity = inputs.craftingSpeed .. "MJ"
-    entity.energy_source.input_flow_limit = inputs.energyUsage .. "kW"
-    entity.energy_source.output_flow_limit = inputs.energyUsage .. "kW"
+    -- Vanilla tiers keep the base game stats
+    if inputs.new then
+        entity.energy_source.buffer_capacity = inputs.craftingSpeed .. "MJ"
+        entity.energy_source.input_flow_limit = inputs.energyUsage .. "kW"
+        entity.energy_source.output_flow_limit = inputs.energyUsage .. "kW"
+    end
     entity.fast_replaceable_group = "accumulator"
 
     -- Otros mods (Bob's Power) cambian el dibujo del acumulador vanilla por uno

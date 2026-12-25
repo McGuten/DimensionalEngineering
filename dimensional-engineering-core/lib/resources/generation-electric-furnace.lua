@@ -31,12 +31,18 @@ function genElectricFurnaces(inputs)
     entity.next_upgrade = inputs.nextUpdate or nil
     entity.icon = item.icon
     entity.minable.result = item.name
-    entity.crafting_speed = inputs.craftingSpeed
-    entity.module_slots = inputs.moduleSlots
-    entity.energy_usage = inputs.energyUsage .. "kW"
+    -- Vanilla tiers keep the base game stats
+    if inputs.new then
+        entity.crafting_speed = inputs.craftingSpeed
+        entity.module_slots = inputs.moduleSlots
+        entity.energy_usage = inputs.energyUsage .. "kW"
+    end
     entity.graphics_set.animation.layers[1].filename =
         "__dimensional-engineering-resources__/graphics/entities/electric-furnace/hr-electric-furnace-" .. inputs.number .. ".png"
-    entity.energy_source.emissions_per_minute = inputs.pollution
+    -- Vanilla tiers keep the base game stats
+    if inputs.new then
+        entity.energy_source.emissions_per_minute = inputs.pollution
+    end
 
     data:extend({entity, recipe, item})
 

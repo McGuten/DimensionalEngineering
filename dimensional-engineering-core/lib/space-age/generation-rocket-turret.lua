@@ -37,12 +37,18 @@ function genRocketTurret(inputs)
     entity.icon = item.icon
     entity.minable.result = item.name
     entity.fast_replaceable_group = "rocket-turret"
-    entity.max_health = inputs.health or entity.max_health
-    entity.rotation_speed = inputs.rotationSpeed
+    -- Vanilla tiers keep the base game stats
+    if inputs.new then
+        entity.max_health = inputs.health or entity.max_health
+        entity.rotation_speed = inputs.rotationSpeed
+    end
     
-    -- Update attack parameters
-    if entity.attack_parameters then
-        entity.attack_parameters.range = inputs.range
+    -- Vanilla tiers keep the base game stats
+    if inputs.new then
+        -- Update attack parameters
+        if entity.attack_parameters then
+            entity.attack_parameters.range = inputs.range
+        end
     end
     
     -- Apply tint to all mask layers

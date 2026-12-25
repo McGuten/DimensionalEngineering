@@ -34,10 +34,13 @@ function genFoundry(inputs)
     entity.next_upgrade = inputs.nextUpdate or nil
     entity.icon = item.icon
     entity.minable.result = item.name
-    entity.crafting_speed = inputs.craftingSpeed
-    entity.module_slots = inputs.moduleSlots
-    entity.energy_usage = inputs.energyUsage .. "kW"
-    entity.energy_source.emissions_per_minute = inputs.pollution
+    -- Vanilla tiers keep the base game stats
+    if inputs.new then
+        entity.crafting_speed = inputs.craftingSpeed
+        entity.module_slots = inputs.moduleSlots
+        entity.energy_usage = inputs.energyUsage .. "kW"
+        entity.energy_source.emissions_per_minute = inputs.pollution
+    end
     entity.fast_replaceable_group = "foundry"
 
     -- Overlay de recolor del tier sobre el arte vanilla. El tier 1 tambien lo

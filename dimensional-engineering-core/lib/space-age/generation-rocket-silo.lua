@@ -51,16 +51,22 @@ function genRocketSilo(inputs)
     entity.icons = nil
     entity.icon_size = 64
     entity.minable.result = item.name
-    entity.crafting_speed = inputs.craftingSpeed
-    entity.module_slots = inputs.moduleSlots
-    entity.energy_usage = inputs.energyUsage .. "kW"
+    -- Vanilla tiers keep the base game stats
+    if inputs.new then
+        entity.crafting_speed = inputs.craftingSpeed
+        entity.module_slots = inputs.moduleSlots
+        entity.energy_usage = inputs.energyUsage .. "kW"
+    end
     entity.fast_replaceable_group = "rocket-silo"
 
-    -- Silo-specific levers (all optional, only applied when provided)
-    if inputs.rocketPartsRequired then
-        entity.rocket_parts_required = inputs.rocketPartsRequired
-        entity.rocket_parts_storage_cap =
-            math.max(inputs.rocketPartsRequired, entity.rocket_parts_storage_cap or inputs.rocketPartsRequired)
+    -- Vanilla tiers keep the base game stats
+    if inputs.new then
+        -- Silo-specific levers (all optional, only applied when provided)
+        if inputs.rocketPartsRequired then
+            entity.rocket_parts_required = inputs.rocketPartsRequired
+            entity.rocket_parts_storage_cap =
+                math.max(inputs.rocketPartsRequired, entity.rocket_parts_storage_cap or inputs.rocketPartsRequired)
+        end
     end
     if inputs.doorOpeningSpeed then entity.door_opening_speed = inputs.doorOpeningSpeed end
     if inputs.rocketRisingDelay then entity.rocket_rising_delay = inputs.rocketRisingDelay end

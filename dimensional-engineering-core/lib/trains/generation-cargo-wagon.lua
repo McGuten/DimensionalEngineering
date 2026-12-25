@@ -34,11 +34,14 @@ function genCargoWagons(inputs)
     entity.icon = item.icon
     entity.minable.result = item.name
     local vanilla = data.raw["cargo-wagon"]["cargo-wagon"]
-    entity.max_speed = inputs.maxSpeed or entity.max_speed
-    entity.inventory_size = inputs.cargo or entity.inventory_size
-    entity.weight = inputs.weight or entity.weight
-    entity.max_health = inputs.health or entity.max_health
-    if inputs.new then Braking.scaleBrakingForce(vanilla, entity) end
+    -- Vanilla tiers keep the base game stats
+    if inputs.new then
+        entity.max_speed = inputs.maxSpeed or entity.max_speed
+        entity.inventory_size = inputs.cargo or entity.inventory_size
+        entity.weight = inputs.weight or entity.weight
+        entity.max_health = inputs.health or entity.max_health
+    end
+    if inputs.new then Braking.scaleBrakingForce(vanilla, entity, inputs.baseSpeed) end
     entity.fast_replaceable_group = "cargo-wagon"
 
     data:extend({entity, recipe, item})

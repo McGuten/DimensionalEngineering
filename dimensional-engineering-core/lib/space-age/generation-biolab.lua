@@ -49,10 +49,13 @@ function genBiolab(inputs)
     entity.next_upgrade = inputs.nextUpdate or nil
     setPrototypeIcons(entity)
     entity.minable.result = item.name
-    entity.researching_speed = inputs.researchSpeed
-    entity.module_slots = inputs.moduleSlots
-    entity.energy_usage = inputs.energyUsage .. "kW"
-    entity.energy_source.emissions_per_minute = inputs.pollution
+    -- Vanilla tiers keep the base game stats
+    if inputs.new then
+        entity.researching_speed = inputs.researchSpeed
+        entity.module_slots = inputs.moduleSlots
+        entity.energy_usage = inputs.energyUsage .. "kW"
+        entity.energy_source.emissions_per_minute = inputs.pollution
+    end
     entity.fast_replaceable_group = "biolab"
 
     -- Overlay de recolor del tier sobre el arte vanilla. El tier 1 tambien lo

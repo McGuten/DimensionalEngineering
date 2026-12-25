@@ -31,10 +31,13 @@ function genPumpjacks(inputs)
     entity.next_upgrade = inputs.nextUpdate or nil
     entity.icon = item.icon
     entity.minable.result = item.name
-    entity.mining_speed = inputs.craftingSpeed
-    entity.module_slots = inputs.moduleSlots
-    entity.energy_usage = inputs.energyUsage .. "kW"
-    entity.energy_source.emissions_per_minute = inputs.pollution
+    -- Vanilla tiers keep the base game stats
+    if inputs.new then
+        entity.mining_speed = inputs.craftingSpeed
+        entity.module_slots = inputs.moduleSlots
+        entity.energy_usage = inputs.energyUsage .. "kW"
+        entity.energy_source.emissions_per_minute = inputs.pollution
+    end
 
     --Base (Factorio 2.x moved the pumpjack base from base_picture into
     -- graphics_set.working_visualisations; the flipped set keeps the vanilla

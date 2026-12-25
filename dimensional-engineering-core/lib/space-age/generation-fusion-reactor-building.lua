@@ -46,10 +46,13 @@ function genFusionReactorBuilding(inputs)
     entity.next_upgrade = inputs.nextUpdate or nil
     setPrototypeIcons(entity)
     entity.minable.result = item.name
-    -- Fusion reactor has power_input and max_fluid_usage
-    -- Scale max_fluid_usage proportionally to power (base: 4/second at 500MW ~ 0.008/MW)
-    entity.max_fluid_usage = (inputs.power * 4 / 500) / 60 -- convert to per tick
-    entity.power_input = (inputs.power / 50) .. "MW"
+    -- Vanilla tiers keep the base game stats
+    if inputs.new then
+        -- Fusion reactor has power_input and max_fluid_usage
+        -- Scale max_fluid_usage proportionally to power (base: 4/second at 500MW ~ 0.008/MW)
+        entity.max_fluid_usage = (inputs.power * 4 / 500) / 60 -- convert to per tick
+        entity.power_input = (inputs.power / 50) .. "MW"
+    end
     entity.fast_replaceable_group = "fusion-reactor"
 
     -- Overlay de recolor del tier sobre el arte vanilla. El tier 1 tambien lo

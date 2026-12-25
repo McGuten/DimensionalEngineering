@@ -49,7 +49,10 @@ function genHeatingTower(inputs)
     entity.next_upgrade = inputs.nextUpdate or nil
     setPrototypeIcons(entity)
     entity.minable.result = item.name
-    entity.consumption = inputs.consumption .. "MW"
+    -- Vanilla tiers keep the base game stats
+    if inputs.new then
+        entity.consumption = inputs.consumption .. "MW"
+    end
     entity.fast_replaceable_group = "heating-tower"
 
     data:extend({ entity, recipe, item })

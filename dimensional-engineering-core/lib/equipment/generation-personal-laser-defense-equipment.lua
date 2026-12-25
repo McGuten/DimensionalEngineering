@@ -29,12 +29,15 @@ function genPersonalLaserDefenses(inputs)
     -- Equipment
     equipment.name = item.name
     equipment.take_result = item.name
-    equipment.attack_parameters.cooldown = inputs.cooldown
-    equipment.attack_parameters.range = inputs.range
-    equipment.attack_parameters.ammo_type.action.action_delivery.max_length = inputs.range + 1
-    equipment.attack_parameters.damage_modifier = inputs.damage
-    equipment.attack_parameters.ammo_type.energy_consumption = inputs.energyConsumption .. "kJ"
-    equipment.energy_source.buffer_capacity = inputs.energyConsumption * 4 .. "kJ"
+    -- Vanilla tiers keep the base game stats
+    if inputs.new then
+        equipment.attack_parameters.cooldown = inputs.cooldown
+        equipment.attack_parameters.range = inputs.range
+        equipment.attack_parameters.ammo_type.action.action_delivery.max_length = inputs.range + 1
+        equipment.attack_parameters.damage_modifier = inputs.damage
+        equipment.attack_parameters.ammo_type.energy_consumption = inputs.energyConsumption .. "kJ"
+        equipment.energy_source.buffer_capacity = inputs.energyConsumption * 4 .. "kJ"
+    end
     equipment.sprite.filename =
         "__dimensional-engineering-equipment__/graphics/equipment/personal-laser-defense/personal-laser-defense-equipment-" .. inputs.number .. ".png"
     equipment.sprite.width = 64

@@ -45,10 +45,13 @@ function genLightningRod(inputs)
     entity.next_upgrade = inputs.nextUpdate or nil
     setPrototypeIcons(entity)
     entity.minable.result = item.name
-    entity.efficiency = inputs.efficiency
-    entity.range_elongation = inputs.rangeElongation
-    entity.energy_source.buffer_capacity = inputs.bufferCapacity .. "MJ"
-    entity.energy_source.output_flow_limit = inputs.outputFlowLimit .. "MJ"
+    -- Vanilla tiers keep the base game stats
+    if inputs.new then
+        entity.efficiency = inputs.efficiency
+        entity.range_elongation = inputs.rangeElongation
+        entity.energy_source.buffer_capacity = inputs.bufferCapacity .. "MJ"
+        entity.energy_source.output_flow_limit = inputs.outputFlowLimit .. "MJ"
+    end
     entity.fast_replaceable_group = "lightning-rod"
 
     -- Apply tint to graphics if specified

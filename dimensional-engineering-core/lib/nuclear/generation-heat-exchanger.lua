@@ -31,10 +31,13 @@ function genHeatExchangers(inputs)
     entity.next_upgrade = inputs.nextUpdate or nil
     entity.icon = item.icon
     entity.minable.result = item.name
-    entity.energy_consumption = inputs.energyUsage .. "MW"
-    entity.energy_source.emissions_per_minute = inputs.pollution
-    entity.energy_source.max_temperature = inputs.maxTemperature
-    entity.energy_source.max_transfer = inputs.craftingSpeed .. "GW"
+    -- Vanilla tiers keep the base game stats
+    if inputs.new then
+        entity.energy_consumption = inputs.energyUsage .. "MW"
+        entity.energy_source.emissions_per_minute = inputs.pollution
+        entity.energy_source.max_temperature = inputs.maxTemperature
+        entity.energy_source.max_transfer = inputs.craftingSpeed .. "GW"
+    end
     entity.fast_replaceable_group = "heat-exchanger"
 
     -- Each direction's sprite has its own dimensions; declare them to match the

@@ -38,7 +38,10 @@ function genCargoBay(inputs)
     entity.next_upgrade = inputs.nextUpdate or nil
     entity.icon = item.icon
     entity.minable.result = item.name
-    entity.inventory_size_bonus = inputs.inventoryBonus
+    -- Vanilla tiers keep the base game stats
+    if inputs.new then
+        entity.inventory_size_bonus = inputs.inventoryBonus
+    end
     entity.fast_replaceable_group = "cargo-bay"
 
     data:extend({ entity, recipe, item })

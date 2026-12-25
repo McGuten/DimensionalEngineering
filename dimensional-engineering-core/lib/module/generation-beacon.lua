@@ -35,10 +35,13 @@ function genBeacons(inputs)
     entity.fast_replaceable_group = "beacon"
     entity.icon = item.icon
     entity.minable.result = item.name
-    entity.supply_area_distance = inputs.area or 3
-    entity.distribution_effectivity = inputs.efficiency or 1.5
-    entity.module_slots = inputs.moduleSlots or 2
-    entity.energy_usage = inputs.energyUsage .. "kW"
+    -- Vanilla tiers keep the base game stats
+    if inputs.new then
+        entity.supply_area_distance = inputs.area or 3
+        entity.distribution_effectivity = inputs.efficiency or 1.5
+        entity.module_slots = inputs.moduleSlots or 2
+        entity.energy_usage = inputs.energyUsage .. "kW"
+    end
     entity.graphics_set.animation_list[1].animation.layers[1].filename =
         "__dimensional-engineering-modules__/graphics/entities/beacon/beacon-bottom-" .. inputs.number .. ".png"
 

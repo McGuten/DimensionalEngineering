@@ -178,41 +178,47 @@ function genRoboports(inputs)
     entity.next_upgrade = inputs.nextUpdate or nil
     setPrototypeIcons(entity, iconPath, tierNumber, inputs.iconTint)
     entity.minable.result = item.name
-    entity.charging_energy = inputs.chargingEnergy .. "kW"
-    entity.energy_usage = inputs.energyUsage .. "kW"
-    entity.energy_source.buffer_capacity = inputs.bufferCapacity .. "MJ"
-    entity.energy_source.input_flow_limit = inputs.inputFlowLimit .. "MW"
-    entity.logistics_radius = inputs.logistics
-    entity.construction_radius = inputs.construction
+    -- Vanilla tiers keep the base game stats
+    if inputs.new then
+        entity.charging_energy = inputs.chargingEnergy .. "kW"
+        entity.energy_usage = inputs.energyUsage .. "kW"
+        entity.energy_source.buffer_capacity = inputs.bufferCapacity .. "MJ"
+        entity.energy_source.input_flow_limit = inputs.inputFlowLimit .. "MW"
+        entity.logistics_radius = inputs.logistics
+        entity.construction_radius = inputs.construction
+    end
     if inputs.new then
         entity.radar_range = getRadarRange(tierNumber)
+        entity.robot_slots_count = math.max(inputs.botSlots or entity.robot_slots_count or 1, 1)
+        entity.material_slots_count = math.max(inputs.materialSlots or entity.material_slots_count or 1, 1)
+        entity.recharge_minimum = rechargeMinimum .. "MJ"
     end
-    entity.robot_slots_count = math.max(inputs.botSlots or entity.robot_slots_count or 1, 1)
-    entity.material_slots_count = math.max(inputs.materialSlots or entity.material_slots_count or 1, 1)
-    entity.recharge_minimum = rechargeMinimum .. "MJ"
     entity.fast_replaceable_group = inputs.fastReplaceableGroup or "roboport"
-    entity.charging_offsets = inputs.chargingOffsets
-    entity.charging_station_count = inputs.chargingStationCount or inputs.rechargeSlots
-    entity.charging_distance = inputs.chargingDistance or 3
+    -- Vanilla tiers keep the base game stats
+    if inputs.new then
+        entity.charging_offsets = inputs.chargingOffsets
+        entity.charging_station_count = inputs.chargingStationCount or inputs.rechargeSlots
+        entity.charging_distance = inputs.chargingDistance or 3
 
-    if inputs.chargeApproachDistance then
-        entity.charge_approach_distance = inputs.chargeApproachDistance
-    end
+        if inputs.chargeApproachDistance then
+            entity.charge_approach_distance = inputs.chargeApproachDistance
+        end
 
-    if inputs.collisionBox then
-        entity.collision_box = inputs.collisionBox
-    end
+        if inputs.collisionBox then
+            entity.collision_box = inputs.collisionBox
+        end
 
-    if inputs.selectionBox then
-        entity.selection_box = inputs.selectionBox
-    end
+        if inputs.selectionBox then
+            entity.selection_box = inputs.selectionBox
+        end
 
-    if inputs.stationingOffset then
-        entity.stationing_offset = inputs.stationingOffset
-    end
+        if inputs.stationingOffset then
+            entity.stationing_offset = inputs.stationingOffset
+        end
 
-    if inputs.drawingBoxVerticalExtension then
-        entity.drawing_box_vertical_extension = inputs.drawingBoxVerticalExtension
+        if inputs.drawingBoxVerticalExtension then
+            entity.drawing_box_vertical_extension = inputs.drawingBoxVerticalExtension
+        end
     end
 
     -- Base

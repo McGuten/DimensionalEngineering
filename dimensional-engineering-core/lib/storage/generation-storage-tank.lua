@@ -33,7 +33,10 @@ function genStorageTanks(inputs)
     entity.icon_size = 64
     entity.minable.result = item.name
     entity.fast_replaceable_group = "storage-tank"
-    entity.fluid_box.volume = inputs.capacity
+    -- Vanilla tiers keep the base game stats
+    if inputs.new then
+        entity.fluid_box.volume = inputs.capacity
+    end
     entity.pictures.picture.sheets[1].filename =
         "__dimensional-engineering-storage__/graphics/entities/storage-tank/storage-tank-" .. inputs.number .. ".png"
     entity.pictures.picture.sheets[1].height = 215

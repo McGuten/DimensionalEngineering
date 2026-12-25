@@ -40,7 +40,10 @@ function genThruster(inputs)
     entity.next_upgrade = inputs.nextUpdate or nil
     entity.icon = item.icon
     entity.minable.result = item.name
-    entity.max_performance.effectivity = inputs.effectivity
+    -- Vanilla tiers keep the base game stats
+    if inputs.new then
+        entity.max_performance.effectivity = inputs.effectivity
+    end
     entity.fast_replaceable_group = "thruster"
 
     -- Overlay de recolor del tier sobre el arte vanilla. El tier 1 tambien lo

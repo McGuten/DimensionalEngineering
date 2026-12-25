@@ -32,8 +32,6 @@ function genStoneWalls(inputs)
             return
         end
 
-        entity.resistances = inputs.resistances or entity.resistances
-        entity.hide_resistances = false
         applyWallTint(entity, inputs.tint)
         return
     end

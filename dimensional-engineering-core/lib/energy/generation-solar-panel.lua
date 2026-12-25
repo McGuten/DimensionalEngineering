@@ -31,7 +31,10 @@ function genSolarPanels(inputs)
     entity.next_upgrade = inputs.nextUpdate or nil
     entity.icon = item.icon
     entity.minable.result = item.name
-    entity.production = inputs.craftingSpeed .. "kW"
+    -- Vanilla tiers keep the base game stats
+    if inputs.new then
+        entity.production = inputs.craftingSpeed .. "kW"
+    end
     entity.fast_replaceable_group = "solar-panel"
 
     -- North

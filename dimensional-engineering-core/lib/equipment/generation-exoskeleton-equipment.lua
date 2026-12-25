@@ -28,8 +28,11 @@ function genExoskeletons(inputs)
     -- Equipment
     equipment.name = item.name
     equipment.take_result = item.name
-    equipment.energy_consumption = inputs.energyConsumption .. "kW"
-    equipment.movement_bonus = inputs.movementSpeed
+    -- Vanilla tiers keep the base game stats
+    if inputs.new then
+        equipment.energy_consumption = inputs.energyConsumption .. "kW"
+        equipment.movement_bonus = inputs.movementSpeed
+    end
     equipment.sprite.filename =
         "__dimensional-engineering-equipment__/graphics/equipment/exoskeleton/exoskeleton-equipment-" .. inputs.number .. ".png"
     equipment.sprite.width = 64

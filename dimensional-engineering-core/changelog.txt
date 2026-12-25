@@ -15,8 +15,8 @@ Date: 2026-12-25
   Bugfixes:
     - The starting items and starting armor chosen in the startup settings now arrive
       in a new game. You get them when the crash site intro ends or is skipped.
-    - Vanilla assembling machines, electric mining drill, energy shields and
-      portable reactors keep their base game stats.
+    - Base game machines and equipment keep their base game stats, also when a
+      Factorio update changes them. Modules are the only exception.
     - Pumps, offshore pumps and water pumpjacks now move as much fluid as they say
       at every level. Higher levels used to be stuck at the same flow.
     - Global Recipe Cost Multiplier and Crafting Time Multiplier now affect every

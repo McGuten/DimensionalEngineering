@@ -27,7 +27,7 @@ function genMechArmor(inputs)
     item.subgroup = inputs.subgroup
     item.order = inputs.order
     -- Scale inventory bonus with tier
-    if inputs.inventoryBonus then
+    if inputs.new and inputs.inventoryBonus then
         item.inventory_size_bonus = inputs.inventoryBonus
     end
 

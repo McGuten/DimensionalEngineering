@@ -51,7 +51,10 @@ function genSteelChests(inputs)
     setPrototypeTierIcon(entity, baseIconPath, tier, inputs.iconPath, 64)
     entity.minable.result = item.name
     entity.fast_replaceable_group = "container"
-    entity.inventory_size = inputs.inventorySize
+    -- Vanilla tiers keep the base game stats
+    if inputs.new then
+        entity.inventory_size = inputs.inventorySize
+    end
 
     if inputs.entityPicturePath then
         entity.picture.layers[1].filename = inputs.entityPicturePath

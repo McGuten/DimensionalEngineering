@@ -48,7 +48,10 @@ function genLandingPadUnloadingBay(inputs)
     entity.next_upgrade = inputs.nextUpdate or nil
     setPrototypeIcons(entity)
     entity.minable.result = item.name
-    entity.inventory_size_bonus = inputs.inventoryBonus
+    -- Vanilla tiers keep the base game stats
+    if inputs.new then
+        entity.inventory_size_bonus = inputs.inventoryBonus
+    end
     entity.fast_replaceable_group = "landing-pad-unloading-bay"
 
     data:extend({ entity, recipe, item })

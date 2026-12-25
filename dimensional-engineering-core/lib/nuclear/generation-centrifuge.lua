@@ -31,10 +31,13 @@ function genCentrifuges(inputs)
     entity.next_upgrade = inputs.nextUpdate or nil
     entity.icon = item.icon
     entity.minable.result = item.name
-    entity.crafting_speed = inputs.craftingSpeed
-    entity.energy_usage = inputs.energyUsage .. "kW"
-    entity.energy_source.emissions_per_minute = inputs.pollution
-    entity.module_slots = inputs.moduleSlots
+    -- Vanilla tiers keep the base game stats
+    if inputs.new then
+        entity.crafting_speed = inputs.craftingSpeed
+        entity.energy_usage = inputs.energyUsage .. "kW"
+        entity.energy_source.emissions_per_minute = inputs.pollution
+        entity.module_slots = inputs.moduleSlots
+    end
     entity.fast_replaceable_group = "centrifuge"
 
     -- Base

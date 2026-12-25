@@ -42,11 +42,14 @@ function genNuclearReactors(inputs)
     entity.next_upgrade = inputs.nextUpdate or nil
     setPrototypeIcons(entity)
     entity.minable.result = item.name
-    entity.energy_source.effectivity = inputs.craftingSpeed
-    entity.energy_source.emissions_per_minute = inputs.pollution
-    entity.consumption = inputs.energyUsage .. "MW"
-    if inputs.maxTemperature then
-        entity.heat_buffer.max_temperature = inputs.maxTemperature
+    -- Vanilla tiers keep the base game stats
+    if inputs.new then
+        entity.energy_source.effectivity = inputs.craftingSpeed
+        entity.energy_source.emissions_per_minute = inputs.pollution
+        entity.consumption = inputs.energyUsage .. "MW"
+        if inputs.maxTemperature then
+            entity.heat_buffer.max_temperature = inputs.maxTemperature
+        end
     end
     -- entity.heat_buffer.specific_heat = inputs.pollution .. "MJ"
     -- entity.heat_buffer.max_transfer = inputs.pollution .. "MW"

@@ -31,9 +31,12 @@ function genSteamTurbines(inputs)
     entity.next_upgrade = inputs.nextUpdate or nil
     entity.icon = item.icon
     entity.minable.result = item.name
-    entity.effectivity = inputs.craftingSpeed
-    entity.fluid_usage_per_tick = inputs.energyUsage
-    entity.energy_source.emissions_per_minute = inputs.pollution
+    -- Vanilla tiers keep the base game stats
+    if inputs.new then
+        entity.effectivity = inputs.craftingSpeed
+        entity.fluid_usage_per_tick = inputs.energyUsage
+        entity.energy_source.emissions_per_minute = inputs.pollution
+    end
     entity.fast_replaceable_group = "steam-turbine"
 
     -- Base

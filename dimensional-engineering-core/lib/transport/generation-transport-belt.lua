@@ -11,6 +11,17 @@ local function useTierBeltSheet(beltAnimationSet, number)
     beltAnimationSet.alternate = false
 end
 
+-- The turbo tier wears the express art (see below) but is still the vanilla turbo
+-- entity: only the sprites change, never its stats.
+local function turboWithExpressArt(prototypeType, turboName, expressName)
+    local entity = table.deepcopy(data.raw[prototypeType][turboName])
+    local express = data.raw[prototypeType][expressName]
+    for _, key in ipairs({ "belt_animation_set", "structure", "structure_patch" }) do
+        entity[key] = table.deepcopy(express[key])
+    end
+    return entity
+end
+
 function genTransportBelts(inputs)
     local recipeCategory = inputs.recipeCategory
     if not recipeCategory and inputs.liquids then
@@ -36,13 +47,13 @@ function genTransportBelts(inputs)
     local itemTransportBelt = table.deepcopy(data.raw.item[transportBeltName])
     local recipeTransportBelt = table.deepcopy(data.raw.recipe[transportBeltName])
     -- T4 with Space Age is named turbo-* (item/recipe come from turbo), but the
-    -- visual entity is cloned from express-*: the Dimensional Engineering belt sprite sheets are
+    -- sprites come from express-*: the Dimensional Engineering belt sprite sheets are
     -- authored for the express/standard belt animation layout, so T4 stays
     -- visually consistent with the other Dimensional Engineering tiers (and with T3). Turbo's
     -- alternate-animation sheet layout is incompatible with this art.
     local entityTransportBelt = nil
     if inputs.number == "04" and mods["space-age"] then
-        entityTransportBelt = table.deepcopy(data.raw["transport-belt"]["express-transport-belt"])
+        entityTransportBelt = turboWithExpressArt("transport-belt", transportBeltName, "express-transport-belt")
     else
         entityTransportBelt = table.deepcopy(data.raw["transport-belt"][transportBeltName])
     end
@@ -62,11 +73,6 @@ function genTransportBelts(inputs)
     recipeTransportBelt.name = itemTransportBelt.name
     recipeTransportBelt.icon = itemTransportBelt.icon
     recipeTransportBelt.subgroup = "transport-belt"
-    if inputs.number == "01" then
-        recipeTransportBelt.results = { { type = "item", name = recipeTransportBelt.name, amount = 2 } }
-    else
-        recipeTransportBelt.results = { { type = "item", name = recipeTransportBelt.name, amount = 1 } }
-    end
     if recipeCategory then recipeTransportBelt.categories = { recipeCategory } end
     recipeTransportBelt.icon_size = 64
 
@@ -80,8 +86,9 @@ function genTransportBelts(inputs)
     entityTransportBelt.next_upgrade = inputs.nextUpdate.transportBelt or nil
     entityTransportBelt.icon = itemTransportBelt.icon
     entityTransportBelt.minable.result = itemTransportBelt.name
-    entityTransportBelt.speed = inputs.speed
+    -- Vanilla tiers keep the base game stats
     if inputs.new then
+        entityTransportBelt.speed = inputs.speed
         entityTransportBelt.related_underground_belt = "dimensional-engineering-underground-belt-" .. inputs.number
     else
         -- La turbo con Space Age se clona de la express (por el arte) y heredaria
@@ -100,7 +107,7 @@ function genTransportBelts(inputs)
     local recipeUndergroundBelt = table.deepcopy(data.raw.recipe[undergroundName])
     local entityUndergroundBelt = nil
     if inputs.number == "04" and mods["space-age"] then
-        entityUndergroundBelt = table.deepcopy(data.raw["underground-belt"]["express-underground-belt"])
+        entityUndergroundBelt = turboWithExpressArt("underground-belt", undergroundName, "express-underground-belt")
     else
         entityUndergroundBelt = table.deepcopy(data.raw["underground-belt"][undergroundName])
     end
@@ -131,8 +138,11 @@ function genTransportBelts(inputs)
     entityUndergroundBelt.next_upgrade = inputs.nextUpdate.groundBelt or nil
     entityUndergroundBelt.icon = itemUndergroundBelt.icon
     entityUndergroundBelt.minable.result = itemUndergroundBelt.name
-    entityUndergroundBelt.speed = inputs.speed
-    entityUndergroundBelt.max_distance = 3 + tonumber(inputs.number) * 2
+    -- Vanilla tiers keep the base game stats
+    if inputs.new then
+        entityUndergroundBelt.speed = inputs.speed
+        entityUndergroundBelt.max_distance = 3 + tonumber(inputs.number) * 2
+    end
 
     if inputs.number ~= "01" then
         useTierBeltSheet(entityUndergroundBelt.belt_animation_set, inputs.number)
@@ -265,7 +275,7 @@ function genTransportBelts(inputs)
     local recipeSplitter = table.deepcopy(data.raw.recipe[splitterName])
     local entitySplitter = nil
     if inputs.number == "04" and mods["space-age"] then
-        entitySplitter = table.deepcopy(data.raw["splitter"]["express-splitter"])
+        entitySplitter = turboWithExpressArt("splitter", splitterName, "express-splitter")
     else
         entitySplitter = table.deepcopy(data.raw["splitter"][splitterName])
     end
@@ -295,7 +305,10 @@ function genTransportBelts(inputs)
     entitySplitter.next_upgrade = inputs.nextUpdate.splitter or nil
     entitySplitter.icon = itemSplitter.icon
     entitySplitter.minable.result = itemSplitter.name
-    entitySplitter.speed = inputs.speed
+    -- Vanilla tiers keep the base game stats
+    if inputs.new then
+        entitySplitter.speed = inputs.speed
+    end
 
     -- Tier 01 keeps the vanilla belt (two arrows per tile), like the belt itself.
     if inputs.number ~= "01" then
@@ -330,7 +343,7 @@ function genTransportBelts(inputs)
     local recipeLoader = table.deepcopy(data.raw.recipe[loaderName])
     local entityLoader = nil
     if inputs.number == "04" and mods["space-age"] then
-        entityLoader = table.deepcopy(data.raw["loader"]["express-loader"])
+        entityLoader = turboWithExpressArt("loader", loaderName, "express-loader")
     else
         entityLoader = table.deepcopy(data.raw["loader"][loaderName])
     end
@@ -364,7 +377,10 @@ function genTransportBelts(inputs)
     entityLoader.next_upgrade = inputs.nextUpdate.loader or nil
     entityLoader.icon = itemLoader.icon
     entityLoader.minable.result = itemLoader.name
-    entityLoader.speed = inputs.speed
+    -- Vanilla tiers keep the base game stats
+    if inputs.new then
+        entityLoader.speed = inputs.speed
+    end
     entityLoader.hidden = false
 
     if inputs.number ~= "01" then

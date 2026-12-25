@@ -91,15 +91,18 @@ function genLogisticChests(inputs)
     setPrototypeTierIcon(entity, baseIconPath, tier, inputs.iconPath, 64)
     entity.minable.result = item.name
     entity.fast_replaceable_group = "container"
-    entity.inventory_size = inputs.inventorySize
-    entity.logistic_mode = typeConfig.logisticMode
-    
-    -- Set type-specific properties
-    if typeConfig.maxLogisticSlots then
-        entity.max_logistic_slots = typeConfig.maxLogisticSlots
-    end
-    if typeConfig.trashInventorySize then
-        entity.trash_inventory_size = typeConfig.trashInventorySize
+    -- Vanilla tiers keep the base game stats
+    if inputs.new then
+        entity.inventory_size = inputs.inventorySize
+        entity.logistic_mode = typeConfig.logisticMode
+
+        -- Set type-specific properties
+        if typeConfig.maxLogisticSlots then
+            entity.max_logistic_slots = typeConfig.maxLogisticSlots
+        end
+        if typeConfig.trashInventorySize then
+            entity.trash_inventory_size = typeConfig.trashInventorySize
+        end
     end
 
     if inputs.entityPicturePath then

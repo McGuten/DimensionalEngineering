@@ -30,8 +30,11 @@ function genLogisticRobots(inputs)
     entity.next_upgrade = inputs.nextUpdate or nil
     entity.icon = item.icon
     entity.minable.result = item.name
-    entity.speed = inputs.speed
-    entity.max_energy = inputs.maxEnergy .. "MJ"
+    -- Vanilla tiers keep the base game stats
+    if inputs.new then
+        entity.speed = inputs.speed
+        entity.max_energy = inputs.maxEnergy .. "MJ"
+    end
 
     -- Idle
     entity.idle.filename =
