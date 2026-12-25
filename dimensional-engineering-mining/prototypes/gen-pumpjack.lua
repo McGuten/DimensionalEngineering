@@ -8,15 +8,17 @@ require("__dimensional-engineering-core__.lib.mining.generation-pumpjack")
 local CostConfig = require("__dimensional-engineering-core__.lib.costs.config")
 local CostCalculator = require("__dimensional-engineering-core__.lib.costs.calculator")
 local RecipeTemplates = require("__dimensional-engineering-core__.lib.recipe-templates")
+local VanillaStats = require("__dimensional-engineering-core__.lib.vanilla-stats")
 
 -------------------------------------------------------------------------------
 -- BASE CONFIGURATION
 -------------------------------------------------------------------------------
 
-local baseSpeed = 1
-local baseModules = 2
-local baseEnergy = 90
-local baseEmissions = 10
+local vanilla = VanillaStats.of("mining-drill", "pumpjack")
+local baseSpeed = vanilla("mining_speed", 1)
+local baseModules = vanilla("module_slots", 2)
+local baseEnergy = vanilla("energy_usage", 90, "kW")
+local baseEmissions = vanilla("energy_source.emissions_per_minute.pollution", 10)
 local baseTechCount = 200
 
 local pumpjackTechCounts = {

@@ -8,12 +8,14 @@ require("__dimensional-engineering-core__.lib.mining.generation-offshore-pump")
 local CostConfig = require("__dimensional-engineering-core__.lib.costs.config")
 local CostCalculator = require("__dimensional-engineering-core__.lib.costs.calculator")
 local RecipeTemplates = require("__dimensional-engineering-core__.lib.recipe-templates")
+local VanillaStats = require("__dimensional-engineering-core__.lib.vanilla-stats")
 
 -------------------------------------------------------------------------------
 -- BASE CONFIGURATION
 -------------------------------------------------------------------------------
 
-local baseSpeed = 20
+local vanilla = VanillaStats.of("offshore-pump", "offshore-pump")
+local baseSpeed = vanilla("pumping_speed", 20)
 local baseEmissions = 0
 local baseTechCount = 100
 
