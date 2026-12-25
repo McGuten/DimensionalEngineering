@@ -973,11 +973,13 @@ script.on_event(defines.events.on_gui_checked_state_changed, function(event)
 end)
 
 script.on_event(defines.events.on_gui_closed, function(event)
-    if event.gui_type == defines.gui_type.custom then
-        local player = game.get_player(event.player_index)
-        if player and player.gui.screen[GUI_NAME] then
-            destroy_gui(player)
-        end
+    -- Other mods' custom windows raise this event too: only react to our own panel
+    local element = event.element
+    if not element or not element.valid or element.name ~= GUI_NAME then return end
+
+    local player = game.get_player(event.player_index)
+    if player then
+        destroy_gui(player)
     end
 end)
 
