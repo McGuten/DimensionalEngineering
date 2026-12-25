@@ -8,15 +8,17 @@ require("__dimensional-engineering-core__.lib.automation.generation-oil-refinery
 local CostConfig = require("__dimensional-engineering-core__.lib.costs.config")
 local CostCalculator = require("__dimensional-engineering-core__.lib.costs.calculator")
 local RecipeTemplates = require("__dimensional-engineering-core__.lib.recipe-templates")
+local VanillaStats = require("__dimensional-engineering-core__.lib.vanilla-stats")
 
 -------------------------------------------------------------------------------
 -- BASE CONFIGURATION
 -------------------------------------------------------------------------------
 
-local baseSpeed = 1
-local baseModules = 3
-local baseEnergy = 420
-local baseEmissions = 6
+local vanilla = VanillaStats.of("assembling-machine", "oil-refinery")
+local baseSpeed = vanilla("crafting_speed", 1)
+local baseModules = vanilla("module_slots", 3)
+local baseEnergy = vanilla("energy_usage", 420, "kW")
+local baseEmissions = vanilla("energy_source.emissions_per_minute.pollution", 6)
 local baseTechCount = RecipeTemplates.baseTechCounts.oilRefinery
 
 local oilRefinerySpaceAgeMaterials = {

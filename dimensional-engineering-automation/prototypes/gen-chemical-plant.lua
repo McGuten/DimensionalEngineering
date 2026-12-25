@@ -8,15 +8,17 @@ require("__dimensional-engineering-core__.lib.automation.generation-chemical-pla
 local CostConfig = require("__dimensional-engineering-core__.lib.costs.config")
 local CostCalculator = require("__dimensional-engineering-core__.lib.costs.calculator")
 local RecipeTemplates = require("__dimensional-engineering-core__.lib.recipe-templates")
+local VanillaStats = require("__dimensional-engineering-core__.lib.vanilla-stats")
 
 -------------------------------------------------------------------------------
 -- BASE CONFIGURATION
 -------------------------------------------------------------------------------
 
-local baseSpeed = 1
-local baseModules = 3
-local baseEnergy = 210
-local baseEmissions = 4
+local vanilla = VanillaStats.of("assembling-machine", "chemical-plant")
+local baseSpeed = vanilla("crafting_speed", 1)
+local baseModules = vanilla("module_slots", 3)
+local baseEnergy = vanilla("energy_usage", 210, "kW")
+local baseEmissions = vanilla("energy_source.emissions_per_minute.pollution", 4)
 local baseTechCount = RecipeTemplates.baseTechCounts.chemicalPlant
 
 local chemicalPlantSpaceAgeMaterials = {

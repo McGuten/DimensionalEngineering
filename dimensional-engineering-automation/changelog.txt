@@ -6,6 +6,7 @@ Date: 2026-12-25
   Bugfixes:
     - Assembling machine 2 and 3 are back to their base game speed, energy use and
       pollution.
+    - The base game lab no longer pollutes.
 ---------------------------------------------------------------------------------------------------
 Version: 2.1.1
 Date: 2026-12-23

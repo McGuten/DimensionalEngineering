@@ -8,15 +8,17 @@ require("__dimensional-engineering-core__.lib.automation.generation-lab")
 local CostConfig = require("__dimensional-engineering-core__.lib.costs.config")
 local CostCalculator = require("__dimensional-engineering-core__.lib.costs.calculator")
 local RecipeTemplates = require("__dimensional-engineering-core__.lib.recipe-templates")
+local VanillaStats = require("__dimensional-engineering-core__.lib.vanilla-stats")
 
 -------------------------------------------------------------------------------
 -- BASE CONFIGURATION
 -------------------------------------------------------------------------------
 
-local baseSpeed = 1
-local baseModules = 2
-local baseEnergy = 60
-local baseEmissions = 1
+local vanilla = VanillaStats.of("lab", "lab")
+local baseSpeed = vanilla("researching_speed", 1)
+local baseModules = vanilla("module_slots", 2)
+local baseEnergy = vanilla("energy_usage", 60, "kW")
+local baseEmissions = vanilla("energy_source.emissions_per_minute.pollution", 1)
 local baseTechCount = RecipeTemplates.baseTechCounts.lab
 
 local labSpaceAgeMaterials = {

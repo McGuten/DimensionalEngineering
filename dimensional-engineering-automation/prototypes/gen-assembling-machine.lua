@@ -8,15 +8,17 @@ require("__dimensional-engineering-core__.lib.automation.generation-assembling-m
 local CostConfig = require("__dimensional-engineering-core__.lib.costs.config")
 local CostCalculator = require("__dimensional-engineering-core__.lib.costs.calculator")
 local RecipeTemplates = require("__dimensional-engineering-core__.lib.recipe-templates")
+local VanillaStats = require("__dimensional-engineering-core__.lib.vanilla-stats")
 
 -------------------------------------------------------------------------------
 -- BASE CONFIGURATION
 -------------------------------------------------------------------------------
 
-local baseCraftingSpeed = 0.5
+local vanilla = VanillaStats.of("assembling-machine", "assembling-machine-1")
+local baseCraftingSpeed = vanilla("crafting_speed", 0.5)
 local baseModuleSlots = 4
-local baseEnergy = 75
-local baseEmissions = 4
+local baseEnergy = vanilla("energy_usage", 75, "kW")
+local baseEmissions = vanilla("energy_source.emissions_per_minute.pollution", 4)
 local baseTechCount = 150
 
 -- Tiers 1-3 keep the base game stats, so the tiers after them must start above
