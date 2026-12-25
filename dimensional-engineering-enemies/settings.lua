@@ -190,42 +190,12 @@ data:extend({
     },
 
     -- =========================================================================
-    -- DEATH EFFECTS CONFIGURATION
-    -- =========================================================================
-    {
-        type = "bool-setting",
-        name = "dimensional-engineering-death-effects",
-        order = "d-aa",
-        setting_type = "startup",
-        default_value = true,
-        per_user = false
-    },
-    {
-        type = "double-setting",
-        name = "dimensional-engineering-death-effect-scale",
-        order = "d-ab",
-        setting_type = "startup",
-        default_value = 1.0,
-        minimum_value = 0.25,
-        maximum_value = 3.0,
-        per_user = false
-    },
-
-    -- =========================================================================
     -- SPECIAL ATTACKS CONFIGURATION
     -- =========================================================================
     {
         type = "bool-setting",
         name = "dimensional-engineering-typed-damage",
         order = "e-aa",
-        setting_type = "startup",
-        default_value = true,
-        per_user = false
-    },
-    {
-        type = "bool-setting",
-        name = "dimensional-engineering-attack-stickers",
-        order = "e-ab",
         setting_type = "startup",
         default_value = true,
         per_user = false

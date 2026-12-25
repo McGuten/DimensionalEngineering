@@ -138,7 +138,6 @@ function TierUtils.makeMeleeAmmoType(damage, typeName, tier)
     
     -- Check if typed damage is enabled in settings
     local typedDamageEnabled = Tiers.Settings.typed_damage_enabled
-    local stickersEnabled = Tiers.Settings.attack_stickers_enabled
     
     -- ==========================================================================
     -- DAMAGE TYPE BY ENEMY TYPE
@@ -155,7 +154,7 @@ function TierUtils.makeMeleeAmmoType(damage, typeName, tier)
             damage = { amount = damage * 0.3, type = "fire" }
         })
         -- Higher tiers apply fire sticker
-        if stickersEnabled and tier >= 3 then
+        if tier >= 3 then
             table.insert(target_effects, {
                 type = "create-sticker",
                 sticker = "fire-sticker"
@@ -173,7 +172,7 @@ function TierUtils.makeMeleeAmmoType(damage, typeName, tier)
             damage = { amount = damage * 0.4, type = "poison" }
         })
         -- Poison slows down targets
-        if stickersEnabled and tier >= 2 then
+        if tier >= 2 then
             table.insert(target_effects, {
                 type = "create-sticker",
                 sticker = "slowdown-sticker"
@@ -191,7 +190,7 @@ function TierUtils.makeMeleeAmmoType(damage, typeName, tier)
             damage = { amount = damage * 0.5, type = "electric" }
         })
         -- Electric stun effect (slowdown)
-        if stickersEnabled and tier >= 4 then
+        if tier >= 4 then
             table.insert(target_effects, {
                 type = "create-sticker",
                 sticker = "slowdown-sticker"
@@ -258,25 +257,6 @@ function TierUtils.makeMeleeAmmoType(damage, typeName, tier)
             }
         }
     }
-end
-
--- =============================================================================
--- DEATH EFFECT HELPERS
--- =============================================================================
-
--- Check if death effects are enabled
-function TierUtils.areDeathEffectsEnabled()
-    return Tiers.Settings.death_effects_enabled
-end
-
--- Get the death effect scale multiplier
-function TierUtils.getDeathEffectScale()
-    return Tiers.Settings.death_effect_scale
-end
-
--- Scale a radius value by the death effect setting
-function TierUtils.scaleDeathRadius(baseRadius)
-    return baseRadius * Tiers.Settings.death_effect_scale
 end
 
 -- =============================================================================

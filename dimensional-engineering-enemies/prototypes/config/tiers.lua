@@ -43,10 +43,7 @@ Tiers.Settings = {
     health_multiplier = (settings.startup["dimensional-engineering-health-multiplier"] and settings.startup["dimensional-engineering-health-multiplier"].value) or 1.0,
     damage_multiplier = (settings.startup["dimensional-engineering-damage-multiplier"] and settings.startup["dimensional-engineering-damage-multiplier"].value) or 1.0,
     speed_multiplier = (settings.startup["dimensional-engineering-speed-multiplier"] and settings.startup["dimensional-engineering-speed-multiplier"].value) or 1.0,
-    death_effects_enabled = (settings.startup["dimensional-engineering-death-effects"] and settings.startup["dimensional-engineering-death-effects"].value) ~= false,
-    death_effect_scale = (settings.startup["dimensional-engineering-death-effect-scale"] and settings.startup["dimensional-engineering-death-effect-scale"].value) or 1.0,
-    typed_damage_enabled = (settings.startup["dimensional-engineering-typed-damage"] and settings.startup["dimensional-engineering-typed-damage"].value) ~= false,
-    attack_stickers_enabled = (settings.startup["dimensional-engineering-attack-stickers"] and settings.startup["dimensional-engineering-attack-stickers"].value) ~= false
+    typed_damage_enabled = (settings.startup["dimensional-engineering-typed-damage"] and settings.startup["dimensional-engineering-typed-damage"].value) ~= false
 }
 
 -- =============================================================================

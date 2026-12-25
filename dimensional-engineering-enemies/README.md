@@ -18,7 +18,7 @@ Enemies fills the map with new biters, spitters and worms, each with its own str
 
 - Turn each enemy kind and the bosses on or off.
 - Health, damage and speed multipliers.
-- Death effects and their size, typed damage and status effects from attacks.
+- Typed damage: whether fire, poison, electric and similar enemies deal their own kind of damage.
 
 ## Requirements
 
