@@ -3,12 +3,14 @@ require("__dimensional-engineering-core__.lib.equipment.generation-solar-panel-e
 local CostConfig = require("__dimensional-engineering-core__.lib.costs.config")
 local CostCalculator = require("__dimensional-engineering-core__.lib.costs.calculator")
 local RecipeTemplates = require("__dimensional-engineering-core__.lib.recipe-templates")
+local VanillaStats = require("__dimensional-engineering-core__.lib.vanilla-stats")
 
 -------------------------------------------------------------------------------
 -- CONFIGURATION
 -------------------------------------------------------------------------------
+local vanilla = VanillaStats.of("solar-panel-equipment", "solar-panel-equipment")
 local config = {
-    basePowerProduction = 30,
+    basePowerProduction = vanilla("power", 30, "kW"),
     powerMultiplier = 1.25,
     baseTechCount = 250,
     subgroup = "armor-solar"

@@ -3,11 +3,13 @@ require("__dimensional-engineering-core__.lib.equipment.generation-personal-lase
 local CostConfig = require("__dimensional-engineering-core__.lib.costs.config")
 local CostCalculator = require("__dimensional-engineering-core__.lib.costs.calculator")
 local RecipeTemplates = require("__dimensional-engineering-core__.lib.recipe-templates")
+local VanillaStats = require("__dimensional-engineering-core__.lib.vanilla-stats")
 
 -------------------------------------------------------------------------------
 -- CONFIGURATION
 -- Laser line: longer range, stronger single-target pressure, higher energy draw.
 -------------------------------------------------------------------------------
+local vanilla = VanillaStats.of("active-defense-equipment", "personal-laser-defense-equipment")
 local config = {
     baseTechCount = 200,
     subgroup = "armor-laser"
@@ -173,10 +175,11 @@ local techConfig = {
 local tiers = {
     {
         number = "01", new = false, order = "a",
-        energyConsumption = 50,
-        cooldown = 40,
-        range = 15,
-        damage = 3.0,
+        -- Start of the Dimensional Engineering curve (MK2+). MK1 is vanilla.
+        energyConsumption = vanilla("attack_parameters.ammo_type.energy_consumption", 50, "kJ"),
+        cooldown = vanilla("attack_parameters.cooldown", 40),
+        range = vanilla("attack_parameters.range", 15),
+        damage = 3 * vanilla("attack_parameters.damage_modifier", 1),
         tech = nil
     },
     {

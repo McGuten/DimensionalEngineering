@@ -3,10 +3,12 @@ require("__dimensional-engineering-core__.lib.equipment.generation-personal-robo
 local CostConfig = require("__dimensional-engineering-core__.lib.costs.config")
 local CostCalculator = require("__dimensional-engineering-core__.lib.costs.calculator")
 local RecipeTemplates = require("__dimensional-engineering-core__.lib.recipe-templates")
+local VanillaStats = require("__dimensional-engineering-core__.lib.vanilla-stats")
 
 -------------------------------------------------------------------------------
 -- CONFIGURATION
 -------------------------------------------------------------------------------
+local vanilla = VanillaStats.of("roboport-equipment", "personal-roboport-mk2-equipment")
 local config = {
     baseTechCount = 150,
     subgroup = "armor-roboport"
@@ -174,11 +176,11 @@ local tiers = {
     },
     {
         number = "02", new = false, order = "b",
-        capacity = 35,
-        inputFlow = 22500,
-        robotLimit = 25,
-        constructionRadius = 20,
-        charging = 1000,
+        capacity = vanilla("energy_source.buffer_capacity", 35, "MJ"),
+        inputFlow = vanilla("energy_source.input_flow_limit", 22500, "kW"),
+        robotLimit = vanilla("robot_limit", 25),
+        constructionRadius = vanilla("construction_radius", 20),
+        charging = vanilla("charging_energy", 1000, "kW"),
         tech = nil
     },
     {

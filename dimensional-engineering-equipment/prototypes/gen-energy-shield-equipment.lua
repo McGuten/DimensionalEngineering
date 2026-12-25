@@ -3,17 +3,19 @@ require("__dimensional-engineering-core__.lib.equipment.generation-energy-shield
 local CostConfig = require("__dimensional-engineering-core__.lib.costs.config")
 local CostCalculator = require("__dimensional-engineering-core__.lib.costs.calculator")
 local RecipeTemplates = require("__dimensional-engineering-core__.lib.recipe-templates")
+local VanillaStats = require("__dimensional-engineering-core__.lib.vanilla-stats")
 
 -------------------------------------------------------------------------------
 -- CONFIGURATION
 -- Explicit per-tier tuning keeps late shields usable without turning them into
 -- infinite HP pools against the more aggressive dimensional-engineering-enemies roster.
 -------------------------------------------------------------------------------
+local vanilla = VanillaStats.of("energy-shield-equipment", "energy-shield-mk2-equipment")
 local config = {
     -- Start of the Dimensional Engineering curve (MK3+). MK1 and MK2 are vanilla.
-    baseShieldCapacity = 300,
-    baseBufferCapacity = 360,
-    baseInputFlow = 720,
+    baseShieldCapacity = 2 * vanilla("max_shield_value", 150),
+    baseBufferCapacity = 2 * vanilla("energy_source.buffer_capacity", 180, "kJ"),
+    baseInputFlow = 2 * vanilla("energy_source.input_flow_limit", 360, "kW"),
     baseTechCount = 200,
     subgroup = "armor-shield"
 }

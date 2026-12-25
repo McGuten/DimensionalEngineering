@@ -4,10 +4,12 @@ local CostConfig = require("__dimensional-engineering-core__.lib.costs.config")
 local CostCalculator = require("__dimensional-engineering-core__.lib.costs.calculator")
 local GridProgression = require("__dimensional-engineering-core__.lib.equipment.grid-progression")
 local RecipeTemplates = require("__dimensional-engineering-core__.lib.recipe-templates")
+local VanillaStats = require("__dimensional-engineering-core__.lib.vanilla-stats")
 
 -------------------------------------------------------------------------------
 -- CONFIGURATION
 -------------------------------------------------------------------------------
+local vanilla = VanillaStats.of("armor", "power-armor-mk2")
 local config = {
     baseTechCount = 250,
     subgroup = "armor-power-armor"
@@ -174,7 +176,7 @@ local tiers = {
     },
     {
         number = "02", new = false, order = "b",
-        inventoryBonus = 30,
+        inventoryBonus = vanilla("inventory_size_bonus", 30),
         tech = nil
     },
     {

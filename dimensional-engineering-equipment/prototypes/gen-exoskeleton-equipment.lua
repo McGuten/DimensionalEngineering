@@ -3,10 +3,12 @@ require("__dimensional-engineering-core__.lib.equipment.generation-exoskeleton-e
 local CostConfig = require("__dimensional-engineering-core__.lib.costs.config")
 local CostCalculator = require("__dimensional-engineering-core__.lib.costs.calculator")
 local RecipeTemplates = require("__dimensional-engineering-core__.lib.recipe-templates")
+local VanillaStats = require("__dimensional-engineering-core__.lib.vanilla-stats")
 
 -------------------------------------------------------------------------------
 -- CONFIGURATION
 -------------------------------------------------------------------------------
+local vanilla = VanillaStats.of("movement-bonus-equipment", "exoskeleton-equipment")
 local config = {
     baseTechCount = 250,
     subgroup = "armor-exoskeleton"
@@ -176,8 +178,8 @@ local techConfig = {
 local tiers = {
     {
         number = "01", new = false, order = "a",
-        energyConsumption = 200,
-        movementSpeed = 0.3,
+        energyConsumption = vanilla("energy_consumption", 200, "kW"),
+        movementSpeed = vanilla("movement_bonus", 0.3),
         tech = nil
     },
     {

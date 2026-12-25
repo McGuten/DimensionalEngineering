@@ -3,13 +3,15 @@ require("__dimensional-engineering-core__.lib.equipment.generation-fission-react
 local CostConfig = require("__dimensional-engineering-core__.lib.costs.config")
 local CostCalculator = require("__dimensional-engineering-core__.lib.costs.calculator")
 local RecipeTemplates = require("__dimensional-engineering-core__.lib.recipe-templates")
+local VanillaStats = require("__dimensional-engineering-core__.lib.vanilla-stats")
 
 -------------------------------------------------------------------------------
 -- CONFIGURATION
 -------------------------------------------------------------------------------
+local vanilla = VanillaStats.of("generator-equipment", "fission-reactor-equipment")
 local config = {
     -- Start of the Dimensional Engineering curve (MK2+). MK1 is vanilla.
-    basePower = 1500,
+    basePower = 2 * vanilla("power", 750, "kW"),
     baseTechCount = 500,
     subgroup = "armor-fission-reactor"
 }
