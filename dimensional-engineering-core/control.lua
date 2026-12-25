@@ -2,181 +2,119 @@ local TierColors = require("__dimensional-engineering-core__.lib.tier-colors")
 local TierMarkerConfig = require("__dimensional-engineering-core__.lib.tier-marker-config")
 local InfiniteOres = require("__dimensional-engineering-core__.lib.infinite-ores")
 
-local TIER_OVERLAY_SCHEMA_VERSION = 3
+-- Bump when the drawing code changes the look of a marker (layouts, scale,
+-- number of objects), so existing saves redraw theirs once.
+local TIER_OVERLAY_SCHEMA_VERSION = 4
 local ENTITY_TIER_OVERLAY_SCALE = 1.25
 
-local runtimeTierFamilies = TierMarkerConfig.runtime_families
 local tierOverlayTypeFilters = TierMarkerConfig.runtime_type_filters
-local tierOverlayRebuildTypes = TierMarkerConfig.runtime_rebuild_types
-local rebuildEntityTierOverlays
 
-local function matchTierFromPatterns(entityName, patterns)
-    for _, pattern in ipairs(patterns) do
-        local tier = string.match(entityName, pattern)
-        if tier then
-            return tonumber(tier)
-        end
+local function isStartupSettingOn(name)
+    return settings.startup[name] == nil or settings.startup[name].value
+end
+
+-- Startup settings are fixed for the whole session and equal for every player.
+local markersEnabled = isStartupSettingOn("dimensional-engineering-entity-tier-overlay")
+local markersHaveBackground = isStartupSettingOn("dimensional-engineering-entity-tier-overlay-black-background")
+local OBJECTS_PER_MARKER = markersHaveBackground and 3 or 2
+
+-- Everything that changes the look of all the markers at once.
+local function buildMarkerLook()
+    if not markersEnabled then
+        return "off"
     end
 
-    return nil
-end
-
--- Memoized name -> tier (or false for "no tier"). Prototypes and active mods
--- are fixed for the whole session, so this never needs invalidation and keeps
--- blueprint-sized build events from re-scanning every family pattern.
-local entityTierCache = {}
-
-local function getConfiguredEntityTier(entity)
-    local cachedTier = entityTierCache[entity.name]
-    if cachedTier ~= nil then
-        return cachedTier or nil
+    local parts = { TIER_OVERLAY_SCHEMA_VERSION, markersHaveBackground and "background" or "plain" }
+    for _, color in ipairs(TierColors) do
+        parts[#parts + 1] = string.format("%g,%g,%g,%g", color.r, color.g, color.b, color.a)
     end
-
-    for _, family in ipairs(runtimeTierFamilies) do
-        if family.draw_runtime_tier and TierMarkerConfig.is_runtime_family_enabled(family, script.active_mods) then
-            local baseTier = family.base_names and family.base_names[entity.name]
-            if baseTier then
-                entityTierCache[entity.name] = baseTier
-                return baseTier
-            end
-
-            local matchedTier = matchTierFromPatterns(entity.name, family.patterns or {})
-            if matchedTier then
-                entityTierCache[entity.name] = matchedTier
-                return matchedTier
-            end
-        end
-    end
-
-    entityTierCache[entity.name] = false
-    return nil
+    return table.concat(parts, "|")
 end
 
-local function ensureTierOverlayStorage()
-    storage.entity_tier_overlays = storage.entity_tier_overlays or {}
-    storage.entity_tier_registrations = storage.entity_tier_registrations or {}
+local markerLook = buildMarkerLook()
+
+-- Entity name -> tier. Prototypes and active mods are fixed for the whole
+-- session, so it is resolved once, the first time it is needed.
+local entityTiers
+
+local function getEntityTiers()
+    entityTiers = entityTiers or TierMarkerConfig.get_entity_tiers(prototypes, script.active_mods)
+    return entityTiers
 end
 
-local function ensureTierOverlaySchemaVersion()
-    if storage.tier_overlay_schema_version == TIER_OVERLAY_SCHEMA_VERSION then
-        return
-    end
-
-    rebuildEntityTierOverlays()
-    storage.tier_overlay_schema_version = TIER_OVERLAY_SCHEMA_VERSION
-end
-
-local function isEntityTierOverlayEnabled()
-    return settings.startup["dimensional-engineering-entity-tier-overlay"] == nil
-        or settings.startup["dimensional-engineering-entity-tier-overlay"].value
-end
-
-local function useBlackEntityTierOverlayBackground()
-    return settings.startup["dimensional-engineering-entity-tier-overlay-black-background"] == nil
-        or settings.startup["dimensional-engineering-entity-tier-overlay-black-background"].value
-end
-
-local function scaleTierOverlayLayout(layout)
-    return {
-        background_center = layout.background_center,
-        background_half_height = layout.background_half_height * ENTITY_TIER_OVERLAY_SCALE,
-        background_half_width = layout.background_half_width * ENTITY_TIER_OVERLAY_SCALE,
-        background_extra_width_per_digit = layout.background_extra_width_per_digit * ENTITY_TIER_OVERLAY_SCALE,
-        shadow_target = layout.shadow_target,
-        text_target = layout.text_target,
-        text_scale = layout.text_scale * ENTITY_TIER_OVERLAY_SCALE
+local FIXED_LAYOUTS = {
+    ["artillery-wagon"] = {
+        background_center = { -1.14, 0.56 },
+        background_half_height = 0.15,
+        background_half_width = 0.16,
+        background_extra_width_per_digit = 0.08,
+        shadow_offset = { -1.12, 0.57 },
+        text_offset = { -1.15, 0.54 },
+        text_scale = 1.45
+    },
+    ["container"] = {
+        background_center = { -0.29, 0.29 },
+        background_half_height = 0.11,
+        background_half_width = 0.10,
+        background_extra_width_per_digit = 0.055,
+        shadow_offset = { -0.28, 0.30 },
+        text_offset = { -0.30, 0.28 },
+        text_scale = 0.95
+    },
+    ["land-mine"] = {
+        background_center = { -0.18, 0.18 },
+        background_half_height = 0.09,
+        background_half_width = 0.09,
+        background_extra_width_per_digit = 0.05,
+        shadow_offset = { -0.17, 0.19 },
+        text_offset = { -0.19, 0.17 },
+        text_scale = 0.82
+    },
+    ["ammo-turret"] = {
+        background_center = { -0.73, 0.74 },
+        background_half_height = 0.12,
+        background_half_width = 0.12,
+        background_extra_width_per_digit = 0.06,
+        shadow_offset = { -0.72, 0.75 },
+        text_offset = { -0.75, 0.73 },
+        text_scale = 1.12
+    },
+    ["car"] = {
+        background_center = { -0.82, 0.62 },
+        background_half_height = 0.13,
+        background_half_width = 0.13,
+        background_extra_width_per_digit = 0.065,
+        shadow_offset = { -0.81, 0.63 },
+        text_offset = { -0.84, 0.61 },
+        text_scale = 1.18
+    },
+    ["spider-vehicle"] = {
+        background_center = { -1.18, 1.03 },
+        background_half_height = 0.14,
+        background_half_width = 0.14,
+        background_extra_width_per_digit = 0.07,
+        shadow_offset = { -1.17, 1.04 },
+        text_offset = { -1.20, 1.01 },
+        text_scale = 1.28
+    },
+    ["cargo-landing-pad"] = {
+        background_center = { -1.28, 1.12 },
+        background_half_height = 0.16,
+        background_half_width = 0.16,
+        background_extra_width_per_digit = 0.08,
+        shadow_offset = { -1.27, 1.13 },
+        text_offset = { -1.30, 1.10 },
+        text_scale = 1.42
     }
-end
+}
+FIXED_LAYOUTS["logistic-container"] = FIXED_LAYOUTS["container"]
+FIXED_LAYOUTS["heat-pipe"] = FIXED_LAYOUTS["land-mine"]
+FIXED_LAYOUTS["electric-turret"] = FIXED_LAYOUTS["ammo-turret"]
 
-local function getTierOverlayLayout(entity)
-    if entity.type == "artillery-wagon" then
-        return {
-            background_center = { -1.14, 0.56 },
-            background_half_height = 0.15,
-            background_half_width = 0.16,
-            background_extra_width_per_digit = 0.08,
-            shadow_target = { entity = entity, offset = { -1.12, 0.57 } },
-            text_target = { entity = entity, offset = { -1.15, 0.54 } },
-            text_scale = 1.45
-        }
-    end
-
-    if entity.type == "container" or entity.type == "logistic-container" then
-        return {
-            background_center = { -0.29, 0.29 },
-            background_half_height = 0.11,
-            background_half_width = 0.10,
-            background_extra_width_per_digit = 0.055,
-            shadow_target = { entity = entity, offset = { -0.28, 0.30 } },
-            text_target = { entity = entity, offset = { -0.30, 0.28 } },
-            text_scale = 0.95
-        }
-    end
-
-    if entity.type == "land-mine" or entity.type == "heat-pipe" then
-        return {
-            background_center = { -0.18, 0.18 },
-            background_half_height = 0.09,
-            background_half_width = 0.09,
-            background_extra_width_per_digit = 0.05,
-            shadow_target = { entity = entity, offset = { -0.17, 0.19 } },
-            text_target = { entity = entity, offset = { -0.19, 0.17 } },
-            text_scale = 0.82
-        }
-    end
-
-    if entity.type == "ammo-turret" or entity.type == "electric-turret" then
-        return {
-            background_center = { -0.73, 0.74 },
-            background_half_height = 0.12,
-            background_half_width = 0.12,
-            background_extra_width_per_digit = 0.06,
-            shadow_target = { entity = entity, offset = { -0.72, 0.75 } },
-            text_target = { entity = entity, offset = { -0.75, 0.73 } },
-            text_scale = 1.12
-        }
-    end
-
-    if entity.type == "car" then
-        return {
-            background_center = { -0.82, 0.62 },
-            background_half_height = 0.13,
-            background_half_width = 0.13,
-            background_extra_width_per_digit = 0.065,
-            shadow_target = { entity = entity, offset = { -0.81, 0.63 } },
-            text_target = { entity = entity, offset = { -0.84, 0.61 } },
-            text_scale = 1.18
-        }
-    end
-
-    if entity.type == "spider-vehicle" then
-        return {
-            background_center = { -1.18, 1.03 },
-            background_half_height = 0.14,
-            background_half_width = 0.14,
-            background_extra_width_per_digit = 0.07,
-            shadow_target = { entity = entity, offset = { -1.17, 1.04 } },
-            text_target = { entity = entity, offset = { -1.20, 1.01 } },
-            text_scale = 1.28
-        }
-    end
-
-    if entity.type == "cargo-landing-pad" then
-        return {
-            background_center = { -1.28, 1.12 },
-            background_half_height = 0.16,
-            background_half_width = 0.16,
-            background_extra_width_per_digit = 0.08,
-            shadow_target = { entity = entity, offset = { -1.27, 1.13 } },
-            text_target = { entity = entity, offset = { -1.30, 1.10 } },
-            text_scale = 1.42
-        }
-    end
-
-    -- Default: derive the layout from the selection box so the marker lands
-    -- inside the sprite for any footprint (1x1 up to 9x9 silos or rolling
-    -- stock) instead of assuming a ~3x3 machine.
-    local box = entity.selection_box
+-- Default: derive the layout from the selection box so the marker lands
+-- inside the sprite for any footprint (1x1 up to 9x9 silos or rolling
+-- stock) instead of assuming a ~3x3 machine.
+local function getLayoutFromSelectionBox(box)
     local halfWidth = math.max((box.right_bottom.x - box.left_top.x) / 2, 0.5)
     local halfHeight = math.max((box.right_bottom.y - box.left_top.y) / 2, 0.5)
     local halfSize = math.min(halfWidth, halfHeight)
@@ -189,185 +127,261 @@ local function getTierOverlayLayout(entity)
         background_half_height = 0.103 * textScale,
         background_half_width = 0.103 * textScale,
         background_extra_width_per_digit = 0.055 * textScale,
-        shadow_target = { entity = entity, offset = { offsetX + 0.01, offsetY + 0.01 } },
-        text_target = { entity = entity, offset = { offsetX - 0.02, offsetY - 0.02 } },
+        shadow_offset = { offsetX + 0.01, offsetY + 0.01 },
+        text_offset = { offsetX - 0.02, offsetY - 0.02 },
         text_scale = textScale
     }
 end
 
-local function getEntityTierOverlayConfig(entity)
-    if not entity or not entity.valid then
-        return nil
-    end
+-- Arguments of the draw calls of a marker. The entity, surface and force are
+-- filled in just before drawing (see drawMarker).
+local function buildMarkerDrawing(tier, layout)
+    local tierText = tostring(tier)
+    local textScale = layout.text_scale * ENTITY_TIER_OVERLAY_SCALE
+    local halfHeight = layout.background_half_height * ENTITY_TIER_OVERLAY_SCALE
+    local halfWidth = layout.background_half_width * ENTITY_TIER_OVERLAY_SCALE
+        + math.max(#tierText - 1, 0) * (layout.background_extra_width_per_digit * ENTITY_TIER_OVERLAY_SCALE)
+    local centerX, centerY = layout.background_center[1], layout.background_center[2]
 
-    local configuredTier = getConfiguredEntityTier(entity)
-    if configuredTier then
+    local function textArguments(offset, color)
         return {
-            tier = configuredTier,
-            layout = scaleTierOverlayLayout(getTierOverlayLayout(entity))
+            text = tierText,
+            target = { offset = offset },
+            color = color,
+            scale = textScale,
+            alignment = "center",
+            vertical_alignment = "middle",
+            scale_with_zoom = true
         }
     end
 
-    return nil
-end
-
-local function getRenderObject(objectId)
-    if not objectId then
-        return nil
-    end
-
-    local object = rendering.get_object_by_id(objectId)
-    if object and object.valid then
-        return object
-    end
-
-    return nil
-end
-
-local function destroyTierOverlay(overlay)
-    if not overlay then
-        return
-    end
-
-    local background = getRenderObject(overlay.background_id)
-    if background then
-        background.destroy()
-    end
-
-    local shadow = getRenderObject(overlay.shadow_id)
-    if shadow then
-        shadow.destroy()
-    end
-
-    local text = getRenderObject(overlay.text_id)
-    if text then
-        text.destroy()
-    end
-end
-
-local function createEntityTierOverlay(entity)
-    if not isEntityTierOverlayEnabled() then
-        return
-    end
-
-    local overlayConfig = getEntityTierOverlayConfig(entity)
-    if not overlayConfig or not entity.unit_number then
-        return
-    end
-
-    ensureTierOverlayStorage()
-
-    local existing = storage.entity_tier_overlays[entity.unit_number]
-    if existing
-        and getRenderObject(existing.background_id)
-        and getRenderObject(existing.shadow_id)
-        and getRenderObject(existing.text_id)
-    then
-        return
-    end
-
-    destroyTierOverlay(existing)
-
-    local tier = overlayConfig.tier
-    local layout = overlayConfig.layout
-    local tierText = tostring(tier)
-    local color = TierColors[tier] or TierColors[1]
-    local visibilityForce = { entity.force.name }
-    local backgroundHalfWidth = layout.background_half_width
-        + math.max(#tierText - 1, 0) * layout.background_extra_width_per_digit
-    local background
-
-    if useBlackEntityTierOverlayBackground() then
-        background = rendering.draw_rectangle({
+    return {
+        background = markersHaveBackground and {
             color = { r = 0, g = 0, b = 0, a = 0.45 },
             filled = true,
-            surface = entity.surface,
-            left_top = {
-                entity = entity,
-                offset = {
-                    layout.background_center[1] - backgroundHalfWidth,
-                    layout.background_center[2] - layout.background_half_height
-                }
-            },
-            right_bottom = {
-                entity = entity,
-                offset = {
-                    layout.background_center[1] + backgroundHalfWidth,
-                    layout.background_center[2] + layout.background_half_height
-                }
-            },
-            forces = visibilityForce
-        })
-    end
-
-    local shadow = rendering.draw_text({
-        text = tierText,
-        surface = entity.surface,
-        target = layout.shadow_target,
-        color = { r = 0, g = 0, b = 0, a = 0.85 },
-        scale = layout.text_scale,
-        alignment = "center",
-        vertical_alignment = "middle",
-        scale_with_zoom = true,
-        forces = visibilityForce
-    })
-
-    local text = rendering.draw_text({
-        text = tierText,
-        surface = entity.surface,
-        target = layout.text_target,
-        color = color,
-        scale = layout.text_scale,
-        alignment = "center",
-        vertical_alignment = "middle",
-        scale_with_zoom = true,
-        forces = visibilityForce
-    })
-
-    local registrationNumber = script.register_on_object_destroyed(entity)
-    storage.entity_tier_overlays[entity.unit_number] = {
-        background_id = background and background.id or nil,
-        shadow_id = shadow.id,
-        text_id = text.id,
-        registration_number = registrationNumber
+            left_top = { offset = { centerX - halfWidth, centerY - halfHeight } },
+            right_bottom = { offset = { centerX + halfWidth, centerY + halfHeight } }
+        } or nil,
+        shadow = textArguments(layout.shadow_offset, { r = 0, g = 0, b = 0, a = 0.85 }),
+        text = textArguments(layout.text_offset, TierColors[tier] or TierColors[1])
     }
-    storage.entity_tier_registrations[registrationNumber] = entity.unit_number
 end
 
-rebuildEntityTierOverlays = function()
-    ensureTierOverlayStorage()
+-- Entity name -> drawing, only for the types whose layout is the same for
+-- every entity. The others depend on the direction the entity was built in.
+local fixedDrawings = {}
 
-    for _, overlay in pairs(storage.entity_tier_overlays) do
-        destroyTierOverlay(overlay)
+local function getMarkerDrawing(entity, tier)
+    local name = entity.name
+    local drawing = fixedDrawings[name]
+    if drawing then
+        return drawing
     end
 
-    storage.entity_tier_overlays = {}
-    storage.entity_tier_registrations = {}
+    local fixedLayout = FIXED_LAYOUTS[entity.type]
+    if fixedLayout then
+        drawing = buildMarkerDrawing(tier, fixedLayout)
+        fixedDrawings[name] = drawing
+        return drawing
+    end
 
-    for _, surface in pairs(game.surfaces) do
-        for _, entityType in ipairs(tierOverlayRebuildTypes) do
-            for _, entity in pairs(surface.find_entities_filtered({ type = entityType })) do
-                createEntityTierOverlay(entity)
-            end
+    return buildMarkerDrawing(tier, getLayoutFromSelectionBox(entity.selection_box))
+end
+
+-- Draws the marker and returns what is saved for it: the id of its last
+-- object. Its objects are drawn in a row, so the other ids are the previous
+-- ones; if they ever were not, the list of ids is saved instead.
+local function drawMarker(entity, drawing)
+    local surface = entity.surface_index
+    local forces = { entity.force_index }
+    local ids = {}
+
+    local background = drawing.background
+    if background then
+        background.surface = surface
+        background.forces = forces
+        background.left_top.entity = entity
+        background.right_bottom.entity = entity
+        ids[1] = rendering.draw_rectangle(background).id
+    end
+
+    for _, arguments in ipairs({ drawing.shadow, drawing.text }) do
+        arguments.surface = surface
+        arguments.forces = forces
+        arguments.target.entity = entity
+        ids[#ids + 1] = rendering.draw_text(arguments).id
+    end
+
+    local lastId = ids[#ids]
+    for index, id in ipairs(ids) do
+        if id ~= lastId - #ids + index then
+            return ids
+        end
+    end
+    return lastId
+end
+
+local function getMarkerObject(marker, index)
+    local id = type(marker) == "table" and marker[index] or marker - OBJECTS_PER_MARKER + index
+    return rendering.get_object_by_id(id)
+end
+
+local function isMarkerComplete(marker)
+    for index = 1, OBJECTS_PER_MARKER do
+        if not getMarkerObject(marker, index) then
+            return false
+        end
+    end
+    return true
+end
+
+local function destroyMarker(marker)
+    for index = 1, OBJECTS_PER_MARKER do
+        local object = getMarkerObject(marker, index)
+        if object then
+            object.destroy()
         end
     end
 end
 
-local function onTierOverlayEntityBuilt(event)
-    ensureTierOverlaySchemaVersion()
-    createEntityTierOverlay(event.entity)
-end
-
-local function onTierOverlayEntityDestroyed(event)
-    ensureTierOverlayStorage()
-
-    local unitNumber = storage.entity_tier_registrations[event.registration_number]
+local function createEntityTierOverlay(entity)
+    local tier = getEntityTiers()[entity.name]
+    local unitNumber = tier and entity.unit_number
     if not unitNumber then
         return
     end
 
-    storage.entity_tier_registrations[event.registration_number] = nil
-    storage.entity_tier_overlays[unitNumber] = nil
+    local markers = storage.entity_tier_markers
+    local existing = markers[unitNumber]
+    if existing then
+        if isMarkerComplete(existing) then
+            return
+        end
+        destroyMarker(existing)
+    end
+
+    markers[unitNumber] = drawMarker(entity, getMarkerDrawing(entity, tier))
+    script.register_on_object_destroyed(entity)
+end
+
+local function markExistingEntities(names)
+    -- An empty name list would match every entity.
+    if #names == 0 then
+        return
+    end
+
+    for _, surface in pairs(game.surfaces) do
+        for _, entity in ipairs(surface.find_entities_filtered({ name = names })) do
+            createEntityTierOverlay(entity)
+        end
+    end
+end
+
+-- What the marker of each entity name depends on, to compare it with what the
+-- save was drawn with.
+local function buildMarkerSignatures()
+    local signatures = {}
+    for name, tier in pairs(getEntityTiers()) do
+        local prototype = prototypes.entity[name]
+        if FIXED_LAYOUTS[prototype.type] then
+            signatures[name] = tier .. "|" .. prototype.type
+        else
+            local box = prototype.selection_box
+            signatures[name] = string.format("%d|%.3f,%.3f,%.3f,%.3f", tier,
+                box.left_top.x, box.left_top.y, box.right_bottom.x, box.right_bottom.y)
+        end
+    end
+    return signatures
+end
+
+-- Names that did not have a marker when the save was last drawn, or nil when
+-- some existing marker may be outdated and everything has to be redrawn.
+local function findNewMarkerNames(signatures)
+    local drawn = storage.tier_marker_signatures
+    if storage.tier_marker_look ~= markerLook or not drawn then
+        return nil
+    end
+
+    for name in pairs(drawn) do
+        if not signatures[name] then
+            return nil
+        end
+    end
+
+    local newNames = {}
+    for name, signature in pairs(signatures) do
+        if not drawn[name] then
+            newNames[#newNames + 1] = name
+        elseif drawn[name] ~= signature then
+            return nil
+        end
+    end
+    return newNames
+end
+
+local function clearMarkers()
+    -- This mod draws nothing else.
+    rendering.clear(script.mod_name)
+    storage.entity_tier_markers = {}
+    storage.tier_marker_signatures = nil
+
+    -- Saved by schema 3 and older
+    storage.entity_tier_overlays = nil
+    storage.entity_tier_registrations = nil
+    storage.tier_overlay_schema_version = nil
+end
+
+-- Brings the markers of the save up to date with the current mods and
+-- settings, doing only the work that the changes require. `renamed` is the
+-- old name -> new name dictionary of the entities changed by migrations.
+local function updateEntityTierOverlays(renamed)
+    if not markersEnabled then
+        if storage.tier_marker_look ~= markerLook then
+            clearMarkers()
+            storage.tier_marker_look = markerLook
+        end
+        return
+    end
+
+    local signatures = buildMarkerSignatures()
+    local names = findNewMarkerNames(signatures)
+    if names then
+        for _, name in pairs(renamed or {}) do
+            if signatures[name] then
+                names[#names + 1] = name
+            end
+        end
+    else
+        clearMarkers()
+        names = {}
+        for name in pairs(signatures) do
+            names[#names + 1] = name
+        end
+    end
+
+    storage.tier_marker_look = markerLook
+    storage.tier_marker_signatures = signatures
+    markExistingEntities(names)
+end
+
+local function onTierOverlayEntityBuilt(entity)
+    if not markersEnabled or not (entity and entity.valid) then
+        return
+    end
+
+    -- Normally on_configuration_changed has already done it.
+    if storage.tier_marker_look ~= markerLook then
+        updateEntityTierOverlays()
+    end
+    createEntityTierOverlay(entity)
+end
+
+-- The game destroys the drawings along with their entity.
+local function onTierOverlayEntityDestroyed(event)
+    local markers = storage.entity_tier_markers
+    if markers and event.type == defines.target_type.entity then
+        markers[event.useful_id] = nil
+    end
 end
 
 local function markExistingPlayers()
@@ -382,15 +396,13 @@ script.on_init(function()
     -- cutscene must not hand them the starting items.
     markExistingPlayers()
     InfiniteOres.raisePoorTilesEverywhere()
-    rebuildEntityTierOverlays()
-    storage.tier_overlay_schema_version = TIER_OVERLAY_SCHEMA_VERSION
+    updateEntityTierOverlays()
 end)
 
-script.on_configuration_changed(function()
+script.on_configuration_changed(function(changes)
     markExistingPlayers()
     InfiniteOres.raisePoorTilesEverywhere()
-    rebuildEntityTierOverlays()
-    storage.tier_overlay_schema_version = TIER_OVERLAY_SCHEMA_VERSION
+    updateEntityTierOverlays(changes.migrations.entity)
 end)
 
 -- Schema upgrades ride on a mod version bump, so on_configuration_changed
@@ -406,25 +418,28 @@ end)
 
 script.on_event(defines.events.on_object_destroyed, onTierOverlayEntityDestroyed)
 
-script.on_event(defines.events.on_built_entity, onTierOverlayEntityBuilt)
+local function onEntityBuilt(event)
+    onTierOverlayEntityBuilt(event.entity)
+end
+
+script.on_event(defines.events.on_built_entity, onEntityBuilt)
 script.set_event_filter(defines.events.on_built_entity, tierOverlayTypeFilters)
 
-script.on_event(defines.events.on_robot_built_entity, onTierOverlayEntityBuilt)
+script.on_event(defines.events.on_robot_built_entity, onEntityBuilt)
 script.set_event_filter(defines.events.on_robot_built_entity, tierOverlayTypeFilters)
 
-script.on_event(defines.events.script_raised_built, onTierOverlayEntityBuilt)
+script.on_event(defines.events.script_raised_built, onEntityBuilt)
 script.set_event_filter(defines.events.script_raised_built, tierOverlayTypeFilters)
 
-script.on_event(defines.events.script_raised_revive, onTierOverlayEntityBuilt)
+script.on_event(defines.events.script_raised_revive, onEntityBuilt)
 script.set_event_filter(defines.events.script_raised_revive, tierOverlayTypeFilters)
 
-script.on_event(defines.events.on_space_platform_built_entity, onTierOverlayEntityBuilt)
+script.on_event(defines.events.on_space_platform_built_entity, onEntityBuilt)
 script.set_event_filter(defines.events.on_space_platform_built_entity, tierOverlayTypeFilters)
 
 -- Clones report the new entity as "destination"
 script.on_event(defines.events.on_entity_cloned, function(event)
-    ensureTierOverlaySchemaVersion()
-    createEntityTierOverlay(event.destination)
+    onTierOverlayEntityBuilt(event.destination)
 end)
 script.set_event_filter(defines.events.on_entity_cloned, tierOverlayTypeFilters)
 

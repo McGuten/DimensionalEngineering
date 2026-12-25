@@ -200,27 +200,43 @@ local function buildRuntimeTypeFilters(families)
     return filters
 end
 
-local function buildRuntimeRebuildTypes(families)
-    local rebuildTypes = {}
-    local seenTypes = {}
-
+local function getTier(entityName, families)
     for _, family in ipairs(families) do
-        if family.draw_runtime_tier then
-            for _, entityType in ipairs(family.type_filters or {}) do
-                if not seenTypes[entityType] then
-                    seenTypes[entityType] = true
-                    table.insert(rebuildTypes, entityType)
-                end
+        local baseTier = family.base_names and family.base_names[entityName]
+        if baseTier then
+            return baseTier
+        end
+
+        for _, pattern in ipairs(family.patterns or {}) do
+            local tier = string.match(entityName, pattern)
+            if tier then
+                return tonumber(tier)
             end
         end
     end
 
-    return rebuildTypes
+    return nil
+end
+
+local runtimeTypeFilters = buildRuntimeTypeFilters(runtimeFamilies)
+
+-- Entity name -> tier, for every entity in the game that gets a marker.
+local function getEntityTiers(prototypes, activeMods)
+    local families = {}
+    for _, family in ipairs(runtimeFamilies) do
+        if family.draw_runtime_tier and isRuntimeFamilyEnabled(family, activeMods) then
+            table.insert(families, family)
+        end
+    end
+
+    local tiers = {}
+    for name in pairs(prototypes.get_entity_filtered(runtimeTypeFilters)) do
+        tiers[name] = getTier(name, families)
+    end
+    return tiers
 end
 
 return {
-    runtime_families = runtimeFamilies,
-    runtime_type_filters = buildRuntimeTypeFilters(runtimeFamilies),
-    runtime_rebuild_types = buildRuntimeRebuildTypes(runtimeFamilies),
-    is_runtime_family_enabled = isRuntimeFamilyEnabled
+    runtime_type_filters = runtimeTypeFilters,
+    get_entity_tiers = getEntityTiers
 }
