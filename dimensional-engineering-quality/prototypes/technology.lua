@@ -64,18 +64,8 @@ local function setTechnologyIcon(technology, iconName)
     technology.icon_size = nil
 end
 
-appendPrerequisite(data.raw["technology"]["epic-quality"], "quality-module-3")
-appendPrerequisite(data.raw["technology"]["legendary-quality"], "quality-module-3")
-
 setTechnologyIcon(data.raw["technology"]["epic-quality"], "quality-epic.png")
 setTechnologyIcon(data.raw["technology"]["legendary-quality"], "quality-legendary.png")
-
-local legendaryQuality = data.raw["technology"]["legendary-quality"]
-if legendaryQuality then
-    legendaryQuality.unit = legendaryQuality.unit or {}
-    legendaryQuality.unit.count = 10000
-    legendaryQuality.unit.ingredients = table.deepcopy(aquiloScienceIngredients)
-end
 
 data:extend({
     {
