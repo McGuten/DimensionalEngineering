@@ -1,6 +1,6 @@
 {
     "name": "dimensional-engineering-storage",
-    "version": "2.1.2",
+    "version": "2.1.3",
     "factorio_version": "2.1",
     "title": "Dimensional Engineering - Storage",
     "author": "5Dim",
@@ -8,7 +8,7 @@
     "homepage": "https://mods.factorio.com/user/McGuten",
     "description": "Store more items and fluids without constant rebuilds.\n\rAdds larger tanks, chests and logistics storage options for big factories and train depots.\n\rRequires dimensional-engineering-core.\n\rFormerly 5Dim's mod.\n\rFrom the author of this mod: 5Dim, a free massively multiplayer space strategy game for your browser and Android. Colonize planets, design your own ships and fight other players' fleets. No pay-to-win. https://play5dim.com/c/mods-factorio",
     "dependencies": [
-        "dimensional-engineering-core >= 2.1.0",
+        "dimensional-engineering-core >= 2.1.11",
         "? dimensional-engineering-logistics"
     ]
 }

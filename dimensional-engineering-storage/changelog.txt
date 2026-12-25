@@ -1,4 +1,10 @@
 ---------------------------------------------------------------------------------------------------
+Version: 2.1.3
+Date: 2026-12-26
+  Changes:
+    - If a Factorio update changes the base game chests or storage tank, you now get
+      that change with this mod too.
+---------------------------------------------------------------------------------------------------
 Version: 2.1.2
 Date: 2026-12-23
   Bugfixes:

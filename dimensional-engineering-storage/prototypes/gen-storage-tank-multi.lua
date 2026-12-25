@@ -8,12 +8,14 @@ require("__dimensional-engineering-core__.lib.storage.generation-storage-tank-mu
 local CostConfig = require("__dimensional-engineering-core__.lib.costs.config")
 local CostCalculator = require("__dimensional-engineering-core__.lib.costs.calculator")
 local RecipeTemplates = require("__dimensional-engineering-core__.lib.recipe-templates")
+local VanillaStats = require("__dimensional-engineering-core__.lib.vanilla-stats")
 
 -------------------------------------------------------------------------------
 -- BASE CONFIGURATION
 -------------------------------------------------------------------------------
 
-local baseTankCapacity = 25000
+local vanilla = VanillaStats.of("storage-tank", "storage-tank")
+local baseTankCapacity = vanilla("fluid_box.volume", 25000)
 local baseTechCount = 150
 
 local storageTankMultiSpaceAgeMaterials = {

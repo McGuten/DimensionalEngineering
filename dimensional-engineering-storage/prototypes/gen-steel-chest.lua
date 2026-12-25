@@ -8,12 +8,14 @@ require("__dimensional-engineering-core__.lib.storage.generation-steel-chest")
 local CostConfig = require("__dimensional-engineering-core__.lib.costs.config")
 local CostCalculator = require("__dimensional-engineering-core__.lib.costs.calculator")
 local RecipeTemplates = require("__dimensional-engineering-core__.lib.recipe-templates")
+local VanillaStats = require("__dimensional-engineering-core__.lib.vanilla-stats")
 
 -------------------------------------------------------------------------------
 -- BASE CONFIGURATION
 -------------------------------------------------------------------------------
 
-local baseInventorySize = 48
+local vanilla = VanillaStats.of("container", "steel-chest")
+local baseInventorySize = vanilla("inventory_size", 48)
 local baseTechCount = 100
 
 local steelChestSpaceAgeMaterials = {
