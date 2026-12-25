@@ -1,4 +1,10 @@
 ---------------------------------------------------------------------------------------------------
+Version: 2.1.9
+Date: 2026-12-25
+  Changes:
+    - Added the text for the new agricultural tower condition from Yeters in every
+      fully translated language.
+---------------------------------------------------------------------------------------------------
 Version: 2.1.8
 Date: 2026-12-23
   Bugfixes:
