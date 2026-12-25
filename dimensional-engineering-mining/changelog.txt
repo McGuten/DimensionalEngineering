@@ -1,4 +1,11 @@
 ---------------------------------------------------------------------------------------------------
+Version: 2.1.2
+Date: 2026-12-25
+  Changes:
+    - Smaller download: images the mod didn't use are gone.
+  Bugfixes:
+    - The electric mining drill has 3 module slots again, as in the base game.
+---------------------------------------------------------------------------------------------------
 Version: 2.1.1
 Date: 2026-12-23
   Bugfixes:
