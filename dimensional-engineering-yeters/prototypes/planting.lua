@@ -54,7 +54,9 @@ local function upsertSurfaceCondition(prototype, property, minValue, maxValue)
     }
 end
 
-local function allowYetersAgriculture(prototype)
+-- Lowers the minimum pressure so the prototype is accepted on Yeters. Other thin
+-- air planets are left out by the second property, which has to be 1.
+local function allowOnYeters(prototype, property)
     if not prototype then
         return
     end
@@ -65,8 +67,38 @@ local function allowYetersAgriculture(prototype)
         end
     end
 
-    upsertSurfaceCondition(prototype, "dimensional-engineering-agriculture", 1, 1)
+    upsertSurfaceCondition(prototype, property, 1, 1)
 end
+
+-- Planets with less pressure than the vanilla tower asks for (Fulgora, Aquilo and
+-- those of other mods) stay closed to towers. Read before the minimum is lowered.
+local function closeThinAirPlanets()
+    local tower = data.raw["agricultural-tower"] and data.raw["agricultural-tower"]["agricultural-tower"]
+    local pressureProperty = data.raw["surface-property"] and data.raw["surface-property"]["pressure"]
+    local minPressure
+
+    for _, condition in ipairs(tower and tower.surface_conditions or {}) do
+        if condition.property == "pressure" then
+            minPressure = condition.min
+        end
+    end
+
+    if not minPressure then
+        return
+    end
+
+    for name, planet in pairs(data.raw.planet or {}) do
+        local properties = planet.surface_properties or {}
+        local pressure = properties.pressure or (pressureProperty and pressureProperty.default_value)
+
+        if name ~= "yeters" and pressure and pressure < minPressure then
+            properties["dimensional-engineering-agricultural-tower"] = 0
+            planet.surface_properties = properties
+        end
+    end
+end
+
+closeThinAirPlanets()
 
 local gleba = data.raw.planet and data.raw.planet.gleba
 
@@ -132,7 +164,7 @@ end
 local glebaSeedNames = { "yumako-seed", "jellynut-seed" }
 
 for _, tower in pairs(data.raw["agricultural-tower"] or {}) do
-    allowYetersAgriculture(tower)
+    allowOnYeters(tower, "dimensional-engineering-agricultural-tower")
 
     if tower.accepted_seeds then
         appendExistingItems(tower.accepted_seeds, glebaSeedNames)
@@ -147,5 +179,5 @@ local soilRecipeNames = {
 }
 
 for _, recipeName in ipairs(soilRecipeNames) do
-    allowYetersAgriculture(data.raw.recipe and data.raw.recipe[recipeName])
+    allowOnYeters(data.raw.recipe and data.raw.recipe[recipeName], "dimensional-engineering-agriculture")
 end

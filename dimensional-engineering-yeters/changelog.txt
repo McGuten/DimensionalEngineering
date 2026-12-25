@@ -1,4 +1,11 @@
 ---------------------------------------------------------------------------------------------------
+Version: 2.1.3
+Date: 2026-12-25
+  Bugfixes:
+    - Agricultural towers can be built on Nauvis again, and on planets from other
+      mods where the base game allows them. Installing Yeters used to limit them to
+      Gleba and Yeters.
+---------------------------------------------------------------------------------------------------
 Version: 2.1.2
 Date: 2026-12-22
   Bugfixes:
