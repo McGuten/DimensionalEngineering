@@ -242,27 +242,3 @@ if mods["dimensional-engineering-infinite-research"] then
         }
     )
 end
-
-if mods["dimensional-engineering-transport"] and mods["dimensional-engineering-equipment"] then
-    --order z for misc
-    data:extend(
-        {
-            {
-                type = "bool-setting",
-                name = "dimensional-engineering-grid",
-                order = "za",
-                setting_type = "startup",
-                default_value = true,
-                per_user = false
-            },
-            {
-                type = "bool-setting",
-                name = "dimensional-engineering-grid-override",
-                order = "zb",
-                setting_type = "startup",
-                default_value = false,
-                per_user = false
-            }
-        }
-    )
-end
