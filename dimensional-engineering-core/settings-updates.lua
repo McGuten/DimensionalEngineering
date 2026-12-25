@@ -1,3 +1,5 @@
+local characterDefaults = require("lib.character-defaults")
+
 data:extend(
     {
         {
@@ -5,7 +7,7 @@ data:extend(
             name = "dimensional-engineering-change-inventory",
             order = "aa",
             setting_type = "startup",
-            default_value = 80,
+            default_value = characterDefaults["dimensional-engineering-change-inventory"],
             minimum_value = 1,
             maximum_value = 1000
         },
@@ -23,7 +25,7 @@ data:extend(
             name = "dimensional-engineering-long-reach",
             order = "ba",
             setting_type = "startup",
-            default_value = 10,
+            default_value = characterDefaults["dimensional-engineering-long-reach"],
             minimum_value = 1,
             maximum_value = 1000
         },
@@ -115,7 +117,7 @@ data:extend(
             name = "dimensional-engineering-hp",
             order = "da",
             setting_type = "startup",
-            default_value = 250,
+            default_value = characterDefaults["dimensional-engineering-hp"],
             minimum_value = 1,
             maximum_value = 100000
         },
@@ -124,7 +126,7 @@ data:extend(
             name = "dimensional-engineering-healing",
             order = "db",
             setting_type = "startup",
-            default_value = 0.15,
+            default_value = characterDefaults["dimensional-engineering-healing"],
             minimum_value = 0.1,
             maximum_value = 1000
         },

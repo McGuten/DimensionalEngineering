@@ -188,15 +188,27 @@ if settings.startup["dimensional-engineering-ores"].value then
 end
 
 --Player changes
---Inventory size
-if settings.startup["dimensional-engineering-change-inventory"].value then
-    data.raw.character["character"].inventory_size = settings.startup["dimensional-engineering-change-inventory"].value
-end
+-- Inventory, reach, health and healing are written only when the player has changed
+-- the setting, so that what other mods do with the character is kept.
+do
+    local defaults = require("lib.character-defaults")
+    local character = data.raw.character["character"]
 
---Reach distance
-if settings.startup["dimensional-engineering-long-reach"].value then
-    data.raw.character["character"].build_distance = settings.startup["dimensional-engineering-long-reach"].value
-    data.raw.character["character"].reach_distance = settings.startup["dimensional-engineering-long-reach"].value
+    local function getChanged(name)
+        local value = settings.startup[name].value
+        if value ~= defaults[name] then
+            return value
+        end
+    end
+
+    character.inventory_size = getChanged("dimensional-engineering-change-inventory") or character.inventory_size
+
+    local reach = getChanged("dimensional-engineering-long-reach")
+    character.build_distance = reach or character.build_distance
+    character.reach_distance = reach or character.reach_distance
+
+    character.max_health = getChanged("dimensional-engineering-hp") or character.max_health
+    character.healing_per_tick = getChanged("dimensional-engineering-healing") or character.healing_per_tick
 end
 
 --Light
@@ -225,16 +237,6 @@ do
     round.intensity = 0.9
     round.size = radius
     character.light = lights
-end
-
---Health
-if settings.startup["dimensional-engineering-hp"].value then
-    data.raw.character["character"].max_health = settings.startup["dimensional-engineering-hp"].value
-end
-
---Healing per tick
-if settings.startup["dimensional-engineering-healing"].value then
-    data.raw.character["character"].healing_per_tick = settings.startup["dimensional-engineering-healing"].value
 end
 
 --Mining speed
