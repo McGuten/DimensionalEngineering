@@ -8,6 +8,7 @@ require("__dimensional-engineering-core__.lib.module.generation-beacon")
 local CostConfig = require("__dimensional-engineering-core__.lib.costs.config")
 local CostCalculator = require("__dimensional-engineering-core__.lib.costs.calculator")
 local RecipeTemplates = require("__dimensional-engineering-core__.lib.recipe-templates")
+local VanillaStats = require("__dimensional-engineering-core__.lib.vanilla-stats")
 
 -------------------------------------------------------------------------------
 -- BASE CONFIGURATION
@@ -107,6 +108,7 @@ end
 -- equivalents, 6x the vanilla beacon's 2 x 1.5 = 3.0.
 -------------------------------------------------------------------------------
 
+local vanilla = VanillaStats.of("beacon", "beacon")
 local tierConfig = {
     [1]  = { moduleSlots = 2, efficiency = 1.50, area = 3,  energy = 480,   order = "a", isVanilla = true },
     [2]  = { moduleSlots = 2, efficiency = 1.65, area = 4,  energy = 680,   order = "b" },
@@ -222,12 +224,15 @@ for tier = 1, 10 do
     local config = tierConfig[tier]
     local tierNum = string.format("%02d", tier)
     
-    -- Prototype stats come straight from the tier table above; only recipe and
-    -- technology costs go through the shared cost system.
-    local modules = config.moduleSlots
-    local energy = config.energy
-    local areaEffect = config.area
-    local efficiency = config.efficiency
+    -- The tier table above is written against its first row, the vanilla beacon: slots,
+    -- effectivity and area keep that distance to it and energy keeps the ratio, so the
+    -- tiers follow the base game if it changes. Recipe and technology costs go through
+    -- the shared cost system.
+    local reference = tierConfig[1]
+    local modules = vanilla("module_slots", reference.moduleSlots) + config.moduleSlots - reference.moduleSlots
+    local energy = math.floor(vanilla("energy_usage", reference.energy, "kW") * config.energy / reference.energy + 0.5)
+    local areaEffect = vanilla("supply_area_distance", reference.area) + config.area - reference.area
+    local efficiency = vanilla("distribution_effectivity", reference.efficiency) + config.efficiency - reference.efficiency
     
     -- Get ingredients from template
     local ingredients = CostCalculator.processIngredients(RecipeTemplates.beacon[tier], tier, {
