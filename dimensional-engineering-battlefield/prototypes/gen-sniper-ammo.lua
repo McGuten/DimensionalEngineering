@@ -7,7 +7,6 @@ local CostConfig = require("__dimensional-engineering-core__.lib.costs.config")
 
 local sniperRoundsCategoryIcon = "__dimensional-engineering-battlefield__/graphics/icon/sniper/sniper-magazine.png"
 local sniperMagazineItemIcon = "__dimensional-engineering-battlefield__/graphics/icon/sniper/sniper-magazine.png"
-local sniperMagazineTechIcon = "__dimensional-engineering-battlefield__/graphics/icon/sniper/sniper-magazine-tech.png"
 local piercingSniperMagazineItemIcon = "__dimensional-engineering-battlefield__/graphics/icon/sniper/piercing-sniper-magazine.png"
 local piercingSniperMagazineTechIcon = "__dimensional-engineering-battlefield__/graphics/icon/sniper/piercing-sniper-magazine-tech.png"
 local uraniumSniperMagazineItemIcon = "__dimensional-engineering-battlefield__/graphics/icon/sniper/uranium-sniper-magazine.png"
