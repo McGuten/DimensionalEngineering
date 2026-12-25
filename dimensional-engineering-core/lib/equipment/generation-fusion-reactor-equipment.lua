@@ -30,7 +30,10 @@ function genFusionReactors(inputs)
     -- Equipment
     equipment.name = item.name
     equipment.take_result = item.name
-    equipment.power = inputs.power .. "kW"
+    -- Vanilla tiers keep the base game stats
+    if inputs.new then
+        equipment.power = inputs.power .. "kW"
+    end
     equipment.sprite.filename =
         "__dimensional-engineering-space-age__/graphics/entity/fusion-reactor-equipment/fusion-reactor-equipment-" .. string.format("%02d", inputs.number) .. ".png"
 

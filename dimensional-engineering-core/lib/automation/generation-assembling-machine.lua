@@ -39,10 +39,13 @@ function genAssemblingMachines(inputs)
     entity.next_upgrade = inputs.nextUpdate or nil
     entity.icon = item.icon
     entity.minable.result = item.name
-    entity.crafting_speed = inputs.craftingSpeed
-    entity.module_slots = inputs.moduleSlots
-    entity.energy_usage = inputs.energyUsage .. "kW"
-    entity.energy_source.emissions_per_minute = inputs.pollution
+    -- Vanilla tiers keep the base game stats
+    if inputs.new then
+        entity.crafting_speed = inputs.craftingSpeed
+        entity.module_slots = inputs.moduleSlots
+        entity.energy_usage = inputs.energyUsage .. "kW"
+        entity.energy_source.emissions_per_minute = inputs.pollution
+    end
     entity.fast_replaceable_group = "assembling-machine"
 
     if mods['space-age'] and inputs.new then

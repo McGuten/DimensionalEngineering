@@ -39,9 +39,12 @@ function genEnergyShields(inputs)
     -- Equipment
     equipment.name = item.name
     equipment.take_result = item.name
-    equipment.max_shield_value = inputs.shieldCapacity
-    equipment.energy_source.buffer_capacity = inputs.capacity .. "kJ"
-    equipment.energy_source.input_flow_limit = inputs.inputFlow .. "kW"
+    -- Vanilla tiers keep the base game stats
+    if inputs.new then
+        equipment.max_shield_value = inputs.shieldCapacity
+        equipment.energy_source.buffer_capacity = inputs.capacity .. "kJ"
+        equipment.energy_source.input_flow_limit = inputs.inputFlow .. "kW"
+    end
     equipment.sprite.filename =
         "__dimensional-engineering-equipment__/graphics/equipment/energy-shield/energy-shield-equipment-" .. inputs.number .. ".png"
     -- Dimensional Engineering sprite is 64x64; match it (vanilla copy declared 128x128 @ scale 0.5).

@@ -40,7 +40,10 @@ function genFissionReactors(inputs)
     -- Equipment
     equipment.name = item.name
     equipment.take_result = item.name
-    equipment.power = inputs.power .. "kW"
+    -- Vanilla tiers keep the base game stats
+    if inputs.new then
+        equipment.power = inputs.power .. "kW"
+    end
     equipment.take_result = item.name
     -- equipment.sprite.filename =
     --     "__dimensional-engineering-equipment__/graphics/equipment/fission-reactor/fission-reactor-equipment-" .. inputs.number .. ".png"
