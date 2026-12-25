@@ -4,6 +4,10 @@ Date: 2026-12-25
   Changes:
     - Added the text for the new agricultural tower condition from Yeters in every
       fully translated language.
+    - Updated the descriptions of the recipe cost, crafting time and infinite ore
+      settings, and removed the ones for five settings that no longer exist.
+  Bugfixes:
+    - Added the missing Transport texts in 11 languages.
 ---------------------------------------------------------------------------------------------------
 Version: 2.1.8
 Date: 2026-12-23
