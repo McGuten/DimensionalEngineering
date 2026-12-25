@@ -13,6 +13,9 @@ local RecipeTemplates = require("__dimensional-engineering-core__.lib.recipe-tem
 -- BASE CONFIGURATION
 -------------------------------------------------------------------------------
 
+-- El nivel 1 es la bomba vanilla y conserva su velocidad. La curva propia (niveles 2
+-- a 10) parte de un valor diez veces mayor.
+local vanillaSpeed = data.raw["pump"]["pump"].pumping_speed
 local baseSpeed = 200
 local baseModules = 2
 local baseEnergy = 29
@@ -231,7 +234,10 @@ for tier = 1, 10 do
     local tierNum = string.format("%02d", tier)
     
     -- Calculate stats for this tier
-    local speed = CostCalculator.calculateMachineWorkValue(baseSpeed, tier, 10, 2)
+    local speed = vanillaSpeed
+    if tier > 1 then
+        speed = CostCalculator.calculateMachineWorkValue(baseSpeed, tier, 10, 2)
+    end
     local modules = baseModules + config.moduleBonus
     local previousModules = nil
 
