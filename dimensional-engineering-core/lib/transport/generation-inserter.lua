@@ -1,3 +1,5 @@
+local CostCalculator = require("__dimensional-engineering-core__.lib.costs.calculator")
+
 -- Los sprites se escriben enteros en vez de parchear los del inserter copiado:
 -- otros mods (Bob's, Angel's...) redefinen los graficos vanilla con otra forma
 -- (sin `sheet`, con `layers`...) y el parche rompia la carga.
@@ -24,6 +26,43 @@ function fiveDimInserterHand(file, width, height)
         height = height,
         scale = 0.25
     }
+end
+
+-- Velocidades de una familia de insertadores, de su version vanilla (posicion 1)
+-- al ultimo tier.
+--
+-- El brazo tarda ticks enteros: medio giro (0.5 vueltas) son floor(0.5 / velocidad)
+-- ticks y nunca menos de uno. Por eso la curva se reparte en ticks y no en
+-- velocidad: el ultimo tier llega a un tick por giro y cada tier anterior tarda
+-- al menos uno mas que el siguiente, sin pasar de lo que tarda el vanilla.
+local HALF_TURN = 0.5
+
+-- El medio tick de margen evita que un redondeo cambie los ticks por giro (el
+-- 0.04 vanilla son 12.5).
+local function rotationForTicks(ticks)
+    return HALF_TURN / (ticks + 0.5)
+end
+
+function fiveDimInserterTierSpeeds(base, totalTiers)
+    local ticks = {}
+    for tier = 1, totalTiers do
+        local rotation = CostCalculator.calculateCappedMachineWorkValue(
+            base.rotation_speed, tier, totalTiers, rotationForTicks(1))
+        ticks[tier] = math.max(1, math.floor(HALF_TURN / rotation + 1e-6))
+    end
+    for tier = totalTiers - 1, 2, -1 do
+        ticks[tier] = math.min(ticks[1], math.max(ticks[tier], ticks[tier + 1] + 1))
+    end
+
+    local speeds = { { rotation = base.rotation_speed, extension = base.extension_speed } }
+    for tier = 2, totalTiers do
+        local rotation = math.max(base.rotation_speed, rotationForTicks(ticks[tier]))
+        speeds[tier] = {
+            rotation = rotation,
+            extension = base.extension_speed * rotation / base.rotation_speed
+        }
+    end
+    return speeds
 end
 
 function genInserters(inputs)
