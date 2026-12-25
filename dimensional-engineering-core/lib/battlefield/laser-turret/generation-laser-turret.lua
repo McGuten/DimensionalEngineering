@@ -55,7 +55,7 @@ function genLaserTurrets(inputs)
     local techIconPath
     local techIconSize
     if string.find(inputs.number, "sniper") ~= nil then
-        iconPath = inputs.iconPath or ("__dimensional-engineering-battlefield__/graphics/icon/laser-turret/sniper/laser-turret-sniper-" .. split[2] .. ".png")
+        iconPath = inputs.iconPath or "__dimensional-engineering-battlefield__/graphics/icon/laser-turret/sniper/laser-turret-sniper-base.png"
         techIconPath = inputs.techIconPath or iconPath
         techIconSize = inputs.techIconSize or iconSize
         multiplier = 4

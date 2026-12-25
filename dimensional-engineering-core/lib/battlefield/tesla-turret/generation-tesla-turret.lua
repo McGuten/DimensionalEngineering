@@ -33,7 +33,7 @@ function genTeslaTurrets(inputs)
     local iconSize = inputs.iconSize or 64
     local techIconSize = inputs.techIconSize or iconSize
     local iconPath = inputs.iconPath or
-        ("__dimensional-engineering-battlefield__/graphics/icon/tesla-turret/tesla-turret-icon-" .. inputs.number .. ".png")
+        "__dimensional-engineering-battlefield__/graphics/icon/tesla-turret/tesla-turret-base.png"
     local techIconPath = inputs.techIconPath or iconPath
     local tierNumber = tonumber(inputs.number)
     local tieredIcons = nil
