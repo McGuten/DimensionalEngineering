@@ -12,8 +12,10 @@ local RecipeTemplates = require("__dimensional-engineering-core__.lib.recipe-tem
 -- BASE CONFIGURATION
 -------------------------------------------------------------------------------
 
-local basePower = 750
-local powerMultiplier = 1.75
+-- Geometric curve from the vanilla portable fusion reactor to T10. With the default
+-- machine work factor it stays above the portable fission reactor of the same tier.
+local basePower = 2500
+local finalPower = 115453
 local baseTechCount = 200
 
 local fusionEquipmentBasePacks = {
@@ -134,10 +136,7 @@ for tier = 1, 10 do
     local tierNum = string.format("%02d", tier)
     
     -- Calculate power for this tier (exponential growth)
-    local power = basePower
-    for i = 2, tier do
-        power = power * powerMultiplier
-    end
+    local power = math.floor(basePower * (finalPower / basePower) ^ ((tier - 1) / 9) + 0.5)
     
     -- Get ingredients from template
     local ingredients = CostCalculator.processIngredients(RecipeTemplates.fusionReactorEquipment[tier], tier, {
