@@ -8,13 +8,15 @@ require("__dimensional-engineering-core__.lib.energy.generation-accumulator")
 local CostConfig = require("__dimensional-engineering-core__.lib.costs.config")
 local CostCalculator = require("__dimensional-engineering-core__.lib.costs.calculator")
 local RecipeTemplates = require("__dimensional-engineering-core__.lib.recipe-templates")
+local VanillaStats = require("__dimensional-engineering-core__.lib.vanilla-stats")
 
 -------------------------------------------------------------------------------
 -- BASE CONFIGURATION
 -------------------------------------------------------------------------------
 
-local baseCapacityMJ = 5           -- MJ storage capacity (multiplier)
-local baseEnergyKJ = 300           -- KJ input/output
+local vanilla = VanillaStats.of("accumulator", "accumulator")
+local baseCapacityMJ = vanilla("energy_source.buffer_capacity", 5, "MJ") -- MJ storage capacity (multiplier)
+local baseEnergyKJ = vanilla("energy_source.input_flow_limit", 300, "kW") -- KJ input/output
 local baseTechCount = 450
 
 local accumulatorSpaceAgeMaterials = {

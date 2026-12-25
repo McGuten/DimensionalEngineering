@@ -8,13 +8,15 @@ require("__dimensional-engineering-core__.lib.energy.generation-substation")
 local CostConfig = require("__dimensional-engineering-core__.lib.costs.config")
 local CostCalculator = require("__dimensional-engineering-core__.lib.costs.calculator")
 local RecipeTemplates = require("__dimensional-engineering-core__.lib.recipe-templates")
+local VanillaStats = require("__dimensional-engineering-core__.lib.vanilla-stats")
 
 -------------------------------------------------------------------------------
 -- BASE CONFIGURATION
 -------------------------------------------------------------------------------
 
-local baseWireDistance = 18
-local baseSupplyArea = 9
+local vanilla = VanillaStats.of("electric-pole", "substation")
+local baseWireDistance = vanilla("maximum_wire_distance", 18)
+local baseSupplyArea = vanilla("supply_area_distance", 9)
 local baseHealth = data.raw["electric-pole"]["substation"].max_health
 local baseTechCount = 250
 local wireDistanceMultiplier = 3

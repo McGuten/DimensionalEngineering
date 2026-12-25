@@ -8,14 +8,16 @@ require("__dimensional-engineering-core__.lib.energy.generation-boiler")
 local CostConfig = require("__dimensional-engineering-core__.lib.costs.config")
 local CostCalculator = require("__dimensional-engineering-core__.lib.costs.calculator")
 local RecipeTemplates = require("__dimensional-engineering-core__.lib.recipe-templates")
+local VanillaStats = require("__dimensional-engineering-core__.lib.vanilla-stats")
 
 -------------------------------------------------------------------------------
 -- BASE CONFIGURATION
 -------------------------------------------------------------------------------
 
-local baseCraftingSpeed = 1.8     -- MW de vapor producido (60 vapor/s en vanilla)
+local vanilla = VanillaStats.of("boiler", "boiler")
+local baseCraftingSpeed = vanilla("energy_consumption", 1.8, "MW") -- MW de vapor producido (60 vapor/s en vanilla)
 local baseModuleSlots = 2
-local baseEmissions = 30
+local baseEmissions = vanilla("energy_source.emissions_per_minute.pollution", 30)
 local baseTechCount = 350
 
 local boilerSpaceAgeMaterials = {

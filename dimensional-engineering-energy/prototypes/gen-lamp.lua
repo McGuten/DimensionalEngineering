@@ -8,13 +8,15 @@ require("__dimensional-engineering-core__.lib.energy.generation-lamp")
 local CostConfig = require("__dimensional-engineering-core__.lib.costs.config")
 local CostCalculator = require("__dimensional-engineering-core__.lib.costs.calculator")
 local RecipeTemplates = require("__dimensional-engineering-core__.lib.recipe-templates")
+local VanillaStats = require("__dimensional-engineering-core__.lib.vanilla-stats")
 
 -------------------------------------------------------------------------------
 -- BASE CONFIGURATION
 -------------------------------------------------------------------------------
 
-local baseLightSize = 40
-local baseEnergy = 5               -- kW
+local vanilla = VanillaStats.of("lamp", "small-lamp")
+local baseLightSize = vanilla("light.size", 40)
+local baseEnergy = vanilla("energy_usage_per_tick", 5, "kW") -- kW
 local baseTechCount = 100
 
 local lampSpaceAgeMaterials = {

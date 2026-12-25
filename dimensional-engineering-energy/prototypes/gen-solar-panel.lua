@@ -8,12 +8,14 @@ require("__dimensional-engineering-core__.lib.energy.generation-solar-panel")
 local CostConfig = require("__dimensional-engineering-core__.lib.costs.config")
 local CostCalculator = require("__dimensional-engineering-core__.lib.costs.calculator")
 local RecipeTemplates = require("__dimensional-engineering-core__.lib.recipe-templates")
+local VanillaStats = require("__dimensional-engineering-core__.lib.vanilla-stats")
 
 -------------------------------------------------------------------------------
 -- BASE CONFIGURATION
 -------------------------------------------------------------------------------
 
-local basePower = 60               -- kW power output
+local vanilla = VanillaStats.of("solar-panel", "solar-panel")
+local basePower = vanilla("production", 60, "kW") -- kW power output
 local baseTechCount = 450
 
 local solarPanelSpaceAgeMaterials = {
