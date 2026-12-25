@@ -14,7 +14,7 @@ local RecipeTemplates = require("__dimensional-engineering-core__.lib.recipe-tem
 -------------------------------------------------------------------------------
 
 local baseSpeed = 0.5
-local baseModules = 2
+local baseModules = 3
 local baseEnergy = 90
 local baseEmissions = 10
 local baseTechCount = 200
@@ -109,15 +109,15 @@ end
 
 local tierConfig = {
     [1]  = { speedBonus = 0,   moduleBonus = 0, order = "a", isVanilla = true },
-    [2]  = { speedBonus = 0.4, moduleBonus = 1, order = "b" },
-    [3]  = { speedBonus = 0.8, moduleBonus = 1, order = "c" },
-    [4]  = { speedBonus = 1.3, moduleBonus = 2, order = "d" },
-    [5]  = { speedBonus = 1.8, moduleBonus = 2, order = "e" },
-    [6]  = { speedBonus = 2.3, moduleBonus = 2, order = "f" },
-    [7]  = { speedBonus = 2.9, moduleBonus = 3, order = "g" },
-    [8]  = { speedBonus = 3.5, moduleBonus = 3, order = "h" },
-    [9]  = { speedBonus = 4.1, moduleBonus = 3, order = "i" },
-    [10] = { speedBonus = 4.7, moduleBonus = 3, order = "j" }
+    [2]  = { speedBonus = 0.4, moduleBonus = 0, order = "b" },
+    [3]  = { speedBonus = 0.8, moduleBonus = 0, order = "c" },
+    [4]  = { speedBonus = 1.3, moduleBonus = 1, order = "d" },
+    [5]  = { speedBonus = 1.8, moduleBonus = 1, order = "e" },
+    [6]  = { speedBonus = 2.3, moduleBonus = 1, order = "f" },
+    [7]  = { speedBonus = 2.9, moduleBonus = 2, order = "g" },
+    [8]  = { speedBonus = 3.5, moduleBonus = 2, order = "h" },
+    [9]  = { speedBonus = 4.1, moduleBonus = 2, order = "i" },
+    [10] = { speedBonus = 4.7, moduleBonus = 2, order = "j" }
 }
 
 -------------------------------------------------------------------------------
