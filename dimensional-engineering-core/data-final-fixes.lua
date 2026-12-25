@@ -173,16 +173,12 @@ end
 
 -- Infinite ores
 if settings.startup["dimensional-engineering-ores"].value then
+    local infiniteOres = require("lib.infinite-ores")
+    local fullYield = settings.startup["dimensional-engineering-yield"].value
+
     for _, ore in pairs(data.raw.resource) do
         if not ore.infinite then
-            ore.infinite = true
-            if settings.startup["dimensional-engineering-yield"].value then
-                ore.minimum = 100
-                ore.normal = 100
-            else
-                ore.minimum = 15
-                ore.normal = 100
-            end
+            infiniteOres.apply(ore, fullYield)
         end
     end
 end
