@@ -1,4 +1,14 @@
 ---------------------------------------------------------------------------------------------------
+Version: 2.1.3
+Date: 2026-12-25
+  Changes:
+    - Autofill now also uses quality ammo and fuel, from your inventory and from
+      the logistic network. Normal quality is used first.
+  Bugfixes:
+    - Partly used magazines are no longer refilled for free.
+    - Entities built by robots no longer get free ammo or fuel when the network
+      only has it in trash slots.
+---------------------------------------------------------------------------------------------------
 Version: 2.1.2
 Date: 2026-12-22
   Bugfixes:
