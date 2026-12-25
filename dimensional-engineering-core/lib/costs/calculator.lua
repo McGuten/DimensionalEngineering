@@ -385,9 +385,10 @@ function CostCalculator.processIngredients(baseIngredients, tier, options)
     -- Deep copy and scale ingredients
     for index, ing in ipairs(baseIngredients) do
         local amount
+        local isFixed = ing.fixedAmount or isCarryIngredient(index, tier, ing)
 
         if applyMachineRecipeProgression then
-            if ing.fixedAmount or isCarryIngredient(index, tier, ing) then
+            if isFixed then
                 amount = ing.amount
             else
                 amount = CostCalculator.calculateMachineRecipeAmount(ing.amount, progressionTier, ing.type, ing.name)
@@ -401,7 +402,9 @@ function CostCalculator.processIngredients(baseIngredients, tier, options)
         table.insert(ingredients, {
             type = ing.type,
             name = ing.name,
-            amount = amount
+            amount = amount,
+            -- Read and removed by recipe-multipliers.lua
+            fixedAmount = isFixed and true or nil
         })
     end
     
@@ -545,17 +548,6 @@ function CostCalculator.processTechnology(baseTech, tier, baseCount)
 end
 
 -------------------------------------------------------------------------------
--- CRAFTING TIME SCALING
--------------------------------------------------------------------------------
-
--- Scale crafting time based on mode
--- @param baseTime: Base crafting time in seconds
--- @return: Scaled crafting time
-function CostCalculator.scaleCraftingTime(baseTime)
-    return baseTime * CostConfig.getCraftingTimeMultiplier()
-end
-
--------------------------------------------------------------------------------
 -- ENERGY SCALING
 -- Based on Factorio vanilla scaling (assembling machines):
 -- Tier 1: 75kW (base), Tier 2: 150kW (2x), Tier 3: 375kW (5x)
@@ -667,7 +659,7 @@ function CostCalculator.createTieredRecipe(params)
         enabled = params.enabled or false,
         ingredients = ingredients,
         results = params.results or {{ type = "item", name = params.name, amount = 1 }},
-        energy_required = CostCalculator.scaleCraftingTime(params.energy_required or 0.5)
+        energy_required = params.energy_required or 0.5
     }
     
     return recipe

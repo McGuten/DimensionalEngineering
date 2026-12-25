@@ -26,10 +26,11 @@ CostConfig.machineT10ExtraModuleSlots = settings.startup["dimensional-engineerin
 -- controlled by the dimensional-engineering-machine-tech-factor progression setting, not a global
 -- tech multiplier (there is no dimensional-engineering-tech-cost-multiplier setting).
 CostConfig.techMultiplier = 1.0
--- Global recipe cost multiplier (player-facing). Applies to legacy ingredient
--- scaling and Space Age material amounts; machine families that use
--- calculateMachineRecipeAmount are governed by dimensional-engineering-machine-recipe-factor instead.
-CostConfig.recipeMultiplier = settings.startup["dimensional-engineering-recipe-cost-multiplier"].value
+-- recipeMultiplier is neutral for the same reason: the player-facing cost multiplier
+-- reaches every recipe at the end of the load, in recipe-multipliers.lua. Applying it
+-- here as well would count it twice.
+CostConfig.recipeMultiplier = 1.0
+CostConfig.globalRecipeCostMultiplier = settings.startup["dimensional-engineering-recipe-cost-multiplier"].value
 CostConfig.craftingTimeMultiplier = settings.startup["dimensional-engineering-crafting-time-multiplier"].value
 
 -- Check if Space Age is installed
@@ -209,17 +210,22 @@ function CostConfig.shouldUseSpaceAgeSciencePacks()
     return CostConfig.hasSpaceAge and CostConfig.spaceAgeSciencePacks_enabled
 end
 
--- Get the final recipe multiplier (from setting)
+-- Neutral multiplier used while the recipes are being built
 function CostConfig.getRecipeMultiplier()
     return CostConfig.recipeMultiplier
 end
 
--- Get the final tech multiplier (from setting)
+-- Player-facing cost multiplier, only for recipe-multipliers.lua
+function CostConfig.getGlobalRecipeCostMultiplier()
+    return CostConfig.globalRecipeCostMultiplier
+end
+
+-- Neutral tech multiplier
 function CostConfig.getTechMultiplier()
     return CostConfig.techMultiplier
 end
 
--- Get the final crafting time multiplier (from setting)
+-- Player-facing crafting time multiplier, only for recipe-multipliers.lua
 function CostConfig.getCraftingTimeMultiplier()
     return CostConfig.craftingTimeMultiplier
 end

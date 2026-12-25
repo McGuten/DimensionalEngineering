@@ -18,6 +18,10 @@ for _, prototypes in pairs(data.raw) do
     end
 end
 
+-- Cost and crafting time settings, for every recipe of the family. It also keeps the
+-- ingredients under the limit.
+require("lib.costs.recipe-multipliers")
+
 for name, recipe in pairs(data.raw.recipe) do
     if string.sub(name, 1, 24) == "dimensional-engineering-" then
         for _, list in ipairs({ recipe.ingredients or {}, recipe.results or {} }) do
