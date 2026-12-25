@@ -91,7 +91,9 @@ local spidertronRecipeTemplates = {
     },
     [7] = {
         { type = "item", name = "dimensional-engineering-spidertron-6", amount = 1 },
-        { type = "item", name = "power-armor-mk2", amount = 1 }
+        -- Fixed: armor does not stack, and with 5 or more the recycling recipe would
+        -- return 2 at once, which Factorio rejects.
+        { type = "item", name = "power-armor-mk2", amount = 4, fixedAmount = true }
     },
     [8] = {
         { type = "item", name = "dimensional-engineering-spidertron-7", amount = 1 },
