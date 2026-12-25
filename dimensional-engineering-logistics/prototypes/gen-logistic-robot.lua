@@ -8,13 +8,15 @@ require("__dimensional-engineering-core__.lib.logistic.generation-logistic-robot
 local CostConfig = require("__dimensional-engineering-core__.lib.costs.config")
 local CostCalculator = require("__dimensional-engineering-core__.lib.costs.calculator")
 local RecipeTemplates = require("__dimensional-engineering-core__.lib.recipe-templates")
+local VanillaStats = require("__dimensional-engineering-core__.lib.vanilla-stats")
 
 -------------------------------------------------------------------------------
 -- BASE CONFIGURATION
 -------------------------------------------------------------------------------
 
-local baseSpeed = 0.05
-local baseMaxEnergy = 1.5
+local vanilla = VanillaStats.of("logistic-robot", "logistic-robot")
+local baseSpeed = vanilla("speed", 0.05)
+local baseMaxEnergy = vanilla("max_energy", 1.5, "MJ")
 local baseTechCount = 200
 
 local logisticRobotSpaceAgeMaterials = {

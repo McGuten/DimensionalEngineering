@@ -7,17 +7,19 @@ require("__dimensional-engineering-core__.lib.logistic.generation-roboport")
 
 local CostCalculator = require("__dimensional-engineering-core__.lib.costs.calculator")
 local RecipeTemplates = require("__dimensional-engineering-core__.lib.recipe-templates")
+local VanillaStats = require("__dimensional-engineering-core__.lib.vanilla-stats")
 
-local baseChargingEnergy = 1000
-local baseBufferCapacity = 100
-local baseEnergy = 50
-local baseInputFlowLimit = 100
-local baseLogistic = 25
-local baseConstruction = 55
-local baseBotSlot = 7
-local baseRecharge = 40
+local vanilla = VanillaStats.of("roboport", "roboport")
+local baseChargingEnergy = 2 * vanilla("charging_energy", 500, "kW")
+local baseBufferCapacity = vanilla("energy_source.buffer_capacity", 100, "MJ")
+local baseEnergy = vanilla("energy_usage", 50, "kW")
+local baseInputFlowLimit = 20 * vanilla("energy_source.input_flow_limit", 5, "MW")
+local baseLogistic = vanilla("logistics_radius", 25)
+local baseConstruction = vanilla("construction_radius", 55)
+local baseBotSlot = vanilla("robot_slots_count", 7)
+local baseRecharge = vanilla("recharge_minimum", 40, "MJ")
 local baseSlots = 4
-local baseMaterialSlots = 7
+local baseMaterialSlots = vanilla("material_slots_count", 7)
 
 local roboportSpaceAgeMaterials = {
     [7] = { name = "holmium-plate", amount = 10, category = "electromagnetics" },

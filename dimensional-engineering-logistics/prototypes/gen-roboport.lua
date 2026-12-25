@@ -8,23 +8,25 @@ require("__dimensional-engineering-core__.lib.logistic.generation-roboport")
 local CostConfig = require("__dimensional-engineering-core__.lib.costs.config")
 local CostCalculator = require("__dimensional-engineering-core__.lib.costs.calculator")
 local RecipeTemplates = require("__dimensional-engineering-core__.lib.recipe-templates")
+local VanillaStats = require("__dimensional-engineering-core__.lib.vanilla-stats")
 
 -------------------------------------------------------------------------------
 -- BASE CONFIGURATION
 -------------------------------------------------------------------------------
 
-local baseChargingEnergy = 1000
-local baseBufferCapacity = 100
-local baseEnergy = 50
-local baseInputFlowLimit = 100
+local vanilla = VanillaStats.of("roboport", "roboport")
+local baseChargingEnergy = 2 * vanilla("charging_energy", 500, "kW")
+local baseBufferCapacity = vanilla("energy_source.buffer_capacity", 100, "MJ")
+local baseEnergy = vanilla("energy_usage", 50, "kW")
+local baseInputFlowLimit = 20 * vanilla("energy_source.input_flow_limit", 5, "MW")
 -- REBALANCED: Reduced coverage scaling to prevent T10 from trivializing logistics
 -- T10 logistics: 97 tiles (was 137.5), construction: 205 (was 280)
-local baseLogistic = 25
-local baseConstruction = 55
+local baseLogistic = vanilla("logistics_radius", 25)
+local baseConstruction = vanilla("construction_radius", 55)
 local logisticIncrement = 8      -- Reduced from 12.5
 local constructionIncrement = 17 -- Reduced from 25
-local baseBotSlot = 7
-local baseRecharge = 40
+local baseBotSlot = vanilla("robot_slots_count", 7)
+local baseRecharge = vanilla("recharge_minimum", 40, "MJ")
 -- Increased recharge slots increment for better bot support
 local baseSlots = 4
 local slotsIncrement = 3         -- Increased from 2 (better ratio)
