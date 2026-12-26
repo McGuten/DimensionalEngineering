@@ -50,7 +50,6 @@ data.raw.item["land-mine"].icon = nil
 data.raw.item["land-mine"].icon_size = nil
 data.raw.item["land-mine"].icons = TierBadgeIcons.buildTieredIconsFromIcons(vanillaMineIcons, 1)
 
-data.raw["land-mine"]["land-mine"].is_military_target = false
 data.raw["land-mine"]["land-mine"].icon = nil
 data.raw["land-mine"]["land-mine"].icon_size = nil
 data.raw["land-mine"]["land-mine"].icons = TierBadgeIcons.buildTieredIconsFromIcons(vanillaMineIcons, 1)
