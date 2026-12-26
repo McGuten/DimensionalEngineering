@@ -1,9 +1,10 @@
 ---------------------------------------------------------------------------------------------------
 Version: 2.1.3
-Date: 2026-12-25
+Date: 2026-12-26
   Changes:
     - Smaller download: images the mod didn't use are gone.
   Bugfixes:
+    - You can place a medium electric pole on top of a small one to replace it again.
     - The base game steam engine no longer pollutes.
 ---------------------------------------------------------------------------------------------------
 Version: 2.1.2
