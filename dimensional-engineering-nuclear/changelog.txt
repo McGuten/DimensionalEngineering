@@ -2,6 +2,7 @@
 Version: 2.1.2
 Date: 2026-12-26
   Bugfixes:
+    - You can place a steam turbine on top of a steam engine to replace it again.
     - The base game nuclear reactor, heat exchanger and steam turbine no longer
       pollute.
 ---------------------------------------------------------------------------------------------------
