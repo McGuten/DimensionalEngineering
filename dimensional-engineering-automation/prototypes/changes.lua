@@ -1,2 +1,2 @@
-data.raw["assembling-machine"]["chemical-plant"].fast_replaceable_group = "chemical-plant"
-data.raw["assembling-machine"]["oil-refinery"].fast_replaceable_group = "oil-refinery"
+data.raw["assembling-machine"]["chemical-plant"].fast_replaceable_group = data.raw["assembling-machine"]["chemical-plant"].fast_replaceable_group or "chemical-plant"
+data.raw["assembling-machine"]["oil-refinery"].fast_replaceable_group = data.raw["assembling-machine"]["oil-refinery"].fast_replaceable_group or "oil-refinery"
