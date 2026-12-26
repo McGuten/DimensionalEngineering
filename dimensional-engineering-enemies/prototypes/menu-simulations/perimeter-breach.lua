@@ -13,8 +13,6 @@ local function build(context)
     game.tick_paused = false
     surface.daytime = 0.95
     surface.peaceful_mode = false
-    game.map_settings.steering.moving.force_unit_fuzzy_goto_behavior = true
-    game.map_settings.steering.moving.radius = 2
     game.forces.enemy.set_evolution_factor(0.65)
     game.forces.player.research_all_technologies()
 
@@ -54,8 +52,8 @@ local function build(context)
         if inventory then
           inventory.insert{name = "piercing-rounds-magazine", count = 45}
         end
-      elseif entity.type == "fluid-turret" and entity.fluidbox then
-        entity.fluidbox[1] = {name = "light-oil", amount = 7000, temperature = 25}
+      elseif entity.type == "fluid-turret" then
+        entity.insert_fluid({name = "light-oil", amount = 7000, temperature = 25})
       end
     end
 

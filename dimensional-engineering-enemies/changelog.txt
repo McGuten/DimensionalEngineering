@@ -1,4 +1,10 @@
 ---------------------------------------------------------------------------------------------------
+Version: 2.1.4
+Date: 2026-12-26
+  Bugfixes:
+    - The four main menu scenes from this mod play in full again. They used to stop
+      before the enemies attacked.
+---------------------------------------------------------------------------------------------------
 Version: 2.1.3
 Date: 2026-12-25
   Changes:

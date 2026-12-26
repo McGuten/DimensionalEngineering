@@ -11,8 +11,6 @@ local function build(context)
     game.simulation.camera_position = center
     game.simulation.camera_zoom = 1
     game.tick_paused = false
-    game.map_settings.steering.moving.force_unit_fuzzy_goto_behavior = true
-    game.map_settings.steering.moving.radius = 2
   game.forces.enemy.set_evolution_factor(0.88)
   surface.daytime = 0.62
     surface.peaceful_mode = false

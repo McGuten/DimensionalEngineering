@@ -13,8 +13,6 @@ local function build(context)
     game.tick_paused = false
     surface.daytime = 0.08
     surface.peaceful_mode = false
-    game.map_settings.steering.moving.force_unit_fuzzy_goto_behavior = true
-    game.map_settings.steering.moving.radius = 2
     game.forces.enemy.set_evolution_factor(0.78)
     game.forces.player.research_all_technologies()
 
