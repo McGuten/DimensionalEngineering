@@ -9,6 +9,8 @@ Date: 2026-12-26
       doesn't change.
     - Merged modules follow the new values. MK10 doesn't change.
     - Smaller download: images the mod didn't use are gone.
+  Bugfixes:
+    - Quality modules 1 to 3 show their description again.
 ---------------------------------------------------------------------------------------------------
 Version: 2.1.2
 Date: 2026-12-23
