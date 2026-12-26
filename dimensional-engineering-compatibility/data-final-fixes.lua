@@ -49,113 +49,35 @@ if mods["deadlock-beltboxes-loaders"] then
     require("prototypes.sort-deadlock")
 
     if mods["dimensional-engineering-transport"] then
-        if deadlock then
-            -- This funtion uses Deadlock's API to add tiers of loaders and beltboxes.
-            deadlock.add_tier({
-                transport_belt = "dimensional-engineering-transport-belt-04",
-                colour = {
-                    r = 239,
-                    g = 142,
-                    b = 231
-                },
-                underground_belt = "dimensional-engineering-underground-belt-04",
-                splitter = "dimensional-engineering-splitter-04",
-                groundBelt30 = "dimensional-engineering-underground-belt-30-04",
-                groundBelt50 = "dimensional-engineering-underground-belt-50-04",
-                technology = "dimensional-engineering-logistics-4",
-                order = "d"
-            })
-            -- rgba(76,216,69,255)
-            deadlock.add_tier({
-                transport_belt = "dimensional-engineering-transport-belt-05",
-                colour = {
-                    r = 76,
-                    g = 216,
-                    b = 69
-                },
-                underground_belt = "dimensional-engineering-underground-belt-05",
-                splitter = "dimensional-engineering-splitter-05",
-                groundBelt30 = "dimensional-engineering-underground-belt-30-05",
-                groundBelt50 = "dimensional-engineering-underground-belt-50-05",
-                technology = "dimensional-engineering-logistics-5",
-                order = "d"
-            })
-            -- rgba(119,79,53,255)
-            deadlock.add_tier({
-                transport_belt = "dimensional-engineering-transport-belt-06",
-                colour = {
-                    r = 119,
-                    g = 79,
-                    b = 53
-                },
-                underground_belt = "dimensional-engineering-underground-belt-06",
-                splitter = "dimensional-engineering-splitter-06",
-                groundBelt30 = "dimensional-engineering-underground-belt-30-06",
-                groundBelt50 = "dimensional-engineering-underground-belt-50-06",
-                technology = "dimensional-engineering-logistics-6",
-                order = "d"
-            })
-            -- rgba(112,54,151,255)
-            deadlock.add_tier({
-                transport_belt = "dimensional-engineering-transport-belt-07",
-                colour = {
-                    r = 112,
-                    g = 54,
-                    b = 151
-                },
-                underground_belt = "dimensional-engineering-underground-belt-07",
-                splitter = "dimensional-engineering-splitter-07",
-                groundBelt30 = "dimensional-engineering-underground-belt-30-07",
-                groundBelt50 = "dimensional-engineering-underground-belt-50-07",
-                technology = "dimensional-engineering-logistics-7",
-                order = "d"
-
-            })
-            -- rgba(217,216,215,255)
-            deadlock.add_tier({
-                transport_belt = "dimensional-engineering-transport-belt-08",
-                colour = {
-                    r = 217,
-                    g = 216,
-                    b = 215
-                },
-                underground_belt = "dimensional-engineering-underground-belt-08",
-                splitter = "dimensional-engineering-splitter-08",
-                groundBelt30 = "dimensional-engineering-underground-belt-30-08",
-                groundBelt50 = "dimensional-engineering-underground-belt-50-08",
-                technology = "dimensional-engineering-logistics-8",
-                order = "d"
-            })
-            -- rgba(206,99,1,255)
-            deadlock.add_tier({
-                transport_belt = "dimensional-engineering-transport-belt-09",
-                colour = {
-                    r = 206,
-                    g = 99,
-                    b = 1
-                },
-                underground_belt = "dimensional-engineering-underground-belt-09",
-                splitter = "dimensional-engineering-splitter-09",
-                groundBelt30 = "dimensional-engineering-underground-belt-30-09",
-                groundBelt50 = "dimensional-engineering-underground-belt-50-09",
-                technology = "dimensional-engineering-logistics-9",
-                order = "d"
-            })
-            -- rgba(75,77,235,255)
-            deadlock.add_tier({
-                transport_belt = "dimensional-engineering-transport-belt-10",
-                colour = {
-                    r = 75,
-                    g = 77,
-                    b = 235
-                },
-                underground_belt = "dimensional-engineering-underground-belt-10",
-                splitter = "dimensional-engineering-splitter-10",
-                groundBelt30 = "dimensional-engineering-underground-belt-30-10",
-                groundBelt50 = "dimensional-engineering-underground-belt-50-10",
-                technology = "dimensional-engineering-logistics-10",
-                order = "d"
-            })
+        if deadlock and deadlock.add_tier then
+            -- This function uses Deadlock's API to add tiers of loaders and beltboxes.
+            local colours = {
+                ["04"] = { r = 239, g = 142, b = 231 },
+                ["05"] = { r = 76, g = 216, b = 69 },
+                ["06"] = { r = 119, g = 79, b = 53 },
+                ["07"] = { r = 112, g = 54, b = 151 },
+                ["08"] = { r = 217, g = 216, b = 215 },
+                ["09"] = { r = 206, g = 99, b = 1 },
+                ["10"] = { r = 75, g = 77, b = 235 }
+            }
+            local belts = data.raw["transport-belt"] or {}
+            for tier = 4, 10 do
+                local number = string.format("%02d", tier)
+                local belt = "dimensional-engineering-transport-belt-" .. number
+                -- With Space Age tier 4 is the vanilla turbo belt, so there is no belt 04
+                if belts[belt] then
+                    deadlock.add_tier({
+                        transport_belt = belt,
+                        colour = colours[number],
+                        underground_belt = "dimensional-engineering-underground-belt-" .. number,
+                        splitter = "dimensional-engineering-splitter-" .. number,
+                        groundBelt30 = "dimensional-engineering-underground-belt-30-" .. number,
+                        groundBelt50 = "dimensional-engineering-underground-belt-50-" .. number,
+                        technology = "dimensional-engineering-logistics-" .. tier,
+                        order = "d"
+                    })
+                end
+            end
         end
 
         -- Deadlock5Dim sort

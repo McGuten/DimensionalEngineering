@@ -1,12 +1,12 @@
 ---------------------------------------------------------------------------------------------------
 Version: 2.1.9
-Date: 2026-12-25
+Date: 2026-12-26
   Bugfixes:
     - Fixed recycling giving back too few items. Asteroid chunks, satellites,
       nuclear fuel and other items that don't stack were limited to one per
       recycle.
-    - Fixed the game not starting when a supported storage or loader mod had one
-      of its items renamed or turned off.
+    - Fixed the game not starting when a supported mod had one of its items renamed or
+      turned off.
 ---------------------------------------------------------------------------------------------------
 Version: 2.1.8
 Date: 2026-12-24

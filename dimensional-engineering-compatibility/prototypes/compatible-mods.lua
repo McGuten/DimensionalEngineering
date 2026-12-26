@@ -1,24 +1,41 @@
--- Orbital Ion Cannon compatibility
-if mods["Orbital Ion Cannon"] then
-    data.raw["ammo-turret"]["ion-cannon-targeter"].next_upgrade = nil
-    data.raw["ammo-turret"]["ion-cannon-targeter"].fast_replaceable_group = nil
+-- Prototipo de otro mod, o nil si ya no existe. Un mod externo puede renombrar o
+-- desactivar lo que ajustamos aqui, y eso no puede impedir que el juego arranque.
+local function find(prototypeType, name)
+    return (data.raw[prototypeType] or {})[name]
 end
 
--- Kux Orbital Ion Cannon compatibility
-if mods["Kux-OrbitalIonCannon"] then
-    data.raw["ammo-turret"]["ion-cannon-targeter"].next_upgrade = nil
-    data.raw["ammo-turret"]["ion-cannon-targeter"].fast_replaceable_group = nil
+-- Quita el enlace de mejora (y los campos extra que se pidan) si el prototipo existe
+local function clear_upgrade(prototypeType, name, ...)
+    local prototype = find(prototypeType, name)
+    if prototype then
+        prototype.next_upgrade = nil
+        for _, field in ipairs({ ... }) do
+            prototype[field] = nil
+        end
+    end
+end
+
+-- Orbital Ion Cannon compatibility (the original and the Kux fork)
+if mods["Orbital Ion Cannon"] or mods["Kux-OrbitalIonCannon"] then
+    clear_upgrade("ammo-turret", "ion-cannon-targeter", "fast_replaceable_group")
 end
 
 -- Loader Redux compatibility
+-- Con Space Age el tier 4 es el cargador turbo vanilla y no hay loader-04
 if mods["LoaderRedux"] and mods["dimensional-engineering-transport"] then
-    data.raw["loader"]["express-loader"].next_upgrade = "dimensional-engineering-loader-04"
+    local expressLoader = find("loader", "express-loader")
+    if expressLoader and find("loader", "dimensional-engineering-loader-04") then
+        expressLoader.next_upgrade = "dimensional-engineering-loader-04"
+    end
 end
 
 -- AAI Industry compatibility
 if mods["aai-industry"] then
-    data.raw["offshore-pump"]["offshore-pump"].collision_box = { { -0.6, -1.05 }, { 0.6, 0.3 } }
-    data.raw["offshore-pump"]["offshore-pump"].selection_box = { { -0.6, -1.49 }, { 0.6, 0.49 } }
+    local offshorePump = find("offshore-pump", "offshore-pump")
+    if offshorePump then
+        offshorePump.collision_box = { { -0.6, -1.05 }, { 0.6, 0.3 } }
+        offshorePump.selection_box = { { -0.6, -1.49 }, { 0.6, 0.49 } }
+    end
 end
 
 -- Krastorio 2 compatibility
@@ -26,7 +43,7 @@ end
 -- underwater-pipes, por ejemplo) traen su propia colision y no se tocan.
 if mods["Krastorio2"] or mods["Krastorio2-spaced-out"] then
     for _, pipeType in ipairs({ "pipe", "pipe-to-ground" }) do
-        for name, pipe in pairs(data.raw[pipeType]) do
+        for name, pipe in pairs(data.raw[pipeType] or {}) do
             if name == pipeType or string.sub(name, 1, 24) == "dimensional-engineering-" then
                 pipe.collision_mask = { layers = { item = true, object = true, water_tile = true } }
             end
@@ -36,15 +53,15 @@ end
 
 -- Cargo Ships compatibility
 if mods["cargo-ships"] then
-    data.raw["radar"]["or_radar"].next_upgrade = nil
-    -- or_lamp is (temporarily?) commented out in the cargo ships mod currently, thus causing an error on startup when attempting to set next_upgrade
-    --data.raw["lamp"]["or_lamp"].next_upgrade = nil
-    data.raw["mining-drill"]["oil_rig"].next_upgrade = nil
+    clear_upgrade("radar", "or_radar")
+    -- or_lamp is (temporarily?) commented out in the cargo ships mod currently
+    clear_upgrade("lamp", "or_lamp")
+    clear_upgrade("mining-drill", "oil_rig")
 end
 
 -- AAI Industry and Space Exploration compatibility
 if mods["aai-industry"] and mods["space-exploration"] then
-    data.raw["offshore-pump"]["offshore-pump"].next_upgrade = nil
+    clear_upgrade("offshore-pump", "offshore-pump")
 end
 
 -- Bob's mods compatibility
@@ -166,5 +183,5 @@ end
 
 -- Transport drones
 if mods["Transport_Drones"] and mods["dimensional-engineering-transport"] then
-    data.raw["pump"]["transport-depot-writer"].next_upgrade = nil
+    clear_upgrade("pump", "transport-depot-writer")
 end
