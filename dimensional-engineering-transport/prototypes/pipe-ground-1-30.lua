@@ -44,7 +44,7 @@ data:extend({
         percent = 80
       }
     },
-    fast_replaceable_group = "pipe-to-ground",
+    fast_replaceable_group = "pipe",
     collision_mask = { layers = { item = true, meltable = true, object = true, water_tile = true, is_object = true, is_lower_object = true } },
     collision_box = { { -0.29, -0.29 }, { 0.29, 0.2 } },
     selection_box = { { -0.5, -0.5 }, { 0.5, 0.5 } },

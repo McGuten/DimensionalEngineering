@@ -79,9 +79,3 @@ end
 
 -- Misc
 data.raw["loader-1x1"]["loader-1x1"].hidden = false
-
-data.raw["pipe-to-ground"]["pipe-to-ground"].fast_replaceable_group = "pipe-to-ground"
-data.raw["pipe-to-ground"]["pipe-to-ground"].collision_mask = { layers = { item = true, object = true, water_tile = true } }
-
-data.raw["pipe"]["pipe"].fast_replaceable_group = "pipe"
-data.raw["pipe"]["pipe"].collision_mask = { layers = { item = true, object = true, water_tile = true } }

@@ -1,7 +1,11 @@
 ---------------------------------------------------------------------------------------------------
 Version: 2.1.9
-Date: 2026-12-25
+Date: 2026-12-26
   Changes:
+    - You can't walk over base game pipes anymore, as in the base game. The base
+      game underground pipe can still be walked over.
+    - You can place an underground pipe on top of a pipe to replace it again, and the
+      other way around. This also works with the 30 and 50 tile ones.
     - The basic inserter, fast inserter, stack inserter and pump work like in the
       base game again. The fast inserter is faster, the stack inserter uses more
       power, and the pump moves 1,200 fluid per second instead of 12,000.
