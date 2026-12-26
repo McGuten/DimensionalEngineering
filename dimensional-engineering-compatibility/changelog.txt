@@ -1,4 +1,10 @@
 ---------------------------------------------------------------------------------------------------
+Version: 2.1.10
+Date: 2026-12-26
+  Bugfixes:
+    - MK2 to MK10 labs and biolabs now accept the science packs that other mods add to the
+      vanilla lab and biolab, so you can research those mods with any lab.
+---------------------------------------------------------------------------------------------------
 Version: 2.1.9
 Date: 2026-12-26
   Bugfixes:

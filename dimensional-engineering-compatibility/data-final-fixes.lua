@@ -1,6 +1,9 @@
 -- Compatibility
 require("prototypes.compatible-mods")
 
+-- Los laboratorios por tier aceptan los packs que otros mods anaden al vanilla
+require("prototypes.lab-inputs")
+
 if mods["space-exploration"] or mods["Krastorio2"] or mods["Krastorio2-spaced-out"] then
     -- Los tiers de Dimensional Engineering heredan lo que SE / K2 anaden despues a la entidad base
     require("prototypes.tier-sync")

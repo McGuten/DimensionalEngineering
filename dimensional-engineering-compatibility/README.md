@@ -15,6 +15,7 @@ Compatibility fits other popular mods into the Dimensional Engineering tabs and 
 - With Krastorio 2 and Nuclear, higher-tier reactors, heat exchangers and heat pipes scale from Krastorio 2's versions.
 - With Spidertron Enhancements and Vehicles, the game loads with both mods' spidertrons.
 - With Creative Mod, the game loads with Space Age and the Dimensional Engineering thrusters.
+- Higher-tier labs and biolabs accept the science packs other mods add to the vanilla lab and biolab.
 - With Disco Science, the higher-tier labs light up like the vanilla lab.
 - With Warp Drive Machine, the higher-tier refineries, chemical plants, centrifuges, foundries and rocket silos go on the same ship floor as the vanilla machine.
 - With [Space Platform Start](https://mods.factorio.com/mod/factorio-space-platform-start), the higher-tier boilers can be built on space platforms, like the vanilla boiler.
