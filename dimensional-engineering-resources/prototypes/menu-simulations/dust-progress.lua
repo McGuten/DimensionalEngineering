@@ -304,24 +304,24 @@ local function build(_menu_simulations)
       end
 
       if line.masher and line.masher.valid then
-        local source_inventory = line.masher.get_inventory(defines.inventory.furnace_source)
+        local source_inventory = line.masher.get_inventory(defines.inventory.crafter_input)
         if source_inventory then
           source_inventory.insert{name = line.ore, count = 50}
         end
 
-        local result_inventory = line.masher.get_inventory(defines.inventory.furnace_result)
+        local result_inventory = line.masher.get_inventory(defines.inventory.crafter_output)
         if result_inventory then
           result_inventory.clear()
         end
       end
 
       if line.industrial_furnace and line.industrial_furnace.valid then
-        local source_inventory = line.industrial_furnace.get_inventory(defines.inventory.furnace_source)
+        local source_inventory = line.industrial_furnace.get_inventory(defines.inventory.crafter_input)
         if source_inventory then
           source_inventory.insert{name = line.dust, count = 170}
         end
 
-        local result_inventory = line.industrial_furnace.get_inventory(defines.inventory.furnace_result)
+        local result_inventory = line.industrial_furnace.get_inventory(defines.inventory.crafter_output)
         if result_inventory then
           result_inventory.clear()
         end
