@@ -46,7 +46,6 @@ data:extend({
     },
     fast_replaceable_group = "pipe",
     collision_box = { { -0.29, -0.29 }, { 0.29, 0.29 } },
-    collision_mask = { layers = { item = true, meltable = true, object = true, water_tile = true, is_object = true, is_lower_object = true } },
     selection_box = { { -0.5, -0.5 }, { 0.5, 0.5 } },
     fluid_box =
     {

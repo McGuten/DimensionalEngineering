@@ -76,6 +76,3 @@ if mods["space-age"] then
         end
     end
 end
-
--- Misc
-data.raw["loader-1x1"]["loader-1x1"].hidden = false
