@@ -1,1 +1,1 @@
-data.raw["roboport"]["roboport"].fast_replaceable_group = "roboport";
+data.raw["roboport"]["roboport"].fast_replaceable_group = data.raw["roboport"]["roboport"].fast_replaceable_group or "roboport";
