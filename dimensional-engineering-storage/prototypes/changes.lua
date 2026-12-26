@@ -1,8 +1,8 @@
 -- Storage tank changes
-data.raw["storage-tank"]["storage-tank"].fast_replaceable_group = "storage-tank"
+data.raw["storage-tank"]["storage-tank"].fast_replaceable_group = data.raw["storage-tank"]["storage-tank"].fast_replaceable_group or "storage-tank"
 
 -- Steel chest changes - enable fast replace and set next upgrade
-data.raw["container"]["steel-chest"].fast_replaceable_group = "container"
+data.raw["container"]["steel-chest"].fast_replaceable_group = data.raw["container"]["steel-chest"].fast_replaceable_group or "container"
 data.raw["container"]["steel-chest"].next_upgrade = "dimensional-engineering-steel-chest-02"
 
 -- Logistic chest changes (only if dimensional-engineering-logistics is installed)
