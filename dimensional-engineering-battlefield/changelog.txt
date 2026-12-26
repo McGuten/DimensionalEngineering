@@ -4,6 +4,8 @@ Date: 2026-12-26
   Changes:
     - Enemies attack the base game land mine again, as they do without this mod. They
       still ignore MK2 to MK10.
+    - You can place a gun turret MK2 or higher on top of a base game gun turret to
+      replace it.
     - Smaller download: images the mod didn't use are gone.
 ---------------------------------------------------------------------------------------------------
 Version: 2.1.4
