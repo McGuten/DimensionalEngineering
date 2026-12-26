@@ -125,7 +125,7 @@ end
 -- VANILLA SILO (MK1): wire fast replace + upgrade chain towards MK2
 -------------------------------------------------------------------------------
 
-silo.fast_replaceable_group = "rocket-silo"
+silo.fast_replaceable_group = silo.fast_replaceable_group or "rocket-silo"
 silo.next_upgrade = "dimensional-engineering-rocket-silo-02"
 
 -- MK1 no pasa por genRocketSilo (el bucle empieza en el tier 2), asi que su
