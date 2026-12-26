@@ -129,7 +129,7 @@ function genInserters(inputs)
         entity.insert_position = { 0, 1.2 }
         entity.energy_source.drain = inputs.energyDrain .. "kW"
     end
-    entity.fast_replaceable_group = "inserter"
+    entity.fast_replaceable_group = entity.fast_replaceable_group or "inserter"
 
     entity.platform_picture = fiveDimInserterPlatform(inputs.number)
     entity.hand_base_picture = fiveDimInserterHand("inserter-hand-base.png", 32, 136)
@@ -180,7 +180,7 @@ function genInserters(inputs)
         entity.insert_position = { 0, 1.2 }
         entity.energy_source.drain = (inputs.bulkEnergyDrain or inputs.energyDrain) .. "kW"
     end
-    entity.fast_replaceable_group = "inserter"
+    entity.fast_replaceable_group = entity.fast_replaceable_group or "inserter"
 
     entity.platform_picture = fiveDimInserterPlatform(inputs.number)
     entity.hand_base_picture = fiveDimInserterHand("stack-inserter-hand-base.png", 32, 136)

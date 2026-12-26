@@ -53,7 +53,7 @@ function genFusionReactorBuilding(inputs)
         entity.max_fluid_usage = (inputs.power * 4 / 500) / 60 -- convert to per tick
         entity.power_input = (inputs.power / 50) .. "MW"
     end
-    entity.fast_replaceable_group = "fusion-reactor"
+    entity.fast_replaceable_group = entity.fast_replaceable_group or "fusion-reactor"
 
     -- Overlay de recolor del tier sobre el arte vanilla. El tier 1 tambien lo
     -- lleva (amarillo), asi que va fuera del `if inputs.new`.

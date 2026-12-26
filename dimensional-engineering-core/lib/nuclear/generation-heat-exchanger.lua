@@ -38,7 +38,7 @@ function genHeatExchangers(inputs)
         entity.energy_source.max_temperature = inputs.maxTemperature
         entity.energy_source.max_transfer = inputs.craftingSpeed .. "GW"
     end
-    entity.fast_replaceable_group = "heat-exchanger"
+    entity.fast_replaceable_group = entity.fast_replaceable_group or "heat-exchanger"
 
     -- Each direction's sprite has its own dimensions; declare them to match the
     -- actual Dimensional Engineering images (the inherited vanilla sizes were off and broke loading).

@@ -262,7 +262,9 @@ function genModules(inputs)
             itemQuality.effect = inputs.effects.quality
         end
         itemQuality.tier = inputs.tier
-        itemQuality.localised_description = nil
+        if inputs.new then
+            itemQuality.localised_description = nil
+        end
 
         --Recipe
         recipeQuality.name = itemQuality.name

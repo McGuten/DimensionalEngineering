@@ -66,7 +66,7 @@ function genStoneWalls(inputs)
     entity.minable.result = item.name
     entity.max_health = inputs.health
     entity.repair_speed_modifier = inputs.repairSpeedModifier or RepairSpeedScaling.linear(inputs.repairBaseHealth or 350, entity.max_health)
-    entity.fast_replaceable_group = "wall"
+    entity.fast_replaceable_group = entity.fast_replaceable_group or "wall"
     if inputs.resistances then
         entity.resistances = inputs.resistances
         entity.hide_resistances = false

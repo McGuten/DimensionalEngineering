@@ -42,7 +42,7 @@ function genCargoWagons(inputs)
         entity.max_health = inputs.health or entity.max_health
     end
     if inputs.new then Braking.scaleBrakingForce(vanilla, entity, inputs.baseSpeed) end
-    entity.fast_replaceable_group = "cargo-wagon"
+    entity.fast_replaceable_group = entity.fast_replaceable_group or "cargo-wagon"
 
     data:extend({entity, recipe, item})
 

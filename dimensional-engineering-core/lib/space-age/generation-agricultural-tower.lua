@@ -43,7 +43,7 @@ function genAgriculturalTower(inputs)
         entity.crane_energy_usage = inputs.energyUsage .. "kW"
         entity.energy_usage = inputs.energyUsage .. "kW"
     end
-    entity.fast_replaceable_group = "agricultural-tower"
+    entity.fast_replaceable_group = entity.fast_replaceable_group or "agricultural-tower"
 
     -- Sin overlay propio: Wube movio la animacion a un sheet aparte y dejo el
     -- cuerpo estatico, asi que no hay donde mapear la region recoloreada. La

@@ -47,7 +47,7 @@ function genSpidertron(inputs)
     entity.next_upgrade = inputs.nextUpdate or nil
     setPrototypeIcons(entity)
     entity.minable.result = item.name
-    entity.fast_replaceable_group = "spidertron"
+    entity.fast_replaceable_group = entity.fast_replaceable_group or "spidertron"
     entity.max_health = inputs.health
     entity.movement_energy_consumption = inputs.movementEnergy
 

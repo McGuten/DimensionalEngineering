@@ -52,7 +52,7 @@ function genCargoLandingPad(inputs)
     if inputs.new then
         entity.inventory_size = inputs.inventorySize
     end
-    entity.fast_replaceable_group = "cargo-landing-pad"
+    entity.fast_replaceable_group = entity.fast_replaceable_group or "cargo-landing-pad"
 
     data:extend({ entity, recipe, item })
 

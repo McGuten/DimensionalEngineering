@@ -50,7 +50,7 @@ function genRadars(inputs)
     entity.max_distance_of_sector_revealed = inputs.scan
     entity.max_distance_of_nearby_sector_revealed = inputs.reveal
     entity.energy_usage = inputs.energy .. "kW"
-    entity.fast_replaceable_group = "radar"
+    entity.fast_replaceable_group = entity.fast_replaceable_group or "radar"
 
     -- Base
     entity.pictures.layers[1].filename =

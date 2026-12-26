@@ -42,7 +42,7 @@ function genCargoBay(inputs)
     if inputs.new then
         entity.inventory_size_bonus = inputs.inventoryBonus
     end
-    entity.fast_replaceable_group = "cargo-bay"
+    entity.fast_replaceable_group = entity.fast_replaceable_group or "cargo-bay"
 
     data:extend({ entity, recipe, item })
 

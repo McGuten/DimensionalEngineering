@@ -59,7 +59,7 @@ function genFlamethrowerTurrets(inputs)
     entity.prepare_range = inputs.range + 5
     entity.max_health = inputs.health or 1400
     entity.repair_speed_modifier = inputs.repairSpeedModifier or RepairSpeedScaling.linear(inputs.repairBaseHealth or 1400, entity.max_health)
-    entity.fast_replaceable_group = "flamethrower-turret"
+    entity.fast_replaceable_group = entity.fast_replaceable_group or "flamethrower-turret"
     
     -- Apply tint to base masks for all directions
     if inputs.tint then

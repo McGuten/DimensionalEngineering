@@ -64,7 +64,7 @@ function genArtilleryTurret(inputs)
     entity.icon_size = nil
     entity.icons = table.deepcopy(tieredIcons)
     entity.minable.result = item.name
-    entity.fast_replaceable_group = "artillery-turret"
+    entity.fast_replaceable_group = entity.fast_replaceable_group or "artillery-turret"
     entity.turret_rotation_speed = inputs.rotationSpeed or entity.turret_rotation_speed
     entity.manual_range_modifier = inputs.manualRangeModifier or entity.manual_range_modifier
 

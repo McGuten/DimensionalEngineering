@@ -48,7 +48,7 @@ function genTank(inputs)
     entity.next_upgrade = inputs.nextUpdate or nil
     setPrototypeIcons(entity)
     entity.minable.result = item.name
-    entity.fast_replaceable_group = "tank"
+    entity.fast_replaceable_group = entity.fast_replaceable_group or "tank"
     entity.max_health = inputs.health
     entity.consumption = inputs.consumption
     -- 2.0 solo lee braking_force; vanilla usa la potencia en W / 60 (800kW -> 800000 / 60)

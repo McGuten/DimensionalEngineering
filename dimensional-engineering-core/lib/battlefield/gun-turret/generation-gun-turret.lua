@@ -133,7 +133,7 @@ function genGunTurrets(inputs)
     applyGunTurretTints(entity, baseTint, turretTint)
     entity.max_health = inputs.health or 480
     entity.repair_speed_modifier = inputs.repairSpeedModifier or RepairSpeedScaling.linear(inputs.repairBaseHealth or 480, entity.max_health)
-    entity.fast_replaceable_group = "gun-turret"
+    entity.fast_replaceable_group = entity.fast_replaceable_group or "gun-turret"
     entity.resistances = inputs.resistances or nil
     data:extend(
         {

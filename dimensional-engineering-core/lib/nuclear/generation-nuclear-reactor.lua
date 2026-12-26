@@ -53,7 +53,7 @@ function genNuclearReactors(inputs)
     end
     -- entity.heat_buffer.specific_heat = inputs.pollution .. "MJ"
     -- entity.heat_buffer.max_transfer = inputs.pollution .. "MW"
-    entity.fast_replaceable_group = "nuclear-reactor"
+    entity.fast_replaceable_group = entity.fast_replaceable_group or "nuclear-reactor"
 
     -- Base
     entity.picture.layers[1].filename =

@@ -35,7 +35,7 @@ function genSolarPanels(inputs)
     if inputs.new then
         entity.production = inputs.craftingSpeed .. "kW"
     end
-    entity.fast_replaceable_group = "solar-panel"
+    entity.fast_replaceable_group = entity.fast_replaceable_group or "solar-panel"
 
     -- North
     entity.picture.layers[1].filename =

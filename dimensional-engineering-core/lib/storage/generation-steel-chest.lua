@@ -50,7 +50,7 @@ function genSteelChests(inputs)
     entity.next_upgrade = inputs.nextUpdate or nil
     setPrototypeTierIcon(entity, baseIconPath, tier, inputs.iconPath, 64)
     entity.minable.result = item.name
-    entity.fast_replaceable_group = "container"
+    entity.fast_replaceable_group = entity.fast_replaceable_group or "container"
     -- Vanilla tiers keep the base game stats
     if inputs.new then
         entity.inventory_size = inputs.inventorySize

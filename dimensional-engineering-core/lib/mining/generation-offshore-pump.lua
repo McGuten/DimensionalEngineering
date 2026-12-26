@@ -39,7 +39,7 @@ function genOffshorePumps(inputs)
         entity.fluid_box.volume = math.max(entity.fluid_box.volume, math.ceil(inputs.craftingSpeed * 4))
         entity.energy_source.emissions_per_minute = inputs.pollution
     end
-    entity.fast_replaceable_group = "offshore-pump"
+    entity.fast_replaceable_group = entity.fast_replaceable_group or "offshore-pump"
 
     -- North
     entity.graphics_set.animation.north.layers[1].filename =

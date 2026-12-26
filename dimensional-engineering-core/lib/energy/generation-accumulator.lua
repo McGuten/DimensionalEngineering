@@ -42,7 +42,7 @@ function genAccumulators(inputs)
         entity.energy_source.input_flow_limit = inputs.energyUsage .. "kW"
         entity.energy_source.output_flow_limit = inputs.energyUsage .. "kW"
     end
-    entity.fast_replaceable_group = "accumulator"
+    entity.fast_replaceable_group = entity.fast_replaceable_group or "accumulator"
 
     -- Otros mods (Bob's Power) cambian el dibujo del acumulador vanilla por uno
     -- de otro tamano. Nuestros PNG siguen las medidas vanilla, asi que los

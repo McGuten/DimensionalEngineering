@@ -32,7 +32,7 @@ function genStorageTanks(inputs)
     entity.icon = item.icon
     entity.icon_size = 64
     entity.minable.result = item.name
-    entity.fast_replaceable_group = "storage-tank"
+    entity.fast_replaceable_group = entity.fast_replaceable_group or "storage-tank"
     -- Vanilla tiers keep the base game stats
     if inputs.new then
         entity.fluid_box.volume = inputs.capacity

@@ -35,7 +35,7 @@ function genLamps(inputs)
         entity.energy_usage_per_tick = inputs.energyUsage .. "kW"
         entity.light.size = inputs.lightSize
     end
-    entity.fast_replaceable_group = "lamp"
+    entity.fast_replaceable_group = entity.fast_replaceable_group or "lamp"
 
     -- Base
     entity.picture_off.layers[1].filename =

@@ -38,7 +38,7 @@ function genCentrifuges(inputs)
         entity.energy_source.emissions_per_minute = inputs.pollution
         entity.module_slots = inputs.moduleSlots
     end
-    entity.fast_replaceable_group = "centrifuge"
+    entity.fast_replaceable_group = entity.fast_replaceable_group or "centrifuge"
 
     -- Base
     entity.graphics_set.idle_animation.layers[1].filename =

@@ -40,7 +40,7 @@ function genBoilers(inputs)
         entity.energy_consumption = inputs.craftingSpeed .. "MW"
         entity.energy_source.emissions_per_minute = inputs.pollution
     end
-    entity.fast_replaceable_group = "boiler"
+    entity.fast_replaceable_group = entity.fast_replaceable_group or "boiler"
 
     -- North
     entity.pictures.north.structure.layers[1].filename =

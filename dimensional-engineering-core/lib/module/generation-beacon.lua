@@ -19,9 +19,10 @@ function genBeacons(inputs)
     recipe.icon = item.icon
     recipe.icon_size = 64
     recipe.enabled = false
-    if inputs.recipeCategory then
+    -- The vanilla beacon keeps its own recipe
+    if inputs.new and inputs.recipeCategory then
         recipe.categories = { inputs.recipeCategory }
-    elseif mods['space-age'] then
+    elseif inputs.new and mods['space-age'] then
         recipe.categories = { "electronics" }
     end
     if inputs.new then
@@ -32,7 +33,7 @@ function genBeacons(inputs)
     --Entity
     entity.name = item.name
     entity.next_upgrade = inputs.nextUpdate or nil
-    entity.fast_replaceable_group = "beacon"
+    entity.fast_replaceable_group = entity.fast_replaceable_group or "beacon"
     entity.icon = item.icon
     entity.minable.result = item.name
     -- Vanilla tiers keep the base game stats

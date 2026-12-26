@@ -37,7 +37,7 @@ function genTeslaTurretSA(inputs)
     entity.next_upgrade = inputs.nextUpdate or nil
     entity.icon = item.icon
     entity.minable.result = item.name
-    entity.fast_replaceable_group = "tesla-turret"
+    entity.fast_replaceable_group = entity.fast_replaceable_group or "tesla-turret"
     -- Vanilla tiers keep the base game stats
     if inputs.new then
         entity.max_health = inputs.health or entity.max_health

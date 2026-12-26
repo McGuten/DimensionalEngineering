@@ -50,7 +50,7 @@ function genCaptiveBiterSpawner(inputs)
         entity.crafting_speed = inputs.craftingSpeed
         entity.energy_source.emissions_per_minute = inputs.pollution
     end
-    entity.fast_replaceable_group = "captive-biter-spawner"
+    entity.fast_replaceable_group = entity.fast_replaceable_group or "captive-biter-spawner"
 
     data:extend({ entity, recipe, item })
 

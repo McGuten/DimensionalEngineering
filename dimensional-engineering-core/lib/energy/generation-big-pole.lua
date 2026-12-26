@@ -31,7 +31,7 @@ function genBigPoles(inputs)
     --Entity
     entity.name = item.name
     entity.next_upgrade = inputs.nextUpdate or nil
-    entity.fast_replaceable_group = "big-electric-pole"
+    entity.fast_replaceable_group = entity.fast_replaceable_group or "big-electric-pole"
     entity.icon = item.icon
     entity.minable.result = item.name
     -- Vanilla tiers keep the base game stats

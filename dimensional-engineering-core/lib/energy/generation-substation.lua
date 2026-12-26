@@ -39,7 +39,7 @@ function genSubstations(inputs)
         entity.supply_area_distance = SupplyArea.align(entity, inputs.energyUsage)
         entity.max_health = inputs.maxHealth or entity.max_health
     end
-    entity.fast_replaceable_group = "substation"
+    entity.fast_replaceable_group = entity.fast_replaceable_group or "substation"
 
     -- Base
     entity.pictures.layers[1].filename =

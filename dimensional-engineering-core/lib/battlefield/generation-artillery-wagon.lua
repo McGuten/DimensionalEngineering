@@ -69,7 +69,7 @@ function genArtilleryWagon(inputs)
     entity.automated_ammo_count = inputs.automatedAmmoCount or entity.automated_ammo_count
     entity.turret_rotation_speed = inputs.rotationSpeed or entity.turret_rotation_speed
     entity.manual_range_modifier = inputs.manualRangeModifier or entity.manual_range_modifier
-    entity.fast_replaceable_group = "artillery-wagon"
+    entity.fast_replaceable_group = entity.fast_replaceable_group or "artillery-wagon"
 
     if gun then
         gun.name = item.name .. "-cannon"

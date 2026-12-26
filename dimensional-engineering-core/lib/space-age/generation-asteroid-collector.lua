@@ -45,7 +45,7 @@ function genAsteroidCollector(inputs)
         entity.arm_speed_base = inputs.armSpeed
         entity.inventory_size = inputs.inventorySize
     end
-    entity.fast_replaceable_group = "asteroid-collector"
+    entity.fast_replaceable_group = entity.fast_replaceable_group or "asteroid-collector"
 
     -- Sin overlay propio: mismo cambio estructural que agricultural-tower, el
     -- cuerpo vanilla es estatico y la animacion vive en un sheet aparte. La

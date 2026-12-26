@@ -52,7 +52,7 @@ function genLightningRod(inputs)
         entity.energy_source.buffer_capacity = inputs.bufferCapacity .. "MJ"
         entity.energy_source.output_flow_limit = inputs.outputFlowLimit .. "MJ"
     end
-    entity.fast_replaceable_group = "lightning-rod"
+    entity.fast_replaceable_group = entity.fast_replaceable_group or "lightning-rod"
 
     -- Apply tint to graphics if specified
     if inputs.tint then

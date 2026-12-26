@@ -57,7 +57,7 @@ function genRocketSilo(inputs)
         entity.module_slots = inputs.moduleSlots
         entity.energy_usage = inputs.energyUsage .. "kW"
     end
-    entity.fast_replaceable_group = "rocket-silo"
+    entity.fast_replaceable_group = entity.fast_replaceable_group or "rocket-silo"
 
     -- Vanilla tiers keep the base game stats
     if inputs.new then

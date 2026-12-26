@@ -45,7 +45,7 @@ function genStackInserters(inputs)
             entity.insert_position = { 0, 1.2 }
             entity.energy_source.drain = inputs.energyDrain .. "kW"
         end
-        entity.fast_replaceable_group = "inserter"
+        entity.fast_replaceable_group = entity.fast_replaceable_group or "inserter"
 
         -- La mano base se queda la del stack inserter de Space Age.
         entity.platform_picture = fiveDimInserterPlatform(inputs.number)

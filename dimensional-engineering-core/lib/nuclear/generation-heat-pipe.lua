@@ -45,7 +45,7 @@ function genHeatPipes(inputs)
         entity.heat_buffer.max_temperature = inputs.maxTemperature
         entity.heat_buffer.max_transfer = inputs.maxTransfer .. "GW"
     end
-    entity.fast_replaceable_group = "heat-pipe"
+    entity.fast_replaceable_group = entity.fast_replaceable_group or "heat-pipe"
 
     -- Base
     -- entity.picture.layers[1].hr_version.filename =

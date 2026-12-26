@@ -53,7 +53,7 @@ function genHeatingTower(inputs)
     if inputs.new then
         entity.consumption = inputs.consumption .. "MW"
     end
-    entity.fast_replaceable_group = "heating-tower"
+    entity.fast_replaceable_group = entity.fast_replaceable_group or "heating-tower"
 
     data:extend({ entity, recipe, item })
 

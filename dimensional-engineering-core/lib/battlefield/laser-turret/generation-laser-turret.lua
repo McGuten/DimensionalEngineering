@@ -85,7 +85,7 @@ function genLaserTurrets(inputs)
         setPrototypeIcon(data.raw["electric-turret"]["laser-turret"], iconPath, iconSize, table.deepcopy(tieredIcons))
         setPrototypeIcon(data.raw.technology["laser-turret"], techIconPath, techIconSize, table.deepcopy(tieredTechIcons))
         data.raw["electric-turret"]["laser-turret"].next_upgrade = inputs.nextUpdate or nil
-        data.raw["electric-turret"]["laser-turret"].fast_replaceable_group = "laser-turret"
+        data.raw["electric-turret"]["laser-turret"].fast_replaceable_group = data.raw["electric-turret"]["laser-turret"].fast_replaceable_group or "laser-turret"
         applyLaserTurretTints(data.raw["electric-turret"]["laser-turret"], baseTint, turretTint)
         return
     end
@@ -144,7 +144,7 @@ function genLaserTurrets(inputs)
     
     entity.max_health = inputs.health or 1000
     entity.repair_speed_modifier = inputs.repairSpeedModifier or RepairSpeedScaling.linear(inputs.repairBaseHealth or 1000, entity.max_health)
-    entity.fast_replaceable_group = "laser-turret"
+    entity.fast_replaceable_group = entity.fast_replaceable_group or "laser-turret"
     entity.resistances = inputs.resistances or nil
     entity.energy_source.buffer_capacity = bufferCapacity .. "kJ"
     entity.energy_source.input_flow_limit = inputFlowLimit .. "kW"

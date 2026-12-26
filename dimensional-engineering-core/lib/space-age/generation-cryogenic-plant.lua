@@ -52,7 +52,7 @@ function genCryogenicPlant(inputs)
         entity.energy_usage = inputs.energyUsage .. "kW"
         entity.energy_source.emissions_per_minute = inputs.pollution
     end
-    entity.fast_replaceable_group = "cryogenic-plant"
+    entity.fast_replaceable_group = entity.fast_replaceable_group or "cryogenic-plant"
 
     data:extend({ entity, recipe, item })
 

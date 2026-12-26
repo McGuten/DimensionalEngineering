@@ -52,7 +52,7 @@ function genLandingPadUnloadingBay(inputs)
     if inputs.new then
         entity.inventory_size_bonus = inputs.inventoryBonus
     end
-    entity.fast_replaceable_group = "landing-pad-unloading-bay"
+    entity.fast_replaceable_group = entity.fast_replaceable_group or "landing-pad-unloading-bay"
 
     data:extend({ entity, recipe, item })
 

@@ -37,7 +37,7 @@ function genSteamTurbines(inputs)
         entity.fluid_usage_per_tick = inputs.energyUsage
         entity.energy_source.emissions_per_minute = inputs.pollution
     end
-    entity.fast_replaceable_group = "steam-turbine"
+    entity.fast_replaceable_group = entity.fast_replaceable_group or "steam-turbine"
 
     -- Base
     local horizontal_filename =

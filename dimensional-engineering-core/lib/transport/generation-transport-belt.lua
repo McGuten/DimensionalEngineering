@@ -73,7 +73,7 @@ function genTransportBelts(inputs)
     recipeTransportBelt.name = itemTransportBelt.name
     recipeTransportBelt.icon = itemTransportBelt.icon
     recipeTransportBelt.subgroup = "transport-belt"
-    if recipeCategory then recipeTransportBelt.categories = { recipeCategory } end
+    if inputs.new and recipeCategory then recipeTransportBelt.categories = { recipeCategory } end
     recipeTransportBelt.icon_size = 64
 
     if inputs.new then
@@ -127,7 +127,7 @@ function genTransportBelts(inputs)
     recipeUndergroundBelt.icon = itemUndergroundBelt.icon
     recipeUndergroundBelt.subgroup = "transport-ground"
     recipeUndergroundBelt.icon_size = 64
-    if recipeCategory then recipeUndergroundBelt.categories = { recipeCategory } end
+    if inputs.new and recipeCategory then recipeUndergroundBelt.categories = { recipeCategory } end
     if inputs.new then
         recipeUndergroundBelt.results = { { type = "item", name = recipeUndergroundBelt.name, amount = 2 } }
         recipeUndergroundBelt.ingredients = inputs.ingredients.groundBelt
@@ -294,7 +294,7 @@ function genTransportBelts(inputs)
     recipeSplitter.icon = itemSplitter.icon
     recipeSplitter.subgroup = "transport-splitters"
     recipeSplitter.icon_size = 64
-    if recipeCategory then recipeSplitter.categories = { recipeCategory } end
+    if inputs.new and recipeCategory then recipeSplitter.categories = { recipeCategory } end
     if inputs.new then
         recipeSplitter.results = { { type = "item", name = recipeSplitter.name, amount = 1 } }
         recipeSplitter.ingredients = inputs.ingredients.splitter
@@ -434,7 +434,7 @@ function genTransportBelts(inputs)
     entityLoader1.icon = itemLoader1.icon
     entityLoader1.minable = { mining_time = 0.1, result = itemLoader1.name }
     entityLoader1.speed = inputs.speed
-    entityLoader1.fast_replaceable_group = "loader-1x1"
+    entityLoader1.fast_replaceable_group = entityLoader1.fast_replaceable_group or "loader-1x1"
     entityLoader1.hidden = false
 
     -- The vanilla loader-1x1 has no circuit connection; take the 1x2 loader's.

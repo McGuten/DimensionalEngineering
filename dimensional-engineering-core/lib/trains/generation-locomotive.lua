@@ -47,7 +47,7 @@ function genLocomotives(inputs)
     if inputs.new then
         entity.repair_speed_modifier = inputs.repairSpeedModifier or RepairSpeedScaling.conservative(inputs.repairBaseHealth or 1000, entity.max_health)
     end
-    entity.fast_replaceable_group = "locomotive"
+    entity.fast_replaceable_group = entity.fast_replaceable_group or "locomotive"
     if mods["Krastorio2"] then
         entity.equipment_grid = "kr-locomotive-grid"
     end

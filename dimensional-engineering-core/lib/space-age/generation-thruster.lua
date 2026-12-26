@@ -44,7 +44,7 @@ function genThruster(inputs)
     if inputs.new then
         entity.max_performance.effectivity = inputs.effectivity
     end
-    entity.fast_replaceable_group = "thruster"
+    entity.fast_replaceable_group = entity.fast_replaceable_group or "thruster"
 
     -- Overlay de recolor del tier sobre el arte vanilla. El tier 1 tambien lo
     -- lleva (amarillo), asi que va fuera del `if inputs.new`.

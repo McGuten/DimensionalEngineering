@@ -43,7 +43,7 @@ function genFusionGenerator(inputs)
         -- never get past the vanilla 50 MW (base: 2 plasma/second for 50 MW)
         entity.max_fluid_usage = (inputs.power * 2 / 50) / 60
     end
-    entity.fast_replaceable_group = "fusion-generator"
+    entity.fast_replaceable_group = entity.fast_replaceable_group or "fusion-generator"
 
     -- Overlay de recolor del tier sobre el arte vanilla. El tier 1 tambien lo
     -- lleva (amarillo), asi que va fuera del `if inputs.new`.
